@@ -332,11 +332,9 @@ Tailor synthesis narrative for technical, executive, and operational audiences. 
 
 ## 9. Case Studies
 
-For detailed worked examples showing stakeholder mapping, multi-round debates, and complex synthesis:
+For a complete worked example showing stakeholder perspectives, debate, synthesis, and an implementation plan:
 
-- [Monolith vs Microservices](examples/methodology/case-study-monolith-microservices.md) - Engineering team debate
-- [Market Entry Decision](examples/methodology/case-study-market-entry.md) - Executive team with 5 stakeholders
-- [Pricing Model Debate](examples/methodology/case-study-pricing-model.md) - Customer segmentation synthesis
+- [Build Custom CRM vs. Buy SaaS CRM](examples/build-vs-buy-crm.md) - Sales, Engineering, and Finance debate a CRM platform decision.
 
 ---
 
