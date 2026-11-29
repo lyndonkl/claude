@@ -15,7 +15,7 @@ description: Runs Jack Hart's Wordcraft line passes in strict order (Structure, 
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-**Related skills:** Use `writing-structure-planner` for the structural layer this skill escalates to, `readability-check` for scoring reader-facing prose, `writing-revision` for a lighter three-pass cleanup when the full pipeline is overkill, `slop-detector` for the machine-register signature scan Pass 10 delegates to.
+**Related skills:** Use `writing-structure-planner` for the structural layer this skill escalates to, `writing-revision` for a lighter three-pass cleanup when the full pipeline is overkill, `slop-detector` for the machine-register signature scan Pass 10 delegates to.
 
 ## Core Principles
 
@@ -149,7 +149,6 @@ Report these alongside the prose. Never optimize them directly.
 | Short-sentence presence | one under 8 words per 150 | Find a claim worth landing short | "It didn't." "Nobody knew." |
 | Consecutive similar lengths | no 3 within +/-2 words | Vary clause structure | Padding a sentence |
 | Brevity cut | 10-20% | Under 5% means the pass did not run; over 30% means diff the propositions | Cutting hedges to hit the target |
-| Readability score | set per audience in config | Route to a concrete example at the bottom of the abstraction ladder | Swapping a precise term for a vaguer one |
 
 All numeric thresholds above are operational defaults derived for mechanization. Hart publishes no such figures, and both Wordcraft and Storycraft are lending-restricted, so they could not be verified against the primary text. Ship them as tunable config with that provenance stated.
 

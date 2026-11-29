@@ -64,13 +64,13 @@
     },
     {
       "name": "Readability Routing Integrity",
-      "description": "Whether failing readability scores were classified (a) split, (b) middle-rung trap, or (c) necessary term before editing, and whether meaning survived",
+      "description": "Whether unclear passages were classified (a) split, (b) middle-rung trap, or (c) necessary term before editing, and whether meaning survived",
       "weight": 1.2,
       "scores": {
-        "1": "Score optimized directly: sentences chopped and precise terms swapped for vaguer ones until the number passed",
+        "1": "No diagnosis: sentences chopped and precise terms swapped for vaguer ones without checking comprehension or meaning",
         "2": "Some diagnosis attempted, but qualifiers deleted or causal links severed to shorten sentences",
         "3": "Fixes classified, but no meaning-diff performed after repair",
-        "4": "Every failing paragraph classified before editing, forbidden fixes avoided, meaning diffed after each repair",
+        "4": "Every unclear paragraph classified before editing, forbidden fixes avoided, meaning diffed after each repair",
         "5": "All of level 4, plus the fix-class distribution reported, with a (b)-dominated run flagged as a warning sign rather than passed as clean"
       }
     },

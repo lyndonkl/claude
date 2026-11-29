@@ -15,7 +15,7 @@ description: Rewrites expository prose for a reader meeting the subject for the 
 - [Worked examples](#worked-examples)
 - [Guardrails](#guardrails)
 
-**Related skills:** Runs at the sentence layer alongside `prose-force-and-rhythm`. Hands altitude problems to `ladder-of-abstraction` (middle-rung / too-abstract), other AI signatures to `slop-detector`, evidence over-claim to `narrative-fidelity-audit`, and number handling to `numbers-in-narrative`. Score with `readability-check` after.
+**Related skills:** Runs at the sentence layer alongside `prose-force-and-rhythm`. Hands altitude problems to `ladder-of-abstraction` (middle-rung / too-abstract), other AI signatures to `slop-detector`, evidence over-claim to `narrative-fidelity-audit`, and number handling to `numbers-in-narrative`.
 
 ## The stance
 

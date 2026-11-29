@@ -15,7 +15,7 @@ description: Writes quantities into prose so they land without overstating what 
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-**Related skills:** Use `narrative-evidence-ledger` for the Frame Lock this skill imports, `narrative-fallacy-guard` for the likelihood lexicon, `narrative-fidelity-audit` for the pre-ship gate. Use `visual-storytelling-design` for the narrative shape around the exhibits, `cognitive-fallacies-guard` for auditing a chart's encoding, `writing-revision` for the prose pass after the numbers are settled, `readability-check` for reading-level gates.
+**Related skills:** Use `narrative-evidence-ledger` for the Frame Lock this skill imports, `narrative-fallacy-guard` for the likelihood lexicon, `narrative-fidelity-audit` for the pre-ship gate. Use `visual-storytelling-design` for the narrative shape around the exhibits, `cognitive-fallacies-guard` for auditing a chart's encoding, `writing-revision` for the prose pass after the numbers are settled.
 
 ## Core Principles
 

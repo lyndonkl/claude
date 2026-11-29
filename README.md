@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-271-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-270-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A production-ready library of **271 skills** and **85 orchestrating agents** for Claude Code.
+A production-ready library of **270 skills** and **85 orchestrating agents** for Claude Code.
 
 It covers thinking frameworks, research, writing, design, and data/ML. It covers game theory and household personal finance. Larger teams handle specific domains: a 15-agent corporate finance and valuation suite, a 10-agent FIFA World Cup fantasy backroom, a 9-agent team for growing a Substack publication, and a 9-agent studio for learning ML-driven crop genetics. Also included: five reusable primitives for gated, verifiable research pipelines, and a 3-agent narrative team that turns researched evidence into long-form nonfiction.
 
@@ -13,7 +13,7 @@ It covers thinking frameworks, research, writing, design, and data/ML. It covers
 /plugin install thinking-frameworks-skills
 ```
 
-> **Note:** Two skills need something installed separately: [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) needs `pandoc` and a LaTeX engine, and [`readability-check`](skills/readability-check/SKILL.md) needs the `textstat` Python package. See [Optional dependencies](#optional-native-dependencies) below. **Every other skill works out of the box.**
+> **Note:** [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) needs `pandoc` and a LaTeX engine. See [Optional dependencies](#optional-native-dependencies) below.
 
 ---
 
@@ -67,7 +67,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director<br/>+ 5 specialists]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(262 skills)]
+    CA & PS & WA & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(270 skills)]
     SK --> S
 ```
 
@@ -177,13 +177,12 @@ If you do not want to install the tools below, simply do not invoke the skills t
 | Skill | Native dependency | Why it's needed | Install (macOS) | Install (Linux / Debian) |
 |---|---|---|---|---|
 | [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) | `pandoc` and a LaTeX engine (`xelatex`) | Renders a finished markdown report to an analyst-style PDF. The LaTeX engine produces the typography. Without these tools the skill cannot run; it has no fallback rendering path. | `brew install pandoc basictex`<br/>`sudo tlmgr update --self`<br/>`sudo tlmgr install xetex` | `sudo apt install pandoc texlive-xetex texlive-fonts-recommended` |
-| [`readability-check`](skills/readability-check/SKILL.md) | `textstat` (Python package) | Computes the five readability formulas. Without it the skill prints the exact install command and exits; it does not guess scores. | `python3 -m pip install --user textstat` | `python3 -m pip install --user textstat` |
 
 `basictex` on macOS is about 90 MB. Do not install `mactex` unless you specifically need the full LaTeX stack (~5 GB).
 
 ### Agents that invoke these skills
 
-Currently only one agent pipeline includes a dependency-requiring skill:
+The PDF rendering step in `product-strategist` uses these tools:
 
 - [`product-strategist`](agents/product-strategist.md) calls `markdown-to-pdf` in its final step to render the finished strategist report.
 
@@ -193,7 +192,7 @@ If you run `product-strategist` without `pandoc` or `xelatex` installed, the age
 
 ## Skills Index
 
-**271 skills** across 8 super-categories. Every skill's full methodology, templates, and evaluation rubric live in its `SKILL.md` — click any entry to drill in.
+**270 skills** across 8 super-categories. Every skill's full methodology, templates, and evaluation rubric live in its `SKILL.md` — click any entry to drill in.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -289,7 +288,7 @@ Domain-neutral primitives for any weekly paper-digest workflow. Powers the `lite
 </details>
 
 <details>
-<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (29 skills)</summary>
+<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (30 skills)</summary>
 
 ### General writing
 
@@ -297,7 +296,6 @@ Domain-neutral primitives for any weekly paper-digest workflow. Powers the `lite
 - **[writing-revision](skills/writing-revision/SKILL.md)** — Run the three-pass revision: clutter, cognitive load, rhythm.
 - **[writing-stickiness](skills/writing-stickiness/SKILL.md)** — Make messages memorable using the Heath SUCCESs framework.
 - **[writing-pre-publish-checklist](skills/writing-pre-publish-checklist/SKILL.md)** — Final 6-section quality gate before publishing.
-- **[readability-check](skills/readability-check/SKILL.md)** — Score prose on Flesch, Flesch-Kincaid, SMOG, Gunning Fog, and Dale-Chall; rewrite the sentences that fail.
 - **[communication-storytelling](skills/communication-storytelling/SKILL.md)** — Craft narratives using arcs, tension, and audience framing.
 - **[translation-reframing-audience-shift](skills/translation-reframing-audience-shift/SKILL.md)** — Adapt content for a new audience without losing accuracy.
 - **[one-pager-prd](skills/one-pager-prd/SKILL.md)** — Write concise one-pagers and PRDs for stakeholder alignment.
@@ -320,7 +318,7 @@ The toolkit behind [`narrative-architect`](agents/narrative-architect.md) and [`
 *Micro — executing it:*
 
 - **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** — SCAM scene qualification with a provenance gate, scene floor and ceiling, the 1-of-20 detail cut. An unfillable slot demotes to summary rather than being invented.
-- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** — Rung tagging R1–R4, the middle-rung trap, and the honest ceiling. Routes a readability failure to a concrete example rather than to synonym substitution.
+- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** — Rung tagging R1–R4, the middle-rung trap, and the honest ceiling. Grounds abstract prose in concrete examples from the source material.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** — Hart's nine Wordcraft passes in strict order with upward escalation, the claim-strength invariant, and a protected-hedge list so brevity never deletes the uncertainty.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** — Rewrites for a reader meeting the subject for the first time: introduce every term before use, ground or cut each metaphor, plain over clever, no em dash and no terse "X. Not Y." antithesis. Keeps inference marked as inference so the prose never out-claims its source.
 - **[term-interrogation](skills/term-interrogation/SKILL.md)** — Walks a finished document line by line, finds every word standing in for a concept, and unpacks each one recursively until it bottoms out in plain language. Targets the assumed-knowledge phrase ("moat", "flywheel", "at scale") that sounds ordinary while hiding the argument. Emits a term ledger and a plain-language glossary.
@@ -414,7 +412,7 @@ The toolkit behind [`narrative-architect`](agents/narrative-architect.md) and [`
 </details>
 
 <details>
-<summary><b>💼 Domain Packs</b> — corporate finance, household finance, game theory, fantasy baseball, conference scheduling, specialized (53 skills)</summary>
+<summary><b>💼 Domain Packs</b> — corporate finance, household finance, game theory, fantasy baseball, conference scheduling, specialized (77 skills)</summary>
 
 ### Corporate finance & valuation (19)
 
@@ -663,7 +661,7 @@ Pairs with a companion learning vault (Kolb curriculum, Zettelkasten evergreen n
 /plugin install thinking-frameworks-skills
 ```
 
-All 261 skills become available immediately. Claude invokes them automatically based on your request and each skill's trigger description.
+All 270 skills become available immediately. Claude invokes them automatically based on your request and each skill's trigger description.
 
 <details>
 <summary><b>Option 2 — Manual install</b></summary>
