@@ -260,7 +260,7 @@
         "anti_goal_examples": "Incomprehensible writing, audience mismatch, missing context",
         "near_miss_examples": "Technically accurate but inaccessible, comprehensive but unclear structure, engaging but inaccurate",
         "failure_patterns": "Jargon overload, buried lede, assumed context, passive voice abuse",
-        "operationalization": "Reading level scores, comprehension tests, jargon ratio, example density"
+        "operationalization": "Comprehension tests, jargon ratio, example density"
       },
       "strategy": {
         "anti_goal_examples": "Wrong market, misaligned resources, unsustainable model",
