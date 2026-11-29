@@ -6,11 +6,11 @@ A production-ready library of **270 skills** and **85 orchestrating agents** for
 
 It covers thinking frameworks, research, writing, design, and data/ML. It covers game theory and household personal finance. Larger teams handle specific domains: a 15-agent corporate finance and valuation suite, a 10-agent FIFA World Cup fantasy backroom, a 9-agent team for growing a Substack publication, and a 9-agent studio for learning ML-driven crop genetics. Also included: five reusable primitives for gated, verifiable research pipelines, and a 3-agent narrative team that turns researched evidence into long-form nonfiction.
 
-**Install in 30 seconds:**
+**Install in Claude Code:**
 
 ```
 /plugin marketplace add lyndonkl/claude
-/plugin install thinking-frameworks-skills
+/plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
 > **Note:** [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) needs `pandoc` and a LaTeX engine. See [Optional dependencies](#optional-native-dependencies) below.
@@ -19,7 +19,7 @@ It covers thinking frameworks, research, writing, design, and data/ML. It covers
 
 ## I want to…
 
-Pick the fastest entry point for what you're trying to do. Most users start with an **agent** (which orchestrates many skills); power users invoke **skills** directly.
+Pick the fastest entry point for what you're trying to do. Most users start with an **agent** (which orchestrates many skills); power users invoke **skills** directly. The catalog uses short names; see [Using skills and agents](#using-skills-and-agents) for the names to use with each installation method.
 
 | I want to… | Start here |
 |---|---|
@@ -656,36 +656,62 @@ Pairs with a companion learning vault (Kolb curriculum, Zettelkasten evergreen n
 
 ### Option 1 — Plugin (recommended)
 
+Run these commands inside Claude Code:
+
 ```
 /plugin marketplace add lyndonkl/claude
-/plugin install thinking-frameworks-skills
+/plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-All 270 skills become available immediately. Claude invokes them automatically based on your request and each skill's trigger description.
+The plugin contains all 270 skills and 85 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+
+`thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
 <details>
 <summary><b>Option 2 — Manual install</b></summary>
 
-Clone and copy into your Claude Code skills directory:
+Clone the repository in your terminal, then copy both skills and agents into your personal Claude Code directories:
 
 ```bash
 git clone https://github.com/lyndonkl/claude.git
 cd claude
-
-# macOS / Linux
-cp -r skills/* ~/.claude/skills/
-
-# Windows
-xcopy skills\* %USERPROFILE%\.claude\skills\ /E /I
 ```
+
+**macOS / Linux:**
+
+```bash
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+cp -R skills/. "$HOME/.claude/skills/"
+cp agents/*.md "$HOME/.claude/agents/"
+```
+
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.claude\agents" | Out-Null
+Copy-Item -Path .\skills\* -Destination "$env:USERPROFILE\.claude\skills" -Recurse -Force
+Copy-Item -Path .\agents\*.md -Destination "$env:USERPROFILE\.claude\agents" -Force
+```
+
+These commands copy supporting resources with each skill and replace files with matching names. The personal directories make the skills and agents available across your projects. Start a fresh Claude Code session after copying. For project-only installation, use `.claude/skills/` and `.claude/agents/` inside the target project instead. See Claude's [skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load) and [agent scopes](https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope).
 
 </details>
 
 ---
 
-## Using Skills
+## Using skills and agents
 
-Skills activate automatically when you use matching trigger phrases — no manual invocation needed.
+Describe your task and Claude can select a skill or delegate to an agent. To select one explicitly, use the name for your installation method:
+
+| Action | Plugin installation | Manual installation |
+|---|---|---|
+| Run a skill in Claude Code | `/thinking-frameworks-skills:decision-matrix` | `/decision-matrix` |
+| Delegate a task in Claude Code | `@agent-thinking-frameworks-skills:writing-assistant Help revise this draft` | `@agent-writing-assistant Help revise this draft` |
+| Start a session as an agent, from your terminal | `claude --agent thinking-frameworks-skills:writing-assistant` | `claude --agent writing-assistant` |
+
+Replace `decision-matrix` or `writing-assistant` with another name from the catalog. Type `/` to find skills, or `@` and select an agent from the picker. In a plugin install, look for the `thinking-frameworks-skills:` prefix. Claude documents [plugin component names](https://code.claude.com/docs/en/plugins/components) and [explicit agent invocation](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly).
+
+Typical requests and their catalog entry points:
 
 ```
 "Help me decide between three options..."      → decision-matrix
