@@ -1,0 +1,17 @@
+[
+  {
+    "path": "skills/communication-storytelling/resources/examples/product-launch-announcement.md",
+    "target": "link",
+    "reason": "Literal placeholders in a sample announcement; replace them in the user's output."
+  },
+  {
+    "path": "skills/mlb-beginner-translator/SKILL.md",
+    "target": "yahoo-mlb/CLAUDE.md",
+    "reason": "Required input from the user's external Yahoo MLB workspace, not a bundled resource."
+  },
+  {
+    "path": "skills/one-pager-prd/resources/template.md",
+    "target": "%5BTarget%5D",
+    "reason": "Bracketed template fields parse as reference links to [Target]; they are fill-in examples."
+  }
+]
