@@ -342,7 +342,6 @@ Turn fuzzy criteria into testable decision rules.
 - Passes linter with zero warnings
 
 **For Communication:**
-- Reading level (Flesch-Kincaid)
 - Audience comprehension test
 - Jargon ratio
 - Example-to-concept ratio
