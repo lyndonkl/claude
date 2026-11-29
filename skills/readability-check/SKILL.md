@@ -1,6 +1,6 @@
 ---
 name: readability-check
-description: Scores prose with Flesch Reading Ease, Flesch-Kincaid Grade, SMOG, Gunning Fog, and Dale-Chall, reports every score on one shared grade-band scale, and rewrites the sentences that fail. Runs on markdown files or on piped draft text before it is sent, and can run automatically through Claude Code hooks. Use before delivering any substantial written output, when a draft reads as convoluted or bloated, when a document must hit a reading-level target, or when checking a folder of documents for prose quality. Trigger keywords — readability, reading level, Flesch, Flesch-Kincaid, SMOG, Gunning Fog, Dale-Chall, grade level, hard to read, convoluted, dense prose, plain language, reading ease.
+description: Scores prose with Flesch Reading Ease, Flesch-Kincaid Grade, SMOG, Gunning Fog, and Dale-Chall, reports every score on one shared grade-band scale, and rewrites the sentences that fail. Runs on markdown files or on piped draft text before it is sent. Use before delivering any substantial written output, when a draft reads as convoluted or bloated, when a document must hit a reading-level target, or when checking a folder of documents for prose quality. Trigger keywords — readability, reading level, Flesch, Flesch-Kincaid, SMOG, Gunning Fog, Dale-Chall, grade level, hard to read, convoluted, dense prose, plain language, reading ease.
 ---
 
 # Readability Check
@@ -12,7 +12,6 @@ description: Scores prose with Flesch Reading Ease, Flesch-Kincaid Grade, SMOG, 
 - [Workflow](#workflow)
 - [Revision moves](#revision-moves)
 - [Reading the five formulas together](#reading-the-five-formulas-together)
-- [Run it automatically](#run-it-automatically)
 - [Guardrails](#guardrails)
 - [Reference files](#reference-files)
 
@@ -120,12 +119,6 @@ Four formulas define word difficulty by **syllables**. Dale-Chall defines it by 
 
 Expect Dale-Chall to read one band harder than the others on domain writing. That is the formula working as designed, not a defect. When the audience genuinely knows the vocabulary, say so and accept the score rather than dumbing down the terms.
 
-## Run it automatically
-
-Optional Claude Code hooks score long prose without anyone asking: a `Stop` hook checks Claude's own output, and a `PostToolUse` hook checks documents as they are written. Both skip anything under 300 words.
-
-Setup, configuration, and safety properties are in **[hooks/README.md](hooks/README.md)**. The hook fails open by design — if anything goes wrong it exits silently rather than disturbing the session.
-
 ## Guardrails
 
 1. **Never strip a technical term to hit a score.** Terms like `eventual consistency`, `backpressure`, or a cited standard's exact wording are load-bearing. Simplify the sentence around the term, not the term.
@@ -142,7 +135,6 @@ Setup, configuration, and safety properties are in **[hooks/README.md](hooks/REA
 - **[methodology.md](resources/methodology.md)** — what each formula measures, the shared band scale, why the thresholds sit where they do, the Dale-Chall banding decision, and known limits
 - **[template.md](resources/template.md)** — the report format for presenting scores and revisions
 - **[examples/before-after.md](resources/examples/before-after.md)** — six worked rewrites, including one showing when *not* to rewrite
-- **[hooks/README.md](hooks/README.md)** — automatic checking via Claude Code hooks
 - **[evaluators/rubric_readability_check.json](resources/evaluators/rubric_readability_check.json)** — scoring rubric and four evaluation scenarios
 
 ## Quick reference
