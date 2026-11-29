@@ -13,3 +13,7 @@
 notes/
 prompts/
 scratchpad/
+
+# Local validation environment
+.venv/
+__pycache__/

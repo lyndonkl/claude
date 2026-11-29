@@ -761,6 +761,19 @@ Fork, branch, and submit a PR. For skill changes:
 
 Use Claude's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) for progressive disclosure and evaluation guidance. A rubric score complements scenario checks; it does not establish that the workflow has been tested.
 
+Run the repository checks with Python 3.12 and Git (no Claude account required):
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements-validation.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/validate_repository.py
+```
+
+On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe` for the remaining commands. Checks read the working-tree contents of tracked files; stage new files with `git add` so they are included.
+
+CI runs the same checks on PRs and pushes to `main`. The validator checks YAML metadata, agent skill preloads, plugin JSON syntax, relative Markdown links/images, and retired readability assets/references. Explicit names/descriptions and names matching their paths are repository conventions; this is not a complete Claude schema validator. Unknown metadata fields remain allowed. Link checks ignore code examples, external URLs, anchors, raw HTML links, and absolute/home-directory paths. The three exact file/target exceptions in [the exception list](scripts/validation-link-exceptions.json) cover intentional placeholders and external-workspace inputs; unused exceptions fail validation. These checks complement Claude's validator and workflow scenarios.
+
 ## Resources
 
 - [Claude Code docs](https://docs.claude.com/en/docs/claude-code/)
