@@ -168,31 +168,31 @@ Agents detect your need and route to the right skills. Each agent's page documen
 
 ## Optional native dependencies
 
-A small number of skills wrap native command-line tools and only work if those tools are installed on the user's machine. **All such skills are optional.** If a required tool is missing, the skill exits immediately with the exact install commands; nothing breaks silently and the rest of the library continues to work normally.
+Some workflows run Python scripts or external command-line tools. Installing the plugin supplies the skill files, but each workflow may also need packages, tools, input data, or configuration. Check the skill's instructions before running it; missing-dependency behavior varies by workflow.
 
-If you do not want to install the tools below, simply do not invoke the skills that need them. Every other skill in this repository, and every agent that does not include one of these skills in its pipeline, works without any additional native dependencies.
+The table covers the PDF renderer and bundled conference runners. Install Python packages into the environment used to run the scripts. Other skills may require external services or project-specific inputs; this is not a complete setup checklist for every agent.
 
-### Skills with native dependencies
+### Workflow dependencies
 
-| Skill | Native dependency | Why it's needed | Install (macOS) | Install (Linux / Debian) |
-|---|---|---|---|---|
-| [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) | `pandoc` and a LaTeX engine (`xelatex`) | Renders a finished markdown report to an analyst-style PDF. The LaTeX engine produces the typography. Without these tools the skill cannot run; it has no fallback rendering path. | `brew install pandoc basictex`<br/>`sudo tlmgr update --self`<br/>`sudo tlmgr install xetex` | `sudo apt install pandoc texlive-xetex texlive-fonts-recommended` |
-
-`basictex` on macOS is about 90 MB. Do not install `mactex` unless you specifically need the full LaTeX stack (~5 GB).
+| Skill / runner | Requirements | When needed / fallback | Setup |
+|---|---|---|---|
+| [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) | `pandoc` and a LaTeX engine (`xelatex`) | Required for PDF rendering. Missing tools stop the render with installation instructions; the markdown report remains available. | Follow the skill's macOS or Linux installation instructions. |
+| [`conf-schedule-optimization`](skills/conf-schedule-optimization/SKILL.md), bundled [`schedule.py`](skills/conf-schedule-optimization/resources/schedule.py) | Python 3 and `numpy` | NumPy is required by the bundled greedy/local-search runner; no external solver is required. The calling agent also describes a reasoned greedy/repair fallback. | In the runner's Python environment: `python3 -m pip install numpy` |
+| [`conf-theme-clustering`](skills/conf-theme-clustering/SKILL.md), bundled [`cluster.py`](skills/conf-theme-clustering/resources/cluster.py) | Python 3, `numpy`, `sentence-transformers`, `umap-learn`, `hdbscan`, `scikit-learn` | Required for the embedding pipeline. If libraries are missing, the script reports them and the agent can use the documented reasoning-based fallback. | In the runner's Python environment: `python3 -m pip install numpy sentence-transformers umap-learn hdbscan scikit-learn` |
 
 ### Agents that invoke these skills
 
-The PDF rendering step in `product-strategist` uses these tools:
+- [`product-strategist`](agents/product-strategist.md) uses `markdown-to-pdf` for its optional PDF deliverable; its primary report is markdown.
+- [`conf-theme-cartographer`](agents/conf-theme-cartographer.md) uses `conf-theme-clustering` and records whether the embedding or reasoning-based method ran.
+- [`conf-schedule-optimizer`](agents/conf-schedule-optimizer.md) uses `conf-schedule-optimization` for the conference schedule.
 
-- [`product-strategist`](agents/product-strategist.md) calls `markdown-to-pdf` in its final step to render the finished strategist report.
-
-If you run `product-strategist` without `pandoc` or `xelatex` installed, the agent still produces its primary markdown report; only the PDF rendering step is affected, and the agent will surface the install instructions in that case. You can install the tools later and re-render any past markdown report on demand.
+The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadsheets/`](knowledge/spreadsheets/) rebuild reference assets and have separate dependencies, including `pypdf`, `openpyxl`, and `xlrd`. These are authoring utilities; their packages are needed when running those rebuild scripts.
 
 ---
 
 ## Skills Index
 
-**270 skills** across 8 super-categories. Every skill's full methodology, templates, and evaluation rubric live in its `SKILL.md` — click any entry to drill in.
+**270 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -724,21 +724,27 @@ Typical requests and their catalog entry points:
 <details>
 <summary><b>Skill anatomy</b> — how each skill is structured</summary>
 
+A skill starts with `SKILL.md`. Add supporting files when the workflow needs them; their names and layout depend on the skill. This is a common layout in this repository:
+
 ```
 skill-name/
-├── SKILL.md                          # Entry point (< 300 lines)
+├── SKILL.md                          # Required entry point
 │   ├── YAML metadata with triggers
 │   ├── When to use + guardrails
 │   ├── Workflow checklist
-│   └── Common patterns
-└── resources/
-    ├── template.md                   # Ready-to-use templates (< 400 lines)
-    ├── methodology.md                # Advanced techniques (< 500 lines)
+│   └── Links to supporting files
+└── resources/                       # Optional; include only useful files
+    ├── template.md                   # Reusable output structure
+    ├── methodology.md                # Detailed reference material
+    ├── examples/                     # Worked examples
+    ├── tool.py                       # Executable helper, when needed
     └── evaluators/
-        └── rubric_[skill].json       # 10-criterion quality rubric
+        └── rubric_[skill].json       # Evaluation criteria, when provided
 ```
 
-**Progressive depth:** SKILL.md for the skim, template.md for the copy-paste, methodology.md for the edge cases, rubric for self-evaluation. Every skill ships with all four.
+For example, [`claim-extractor`](skills/claim-extractor/SKILL.md) needs only its entry point, [`decision-matrix`](skills/decision-matrix/SKILL.md) includes a template, methodology, and rubric, and [`conf-schedule-optimization`](skills/conf-schedule-optimization/SKILL.md) includes an executable helper.
+
+Keep essential instructions in `SKILL.md` and link to supporting material with guidance on when to read or run it. Aim for a `SKILL.md` body under 500 lines and move detailed reference material into separate files, following Claude's [supporting-file guidance](https://code.claude.com/docs/en/skills#add-supporting-files).
 
 </details>
 
@@ -746,7 +752,14 @@ skill-name/
 
 ## Contributing
 
-Fork, branch, and PR. Follow the skill structure above — `SKILL.md` under 300 lines, self-assess against the rubric (target ≥ 3.5), and include trigger phrases in the YAML description so Claude can auto-invoke.
+Fork, branch, and submit a PR. For skill changes:
+
+- Keep the frontmatter name consistent with the skill folder, and describe both what the skill does and when to use it.
+- Keep the entry point concise, using the under-500-line body target above. Include supporting files that the workflow uses and link them from `SKILL.md`.
+- Document required tools, packages, inputs, and configuration, including what happens when they are unavailable.
+- Validate the changed components with `claude plugin validate skills` (or `claude plugin validate agents` for agent changes). Exercise representative scenarios and report the checks actually run. Where a rubric is provided, self-assess against it (target ≥ 3.5).
+
+Use Claude's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) for progressive disclosure and evaluation guidance. A rubric score complements scenario checks; it does not establish that the workflow has been tested.
 
 ## Resources
 
