@@ -213,12 +213,7 @@ direction of error, and mark any gap that sits underneath a pivotal assumption.
 **12. Write the two artifacts, then check them against each other.** Write `verdict.json` and
 `REPORT.md` to the paths you were given. They are one deliverable in two formats, so they
 must agree figure by figure. Any derived figure that appears twice is computed once and
-quoted twice. Then run the readability check on the report:
-
-```bash
-python3 /Users/kushaldsouza/Documents/Projects/claude/skills/readability-check/resources/readability.py \
-  --profile technical <REPORT.md>
-```
+quoted twice.
 
 If a calculation you need has no script, do not perform it in prose. Name it in your return
 and say what it would have contributed.
@@ -358,7 +353,7 @@ plus any dissenting method. It lists the two or three pivotal assumptions with t
 which the call flips. It states the count of unresolved high-severity findings and whether any
 of them changes the recommendation. It reports the validator result, the count of defended
 warnings, and the oldest reference vintage used against the valuation date. It states
-confidence with its reason. It ends with the two artifact paths and the readability result.
+confidence with its reason. It ends with the two artifact paths.
 
 On `blocked`, name the missing or inconsistent input, the precondition or gate it fails, and
 the stage that owns the fix. Do not publish a partial verdict, and do not report an estimate

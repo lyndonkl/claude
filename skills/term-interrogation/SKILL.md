@@ -32,7 +32,6 @@ Hand off rather than duplicate:
 - `ladder-of-abstraction` when a passage is abstract all the way through. That is an
   altitude problem, not a vocabulary problem. See also the density case below, which looks
   similar and is not.
-- `readability-check` for scoring afterwards.
 
 ## Keep or cut: the decision that governs everything
 

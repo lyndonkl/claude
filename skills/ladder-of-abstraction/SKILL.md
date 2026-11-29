@@ -1,6 +1,6 @@
 ---
 name: ladder-of-abstraction
-description: Moves prose deliberately between the concrete and the abstract and stops it stranding in the middle rung where bureaucratic prose lives. Tags every paragraph R1 (named particulars) to R4 (meaning), enforces run rules, detects the middle-rung trap, repairs it by climbing down to a real particular rather than simplifying vocabulary, gates the top rung with a counter-sentence test, and closes with an A-frame descent. Use when a draft reads as dense, vague, or jargon-heavy, when a readability score fails, when a conclusion feels grandiose or unearned, when technical material will not land for a general reader, or when user mentions ladder of abstraction, too abstract, too vague, concrete example, middle rung, dead zone, jargon, altitude, zoom in, zoom out, and thus capitalism.
+description: Moves prose deliberately between the concrete and the abstract and stops it stranding in the middle rung where bureaucratic prose lives. Tags every paragraph R1 (named particulars) to R4 (meaning), enforces run rules, detects the middle-rung trap, repairs it by climbing down to a real particular rather than simplifying vocabulary, gates the top rung with a counter-sentence test, and closes with an A-frame descent. Use when a draft reads as dense, vague, or jargon-heavy, when a conclusion feels grandiose or unearned, when technical material will not land for a general reader, or when user mentions ladder of abstraction, too abstract, too vague, concrete example, middle rung, dead zone, jargon, altitude, zoom in, zoom out, and thus capitalism.
 ---
 
 # Ladder Of Abstraction
@@ -14,12 +14,12 @@ description: Moves prose deliberately between the concrete and the abstract and 
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-**Related skills:** Use `readability-check` for the actual scoring pass (this skill diagnoses what a failing score means), `writing-structure-planner` for section order and shape, `hedge-detector` when repairs threaten epistemic hedges, `abstraction-concrete-examples` for building explanatory ladders from scratch rather than auditing a draft, `systemic-protagonist` for the full agency-repair ledger when the subject is a system.
+**Related skills:** Use `writing-structure-planner` for section order and shape, `hedge-detector` when repairs threaten epistemic hedges, `abstraction-concrete-examples` for building explanatory ladders from scratch rather than auditing a draft, `systemic-protagonist` for the full agency-repair ledger when the subject is a system.
 
 ## Core Principles
 
 1. **The middle rung is a transit lane, not a parking space**: prose the reader can neither see nor understand is usually stuck halfway up, not too technical.
-2. **Climb down, never simplify**: the only real fix for an abstract paragraph is one particular instance from the material. Swapping jargon for plainer jargon changes the reading score and not the comprehensibility.
+2. **Climb down, never simplify**: the only real fix for an abstract paragraph is one particular instance from the material. Swapping jargon for plainer jargon leaves the reader without an example.
 3. **No particular, no paragraph**: if the material contains no instance, that is a reporting gap to log, not a detail to invent.
 4. **The honest ceiling is set by the material**: if your top-rung claim could be attached to any story in the domain, it is generic. A piece is allowed to mean something small.
 5. **Alternation constrains runs, not paragraphs**: rung-switching every beat produces jerky text where no idea is developed.
@@ -37,7 +37,7 @@ Ladder Audit Progress:
 - [ ] Step 3: Run the run-rule audit and list violations
 - [ ] Step 4: Repair traps by climbing down; log gaps; escalate
 - [ ] Step 5: Gate the top rung and build the A-frame close
-- [ ] Step 6: Route readability failures; strip structural residue
+- [ ] Step 6: Diagnose unclear passages; strip structural residue
 ```
 
 **Step 1: Declare the honest ceiling from the material**
@@ -88,11 +88,11 @@ Step 5.3: Build the A-frame close: restate the surviving abstraction through one
 
 See [resources/top-rung-discipline.md](resources/top-rung-discipline.md) for the counter-sentence test, the meaning-inflation catalogue, and A-frame closes in four domains.
 
-**Step 6: Route readability failures; strip structural residue**
+**Step 6: Diagnose unclear passages; strip structural residue**
 
-Step 6.1: For any failing paragraph flagged by `readability-check`, classify it (a), (b), or (c) using [Readability Routing](#readability-routing) before editing a single word.
+Step 6.1: Read each paragraph for the declared audience. For any passage that is hard to follow, classify it (a), (b), or (c) using [Readability Routing](#readability-routing) before editing a single word.
 
-Step 6.2: After every repair, diff the meaning, not just the score. If the score improved and the propositional content changed, the fix failed and must be reverted.
+Step 6.2: After every repair, compare the meaning with the original. If the propositional content changed, the fix failed and must be reverted.
 
 Step 6.3: Sweep out structural residue: rung vocabulary, "zooming out", "at a high level", "as we saw above", and signposted section labels. Readers must not be able to recite the scaffolding.
 
@@ -128,19 +128,19 @@ Validate using [resources/evaluators/rubric_ladder_of_abstraction.json](resource
 
 ## Readability Routing
 
-A failing Flesch-Kincaid, Fog, or SMOG score is a symptom. Routing it to synonym substitution games the formula, because these scores are functions of sentence length and syllable count only. Classify first.
+Diagnose why a passage is hard for its intended audience to follow. Classify the problem before editing, and preserve precise terms and the claim's meaning.
 
 | Class | Symptom | Correct fix | Health signal |
 |-------|---------|-------------|---------------|
 | (a) | Long sentences, concrete content | Split. Safe, mechanical | A run dominated by (a) is healthy |
 | (b) | Short sentences, dense abstract nouns | MIDDLE-RUNG TRAP. Supply a concrete R1 example, which may require returning to the material | A run dominated by (b) "fixed" without new material is a warning sign |
-| (c) | Necessary technical terms | Do not simplify. Define once, in one clause, concretely, on first use | Never counts as a readability failure once defined |
+| (c) | Necessary technical terms | Do not simplify. Define once, in one clause, concretely, on first use | The reader can follow the term from its definition |
 
 **Forbidden fixes, in every class:**
 - Replacing a precise term with a vaguer one
 - Deleting a qualifier ("approximately", "in this sample", "under these assumptions", "as of [date]") to shorten a sentence
 - Splitting a sentence in a way that severs a causal link
-- Swapping jargon for plainer jargon: this moves the score and not the comprehensibility
+- Swapping jargon for plainer jargon without explaining the underlying concept
 
 ## Guardrails
 
@@ -155,7 +155,7 @@ A failing Flesch-Kincaid, Fog, or SMOG score is a symptom. Routing it to synonym
 
 **Common pitfalls:**
 - Crowning a modest finding with universal significance: a chip-supply analysis that "is really a story about human ambition". Not every worm story is about justice (Sabrina Imbler, via The Open Notebook).
-- Fixing a middle-rung trap by simplifying vocabulary, which lowers the grade level and leaves the paragraph exactly as unintelligible.
+- Fixing a middle-rung trap by simplifying vocabulary while leaving the paragraph without a concrete example.
 - Generating the missing particular. Concrete sensory specificity is the easiest thing to fabricate and the hardest thing to detect afterward.
 - Forcing one unifying abstraction onto material containing three independent findings.
 - Skipping R2 and R3 entirely, so the reader gets particulars and then meaning with no visible path between them.
@@ -172,7 +172,7 @@ A failing Flesch-Kincaid, Fog, or SMOG score is a symptom. Routing it to synonym
 **Inputs required:**
 - The draft or beat outline to audit
 - Access to the source material (the record the particulars must come from)
-- Declared audience, if a readability target applies
+- Declared audience and any necessary background knowledge
 
 **Outputs produced:**
 - Rung map table: paragraph, rung, content phrase, R1 pointer

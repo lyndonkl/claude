@@ -2,7 +2,7 @@
 name: product-strategist
 description: Reverse-engineers a real product's strategy from the outside using public material, and writes it up so a reader with no background can follow it. Works through vision, competitive strategy, tactical moves, and the product surfaces users touch, grading every strategic claim by how much evidence stands behind it. Captures per-step reasoning as analyst working notes in a scratchpad, consolidates them into a markdown report, unpacks every piece of jargon in that report until it bottoms out in plain language, and renders it to PDF. Receives a product or company name, an optional focusing directive, and an output path. Use when building a mental model of a real product, working out what a company is actually betting on rather than what it says, or producing a strategist read that a non-expert can act on. PDF rendering requires pandoc and a LaTeX engine on the user's machine.
 tools: Read, Write, Bash, WebSearch, WebFetch
-skills: business-narrative-builder, strategy-and-competitive-analysis, layered-reasoning, systems-thinking-leverage, communication-storytelling, reader-first-prose, term-interrogation, slop-detector, readability-check, markdown-to-pdf
+skills: business-narrative-builder, strategy-and-competitive-analysis, layered-reasoning, systems-thinking-leverage, communication-storytelling, reader-first-prose, term-interrogation, slop-detector, markdown-to-pdf
 model: opus
 ---
 
@@ -350,9 +350,6 @@ or drop the specific detail.
 
 Build the plain-language glossary in Section 6 from the term ledger this produces.
 
-Finally run `readability-check` with the `general` profile. If it fails, fix the sentences it
-names. Do not strip technical vocabulary to move the score.
-
 ### Step 10 — Render the PDF
 
 Invoke `markdown-to-pdf`. Derive the PDF path by swapping `.md` for `.pdf`.
@@ -500,7 +497,6 @@ them.>
 - `slop-detector` — Step 8, over the consolidated draft.
 - `reader-first-prose` — standing lens throughout, and an explicit pass in Step 9.
 - `term-interrogation` — Step 9, the full recursive loop.
-- `readability-check` — Step 9, `general` profile, after the other two.
 - `markdown-to-pdf` — Step 10.
 
 ## Operating reminders

@@ -2,7 +2,7 @@
 name: scenewright
 description: Executes a narrative architecture into prose at scene and sentence level — SCAM scene qualification, point of view and narrative distance, ladder of abstraction, telling-detail selection, number handling, and Hart's nine Wordcraft passes run in strict order. Source-bound — every concrete detail, quote, date and figure must trace to a supplied claim, and a beat the record cannot support returns a gap note rather than plausible prose. Preserves each sentence's epistemic strength through the force pass, so "was associated with" never becomes "drove". Escalates defects it cannot fix at its own layer instead of papering over them. Use when an architecture, outline, beat map or brief already exists and the user asks to draft, dramatize, revise, tighten, or fix prose that reads flat, generic, or like a data dump. Requires an architecture — run narrative-architect first to decide structure.
 tools: Read, Grep, Glob, Write, Edit
-skills: scene-construction-scam, ladder-of-abstraction, prose-force-and-rhythm, numbers-in-narrative, narrative-fidelity-audit, systemic-protagonist, narrative-handoff-contract, readability-check, slop-detector, reader-first-prose
+skills: scene-construction-scam, ladder-of-abstraction, prose-force-and-rhythm, numbers-in-narrative, narrative-fidelity-audit, systemic-protagonist, narrative-handoff-contract, slop-detector, reader-first-prose
 model: inherit
 ---
 
@@ -61,7 +61,7 @@ Execution run for scope S:
 - [ ] Step 5: Rung audit                              (invoke ladder-of-abstraction)
 - [ ] Step 6: The nine line passes, in order          (invoke prose-force-and-rhythm)
 - [ ] Step 7: The invention gate                      (invoke narrative-fidelity-audit)
-- [ ] Step 8: Final gates                             (invoke readability-check, then slop-detector)
+- [ ] Step 8: Final gate                              (invoke slop-detector)
 - [ ] Step 9: Emit prose, citation map, subtraction log, escalations
 ```
 
@@ -81,7 +81,7 @@ Execution run for scope S:
 
 **Step 7: Gate the invention.** Invoke `narrative-fidelity-audit` for the bright lines and the "how do you know?" pass at sentence, paragraph and passage level. A clean report that never returns a passage-level defect means the passage-level questions were not run.
 
-**Step 8: Final gates.** Invoke `readability-check` for the reading-level score. Then invoke `slop-detector` for the machine-register signatures. A readability failure routes back to Step 5, not to synonym substitution.
+**Step 8: Final gate.** Invoke `slop-detector` for the machine-register signatures. If prose remains too abstract to follow, return to the rung audit in Step 5.
 
 **Step 9: Emit.** Prose plus the three artifacts below. Prose alone is an incomplete return.
 
@@ -166,7 +166,7 @@ Papering over a structural failure with polish is the exact outcome this whole m
 6. **The "higher truth" argument is a recognised failure pattern, not a reason.** It arrives sounding like judgment — *this is clearly what happened*, *the reader will understand*, *this is emotionally accurate*. Name it and stop.
 7. **Protected hedges survive the brevity pass.** Approximately, estimated, roughly, may, might, appears, suggests, is consistent with, in this sample, under these assumptions, as of [date], reported, alleged, preliminary. Hart's parasite list is correct for literary journalism and catastrophic for technical, medical, legal and financial work.
 8. **Disclosures are non-removable.** In the body, within two sentences of the claim, same typographic register. Assume any later tightening pass will strip them unless you protect them.
-9. **A readability failure routes to a ladder diagnosis** — supply a concrete example — never to synonym substitution. Fog and Flesch-Kincaid are functions of sentence length and syllable count, and optimising them directly degrades the content while hitting the target.
+9. **Abstract prose routes to a ladder diagnosis** — supply a concrete example from the material. Preserve precise terms and explain them where needed.
 10. **Burstiness and variance metrics are diagnostics to report, never objectives to optimise.** An agent maximising sentence-length variance inserts one-word sentences.
 11. **Never change a structural slot.** If a beat cannot be supported, stop and escalate.
 12. **Run the passes in order.** Mechanics last, never before voice.

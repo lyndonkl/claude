@@ -320,7 +320,7 @@ The toolkit behind [`narrative-architect`](agents/narrative-architect.md) and [`
 *Micro — executing it:*
 
 - **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** — SCAM scene qualification with a provenance gate, scene floor and ceiling, the 1-of-20 detail cut. An unfillable slot demotes to summary rather than being invented.
-- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** — Rung tagging R1–R4, the middle-rung trap, and the honest ceiling. Routes a readability failure to a concrete example rather than to synonym substitution.
+- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** — Rung tagging R1–R4, the middle-rung trap, and the honest ceiling. Grounds abstract prose in concrete examples from the source material.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** — Hart's nine Wordcraft passes in strict order with upward escalation, the claim-strength invariant, and a protected-hedge list so brevity never deletes the uncertainty.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** — Rewrites for a reader meeting the subject for the first time: introduce every term before use, ground or cut each metaphor, plain over clever, no em dash and no terse "X. Not Y." antithesis. Keeps inference marked as inference so the prose never out-claims its source.
 - **[term-interrogation](skills/term-interrogation/SKILL.md)** — Walks a finished document line by line, finds every word standing in for a concept, and unpacks each one recursively until it bottoms out in plain language. Targets the assumed-knowledge phrase ("moat", "flywheel", "at scale") that sounds ordinary while hiding the argument. Emits a term ledger and a plain-language glossary.

@@ -30,7 +30,6 @@ brevity_cut_alarm_low: 0.05     # below this, the pass did not run
 brevity_cut_alarm_high: 0.30    # above this, diff the propositions
 numbers_per_sentence_max: 1     # narrative passages
 numbers_per_paragraph_max: 3
-readability_target: null        # set explicitly per audience; no silent default
 ```
 
 ---

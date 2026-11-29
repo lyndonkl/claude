@@ -72,7 +72,7 @@ Tags: P1 = R2. P2 = R2. P3 = R2. P4 = R4.
 
 Violations: Rule 1 (three consecutive R2, STALLED RUN). Rule 3 (P1, P2, P3 all MIDDLE-RUNG TRAP, no R1 within plus-or-minus 2). Rule 4 (P3 to P4 is an ALTITUDE JUMP from the middle straight to meaning). Rule 5 (FLOATING OPENER). P4 also fails the generic test: "the fragility of interconnected systems" attaches to any supply chain story ever written.
 
-Note the trap here is not vocabulary. Replacing "theoretical maxima" with "the most they could handle" lowers the Fog score by two points and leaves the paragraph exactly as unintelligible, because the reader still cannot see anything.
+Note the trap here is not vocabulary. Replacing "theoretical maxima" with "the most they could handle" leaves the paragraph exactly as unintelligible, because the reader still cannot see anything.
 
 ### Passage A — after climbing down
 
