@@ -87,7 +87,7 @@ not, strip the sovereign default spread out of the local bond yield:
 Get the sovereign spread from a rating-based table, a sovereign CDS, or the gap between
 the government's local and hard-currency bonds. If no local bond exists, build the rate
 from a mature-market rate and the inflation differential instead. Details and the
-negative-rate case: [resources/methodology.md](resources/methodology.md).
+negative-rate case: [resources/riskfree-rates.md](resources/riskfree-rates.md).
 
 Resist the urge to "normalize" a low riskfree rate upward. Doing so while leaving the
 equity risk premium alone quietly raises every discount rate and understates every

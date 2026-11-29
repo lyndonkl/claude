@@ -109,7 +109,7 @@ Run all four. Record the result of each; a web delivered without test results is
 
 Repeat for C. It is common and fine to end with three corners. It is not fine to keep four and pretend.
 
-**4. RECOGNITION TEST.** Read corner B's justification paragraph aloud. Would a competent person holding that position recognise themselves in it? See [resources/opponent-warrant.md](resources/opponent-warrant.md) for the full procedure and the strawman-versus-steelman contrasts.
+**4. RECOGNITION TEST.** Read corner B's justification paragraph aloud. Would a competent person holding that position recognise themselves in it? See [opponent-warrant.md](opponent-warrant.md) for the full procedure and the strawman-versus-steelman contrasts.
 
 ## The drive collapse audit
 
@@ -184,4 +184,4 @@ Not every body of material supports four corners. The failure is padding, not ho
 
 **Two corners.** A genuine two-part opposition is a simple argument, and simple arguments are sometimes true. But check first: two corners plus a strong constraint is usually a three-corner web where you have not yet given the constraint a carrier. And check second: a two-part opposition is where good-versus-evil lives. If you are down to two, the recognition test on B's justification becomes the whole quality gate.
 
-**Zero corners.** No party in the record opposed any other. Go to the mystery substitute in [resources/opponent-warrant.md](resources/opponent-warrant.md). Do not proceed with a web.
+**Zero corners.** No party in the record opposed any other. Go to the mystery substitute in [opponent-warrant.md](opponent-warrant.md). Do not proceed with a web.

@@ -115,5 +115,5 @@ For each identified risk, document:
 |-----------|-------------|----------|
 | **Template** | Standard initiatives with known patterns | [resources/template.md](resources/template.md) |
 | **Methodology** | Complex multi-phase programs, novel risks | [resources/methodology.md](resources/methodology.md) |
-| **Examples** | See what good looks like | [resources/examples/](resources/examples/) |
+| **Example** | See a complete specification, risk register, and metrics plan | [Microservices migration](resources/examples/microservices-migration.md) |
 | **Rubric** | Validate before delivering | [resources/evaluators/rubric_chain_spec_risk_metrics.json](resources/evaluators/rubric_chain_spec_risk_metrics.json) |

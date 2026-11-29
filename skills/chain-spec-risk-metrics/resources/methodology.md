@@ -390,4 +390,4 @@ Use this matrix to decide when to use this skill vs. simpler approaches:
 - **Risk Focus**: Adoption resistance, productivity drop, key person dependency, communication gaps
 - **Metrics Focus**: Process compliance, cycle time, employee satisfaction, quality metrics
 
-For complete worked example, see [examples/microservices-migration.md](../examples/microservices-migration.md).
+For complete worked example, see [examples/microservices-migration.md](examples/microservices-migration.md).
