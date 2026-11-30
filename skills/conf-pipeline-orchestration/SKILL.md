@@ -39,13 +39,13 @@ The highest-leverage failure mode in multi-agent systems is an in-place agent up
 
 Sparse interaction makes a pipeline prone to **selection bias**: it converges on a narrower model of the user (or the data) than is true, because it only ever looks at the central, popular cases. Maintain a **diversity floor** — a hard minimum of exploration that cannot be optimized away. In this pipeline that is the elicitor's mandatory outlier probes; more generally it is any rule that forces the system to keep sampling the tails. The orchestrator enforces the floor as a gate condition, not a suggestion.
 
-**Orchestrator action**: do not accept the preference profile as `stable` unless `outlier_probes_done ≥ 1`; do not let a "we already know enough" heuristic short-circuit the exploration minimum.
+**Orchestrator action**: do not accept the preference profile as `stable` unless `outlier_probes_done ≥ 1` is supported by answered outlier-probe entries in the interaction log; merely displaying a question does not satisfy the floor. Do not let a "we already know enough" heuristic short-circuit the exploration minimum.
 
 ### Pattern 6: Concentrated hardening — protect the fragile handoffs, not the resilient hubs
 
 Resilience does not come from hardening everything uniformly; it comes from hardening the **fragile medium-load nodes** — the handoffs where a failure cascades — while leaving the robust hubs alone. In this pipeline the fragile nodes are the **elicit → schedule handoff** (a thin, high-stakes profile drives the whole schedule) and the **enrichment fan-out** (many parallel web searches, easy to partially fail). Put the retries, the verification, and the extra confidence checks there; do not spend the budget re-checking the parts that rarely break.
 
-**Orchestrator action**: verify the profile especially carefully before scheduling (weights present, region tight, outlier floor met); on the enrichment fan-out, check each sub-worker's artifact and retry only the failures.
+**Orchestrator action**: verify the profile especially carefully before scheduling: stable status, no pending question, region tight, answered outlier floor met, numeric weights confirmed by the user, and hard constraints captured (an explicit “none” is valid). Check the saved profile and its reply evidence, not only the stage's `done` flag, including on resume. On the enrichment fan-out, check each sub-worker's artifact and retry only the failures.
 
 ### Pattern 7: Conflict-surfacing is the natural output of honest uncertainty
 
@@ -72,15 +72,19 @@ The stage-gate loop the orchestrator runs:
 ```
 □ Step 1: GROUND — load config, pipeline-state.json, invariants.lock.json. Confirm invariants intact.
 □ Step 2: For each stage in order:
-    a. SPAWN the worker with input paths + params + explicit output path + return contract.
+    a. For ingest, cluster, and schedule: call Agent with the registered worker name, input
+       paths + params + explicit output path + return contract; wait for its actual result.
+       For elicit: the main-session director applies conf-preference-elicitation itself.
+       Save the pending question, ask the user, and yield. No elicitor subagent or role switch.
     b. VERIFY — read the returned artifact's status/confidence fields (not the worker's prose).
        If missing/low-confidence/failed, retry the fragile node or escalate; do not advance.
     c. INTEGRATE — reconcile against prior stages; hold, don't pass through. Check the gate condition
        (including the diversity floor where it applies).
     d. CHECK INVARIANTS — confirm nothing weakened the stuck-detector/kill-switch/thresholds.
     e. ADVANCE or ESCALATE — advance only when the gate passes; otherwise surface to the human.
-□ Step 3: At the interactive stage, hand off to the human-facing agent in the main conversation;
-          a background worker cannot ask questions.
+□ Step 3: While an answer is pending, leave the profile and Stage 3 in_progress. Do not dispatch
+          the scheduler. Silence/cancellation is not an answer or a retry cycle. On reply,
+          update the profile and re-check the gate before passing its path to the scheduler.
 □ Step 4: SYNTHESIZE — present the result plus surfaced conflicts plus the trade-off note as
           decisions; never auto-commit.
 ```

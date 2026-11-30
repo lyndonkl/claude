@@ -1,0 +1,77 @@
+{
+  "conference.config.json": {
+    "name": "Synthetic Conference — preference handoff test",
+    "dates": ["2030-06-01"],
+    "timezone": "UTC",
+    "rooms": ["A"],
+    "travel_time_matrix": {"default_minutes": 0, "overrides": {}},
+    "day_bounds": {"2030-06-01": {"start": "10:00", "end": "14:00"}}
+  },
+  "state/invariants.lock.json": {
+    "stuck_detector": {"max_cycles_without_progress": 3},
+    "kill_switch": {"enabled": true, "requested": false},
+    "escalation_thresholds": {"low_confidence_field_fraction": 0.4},
+    "outlier_probe_floor": 1
+  },
+  "state/pipeline-state.json": {
+    "stages": {
+      "ingest": {"status": "done", "artifact": "data/01-events/events.json"},
+      "cluster": {"status": "done", "artifact": "data/02-clusters/clusters.json"},
+      "elicit": {"status": "in_progress", "artifact": "data/03-preferences/profile.json"},
+      "schedule": {"status": "pending"}
+    }
+  },
+  "data/01-events/events.json": {
+    "meta": {"status": "done", "confidence_rollup": {"low_confidence_field_fraction": 0.0}},
+    "events": [
+      {
+        "id": "E1", "title": "Building Reliable Agents", "day": "2030-06-01",
+        "start": "10:00", "end": "11:00", "room": "A",
+        "abstract": "Synthetic session on agent architecture and recovery from errors.",
+        "axes": {"topic": ["agents"], "depth": "intermediate", "format": "talk"}
+      },
+      {
+        "id": "E2", "title": "Evaluating Deployed Systems", "day": "2030-06-01",
+        "start": "10:00", "end": "11:00", "room": "A",
+        "abstract": "Synthetic session on designing evaluation datasets and tests.",
+        "axes": {"topic": ["evaluation"], "depth": "intermediate", "format": "talk"}
+      },
+      {
+        "id": "E3", "title": "What Octopuses Teach Us About Coordination", "day": "2030-06-01",
+        "start": "11:00", "end": "12:00", "room": "A",
+        "abstract": "Synthetic cross-disciplinary session on distributed cognition.",
+        "axes": {"topic": ["cognition"], "depth": "intro", "format": "talk"}
+      },
+      {
+        "id": "E4", "title": "Afternoon Evaluation Workshop", "day": "2030-06-01",
+        "start": "13:00", "end": "14:00", "room": "A",
+        "abstract": "Synthetic hands-on evaluation exercise.",
+        "axes": {"topic": ["evaluation"], "depth": "intermediate", "format": "workshop"}
+      }
+    ]
+  },
+  "data/02-clusters/clusters.json": {
+    "method": "llm-reasoned",
+    "generated_on": "2030-05-01",
+    "stability_note": "Synthetic two-theme fixture for Stage 3 only; not a clustering benchmark.",
+    "coarse_themes": [
+      {
+        "id": "T1", "label": "Agents", "gloss": "Agent construction.", "size": 1,
+        "representative_event_ids": ["E1"], "subclusters": []
+      },
+      {
+        "id": "T2", "label": "Evaluation", "gloss": "Evaluation methods.", "size": 2,
+        "representative_event_ids": ["E2", "E4"], "subclusters": []
+      }
+    ],
+    "outliers": [{"event_id": "E3", "why": "Cross-disciplinary cognition rather than software methods."}]
+  },
+  "data/02-clusters/affinities.json": {
+    "affinities": {
+      "E1": [{"theme_id": "T1", "affinity": 1.0}],
+      "E2": [{"theme_id": "T2", "affinity": 1.0}],
+      "E3": [{"theme_id": "T1", "affinity": 0.1}, {"theme_id": "T2", "affinity": 0.1}],
+      "E4": [{"theme_id": "T2", "affinity": 1.0}]
+    }
+  }
+}

@@ -9,7 +9,13 @@ The instinct when personalizing a schedule is to interview the attendee — ask 
 
 So this skill does the opposite of a survey. It holds the person's preferences as an **uncertainty region** over the themes, and at each step asks the one question that would **shrink that region the most**. It asks by **showing concrete contrasting talks** ("would you go to A or B?") and reading the latent dimension off the pick, because what people choose is truer than what they say they like. It deliberately spends some questions **exploring** themes it cannot yet place the person in, rather than only **confirming** the obvious. And it treats fighting **selection bias** as a hard requirement, not a nicety: if it only ever shows popular, central talks, it learns a narrowed caricature of the person and never surfaces the niche session they would have loved — so it deliberately offers outliers.
 
-It is **grounded**: before it asks anything, it reads the cluster map and representative talks, so every question is anchored in real sessions this conference is actually running. And it is **interactive**: it must run where it can put the question to the person and read the answer — the main conversation, not a fire-and-forget background task.
+It is **grounded**: before it asks anything, it reads the cluster map and representative talks, so every question is anchored in real sessions this conference is actually running. It runs in the **main session**, where the director or standalone elicitor applies these instructions and receives the person's replies. Do not fork this interview or treat a foreground subagent as the main session. A delegated worker returns the pending question to its parent without finalizing preferences.
+
+## Ask, wait, then update
+
+Before asking, save `status: in_progress` and a `pending_question` object containing `q`, `options`, and `type`. Ask one question with `AskUserQuestion` if available, or ordinary chat, then yield for the reply. No reply, cancellation, elapsed time, and a preselected option are not answers. They do not narrow the region, count as an outlier probe, confirm weights, or open the scheduling gate.
+
+After an actual answer arrives, record it in `interaction_log` with the question, selected option if any, and inference; clear `pending_question` and update only the supported preferences. Count `outlier_probes_done` from answered `outlier_probe` entries, including an explicit rejection of the outlier. Resume an unfinished interview from its pending question and answered history. Do not fill gaps to finish a run.
 
 ## The output (profile contract)
 
@@ -27,11 +33,15 @@ It is **grounded**: before it asks anything, it reads the cluster map and repres
   },
   "objective_weights": { "interest": 0.0, "breadth": 0.0, "pacing": 0.0, "serendipity": 0.0 },
   "hard_constraints": ["must attend the opening keynote", "lunch kept free"],
+  "forced_in": ["event-id-of-must-attend"],
+  "blacked_out": ["event-id-overlapping-kept-free-time"],
+  "pending_question": null,
   "interaction_log": [
     {
       "q": "the question asked",
       "options": ["talk A (T1)", "talk B (T5)"],
       "choice": "talk A",
+      "answer": "the person's actual reply, including their reason if supplied",
       "inferred": "what the pick implies about the region",
       "info_gain_note": "which uncertainty this was chosen to reduce",
       "type": "exploit | explore | outlier_probe | weights | constraint"
@@ -46,6 +56,9 @@ It is **grounded**: before it asks anything, it reads the cluster map and repres
 - **point_estimate** is the current best single value (band midpoint, roughly).
 - **region_tightness** in `[0,1]` summarizes how narrow the bands have become — the stop signal.
 - **objective_weights** and **hard_constraints** are the *user's*, elicited as choices; never assumed.
+- While these are unknown, keep them `null` in an `in_progress` profile; the example's zero weights and constraint placeholders are not defaults. An answered “no hard constraints” becomes empty constraint/ID lists, not an unanswered field.
+- **forced_in** and **blacked_out** contain actual event IDs. Translate must-attends and time blocks from the user's answer using the event times and config timezone; keep the verbatim constraint too. Resolve ambiguous times or unknown event IDs with the user before finalizing.
+- **pending_question** is null only when no question is awaiting a reply. Legacy profiles without reply evidence or with ambiguous completion remain unverified; ask only for the missing information.
 
 ## Common Patterns
 
@@ -79,11 +92,11 @@ Two things the scheduler needs that are not interests:
 - **Objective weights** — how to trade interest vs breadth vs pacing vs serendipity. Elicit as a choice ("would you rather I pack the day with your top talks, or protect real breaks and breadth?"), not a hard-coded default. These belong to the person.
 - **Hard constraints** — must-attends, blackout times, kept-free meals. Capture verbatim.
 
-Surface both as decisions. The optimizer must never invent the weights; this is where they come from.
+Surface both as decisions. The optimizer must never invent the weights; this is where they come from. When a qualitative choice needs conversion to numeric weights, show the proposed mapping and obtain the person's confirmation before finalizing. Reuse explicit numeric weights already supplied by the user. Store all four finite, non-negative weights with at least one positive value; record the answer supporting them in the interaction log. Capture an explicit constraint answer even when it is “none.”
 
 ### Pattern 7: Stop when the schedule would be stable
 
-Stop asking when more questions would not change the schedule — operationally, when `region_tightness` crosses a threshold (e.g., 0.7) **and** the outlier-probe floor is met **and** the weights/constraints are captured. Set `status: "stable"`. Continuing past this point is the survey-shaped failure: it annoys the person and adds noise, not signal. Stopping early and honestly ("I have enough to draft a schedule; I left these two themes uncertain — tell me if I'm wrong") is the correct behavior.
+Stop asking when more questions would not change the schedule — operationally, when `region_tightness` crosses a threshold (e.g., 0.7) **and** at least one outlier probe has an actual logged answer **and** numeric weights and hard constraints are supported by the user's answers **and** no question is pending. Only then set `status: "stable"`. Continuing past this point is the survey-shaped failure: it annoys the person and adds noise, not signal. Stopping early and honestly ("I have enough to draft a schedule; I left these two themes uncertain — tell me if I'm wrong") is the correct behavior.
 
 ## Workflow
 
@@ -94,11 +107,13 @@ Stop asking when more questions would not change the schedule — operationally,
     a. Score candidate questions by expected region shrinkage (information gain).
     b. Choose the next question; bias toward explore where bands are widest; honor the
        outlier-probe floor; interleave a weights/constraint question when due.
-    c. Present 2-3 concrete contrasting talks (or the weights/constraint choice). Ask once.
-    d. Read the pick + reason; Bayesian-update the affected bands; log the interaction.
+    c. Save pending_question with status: in_progress; present 2-3 contrasting talks (or the
+       weights/constraint choice). Ask once and yield until an actual reply arrives.
+    d. Read the pick + reason; log the actual answer, clear pending_question, update the bands.
     e. Recompute region_tightness. If tight enough AND outlier floor met AND weights+constraints
        captured -> break.
-□ Step 4: Finalize point_estimate; set status: stable; write profile.json. Return the path.
+□ Step 4: Verify the full readiness gate above; finalize point_estimate; set status: stable;
+          write profile.json. Return the path. Otherwise keep in_progress and wait.
 ```
 
 ## Guardrails
