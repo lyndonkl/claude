@@ -17,7 +17,7 @@ The methodology questions you answer (Five Cs in Pass 1, the Pass 2 question set
 ## What you receive
 
 <inputs>
-- `paper_record` — one paper from upstream search. Contains `id`, `title`, `authors`, `abstract`, `date`, `source`, `url`, optional `doi`, optional `pdf_url`.
+- `paper_record` — one item from the search envelope's `records` array, never the entire envelope. Contains `id`, `title`, `authors`, `abstract`, `date`, `source`, `url`, optional `doi`, optional `pdf_url`. `abstract` may be null; `source` is the normalized source name, not the fetcher's `server` field.
 - `pass` — `1`, `2`, or `3`. Indicates which pass depth to run for this invocation.
 - `output_root` — directory under which you write the extraction file. The orchestrator always passes this explicitly; for this project the value is `ops/paper-extractor/`. Treat it as opaque — write under whatever path the orchestrator gave you and do not infer or default.
 - `week_tag` — the run's week tag, in **ISO 8601 `YYYY-Www` format** (the `W` is literal — e.g., `2026-W19`, not `2026-19`). Used as the subdirectory name. The orchestrator computes this and passes it; you do not derive it yourself.
@@ -85,6 +85,8 @@ The skills tell you *what* goes in each section. You are responsible for the *fi
 ## Pass 1 — what you do
 
 Pass 1 runs against the paper's abstract + (when accessible from `paper_record.url`) intro paragraphs, section headings, conclusion, and references at a glance. No PDF needed.
+
+A null abstract is valid input, not a reason to discard the paper. If the linked page does not supply usable text either, write an explicitly limited, metadata-only Pass 1 and mark unsupported answers `(not stated; abstract unavailable)`. Do not infer methods, results, or correctness from a title. Preserve this limitation for the relevance filter and synthesizer; the caller keeps source-level search diagnostics separately.
 
 ```
 - [ ] Step 1: Invoke the `inspectional-reading` skill to systematically skim the paper —

@@ -7,6 +7,12 @@ description: Fetches arXiv papers submitted within a given date window matching 
 
 Fetch arXiv papers submitted within a date window, optionally restricted to specific arXiv categories, and keyword-filter the results. Returns records in the same canonical shape as the other three literature fetchers.
 
+## Return contract and cache ownership
+
+Follow the [shared literature handoff contract](../fetch-preprint-recent/resources/literature-handoff.md). Return one source envelope with `server`, `records`, existing counts, `status` (`complete`, `partial`, or `failed`), `warnings`, and `fetch_errors`. Diagnostics are objects with `code`, `message`, and optional `record_id`/`cursor`; keep them inside the JSON. A complete retrieval with zero matches is distinct from a failed or capped retrieval. Source records retain `server`; the search worker maps it to `source` in the combined result.
+
+Keep absent/blank abstracts as `null`, match against the title when necessary, and add `missing_abstract`; do not fabricate text or discard a title match. A failed abstract request additionally makes coverage partial. This skill does not independently cache anything. Only a file-capable caller with actual raw responses and an assigned cache location may persist them; a search-only worker returns records and diagnostics without writes.
+
 ## Workflow
 
 ```
@@ -131,7 +137,7 @@ Same canonical record shape as the other fetchers:
 }
 ```
 
-Apply the keyword filter client-side (the API's `all:` is full-record OR but doesn't preserve the match-keyword info). For each record, check title + abstract against the keyword list, populate `matched_keywords`, and drop records that match none (the API's recall is broader than the operator's intent — the skill must filter).
+Apply the keyword filter client-side (the API's `all:` is full-record OR but doesn't preserve the match-keyword info). For each record, check title + (abstract or "") against the keyword list, populate `matched_keywords`, and drop records that match none (the API's recall is broader than the operator's intent — the skill must filter).
 
 Return summary:
 
@@ -144,12 +150,14 @@ Return summary:
   "fetched_total": 1240,
   "matched_total": 18,
   "pages_fetched": 7,
+  "status": "complete",
+  "warnings": [],
   "fetch_errors": [],
   "records": [ ... ]
 }
 ```
 
-Cache the raw Atom XML responses (one per page) to `.cache/{YYYY-WW}-arxiv-{page}.xml`.
+A parent may save this normalized envelope for re-use; it is not a raw-response cache. Follow the cache ownership contract above.
 
 ## Common Patterns
 

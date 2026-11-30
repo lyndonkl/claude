@@ -7,6 +7,12 @@ description: Fetches preprints posted to bioRxiv or medRxiv within a given date 
 
 Fetch preprints from bioRxiv or medRxiv for a date window, normalize the records, and keyword-filter them.
 
+## Return contract and cache ownership
+
+Follow the [shared literature handoff contract](resources/literature-handoff.md). Return one source envelope with `server`, `records`, existing counts, `status` (`complete`, `partial`, or `failed`), `warnings`, and `fetch_errors`. Diagnostics are objects with `code`, `message`, and optional `record_id`/`cursor`; keep them inside the JSON. A complete retrieval with zero matches is distinct from a failed or capped retrieval. Source records retain `server`; the search worker maps it to `source` in the combined result.
+
+Keep absent/blank abstracts as `null`, match against the title when necessary, and add `missing_abstract`; do not fabricate text or discard a title match. A failed abstract request additionally makes coverage partial. This skill does not independently cache anything. Only a file-capable caller with actual raw responses and an assigned cache location may persist them; a search-only worker returns records and diagnostics without writes.
+
 ## Workflow
 
 ```
@@ -76,7 +82,7 @@ The same DOI can appear with multiple `version` values if the authors revised mi
 
 **Step 5 — Keyword-filter**
 
-For each kept record, check whether any keyword (or phrase) appears in `lowercase(title + " " + abstract)`. Match logic:
+For each kept record, check whether any keyword (or phrase) appears in `lowercase(title + " " + (abstract or ""))`. Match logic:
 
 - Multi-word keyword like `"protein language model"` → must appear as a contiguous substring.
 - Single-word keyword like `"crispr"` → must appear with word boundaries (don't match `"crisper"`).
@@ -95,12 +101,14 @@ Return a payload like:
   "fetched_total": 327,
   "matched_total": 14,
   "pages_fetched": 4,
+  "status": "complete",
+  "warnings": [],
   "fetch_errors": [],
   "records": [ {normalized record + "matched_keywords": [...]} , ... ]
 }
 ```
 
-Cache the raw API JSON (pre-normalization) to the agent's `.cache/` directory under `{YYYY-WW}-{server}.json` so a re-run can skip the network if the user wants to re-synthesize without re-fetching.
+A parent may save this normalized envelope for re-use; it is not a raw-response cache. Follow the cache ownership contract above.
 
 ## Common Patterns
 

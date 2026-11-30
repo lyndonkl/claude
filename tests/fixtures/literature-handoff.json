@@ -1,0 +1,48 @@
+{
+  "note": "Synthetic API-shaped inputs and expected combined response; URLs and paper claims are fixtures, not live research results.",
+  "request": {"window_from": "2030-01-01", "window_to": "2030-01-07", "query": "synthetic", "arxiv_categories": ["cs.AI"]},
+  "source_envelopes": [
+    {
+      "server": "biorxiv", "window": "2030-01-01/2030-01-07", "status": "complete",
+      "fetched_total": 1, "matched_total": 1, "warnings": [], "fetch_errors": [],
+      "records": [{
+        "id": "synthetic-preprint-a", "title": "Synthetic Study A", "authors": ["Example A"],
+        "abstract": "", "date": "2030-01-02", "server": "biorxiv",
+        "url": "https://example.org/preprint-a", "doi": "10.0000/synthetic-a", "version": 1
+      }]
+    },
+    {
+      "server": "medrxiv", "window": "2030-01-01/2030-01-07", "status": "complete",
+      "fetched_total": 0, "matched_total": 0, "records": [], "warnings": [], "fetch_errors": []
+    },
+    {
+      "server": "pubmed", "window": "2030-01-01/2030-01-07", "status": "failed",
+      "fetched_total": 0, "matched_total": 0, "records": [], "warnings": [],
+      "fetch_errors": [{"code": "fetch_error", "message": "Synthetic upstream outage after retries."}]
+    },
+    {
+      "server": "arxiv", "window": "2030-01-01/2030-01-07", "status": "complete",
+      "fetched_total": 1, "matched_total": 1, "warnings": [], "fetch_errors": [],
+      "records": [{
+        "id": "arxiv:synthetic-a", "title": "Synthetic Study A", "authors": ["Example A"],
+        "abstract": null, "date": "2030-01-02", "server": "arxiv",
+        "url": "https://example.org/arxiv-a", "doi": "10.0000/synthetic-a", "version": 1
+      }]
+    }
+  ],
+  "expected_response": {
+    "schema_version": 1, "status": "partial",
+    "records": [{
+      "id": "synthetic-preprint-a", "title": "Synthetic Study A", "authors": ["Example A"],
+      "abstract": null, "date": "2030-01-02", "source": "biorxiv",
+      "url": "https://example.org/preprint-a", "doi": "10.0000/synthetic-a", "version": 1,
+      "also_versions": [{"source": "arxiv", "url": "https://example.org/arxiv-a"}]
+    }],
+    "sources": {"biorxiv": "complete", "medrxiv": "complete", "pubmed": "failed", "arxiv": "complete"},
+    "warnings": [
+      {"source": "biorxiv", "code": "missing_abstract", "message": "Abstract unavailable; retained title match.", "record_id": "synthetic-preprint-a"},
+      {"source": "arxiv", "code": "missing_abstract", "message": "Abstract unavailable; retained title match.", "record_id": "arxiv:synthetic-a"}
+    ],
+    "errors": [{"source": "pubmed", "code": "fetch_error", "message": "Synthetic upstream outage after retries."}]
+  }
+}
