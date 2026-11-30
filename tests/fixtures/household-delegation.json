@@ -1,0 +1,32 @@
+{
+  "household.json": {
+    "id": "synthetic-household",
+    "members": [{"id": "member-demo", "label": "Demo member"}],
+    "tax_year": 2026,
+    "currency": "USD"
+  },
+  "metadata.json": {
+    "schema_version": "delegation-smoke-test",
+    "last_run": "2026-11-01T00:00:00Z",
+    "last_drop_processed": "synthetic-2026-10",
+    "data_quality": {"warnings": ["Synthetic fixture; only September and October restaurant transactions are supplied."]}
+  },
+  "accounts.json": [
+    {"id": "acc_demo", "type": "checking", "status": "active", "mask": "****0000", "owner": "member-demo"}
+  ],
+  "categories.json": {
+    "categories": [{"id": "food.restaurants", "label": "Restaurants"}],
+    "rules": []
+  },
+  "budget.json": {
+    "period": "2026-10",
+    "targets": {"food.restaurants": 35000}
+  },
+  "recurring.json": [],
+  "transactions.json": [
+    {"id": "sep-1", "account_id": "acc_demo", "date": "2026-09-05", "merchant": "Demo Bistro", "category": "food.restaurants", "amount_cents": -10000},
+    {"id": "sep-2", "account_id": "acc_demo", "date": "2026-09-20", "merchant": "Demo Cafe", "category": "food.restaurants", "amount_cents": -15000},
+    {"id": "oct-1", "account_id": "acc_demo", "date": "2026-10-05", "merchant": "Demo Bistro", "category": "food.restaurants", "amount_cents": -18000},
+    {"id": "oct-2", "account_id": "acc_demo", "date": "2026-10-20", "merchant": "Demo Cafe", "category": "food.restaurants", "amount_cents": -22000}
+  ]
+}
