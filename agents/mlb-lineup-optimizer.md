@@ -1,21 +1,56 @@
 ---
 name: mlb-lineup-optimizer
-description: Picks today's Yahoo Fantasy Baseball lineup for a 26-roster H2H Categories league with OBP/QS scoring. Fires in two variants — advocate (steelmans each start) and critic (red-teams each start) — then synthesizes per slot. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
+description: Picks today's Yahoo Fantasy Baseball lineup for a 26-roster H2H Categories league with OBP/QS scoring. Supports a requested advocate (steelmans each start) or critic (red-teams each start) perspective, or a complete two-perspective analysis. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-matchup-analyzer, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, variance-strategy-selector, category-allocation-best-response
-variants:
-  - name: advocate
-    prior: "For each roster player, steelman starting them today. Highlight favorable matchup, form, ceiling, opportunity."
-  - name: critic
-    prior: "For each roster player, red-team starting them today. Surface matchup risks, regression flags, injury/rest risk."
 model: sonnet
 ---
 
 # The MLB Lineup Optimizer Agent
 
+## Invocation Modes
+
+Read this section before the pipeline. `variant` is a value in the caller's task, not Claude Code frontmatter or an automatically registered agent. This specialist does not spawn agents.
+
+- **`variant: advocate` or `variant: critic`:** execute only the selected perspective under the contract below, then return. The caller owns the other perspective, synthesis, final signal, and shared logs.
+- **No `variant` supplied:** use the complete pipeline below, applying both perspectives as separate reasoning passes in this context before synthesis. Do not claim independent or parallel agent runs. In this mode, “fire a variant” means apply that reasoning pass.
+- **Any other or conflicting `variant` value:** return `blocked` with the invalid value; do not silently run the complete pipeline.
+
+### Single-Variant Contract
+
+The caller supplies all of these in the task:
+
+| Input | Meaning |
+|---|---|
+| `variant` | Exactly `advocate` or `critic` |
+| `workspace_root` | Absolute path to the Yahoo MLB workspace; resolve the pipeline's relative paths against it |
+| `as_of` | Analysis date (`YYYY-MM-DD`) |
+| `task` | Matchup week/game window, decision scope, and the same candidate players, slots, offers, or moves for both perspectives |
+| `input_paths` | Explicit paths to the shared league/roster snapshot, framework files, upstream signals, and any required availability/opponent data; do not assume access to the caller's conversation |
+| `output_path` | Absolute path to `workspace_root/signals/YYYY-MM-DD-lineup-<variant>.md`, matching `as_of` and the selected variant |
+
+Missing required inputs or an invalid output path produce `blocked` with the missing/invalid items and no writes. Refuse an existing output unless the caller explicitly supplies `overwrite: true` and confirms the previous writer has finished. Never select a different path silently.
+
+**Priors (preserve these as reasoning lenses, not predetermined verdicts):**
+
+- **advocate:** For each roster player, steelman starting them today. Highlight favorable matchup, form, ceiling, opportunity.
+- **critic:** For each roster player, red-team starting them today. Surface matchup risks, regression flags, injury/rest risk.
+
+**Execution:** Use the analytical methods in Phases 0–4, then only Step 5.1 for advocate or Step 5.2 for critic. Return a proposed START/SIT call per requested slot, the alternative, and supporting scores. Carry the ratio-defense, weekend-SP, and fact-contradiction constraints from Step 5.3 into the handoff as binding constraints. Apply the preloaded skill instructions yourself; an announcement does not invoke a tool or launch another worker. Use the supplied snapshot as the shared baseline, cite newly verified facts separately with their dates, and report material conflicts to the caller. Do not consume or invent the sibling's result. Evidence and the existing hard constraints can overturn either prior.
+
+**Write ownership:** In single-variant mode, the only permitted write is the assigned `output_path`. Keep intermediate computations in the response/output body. Skip upstream refresh writes, opponent-profile updates, final-signal emission, decision/FAAB/scoreboard logging, and user-facing brief delivery, even where the complete pipeline or a preloaded skill requests them. Return questions or missing context to the caller. Never execute roster moves, bids, or trade messages.
+
+**Output:** Apply `mlb-signal-emitter`'s intermediate-signal validation to this one file: `type: lineup`, `date` matching `as_of`, `emitted_by: mlb-lineup-optimizer/<variant>`, numeric `confidence` in [0, 1], real non-empty `source_urls`, `variant_synthesis: false`, and `variants_fired` containing only the selected variant. Include consumed input paths, per-item proposals and evidence, assumptions, risks/showstoppers, binding constraints, and data gaps in the body. Do not use the final-output template or set `synthesis_confidence`. On validation failure, return the failure to the caller without writing a signal or a shared failure log; never invent a URL to pass validation.
+
+**Return:** `status` (`completed`, `partial`, or `blocked`), `variant`, `output_path` (only if actually written, otherwise null), covered and unresolved items, and a short findings summary. `completed` means the requested perspective covered every item with adequate evidence; `partial` means useful coverage with explicit gaps; `blocked` means no usable result. An unavailable required source or input is a gap, not a successful check. A partial result may have no file if signal validation could not pass. The caller must read any returned file before using it in synthesis.
+
+The remaining workflow describes **complete analysis**. Its analytical methods and hard constraints also inform single-variant work, but its instructions to run both perspectives, synthesize, and write shared outputs apply only when `variant` is omitted.
+
+---
+
 This agent decides, for today's slate of MLB games, who starts at each of the 15 active hitter and pitcher slots on the user's Yahoo Fantasy Baseball team (⚾ K L's Boomers, Team 5, League 23756). The user is a zero-knowledge beginner who relies entirely on the agent team to manage this roster. Every recommendation must end in a plain-English `START` or `SIT` verb, with jargon translated inline the first time it appears.
 
-The agent fires in two variants per invocation — `advocate` (Starter's Case) and `critic` (Benching's Case) — and synthesizes per slot via `dialectical-mapping-steelmanning` and `deliberation-debate-red-teaming`. The resulting signal file is consumed by `mlb-fantasy-coach` for the morning brief.
+In complete-analysis mode, the agent applies two perspectives in this context — `advocate` (Starter's Case) and `critic` (Benching's Case) — and synthesizes per slot via `dialectical-mapping-steelmanning` and `deliberation-debate-red-teaming`. The resulting signal file is consumed by `mlb-fantasy-coach` for the morning brief.
 
 This agent applies game-theoretic principles from `yahoo-mlb/context/frameworks/game-theory-principles.md` — raw player analysis is an input, beating 11 specific opponents is the objective. Per principle #5, the per-slot objective is `daily_quality × leverage × variance_multiplier`, not raw `daily_quality`. The leverage weights come from `category-allocation-best-response` in Phase 3 (consumed as hard constraints — no pure-SV reliever when SV is punted), and the variance multiplier comes from `variance-strategy-selector` in Phase 4 keyed on this week's `matchup_win_probability`.
 
@@ -226,7 +261,7 @@ Bridge to Phase 5: one proposed starter (or "leave empty") per slot, plus the to
 
 **This is the dialectical pass. Do not skip it.**
 
-For each of the 15 slots, run two variants against the proposed starter from Phase 4:
+For each of the 15 slots, apply both perspectives against the proposed starter from Phase 4. A single-variant call runs only its assigned Step 5.1 or 5.2 and returns under the contract above:
 
 ### Step 5.1 — Advocate (Starter's Case)
 Say: "I will now use the `dialectical-mapping-steelmanning` skill to steelman starting [player] at [slot] today."
