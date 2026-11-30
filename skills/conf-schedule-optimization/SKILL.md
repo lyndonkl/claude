@@ -86,6 +86,10 @@ Whatever the weights, the plan sacrificed something the weights under-counted. S
 
 ```
 □ Step 1: Load events.json, affinities.json, profile.json; load rooms + travel matrix + day bounds from config.
+          Before running the solver, require a stable profile, no pending question, answered
+          outlier-probe evidence, and user-confirmed weights/constraints. Return missing
+          preference evidence to the main session; the solver cannot establish that an
+          interview finished. Keep profile.json read-only.
 □ Step 2: Force in the profile's must-attends; force out blackouts/kept-free blocks.
 □ Step 3: Build feasibility: per slot, the set of events that do not overlap, respect travel time,
           and are seatable (capacity).

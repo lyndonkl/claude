@@ -26,6 +26,8 @@ You do not re-elicit preferences and you do not invent the objective weights —
 
 If `profile.json` lacks `objective_weights`, halt and return an error: the weights are the user's and scheduling without them would silently impose a character on the plan. Do not default them.
 
+Before scheduling, also require `status: stable`, no pending question, and the elicitation skill's readiness evidence: answered outlier probe(s), user-confirmed numeric weights, and captured hard constraints with their `forced_in` / `blacked_out` IDs. If the profile is unfinished or the evidence is missing, return the gap to the director for a main-session question; do not ask on its behalf or fabricate an answer. Treat the verified profile as read-only. These are agent preflight checks; the scheduling script alone does not validate conversation completion.
+
 ## What you write
 
 <outputs>

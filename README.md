@@ -41,7 +41,7 @@ Pick the fastest entry point for what you're trying to do. Most users start with
 | Get a weekly digest of new bioRxiv / medRxiv / PubMed / arXiv papers (life sciences + CS / ML) against my keyword watchlist | [`literature-scan-coach`](agents/literature-scan-coach.md) → [`paper-synthesizer`](agents/paper-synthesizer.md) |
 | Grow my Substack / publish intuition-first ML & systems essays | [`librarian`](agents/librarian.md), [`intuition-builder`](agents/intuition-builder.md), [`editor`](agents/editor.md) + 6 more |
 | Learn ML-driven crop genetics / genomic selection (experiential study → notes → publish in public) | [`biostat-tutor`](agents/biostat-tutor.md), [`biostat-assessor`](agents/biostat-assessor.md), [`biostat-editor`](agents/biostat-editor.md) + 6 more |
-| Build a personalized schedule for a conference (ingest the program → cluster themes → a few grounded questions → optimized plan) | [`conf-director`](agents/conf-director.md) + 5 specialists |
+| Build a personalized schedule for a conference (ingest the program → cluster themes → a few grounded questions → optimized plan) | [`conf-director`](agents/conf-director.md) in the main session + stage workers |
 | Run a gated research pipeline where every number is sourced, attacked, and verified before anything is built on it | [`market-era-historian`](agents/market-era-historian.md), [`series-archaeologist`](agents/series-archaeologist.md), [`mechanism-analyst`](agents/mechanism-analyst.md), [`claim-verifier`](agents/claim-verifier.md), [`stage-auditor`](agents/stage-auditor.md) |
 | Use just one tool (no agent) | Browse the [Skills Index](#skills-index) below |
 
@@ -64,7 +64,7 @@ flowchart LR
     D -->|Math intuition| MI[math-intuition-<br/>coach]
     D -->|Weekly paper digest| LSC[literature-scan-coach<br/>→ paper-synthesizer]
     D -->|Learn crop genomics| BIO[biostat-tutor<br/>+ 8 specialists]
-    D -->|Plan a conference| CONF[conf-director<br/>+ 5 specialists]
+    D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
     CA & PS & WA & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(270 skills)]
@@ -156,7 +156,7 @@ Agents detect your need and route to the right skills. Each agent's page documen
 | [**conf-program-ingestor**](agents/conf-program-ingestor.md) | Stage 1 — parses a conference program into confidence-scored event records + axes; fans out enrichment |
 | [**conf-enrichment-researcher**](agents/conf-enrichment-researcher.md) | Isolated web-research sub-worker — thickens one thin abstract with provenance + confidence |
 | [**conf-theme-cartographer**](agents/conf-theme-cartographer.md) | Stage 2 — embed-then-label clustering into 6–8 themes + outlier bucket + soft multi-membership affinities |
-| [**conf-preference-elicitor**](agents/conf-preference-elicitor.md) | Stage 3 (interactive) — a few grounded, choice-based questions over an uncertainty region, with deliberate outlier probes; builds the preference profile |
+| [**conf-preference-elicitor**](agents/conf-preference-elicitor.md) | Standalone main-session preference interview; the director applies the same elicitation skill itself in Stage 3 |
 | [**conf-schedule-optimizer**](agents/conf-schedule-optimizer.md) | Stage 4 — constraint optimization under user-owned weights; protects contiguous free time; surfaces unbreakable conflicts |
 | [**market-era-historian**](agents/market-era-historian.md) | Reconstructs how a market worked in one bounded period — fills a provided field schema with sourced, calibrated claims; built for parallel fan-out across periods |
 | [**series-archaeologist**](agents/series-archaeologist.md) | Assembles decades-long datasets from incompatible sources — per-point provenance, a concordance of definitional breaks, documented bridges, no silent splices |
@@ -517,7 +517,11 @@ Skills for the evolutionary World Cup fantasy backroom. Pairs with a companion r
 
 ### Conference scheduling (6)
 
-Reusable, conference-agnostic pipeline for building a personalized conference schedule. Powers the `conf-director` agent + 5 specialists; pairs with a per-conference workflow folder (config, data-flow handoff dirs, state machine, runbook). Built around explicit per-stage uncertainty: confidence travels with the data and the system surfaces the decisions only the attendee can make.
+Reusable, conference-agnostic pipeline for building a personalized conference schedule. The six-agent toolkit pairs with a per-conference workflow folder (config, data-flow handoff dirs, state machine, runbook). Built around explicit per-stage uncertainty: confidence travels with the data and the system surfaces the decisions only the attendee can make.
+
+Launch the director as the main session in that workspace with `claude --agent thinking-frameworks-skills:conf-director` for the plugin, or `claude --agent conf-director` for manual installation. It delegates ingestion, clustering, and scheduling, and conducts the preference interview itself using preloaded skills. It waits for real answers before passing the completed profile to the scheduler. An @-mention or foreground subagent is not a main-session handoff.
+
+For a standalone interview, launch `claude --agent thinking-frameworks-skills:conf-preference-elicitor` (or `claude --agent conf-preference-elicitor` manually). Supply the event, cluster, affinity, config, and profile-output paths; the director can later verify that profile and resume scheduling. Neither entry point commits a schedule or exports to a calendar automatically.
 
 - **[conf-program-extraction](skills/conf-program-extraction/SKILL.md)** — Parse any conference program into normalized event records with per-field confidence and independent axes (topic, depth, format, prereqs, recorded, capacity).
 - **[conf-abstract-enrichment](skills/conf-abstract-enrichment/SKILL.md)** — Thicken thin / missing abstracts via targeted web search, gated, with provenance and confidence on every recovered claim.
