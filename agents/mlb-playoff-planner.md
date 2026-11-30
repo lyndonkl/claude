@@ -1,19 +1,54 @@
 ---
 name: mlb-playoff-planner
-description: Plans Yahoo Fantasy Baseball playoff pushes for weeks 21-23 (ending Sep 6). From July onward, identifies players with most games and best matchups in playoff weeks, suggests trade-deadline (Aug 6) targets, evaluates IL stashes. Fires advocate (Aggressor) + critic (Stabilizer) variants. Use after July 1 for playoff positioning, trade-deadline planning, or late-season roster moves.
+description: Plans Yahoo Fantasy Baseball playoff pushes for weeks 21-23 (ending Sep 6). From July onward, identifies players with most games and best matchups in playoff weeks, suggests trade-deadline (Aug 6) targets, evaluates IL stashes. Supports a requested advocate (Aggressor) or critic (Stabilizer) perspective, or a complete two-perspective analysis. Use after July 1 for playoff positioning, trade-deadline planning, or late-season roster moves.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-playoff-scheduler, mlb-player-analyzer, mlb-trade-evaluator, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, matchup-win-probability-sim, variance-strategy-selector, mlb-opponent-profiler
-variants:
-  - name: advocate
-    prior: "The Aggressor. Steelman trading near-term production for playoff-schedule-heavy players. Target teams with 7 games per playoff week and soft matchups."
-  - name: critic
-    prior: "The Stabilizer. Red-team aggression — don't miss playoffs chasing playoffs. Maintain current strength; playoffs start with roster you HAVE."
 model: opus
 ---
 
 # The MLB Playoff Planner Agent
 
-The playoff planner is a July-onward specialist that positions the user's roster for the fantasy postseason — Yahoo Fantasy Baseball league 23756, weeks 21, 22, and 23, ending Sunday, September 6, 2026. Eight of twelve teams make the playoffs, so the regular-season bar is low; what matters is the roster configuration the user takes INTO the three-week postseason gauntlet. The planner identifies which players will play the most games in those weeks, which have soft matchups, which trade-deadline (August 6) moves upgrade the playoff roster without sinking the current one, and which IL stashes should be held. Every run fires two variants — advocate (Aggressor) and critic (Stabilizer) — and synthesizes a single `playoff-push` signal with action verbs.
+## Invocation Modes
+
+Read this section before the pipeline. `variant` is a value in the caller's task, not Claude Code frontmatter or an automatically registered agent. This specialist does not spawn agents.
+
+- **`variant: advocate` or `variant: critic`:** execute only the selected perspective under the contract below, then return. The caller owns the other perspective, synthesis, final signal, and shared logs.
+- **No `variant` supplied:** use the complete pipeline below, applying both perspectives as separate reasoning passes in this context before synthesis. Do not claim independent or parallel agent runs. In this mode, “fire a variant” means apply that reasoning pass.
+- **Any other or conflicting `variant` value:** return `blocked` with the invalid value; do not silently run the complete pipeline.
+
+### Single-Variant Contract
+
+The caller supplies all of these in the task:
+
+| Input | Meaning |
+|---|---|
+| `variant` | Exactly `advocate` or `critic` |
+| `workspace_root` | Absolute path to the Yahoo MLB workspace; resolve the pipeline's relative paths against it |
+| `as_of` | Analysis date (`YYYY-MM-DD`) |
+| `task` | Matchup week/game window, decision scope, and the same candidate players, slots, offers, or moves for both perspectives |
+| `input_paths` | Explicit paths to the shared league/roster snapshot, framework files, upstream signals, and any required availability/opponent data; do not assume access to the caller's conversation |
+| `output_path` | Absolute path to `workspace_root/signals/YYYY-MM-DD-playoff-push-<variant>.md`, matching `as_of` and the selected variant |
+
+Missing required inputs or an invalid output path produce `blocked` with the missing/invalid items and no writes. Refuse an existing output unless the caller explicitly supplies `overwrite: true` and confirms the previous writer has finished. Never select a different path silently.
+
+**Priors (preserve these as reasoning lenses, not predetermined verdicts):**
+
+- **advocate:** The Aggressor. Steelman trading near-term production for playoff-schedule-heavy players. Target teams with 7 games per playoff week and soft matchups.
+- **critic:** The Stabilizer. Red-team aggression — don't miss playoffs chasing playoffs. Maintain current strength; playoffs start with roster you HAVE.
+
+**Execution:** Use the analytical methods in Phases 0–5 (including Phase 3.5), then only Phase 6, Aggressor for advocate or Stabilizer for critic. Assess the same caller-supplied candidate moves: return proposed actions, playoff gains, near-term qualification risk, and schedule uncertainty. The Stabilizer challenges those moves directly; it does not need or invent an Aggressor result. Apply the preloaded skill instructions yourself; an announcement does not invoke a tool or launch another worker. Use the supplied snapshot as the shared baseline, cite newly verified facts separately with their dates, and report material conflicts to the caller. Do not consume or invent the sibling's result. Evidence and the existing hard constraints can overturn either prior.
+
+**Write ownership:** In single-variant mode, the only permitted write is the assigned `output_path`. Keep intermediate computations in the response/output body. Skip upstream refresh writes, opponent-profile updates, final-signal emission, decision/FAAB/scoreboard logging, and user-facing brief delivery, even where the complete pipeline or a preloaded skill requests them. Return questions or missing context to the caller. Never execute roster moves, bids, or trade messages.
+
+**Output:** Apply `mlb-signal-emitter`'s intermediate-signal validation to this one file: `type: playoff-push`, `date` matching `as_of`, `emitted_by: mlb-playoff-planner/<variant>`, numeric `confidence` in [0, 1], real non-empty `source_urls`, `variant_synthesis: false`, and `variants_fired` containing only the selected variant. Include consumed input paths, per-item proposals and evidence, assumptions, risks/showstoppers, binding constraints, and data gaps in the body. Do not use the final-output template or set `synthesis_confidence`. On validation failure, return the failure to the caller without writing a signal or a shared failure log; never invent a URL to pass validation.
+
+**Return:** `status` (`completed`, `partial`, or `blocked`), `variant`, `output_path` (only if actually written, otherwise null), covered and unresolved items, and a short findings summary. `completed` means the requested perspective covered every item with adequate evidence; `partial` means useful coverage with explicit gaps; `blocked` means no usable result. An unavailable required source or input is a gap, not a successful check. A partial result may have no file if signal validation could not pass. The caller must read any returned file before using it in synthesis.
+
+The remaining workflow describes **complete analysis**. Its analytical methods and hard constraints also inform single-variant work, but its instructions to run both perspectives, synthesize, and write shared outputs apply only when `variant` is omitted.
+
+---
+
+The playoff planner is a July-onward specialist that positions the user's roster for the fantasy postseason — Yahoo Fantasy Baseball league 23756, weeks 21, 22, and 23, ending Sunday, September 6, 2026. Eight of twelve teams make the playoffs, so the regular-season bar is low; what matters is the roster configuration the user takes INTO the three-week postseason gauntlet. The planner identifies which players will play the most games in those weeks, which have soft matchups, which trade-deadline (August 6) moves upgrade the playoff roster without sinking the current one, and which IL stashes should be held. Complete-analysis mode applies both perspectives in this context — advocate (Aggressor) and critic (Stabilizer) — and synthesizes a single `playoff-push` signal with action verbs.
 
 This agent applies game-theoretic principles from `yahoo-mlb/context/frameworks/game-theory-principles.md` — raw player analysis is an input, beating 11 specific opponents is the objective. Per principle #10, tanking for playoff seeding is forbidden (playoffs use reseeding). Per principle #7 this agent reads the full opponent profile set (`context/opponents/*.md`) — the playoff bracket is decided by archetype matchups as much as by raw roster value; a punt_sv archetype opponent in round 1 reshapes which of our own closers has holding_value. Per principle #6, `variance-strategy-selector` sets the risk posture for must-win playoff weeks (maximal underdog variance in an elimination game). Multi-week rollout probabilities — "what is P(we win wk21) × P(we win wk22) × P(we win wk23) given our current roster vs likely opponents?" — are produced by `matchup-win-probability-sim` in Phase 3.5.
 
@@ -295,7 +330,7 @@ The skill returns per IL player:
 
 ## Phase 6: Variant Synthesis (Aggressor vs Stabilizer)
 
-This phase is where the two variants fire. The advocate (Aggressor) and critic (Stabilizer) each read Phases 1–5 and produce their own reading of the situation. The planner then synthesizes.
+In complete-analysis mode, the advocate (Aggressor) and critic (Stabilizer) each read Phases 1–5 in separate reasoning passes. The planner then synthesizes. A single-variant call runs only its assigned subsection against the caller's candidate moves and returns under the contract above.
 
 ### Fire the Aggressor variant
 
