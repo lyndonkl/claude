@@ -16,15 +16,19 @@ the capital base, and the return earned on that capital. Every number the script
 is a pure transform of numbers you supply. Which items are non-recurring, and how long
 research takes to pay off in this business, are your calls.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
+
 ## The script
 
 `resources/normalize.py` — pure standard library, no installation needed. Every subcommand
 takes JSON on stdin (or `--in FILE`) and prints JSON.
 
 ```bash
-python3 resources/normalize.py <subcommand> --example    # show the input shape
-python3 resources/normalize.py <subcommand> --in payload.json
-python3 resources/normalize.py selftest                  # verify the engine
+python3 "$SKILL_DIR/resources/normalize.py" <subcommand> --example    # show the input shape
+python3 "$SKILL_DIR/resources/normalize.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/normalize.py" selftest                  # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -82,7 +86,7 @@ line over N years. What is left unwritten-off is the **research asset**.
 
 ```bash
 echo '{"current_rd": 100, "past_rd": [90, 80, 70, 60, 50], "amortizable_life": 5}' \
-  | python3 resources/normalize.py capitalize-rd
+  | python3 "$SKILL_DIR/resources/normalize.py" capitalize-rd
 ```
 
 `past_rd` runs backwards: index 0 is last year, index 1 the year before. Spending from
@@ -141,7 +145,7 @@ capital, not the riskfree rate.
 ```bash
 echo '{"commitments": [100, 100, 100, 100, 100], "lump_sum_beyond": 300,
        "pre_tax_cost_of_debt": 0.05, "current_lease_expense": 110}' \
-  | python3 resources/normalize.py capitalize-leases
+  | python3 "$SKILL_DIR/resources/normalize.py" capitalize-leases
 ```
 
 `commitments` is the itemized schedule from the footnotes, usually five years.
@@ -183,7 +187,7 @@ echo '{"ebit": 1012, "interest_expense": 120, "riskfree_rate": 0.04,
 # Pass 2 — capitalize at that rate
 echo '{"commitments": [899, 846, 738, 598, 477], "lump_sum_beyond": 1425,
        "pre_tax_cost_of_debt": 0.055, "current_lease_expense": 978}' \
-  | python3 resources/normalize.py capitalize-leases
+  | python3 "$SKILL_DIR/resources/normalize.py" capitalize-leases
 # read lease_debt, imputed_lease_interest, adjustment_to_operating_income
 
 # Pass 3 — re-rate on lease-adjusted coverage, then go back to pass 2
@@ -258,7 +262,7 @@ target margin, rather than this subcommand.
 ```bash
 echo '{"method": "average_margin", "historical_margins": [0.12, 0.08, -0.02, 0.05, 0.11],
        "current_revenue": 10000, "reported_ebit": -200}' \
-  | python3 resources/normalize.py normalize-earnings
+  | python3 "$SKILL_DIR/resources/normalize.py" normalize-earnings
 ```
 
 Three methods, chosen by what has changed about the firm:
@@ -289,7 +293,7 @@ A normalized, mature firm may deserve no high-growth period at all.
 echo '{"book_value_of_equity": 5000, "book_value_of_debt": 3000, "cash": 1000,
        "lease_debt": 500, "research_asset": 250,
        "ebit_after_tax": 750, "cost_of_capital": 0.08}' \
-  | python3 resources/normalize.py invested-capital
+  | python3 "$SKILL_DIR/resources/normalize.py" invested-capital
 ```
 
     invested capital = book equity + book debt − cash + lease debt + research asset
@@ -353,7 +357,7 @@ The `full` subcommand threads both legs automatically, which is the main reason 
 ```bash
 echo '{"ebit": 1000, "tax_rate": 0.25, "capital_expenditures": 300, "depreciation": 200,
        "change_in_noncash_working_capital": 50, "net_income": 600, "debt_ratio": 0.3}' \
-  | python3 resources/normalize.py cashflow
+  | python3 "$SKILL_DIR/resources/normalize.py" cashflow
 ```
 
     net capital expenditures = capex + acquisitions + capitalized R&D − depreciation
@@ -428,7 +432,7 @@ equity bridge.
 ## 8. The ratio pack
 
 ```bash
-python3 resources/normalize.py ratios --in statements.json
+python3 "$SKILL_DIR/resources/normalize.py" ratios --in statements.json
 ```
 
 Every field is optional. Anything the payload does not support comes back as `null` rather
@@ -444,8 +448,8 @@ growth is worth anything.
 ## Running the whole chain
 
 ```bash
-python3 resources/normalize.py full --example
-python3 resources/normalize.py full --in company.json
+python3 "$SKILL_DIR/resources/normalize.py" full --example
+python3 "$SKILL_DIR/resources/normalize.py" full --in company.json
 ```
 
 `full` applies the corrections in dependency order, threads both legs of each into EBIT and

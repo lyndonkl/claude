@@ -107,10 +107,10 @@ artifact.
 
 ## Mechanical validation
 
-`valuation-consistency-checks` reads the artifact and enforces a subset automatically:
+`valuation-consistency-checks` reads the artifact and enforces a subset automatically. Resolve `VALIDATION_SKILL_DIR` to that installed skill’s directory (not this classification skill), confirm `resources/validate.py` exists there, and use the caller’s artifact paths:
 
 ```bash
-python3 resources/validate.py --classification classification.json --dcf dcf-result.json --relative relative-result.json
+python3 "$VALIDATION_SKILL_DIR/resources/validate.py" --classification classification.json --dcf dcf-result.json --relative relative-result.json
 ```
 
 It fails the run on three things. An FCFF method under `no-fcff-valuation`. A missing
