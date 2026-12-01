@@ -51,6 +51,10 @@ Handling of a missing or malformed input:
 - Malformed JSON: stop with `blocked`, naming the file and the parse failure. Do not repair
   another agent's artifact.
 
+## Installed skill root
+
+`skills_root` is the caller-supplied absolute installed skills directory; `<skills>` below denotes that same root. Resolve required scripts and resources there before any computation. If the root or script is missing, return `needs_input` naming the path to the caller instead of searching the consumer workspace or guessing another installation. Replace placeholders and quote real paths before running commands; record actual results before claiming a passed gate.
+
 ## Preconditions
 
 Check all of these before any computation. If one fails, stop and return `blocked` naming
@@ -74,8 +78,8 @@ exactly what is needed. Do not guess a value and proceed.
 ## Process — project mode
 
 Arithmetic runs through `project-investment-analysis`, whose script is at
-`skills/project-investment-analysis/resources/project.py` and runs as
-`python3 project.py <subcommand> --in payload.json`. Rates come from
+`<skills>/project-investment-analysis/resources/project.py` and runs as
+`python3 "<skills>/project-investment-analysis/resources/project.py" <subcommand> --in payload.json`. Rates come from
 `cost-of-capital-toolkit`. Where a calculation has no script, say so in the return rather
 than doing it by hand.
 

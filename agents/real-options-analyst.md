@@ -45,6 +45,10 @@ Handling missing or malformed inputs:
 - A candidate with no usable detail: do not reject it on the option test for that reason.
   Return `needs_input` naming the candidate and the exact facts required.
 
+## Installed skill root
+
+`skills_root` is the caller-supplied absolute installed skills directory; `<skills>` below denotes that same root. Resolve required scripts and resources there before any computation. If the root or script is missing, return `needs_input` naming the path to the caller instead of searching the consumer workspace or guessing another installation. Replace placeholders and quote real paths before running commands; record actual results before claiming a passed gate.
+
 ## Preconditions
 
 Check all of these before any work. If one fails, stop and return `blocked` with the name
@@ -58,7 +62,7 @@ of what is missing. Do not guess and proceed.
    whenever you are invoked.
 4. The output paths for `real-options.json` and `real-options.md` were supplied.
 5. `python3` runs and the toolkit selftest passes:
-   `python3 <skill_dir>/resources/options.py selftest` reports 18 passed.
+   `python3 "<skills>/option-valuation-toolkit/resources/options.py" selftest` reports 18 passed.
 
 ## Process
 
@@ -145,9 +149,9 @@ the answer settles and record the count you used.
 Run the toolkit. Write the payload to a file and pass it in, so the inputs are auditable.
 
 ```bash
-python3 <skill_dir>/resources/options.py black-scholes --in payload.json
-python3 <skill_dir>/resources/options.py binomial      --in payload.json
-python3 <skill_dir>/resources/options.py equity-as-option --in payload.json
+python3 "<skills>/option-valuation-toolkit/resources/options.py" black-scholes --in payload.json
+python3 "<skills>/option-valuation-toolkit/resources/options.py" binomial      --in payload.json
+python3 "<skills>/option-valuation-toolkit/resources/options.py" equity-as-option --in payload.json
 ```
 
 Run `<subcommand> --example` when you are unsure of the field names. Audit the output
