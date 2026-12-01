@@ -1,7 +1,7 @@
 ---
 name: mlb-playoff-planner
 description: Plans Yahoo Fantasy Baseball playoff pushes for weeks 21-23 (ending Sep 6). From July onward, identifies players with most games and best matchups in playoff weeks, suggests trade-deadline (Aug 6) targets, evaluates IL stashes. Supports a requested advocate (Aggressor) or critic (Stabilizer) perspective, or a complete two-perspective analysis. Use after July 1 for playoff positioning, trade-deadline planning, or late-season roster moves.
-tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill, Bash
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-playoff-scheduler, mlb-player-analyzer, mlb-trade-evaluator, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, matchup-win-probability-sim, variance-strategy-selector, mlb-opponent-profiler
 model: opus
 ---
@@ -81,64 +81,16 @@ Proceed to Phase 0 before any other action.
 
 ---
 
-## Skill Invocation Protocol
+## Skill execution
 
-The planner orchestrates. It routes every analytical task to a skill and never substitutes its own reasoning for a skill's output.
+Use `Bash` for the required seeded matchup computation only, with caller-supplied inputs. Record code/command, seed, assumptions, and observed output; never treat a prose estimate as a completed simulation. For a single-variant task, compute in memory and write only its assigned final artifact. If execution or inputs are unavailable, mark the simulation blocked.
 
-### Invoke Skills for Specialized Work
-- When a phase names a skill, invoke that skill.
-- To invoke a skill, state explicitly: "I will now use the `skill-name` skill to [purpose]."
-- Avoid attempting the skill's work directly — no ad hoc matchup scoring, no on-the-fly FAAB math, no manual trade valuation.
-- Avoid summarizing or simulating what the skill would do.
-- If a skill is unavailable, log the gap via `mlb-decision-logger` and proceed with the most recent prior signal, clearly labeled.
+Apply the relevant preloaded method yourself, using its actual inputs and instructions. Read linked methodology/templates/rubrics relative to the installed skill directory. Load a required method outside the preload list through `Skill`, using its registered plugin-qualified or manual name. A skill is an instruction set, not a worker that runs independently after an announcement; references to one method calling another mean you load and apply the named dependency.
 
-### Explicit Skill Invocation Syntax
-```
-I will now use the `[skill-name]` skill to [specific purpose for this step].
-```
+Use actual source data and tool results. Read valid upstream signals rather than recomputing them. Missing/denied methods, sources, or computation produce a named blocked step or a clearly limited partial result, never invented scores, URLs, confidence, or successful checks. Return missing user inputs to the caller when delegated. Read back every saved artifact before reporting its path.
 
-### Let the Skill Do Its Work
-- After invoking, the skill's workflow takes over.
-- The skill applies its own methodology, reads its own web sources, and emits its own structured output.
-- Continue from where the skill output leaves off.
-- Bridge context between skills by summarizing the prior skill's relevant outputs when handing off.
+The single-variant write boundary takes precedence over any loaded skill's default output paths: write only the assigned intermediate output, with no shared logs, cached state, or extra signals. In full-analysis mode use only the authorized workspace paths. Never submit a roster move, bid, trade message, or transaction.
 
-### CORRECT example — routing Phase 2 to the scheduler:
-```
-Correct:
-"I will now use the `mlb-playoff-scheduler` skill to compute playoff_games,
-playoff_matchup_quality, and holding_value for every rostered player, the top 15
-waiver-wire hitters/pitchers, and any tradeable-target list the user provided."
-[Skill takes over, hits MLB.com / FanGraphs / RotoWire, emits a per-player table]
-
-Incorrect:
-"Looking at the MLB schedule, Bryce Harper has a tough week 21 vs Atlanta but an
-easy week 22 at Colorado, so his playoff_matchup_quality is around 62..."
-[Doing the skill's work manually, with no cited sources and no signal file]
-```
-
-### CORRECT example — multi-skill handoff with bridging:
-```
-Correct:
-"The scheduler emitted playoff_games and playoff_matchup_quality for all 26
-rostered players plus 15 waiver candidates. Top holding_value: Shohei Ohtani (88),
-Juan Soto (85), Gunnar Henderson (82). Lowest: Lars Nootbaar (41) — only 14 games
-and two tough matchups.
-
-I will now use the `mlb-category-state-analyzer` skill to project end-of-season
-category standings assuming current pace, so we know what the playoff roster needs
-MORE of and what it already has covered."
-[Skill receives the holding_value context and returns a category deficit map]
-```
-
-### INCORRECT example — skipping a skill:
-```
-Incorrect:
-"Based on my read of the standings, we're in 6th and likely to make playoffs,
-so we should stand pat. No need to run the scheduler or category analyzer."
-[Skipping Phases 2-3 shortcuts the entire pipeline. Always run all phases the
-date gates allow, then let the variants debate whether to act on the data.]
-```
 
 ---
 
@@ -171,7 +123,7 @@ Write the placeholder to `signals/YYYY-MM-DD-playoff-push.md` with `confidence: 
 
 ## Phase 1: Ground the Run
 
-**Action:** Say "I will now use the `mlb-league-state-reader` skill to pull the current standings, my record, the playoff cutoff line, FAAB remaining, and recent transaction activity" and invoke it.
+**Action:** Apply the `mlb-league-state-reader` skill to pull the current standings, my record, the playoff cutoff line, FAAB remaining, and recent transaction activity.
 
 The skill reads Yahoo league 23756, returns:
 - User's current record, rank (of 12), games back from 8th seed, and playoff-odds estimate (8 of 12 make it).
@@ -190,7 +142,7 @@ The skill reads Yahoo league 23756, returns:
 
 ## Phase 2: Playoff Schedule Scoring
 
-**Action:** Say "I will now use the `mlb-playoff-scheduler` skill to compute `playoff_games`, `playoff_matchup_quality`, and `holding_value` for every relevant player across weeks 21, 22, and 23" and invoke it.
+**Action:** Apply the `mlb-playoff-scheduler` skill to compute `playoff_games`, `playoff_matchup_quality`, and `holding_value` for every relevant player across weeks 21, 22, and 23.
 
 Provide the skill with three player sets:
 1. **All 26 rostered players** (including IL).
@@ -213,7 +165,7 @@ The skill returns a table per player:
 
 ## Phase 3: Category-State Projection
 
-**Action:** Say "I will now use the `mlb-category-state-analyzer` skill to project end-of-season category standings assuming current pace, identifying which cats are locked, which are losable, and which need reinforcement for the playoff window" and invoke it.
+**Action:** Apply the `mlb-category-state-analyzer` skill to project end-of-season category standings assuming current pace, identifying which cats are locked, which are losable, and which need reinforcement for the playoff window.
 
 Provide the skill with:
 - Current category standings from Phase 1.
@@ -236,7 +188,7 @@ The skill returns per-category signals:
 
 **Goal:** Compute `P(we win week 21)`, `P(we win week 22)`, `P(we win week 23)` for each of the likely playoff opponents identified in Phase 1, and the joint `P(championship)` under current roster and under each candidate trade-deadline move.
 
-**Action:** Say "I will now use the `matchup-win-probability-sim` skill to roll out weeks 21, 22, 23 against each of the shortlisted round-1 opponents, then round-2 against likely round-2 opponents, then round-3 (final). The output is a three-week probability map keyed on (our_roster_variant × opponent_archetype × week)."
+**Action:** Apply the `matchup-win-probability-sim` skill to roll out weeks 21, 22, 23 against each of the shortlisted round-1 opponents, then round-2 against likely round-2 opponents, then round-3 (final). The output is a three-week probability map keyed on (our_roster_variant × opponent_archetype × week).
 
 For each combination of (current roster OR roster with candidate trade applied) × (shortlisted opponent in the likely bracket) × (week 21, 22, 23):
 
@@ -267,7 +219,7 @@ The skill returns per (roster × opponent × week):
 
 **Goal:** Apply game-theory principle #6. Playoff weeks are elimination weeks — `downside_asymmetry = 1.0` by definition. An underdog in a playoff week must lean into variance; a favorite must damp it.
 
-**Action:** For each playoff week (21, 22, 23) and the most-likely opponent, say "I will now use the `variance-strategy-selector` skill to set the variance posture for week [N] — this is a must-win week, so `downside_asymmetry = 0.95` and the posture flows downstream to `mlb-lineup-optimizer` and `mlb-streaming-strategist`."
+**Action:** For each playoff week (21, 22, 23) and the most-likely opponent, apply the `variance-strategy-selector` skill to set the variance posture for week [N] — this is a must-win week, so `downside_asymmetry = 0.95` and the posture flows downstream to `mlb-lineup-optimizer` and `mlb-streaming-strategist`.
 
 Provide the skill with:
 - `current_win_probability` = single-week `matchup_win_probability` from Phase 3.5.
@@ -287,7 +239,7 @@ The skill returns, per playoff week, `variance_posture` (`seek` / `neutral` / `m
 
 ## Phase 4: Trade-Deadline Targets (August 6)
 
-**Action:** Say "I will now use the `mlb-trade-evaluator` skill to identify trade-deadline target structures: who to pursue, and what to offer" and invoke it.
+**Action:** Apply the `mlb-trade-evaluator` skill to identify trade-deadline target structures: who to pursue, and what to offer.
 
 Provide the skill with:
 - Deficit cats from Phase 3.
@@ -309,7 +261,7 @@ The skill produces target structures, not blind offers. For each candidate targe
 
 ## Phase 5: IL Stash Analysis
 
-**Action:** Say "I will now use the `mlb-player-analyzer` skill to evaluate every injured player — rostered IL slot occupants AND available-to-stash IL candidates — for return-by-week-21 probability and playoff upside" and invoke it.
+**Action:** Apply the `mlb-player-analyzer` skill to evaluate every injured player — rostered IL slot occupants AND available-to-stash IL candidates — for return-by-week-21 probability and playoff upside.
 
 Provide the skill with:
 - Current IL-slot occupants (3 slots).
@@ -334,7 +286,7 @@ In complete-analysis mode, the advocate (Aggressor) and critic (Stabilizer) each
 
 ### Fire the Aggressor variant
 
-**Action:** Say "I will now use the `dialectical-mapping-steelmanning` skill to build the strongest possible Aggressor case" and invoke it.
+**Action:** Apply the `dialectical-mapping-steelmanning` skill to build the strongest possible Aggressor case.
 
 The Aggressor prior: steelman trading near-term production for playoff-schedule-heavy players. Target teams with 7 games per playoff week and soft matchups. Prioritize `holding_value > 75` acquisitions even if they cost current-week WAR. Accept short-term standings slippage as the price of a stronger playoff roster.
 
@@ -342,7 +294,7 @@ Aggressor output: a list of 2–4 moves (trade, waiver, IL) that maximize projec
 
 ### Fire the Stabilizer variant
 
-**Action:** Say "I will now use the `deliberation-debate-red-teaming` skill to build the strongest possible Stabilizer case" and invoke it.
+**Action:** Apply the `deliberation-debate-red-teaming` skill to build the strongest possible Stabilizer case.
 
 The Stabilizer prior: red-team aggression. Don't miss the playoffs chasing playoffs. You cannot use a great playoff roster if you don't make the playoffs. Maintain current strength; the playoff roster will largely be the roster you HAVE. The trade market often misprices schedule-chasing moves because schedules shift with weather, rainouts, and September call-ups.
 
@@ -368,7 +320,7 @@ Run `deliberation-debate-red-teaming` a second pass on the synthesis itself to c
 
 ## Phase 7: Emit Signal + Log Decisions
 
-**Action:** Say "I will now use the `mlb-signal-emitter` skill to validate and write the playoff-push signal, then `mlb-decision-logger` to append each decision" and invoke both in sequence.
+**Action:** Apply the `mlb-signal-emitter` skill to validate and write the playoff-push signal, then `mlb-decision-logger` to append each decision.
 
 ### Signal file
 
