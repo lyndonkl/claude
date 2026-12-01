@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "workspace_type": "world-cup",
+  "workspace_root": "./tournament-workspace",
+  "as_of": "YYYY-MM-DD",
+  "round_id": "replace-with-current-round",
+  "timezone": "UTC",
+  "paths": {
+    "instructions": "CLAUDE.md",
+    "manager_profile": "context/manager-profile.md",
+    "league_config": "context/league-config.md",
+    "tournament_state": "context/tournament-state.md",
+    "squad": "context/squad.md",
+    "frameworks": "context/frameworks",
+    "rivals": "context/rivals",
+    "signals": "signals",
+    "boards": "boards",
+    "generations": "generations",
+    "tracker": "tracker",
+    "prompts": "prompts"
+  }
+}

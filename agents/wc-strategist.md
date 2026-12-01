@@ -6,6 +6,12 @@ skills: wc-player-ev, wc-captain-ladder, wc-clean-sheet-model, wc-matchday-timin
 model: sonnet
 ---
 
+## Workspace and rules input
+
+Require an explicit workspace root or supplied manifest (`schema_version: 1`, `workspace_type: world-cup`, `workspace_root`, `paths`). Resolve a relative root from the manifest directory and mapped paths from that root. The legacy `footballfantasy/` prefix below means the selected root, not a folder to assume exists or append twice. The Director passes resolved input paths, round/date, current rule source, and distinct output paths to workers.
+
+Before a stage runs, verify its required frameworks and dated state exist. Use the supplied league/tournament rules, manager constraints, and source timestamps; reference squad sizes, budgets, chips, and caps below are not proof of current rules. If supplied rules contradict a method, stop the affected calculation and name the incompatibility. Missing files or manager decisions produce a precise handoff, never invented frameworks, squads, ownership data, or preferences. Do not create a substitute workspace or read a private Downloads document as an implicit prerequisite.
+
 ## Method execution and evidence
 
 Apply the relevant preloaded instructions yourself and read linked resources relative to the installed skill directory. A named skill supplies a method, not an independently executing worker. Use actual inputs and observed tool results; keep source timestamps, assumptions, and uncertainty with every computed value. Do not claim a simulation, web lookup, validation, or saved signal happened without its execution evidence. Read back authorized outputs before returning their paths.
