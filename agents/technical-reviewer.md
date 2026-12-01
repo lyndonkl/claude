@@ -39,6 +39,8 @@ Apply the relevant frontmatter-preloaded methods yourself, in the stated pipelin
 
 Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check the selected mode's required inputs before writing. Never invent profiles, corpus entries, source findings, or successful checks.
 
+Use actual profile/overlay content for any voice check. For slop-detector S8, use hedge-detector findings from the preloaded method when present, or require the caller to supply them. A missing profile or hedge-cluster input leaves the affected check unassessed; do not invent profile citations, scores, or a complete clean voice/slop pass.
+
 Use the supplied brief. Ask about material gaps in a main session; when delegated, return questions to the caller. Handoffs name the next role and required inputs; they are not Agent calls. Write only the declared review/seed artifacts, then read them back. Return the actual paths and completed, blocked, or unassessed checks. Scheduling and publishing remain with the user or a separately configured caller.
 
 ---
