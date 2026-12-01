@@ -1,6 +1,6 @@
 ---
 name: ingest-substack-csv
-description: Loads and validates a weekly Substack CSV stats export for the substacker Growth Analyst. Reconciles header against expected-columns schema, parses post rows + subscriber aggregates, moves file into corpus/stats/ on success, emits schema-warning stub on header drift. Never reads subscriber emails row-by-row — aggregates only. FALLBACK path when fetch-substack-stats (Chrome automation) is unavailable. Use when a CSV appears in inbox/substack-stats/, when Chrome is not logged in, or when the writer prefers manual export. Trigger keywords — CSV, Substack export, stats export, schema validation, subscriber data, manual export, CSV fallback.
+description: Loads and validates a weekly Substack CSV stats export for the substacker Growth Analyst. Reconciles header against expected-columns schema, parses post rows + subscriber aggregates, archives a verified copy in corpus/stats/ on success, emits schema-warning stub on header drift. Never reads subscriber emails row-by-row — aggregates only. FALLBACK path when fetch-substack-stats (Chrome automation) is unavailable. Use when a CSV appears in inbox/substack-stats/, when Chrome is not logged in, or when the writer prefers manual export. Trigger keywords — CSV, Substack export, stats export, schema validation, subscriber data, manual export, CSV fallback.
 ---
 
 # Ingest Substack CSV
@@ -14,7 +14,7 @@ Per weekly CSV:
 - [ ] Step 3: Parse post rows (load-bearing: views, opens, open_rate, clicks, sent, post_date)
 - [ ] Step 4: Parse subscribers aggregate (total, free/paid distribution, activity tiers) — NEVER row-by-row emails
 - [ ] Step 5: Emit typed WeekExport object
-- [ ] Step 6: On success, move CSV into corpus/stats/YYYY-WW.csv
+- [ ] Step 6: On success, save and verify an archival copy in corpus/stats/YYYY-WW.csv; preserve the source unless the caller explicitly requested a move
 ```
 
 ## Expected schema
@@ -52,5 +52,5 @@ New columns (additions) are accepted silently. Removals of non-load-bearing colu
 1. Never read subscriber-CSV row-by-row. Aggregate reductions only.
 2. Halt on load-bearing column loss; stub the warning.
 3. New columns → accept silently; note in data-caveats later.
-4. Subscriber CSV is deleted from `inbox/` after 7 days (privacy posture).
+4. Do not delete source exports on an assumed retention schedule. A retention deletion needs the caller's explicit policy/action; this skill installs no cleanup job. Default to a verified archive copy. If a move was explicitly requested, verify the destination before removing the source and report the actual operation.
 5. Tolerate naming variants (underscore vs hyphen vs missing date) — warn, don't hard-fail.
