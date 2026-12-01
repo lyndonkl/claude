@@ -3,7 +3,7 @@
 The agents expect an external tournament workspace; plugin installation does not
 supply its manager profile, live squads, private rival observations, or frameworks.
 Provide an explicit root or adapt the [manifest example](../examples/workspaces/world-cup.example.json)
-and pass its absolute path with the task. Replace the date/round placeholders.
+and pass its absolute path with the task. Replace the date/round/season placeholders.
 This JSON is a task handoff, not an automatically loaded Claude configuration.
 
 A relative `workspace_root` resolves from the manifest directory; `paths` entries
@@ -13,12 +13,18 @@ do not authorize writes: each worker still receives an exact assigned output.
 
 | Input | Needed content |
 |---|---|
-| Instructions / manager profile | Operating boundaries, real constraints/preferences, rank objective, unresolved decisions |
-| League config | Current official rule source and retrieval date; scoring, squad/XI shape, budget/nation caps, transfers, chips and switching/deadline rules |
+| Instructions / manager profile | Supplied manager/team display identities, experience/preferences, operating boundaries, rank objective, unresolved decisions |
+| League config | Explicit `tournament` and `season`, current official rule source and retrieval date; scoring, squad/XI shape, budget/nation caps, transfers, chips and switching/deadline rules |
 | Tournament state | As-of time/timezone, round/phase, surviving teams, deadlines, budget and remaining resources |
 | Squad / rivals | Actual dated state or explicitly synthetic exercise data; missing observations remain unknown |
 | Frameworks | Stage contracts and artifact schemas; archetype/lens definitions; fitness/repair/diversity rules; decision-board and logging formats |
 | Signals / tracker | Verified stage outputs and prior decisions needed for this task; no guessed historical performance |
+
+The task/manifest `season` must agree with `league_config.season` and the dated
+round state. Missing/conflicting tournament or season fields block the affected
+analysis by field name. A manager name is optional: use a generic address when it
+is absent, never the maintainer's identity. Research the rules, hosts, and fixtures
+for the supplied edition; historical host/weather/chip assumptions are not defaults.
 
 For a full pipeline, supply the applicable framework files named by the agents:
 `orchestration-contract.md`, `fan-out-fan-in.md`, `invariants.md`,
@@ -48,6 +54,10 @@ is intentionally insufficient for a real tournament analysis.
   manifest and never fall back to a private Downloads file or assumed sibling root.
 - Remove a required stage framework: return its resolved path and blocked stage;
   downstream gates do not advance on placeholders.
+- Supply a different fictional manager/team and season: the board uses those
+  identities and requests rules for that edition, with no maintainer name or
+  fixed historical tournament year. Omit the season: expect the exact missing
+  field, not a guessed edition.
 - Supply incompatible budget/chip rules: report the mismatch before calculation;
   reference values do not become live recommendations.
 - Supply verified synthetic stage artifacts: workers use their assigned paths,
