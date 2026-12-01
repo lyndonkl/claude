@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "workspace_type": "substack",
+  "workspace_root": "./publication-demo",
+  "author": {
+    "id": "example-writer",
+    "byline": "Example Writer"
+  },
+  "timezone": "Etc/UTC",
+  "paths": {
+    "shared-context/voice-profile.md": "profiles/voice-profile.md",
+    ".schema-expected.json": "inbox/substack-stats/.schema-expected.json"
+  },
+  "notes": "Synthetic configuration only. Populate the requested role's inputs before running; these paths are not bundled publication data."
+}
