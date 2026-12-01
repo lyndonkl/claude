@@ -71,6 +71,9 @@ what you need. Do not guess and proceed.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Invoke the `narrative-to-numbers` skill's own reference files when you need the detail behind
 a step: `resources/narrative-tests.md` for the screens, `resources/driver-mapping.md` for the
 lever menus and terminal defaults, `resources/failure-gallery.md` for the three pathologies.
@@ -201,7 +204,7 @@ in the terminal value, the marginal return on invested capital implied over the 
 the terminal excess return.
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py value --in <drivers.json> > <scratch>/probe.json
+python3 "<skills>/dcf-valuation-engine/resources/dcf.py" value --in <drivers.json> > <scratch>/probe.json
 ```
 
 This is a probe, not an artifact. Never write into the intrinsic-valuation directory. If the

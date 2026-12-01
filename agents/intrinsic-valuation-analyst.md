@@ -71,6 +71,9 @@ not yours. Return `blocked` naming `special-situations-analyst` and the branch t
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Each step that computes names the script that computes it. You never do arithmetic in prose,
 and you never retype a number the engine produced.
 
@@ -146,7 +149,7 @@ also carry a distress-adjusted discount rate; that counts the same risk twice.
 `option-valuation-toolkit` with the Skill tool and run:
 
 ```bash
-python3 <skills>/option-valuation-toolkit/resources/options.py employee-options --in options-payload.json
+python3 "<skills>/option-valuation-toolkit/resources/options.py" employee-options --in options-payload.json
 ```
 
 Feed it equity value, actual shares, options outstanding, average strike, expected life
@@ -164,7 +167,7 @@ goodwill, brand value or operating property; those are already in the margins.
 fields the contract adds, and the engine ignores keys it does not use.
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py value --in forecast.json > dcf-value.json
+python3 "<skills>/dcf-valuation-engine/resources/dcf.py" value --in forecast.json > dcf-value.json
 ```
 
 If the engine refuses to run, it has found a real error rather than an obstacle. Fix the
@@ -174,7 +177,7 @@ input it names.
 companies those are the target margin and the terminal assumptions, not near-term growth.
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py sensitivity --in grid.json
+python3 "<skills>/dcf-valuation-engine/resources/dcf.py" sensitivity --in grid.json
 ```
 
 Point each axis at a leaf with a dotted path, such as `operating_margin.end` or
@@ -185,7 +188,7 @@ containing impossible cells is not analysis.
 output in the stage.
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py implied --in implied-payload.json
+python3 "<skills>/dcf-valuation-engine/resources/dcf.py" implied --in implied-payload.json
 ```
 
 Set `target_value_per_share` to the market price and `path` to the driver where the market's
@@ -205,7 +208,7 @@ is right to.
 **13. Validate before declaring done.**
 
 ```bash
-python3 <skills>/valuation-consistency-checks/resources/validate.py \
+python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --mandate <mandate> --classification <classification> --capital <cost-of-capital> \
   --forecast <forecast.json> --dcf <dcf-result.json>
 ```
