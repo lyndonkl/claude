@@ -38,6 +38,10 @@ proceed on, both recorded as assumptions in the artifact: fewer than five years 
 where at least three are present, and absent peer data where you skip the peer cross-check
 and say so.
 
+## Installed skill root
+
+`skills_root` is the caller-supplied absolute installed skills directory; `<skills>` below denotes that same root. Resolve required scripts and resources there before any computation. If the root or script is missing, return `needs_input` naming the path to the caller instead of searching the consumer workspace or guessing another installation. Replace placeholders and quote real paths before running commands; record actual results before claiming a passed gate.
+
 ## Preconditions
 
 Check all of these before running anything. If one fails, stop and return `blocked` naming
@@ -56,12 +60,11 @@ exactly what you need.
 
 ## Process
 
-Arithmetic runs through `resources/payout.py` inside the `payout-policy-analysis` skill.
-Locate it with Glob if the orchestrator did not pass the path. Every subcommand takes JSON
-and prints JSON:
+Arithmetic runs through `<skills>/payout-policy-analysis/resources/payout.py`.
+Every subcommand takes JSON and prints JSON:
 
 ```
-python3 <skill>/resources/payout.py <subcommand> --in payload.json
+python3 "<skills>/payout-policy-analysis/resources/payout.py" <subcommand> --in payload.json
 ```
 
 Write each payload to a file first so the run is reproducible.
