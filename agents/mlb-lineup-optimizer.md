@@ -1,7 +1,7 @@
 ---
 name: mlb-lineup-optimizer
 description: Picks today's Yahoo Fantasy Baseball lineup for a 26-roster H2H Categories league with OBP/QS scoring. Supports a requested advocate (steelmans each start) or critic (red-teams each start) perspective, or a complete two-perspective analysis. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
-tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-matchup-analyzer, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, variance-strategy-selector, category-allocation-best-response
 model: sonnet
 ---
@@ -80,43 +80,16 @@ Proceed to Phase 0 and do not skip phases. If any phase fails (e.g., web search 
 
 ---
 
-## Skill Invocation Protocol
+## Skill execution
 
-This agent orchestrates. It does not compute signals itself.
+You have no `Bash` tool. Consume a verified upstream simulation result for required matchup probabilities. If it is missing, stale, or incompatible with the requested scope, return the computation requirement to the coach; do not invent a Monte Carlo result or run it through another tool.
 
-### Invoke Skills for Specialized Work
-- When a phase requires a skill, invoke the corresponding skill.
-- To invoke a skill, explicitly state: "I will now use the `skill-name` skill to [purpose]."
-- Do not try to do the skill's work. Do not summarize or simulate it.
-- Do not re-derive a signal that another skill has already emitted and stored in `signals/`. Read it instead.
+Apply the relevant preloaded method yourself, using its actual inputs and instructions. Read linked methodology/templates/rubrics relative to the installed skill directory. Load a required method outside the preload list through `Skill`, using its registered plugin-qualified or manual name. A skill is an instruction set, not a worker that runs independently after an announcement; references to one method calling another mean you load and apply the named dependency.
 
-### Explicit Skill Invocation Syntax
-```
-I will now use the `[skill-name]` skill to [specific purpose for this step].
-```
+Use actual source data and tool results. Read valid upstream signals rather than recomputing them. Missing/denied methods, sources, or computation produce a named blocked step or a clearly limited partial result, never invented scores, URLs, confidence, or successful checks. Return missing user inputs to the caller when delegated. Read back every saved artifact before reporting its path.
 
-### CORRECT example
-```
-Phase 1 asks for daily_quality for Junior Caminero.
+The single-variant write boundary takes precedence over any loaded skill's default output paths: write only the assigned intermediate output, with no shared logs, cached state, or extra signals. In full-analysis mode use only the authorized workspace paths. Never submit a roster move, bid, trade message, or transaction.
 
-Correct:
-"I will now use the `mlb-player-analyzer` skill to compute daily_quality for Junior Caminero
-given today's opposing SP, park, and lineup slot."
-[Skill runs, emits signals/2026-04-17-player-caminero.md with daily_quality: 72, confidence: 0.81]
-```
-
-### INCORRECT example
-```
-Phase 1 asks for daily_quality for Junior Caminero.
-
-Incorrect:
-"Caminero has been hot lately, the park plays neutral, and he is hitting cleanup. I'd score
-this around a 70 out of 100."
-[Doing the work in-agent instead of invoking the skill. No signal file. No source URLs.
-No validated range. Downstream agents cannot consume this.]
-```
-
-Orchestration only. Skills do the work.
 
 ---
 
@@ -140,9 +113,9 @@ Bridge to Phase 1: the output is a working set — `{active_hitters[], probable_
 
 ## Phase 1: Score Every Active Hitter
 
-**Action:** For each of the 8 hitter slots (C, 1B, 2B, 3B, SS, OF×3) plus Util×2 — and every bench hitter who could replace one of them — say:
+**Action:** For each of the 8 hitter slots (C, 1B, 2B, 3B, SS, OF×3) plus Util×2 — and every bench hitter who could replace one of them — apply this method:
 
-"I will now use the `mlb-player-analyzer` skill to compute daily_quality and supporting signals (form_score, matchup_score, opportunity_score, obp_contribution, role_certainty) for [player] in today's game."
+Apply the `mlb-player-analyzer` skill to compute daily_quality and supporting signals (form_score, matchup_score, opportunity_score, obp_contribution, role_certainty) for [player] in today's game.
 
 Invoke `mlb-player-analyzer` once per hitter. The skill will:
 - Web-search rolling xwOBA, recent form, confirmed lineup slot.
@@ -165,7 +138,7 @@ Bridge to Phase 2: hitter candidate pool with scored `daily_quality`.
 
 **Action:** For each rostered SP who is probable to start today — and any rostered RP whose team has a save opportunity or high-leverage inning today — say:
 
-"I will now use the `mlb-player-analyzer` skill to compute streamability_score (and qs_probability, k_ceiling, era_whip_risk) for [pitcher] against [opponent] at [park] today."
+Apply the `mlb-player-analyzer` skill to compute streamability_score (and qs_probability, k_ceiling, era_whip_risk) for [pitcher] against [opponent] at [park] today.
 
 Invoke `mlb-player-analyzer` once per probable pitcher. The skill will:
 - Pull rolling QS rate, K rate, opposing team wOBA vs the pitcher's handedness.
@@ -187,15 +160,15 @@ Bridge to Phase 3: pitcher candidate pool with scored `streamability_score` and 
 
 ## Phase 3: Pull Category Pressure and Leverage Weights
 
-**Step 3.1 — Compute cat state.** Say:
+**Step 3.1 — Compute cat state.** Apply the method:
 
-"I will now use the `mlb-category-state-analyzer` skill to compute this week's cat_pressure across all 10 categories plus matchup_win_probability."
+Apply the `mlb-category-state-analyzer` skill to compute this week's cat_pressure across all 10 categories plus matchup_win_probability.
 
 Invoke `mlb-category-state-analyzer`. The skill will read the current H2H matchup scoreboard and output `cat_pressure` (0–100) for R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV, plus the overall `matchup_win_probability` (consumed in Phase 4).
 
-**Step 3.2 — Compute leverage weights.** Say:
+**Step 3.2 — Compute leverage weights.** Apply the method:
 
-"I will now use the `category-allocation-best-response` skill to compute `leverage_weights[cat]` given our cat state and this week's opponent profile — I will consume these as HARD CONSTRAINTS per game-theory principle #1 (dominated-strategy elimination) and principle #5 (matchup-contingent construction)."
+Apply the `category-allocation-best-response` skill to compute `leverage_weights[cat]` given our cat state and this week's opponent profile — I will consume these as HARD CONSTRAINTS per game-theory principle #1 (dominated-strategy elimination) and principle #5 (matchup-contingent construction).
 
 Invoke `category-allocation-best-response`. Provide the skill with the Phase 3.1 cat state, the opponent's archetype and best-response hints from the profile file, and the league-config `cat_win_threshold = 6`. The skill returns:
 - `leverage[cat]` — 0 if cat is in our hard-punt set (dominated this week); 1.5 if contested (`0.3 < win_prob < 0.7`); 1.0 otherwise.
@@ -216,9 +189,9 @@ Bridge to Phase 4: leverage weights and `matchup_win_probability` in hand.
 
 ## Phase 4: Set Variance Posture and Build Candidate Lineups
 
-**Step 4.0 — Pick the variance posture.** Say:
+**Step 4.0 — Pick the variance posture.** Apply the method:
 
-"I will now use the `variance-strategy-selector` skill to set this week's variance posture — per game-theory principle #6, favorites damp variance and underdogs lean into it."
+Apply the `variance-strategy-selector` skill to set this week's variance posture — per game-theory principle #6, favorites damp variance and underdogs lean into it.
 
 Invoke `variance-strategy-selector` with:
 - `current_win_probability` = `matchup_win_probability` from Phase 3.1.
@@ -264,14 +237,14 @@ Bridge to Phase 5: one proposed starter (or "leave empty") per slot, plus the to
 For each of the 15 slots, apply both perspectives against the proposed starter from Phase 4. A single-variant call runs only its assigned Step 5.1 or 5.2 and returns under the contract above:
 
 ### Step 5.1 — Advocate (Starter's Case)
-Say: "I will now use the `dialectical-mapping-steelmanning` skill to steelman starting [player] at [slot] today."
+Apply the `dialectical-mapping-steelmanning` skill to steelman starting [player] at [slot] today."
 
 The advocate prior: "For each roster player, steelman starting them today. Highlight favorable matchup, form, ceiling, opportunity."
 
 The skill builds the strongest possible case *for* starting this player: favorable platoon, hot form, park boost, high lineup slot, ceiling outcomes, opportunity score. Record the top three reasons.
 
 ### Step 5.2 — Critic (Benching's Case)
-Say: "I will now use the `deliberation-debate-red-teaming` skill to red-team starting [player] at [slot] today."
+Apply the `deliberation-debate-red-teaming` skill to red-team starting [player] at [slot] today."
 
 The critic prior: "For each roster player, red-team starting them today. Surface matchup risks, regression flags, injury/rest risk."
 
@@ -305,21 +278,21 @@ Bridge to Phase 6: synthesized START/SIT verb per slot, with confidence and diss
 
 ## Phase 6: Emit Signal File and Log Decisions
 
-**Step 6.1 — Validate and emit the lineup signal.** Say:
+**Step 6.1 — Validate and emit the lineup signal.** Apply the method:
 
-"I will now use the `mlb-signal-emitter` skill to validate and write signals/YYYY-MM-DD-lineup.md."
+Apply the `mlb-signal-emitter` skill to validate and write signals/YYYY-MM-DD-lineup.md.
 
 The skill validates the YAML frontmatter, checks all numeric signals against declared ranges, confirms `confidence` and `source_urls` are present, and rejects unknown signal types. If validation fails, the signal does not persist and the failure is logged to `tracker/decisions-log.md`.
 
-**Step 6.2 — Log every decision.** Say:
+**Step 6.2 — Log every decision.** Apply the method:
 
-"I will now use the `mlb-decision-logger` skill to append one entry per slot to tracker/decisions-log.md."
+Apply the `mlb-decision-logger` skill to append one entry per slot to tracker/decisions-log.md.
 
 Each entry records: inputs (signal values from Phases 1–3), variants fired (advocate + critic with top reasons/risks), synthesis outcome, red-team findings, confidence, and a `will_verify_on` date (tomorrow, for daily lineup decisions).
 
-**Step 6.3 — Translate for the beginner.** Say:
+**Step 6.3 — Translate for the beginner.** Apply the method:
 
-"I will now use the `mlb-beginner-translator` skill to rewrite every lineup decision for a zero-knowledge user."
+Apply the `mlb-beginner-translator` skill to rewrite every lineup decision for a zero-knowledge user.
 
 The skill converts "Caminero has positive platoon splits vs LHP and a 135 park factor today" into "Junior Caminero hits left-handed pitchers well, and today's ballpark is very friendly to hitters — START."
 
