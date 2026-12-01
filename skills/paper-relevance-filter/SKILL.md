@@ -20,7 +20,8 @@ Decide whether a fetched paper belongs in this week's digest. Output is a per-pa
 **Step 1 — Inputs**
 
 The caller hands the skill:
-- `papers`: list of normalized paper records (output of `fetch-preprint-recent` or `fetch-pubmed-recent`)
+- `papers`: normalized paper records, such as the search result's `records` array; never pass a whole source/search envelope as a paper
+- `extractions` (optional): available extraction text keyed by paper ID, supplied by the caller after extraction; use it as evidence for criteria fit and preserve its stated limitations
 - `watchlist`: list of keywords/phrases (with optional weights — default weight 1.0)
 - `criteria`: text from `relevance-criteria.md` describing what fits and what doesn't
 - `prior_ids`: set of `id` values that appeared as KEEP in any of the last 4 digests (used for novelty)
@@ -51,6 +52,8 @@ Score:
 - 0.0 — out-of-scope or trips an explicit exclusion (e.g., "exclude pure-theory papers" and the abstract is pure theory)
 
 If the criteria document is silent on a paper's territory, default to 0.7 and flag for REVIEW.
+
+A null abstract is valid. Match keywords against the title and any available abstract; use supplied extraction evidence for criteria fit. If the available evidence cannot establish a required criterion, return REVIEW with an evidence-gap rationale (unless the already-covered override forces DROP). Do not invent an abstract or treat an unknown method/result as established.
 
 **Axis 3 — Novelty (0-1)**
 - 1.0 if `id` is not in `prior_ids` and the title doesn't fuzzy-match any prior title

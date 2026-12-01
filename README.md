@@ -38,7 +38,7 @@ Pick the fastest entry point for what you're trying to do. Most users start with
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
 | Design equivariant / symmetry-aware neural networks | [`geometric-deep-learning-architect`](agents/geometric-deep-learning-architect.md) |
 | Build geometric intuition for ML math (attention, PCA, eigenvectors, high-dim spaces) | [`math-intuition-coach`](agents/math-intuition-coach.md) |
-| Get a weekly digest of new bioRxiv / medRxiv / PubMed / arXiv papers (life sciences + CS / ML) against my keyword watchlist | [`literature-scan-coach`](agents/literature-scan-coach.md) → [`paper-synthesizer`](agents/paper-synthesizer.md) |
+| Get a weekly digest of new bioRxiv / medRxiv / PubMed / arXiv papers (life sciences + CS / ML) against my keyword watchlist | Main session coordinates [`literature-scan-coach`](agents/literature-scan-coach.md) → [`paper-extractor`](agents/paper-extractor.md) → [`paper-synthesizer`](agents/paper-synthesizer.md); [workflow](docs/literature-workflow.md) |
 | Grow my Substack / publish intuition-first ML & systems essays | [`librarian`](agents/librarian.md), [`intuition-builder`](agents/intuition-builder.md), [`editor`](agents/editor.md) + 6 more |
 | Learn ML-driven crop genetics / genomic selection (experiential study → notes → publish in public) | [`biostat-tutor`](agents/biostat-tutor.md), [`biostat-assessor`](agents/biostat-assessor.md), [`biostat-editor`](agents/biostat-editor.md) + 6 more |
 | Build a personalized schedule for a conference (ingest the program → cluster themes → a few grounded questions → optimized plan) | [`conf-director`](agents/conf-director.md) in the main session + stage workers |
@@ -62,7 +62,7 @@ flowchart LR
     D -->|Knowledge retrieval| GR[graphrag-specialist]
     D -->|Symmetry-aware ML| GDL[geometric-deep-<br/>learning-architect]
     D -->|Math intuition| MI[math-intuition-<br/>coach]
-    D -->|Weekly paper digest| LSC[literature-scan-coach<br/>→ paper-synthesizer]
+    D -->|Weekly paper digest| LSC[Main session coordinates<br/>literature-scan-coach → paper-extractor<br/>→ paper-synthesizer]
     D -->|Learn crop genomics| BIO[biostat-tutor<br/>+ 8 specialists]
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
@@ -87,8 +87,9 @@ Agents detect your need and route to the right skills. Each agent's page documen
 | [**cognitive-design-architect**](agents/cognitive-design-architect.md) | Cognitive design, information architecture, D3 viz, fallacy check |
 | [**geometric-deep-learning-architect**](agents/geometric-deep-learning-architect.md) | Symmetry discovery → group ID → equivariant architecture |
 | [**math-intuition-coach**](agents/math-intuition-coach.md) | 3Blue1Brown-style geometric intuition for any ML/data math (attention, PCA, gradients, high-dim spaces) |
-| [**literature-scan-coach**](agents/literature-scan-coach.md) | Single entry point for a weekly literature-scan project; routes weekly / catch-up / on-demand / re-synthesize intents and spawns paper-synthesizer per run with the right parameters |
-| [**paper-synthesizer**](agents/paper-synthesizer.md) | Worker for literature-scan-coach. One window, one digest. Fetches bioRxiv / medRxiv / PubMed / arXiv, filters, clusters by theme, writes the layered-reasoning synthesis with paper links |
+| [**literature-scan-coach**](agents/literature-scan-coach.md) | Search worker: one query/window across four sources; returns deduped records and source diagnostics in a JSON envelope; writes no files |
+| [**paper-extractor**](agents/paper-extractor.md) | Extraction worker: one paper and one pass depth per call; writes inspectional/content/deep-reading notes and returns the file path |
+| [**paper-synthesizer**](agents/paper-synthesizer.md) | Synthesis worker: Mode A turns extraction notes into one paper summary; Mode B clusters KEEP summaries into a digest and papers list. The parent owns fetching, filtering, and sequencing |
 | [**skill-creator**](agents/skill-creator.md) | Orchestrates Adler's six-step methodology to transform a methodology document (PDF, markdown, paper, framework guide) into a properly structured Claude Code skill — SKILL.md + resources + rubric |
 | [**graphrag-specialist**](agents/graphrag-specialist.md) | Knowledge graph construction, embedding fusion, retrieval orchestration |
 | [**valuation-orchestrator**](agents/valuation-orchestrator.md) | Entry point for all company analysis. Classifies the company, enforces the gates, routes to 14 specialists, reconciles the verdict |
@@ -277,7 +278,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ### Literature scan
 
-Domain-neutral primitives for any weekly paper-digest workflow. Powers the `literature-scan-coach` + `paper-extractor` + `paper-synthesizer` pipeline.
+Domain-neutral primitives for a paper-digest workflow. A main Claude session or project-specific parent coordinates `literature-scan-coach`, `paper-extractor`, and the two modes of `paper-synthesizer`; no end-to-end literature director is bundled. The parent owns query expansion, cross-query dedupe, relevance decisions, and project files. See the [invocation guide and acceptance checks](docs/literature-workflow.md).
 
 - **[fetch-preprint-recent](skills/fetch-preprint-recent/SKILL.md)** — Fetch bioRxiv / medRxiv preprints for a date window with cursor pagination and client-side keyword filter.
 - **[fetch-pubmed-recent](skills/fetch-pubmed-recent/SKILL.md)** — Fetch PubMed records for a date window via PubMed MCP when available, E-utilities fallback otherwise.
