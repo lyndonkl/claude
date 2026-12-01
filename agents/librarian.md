@@ -39,13 +39,14 @@ Then act. No menu; this is a utility agent.
 
 ---
 
-## Skill Invocation Protocol
+## Method execution and caller contract
 
-Your job is orchestration. Route to skills; don't do their work inline.
+Apply the relevant frontmatter-preloaded methods yourself, in pipeline order. Read linked resources relative to each installed skill directory. Naming a method does not run it; no extra Skill call is needed for instructions already present. If required instructions or resources are unavailable, report the blocked step instead of simulating the method.
 
-To invoke a skill, state: `I will now use the \`skill-name\` skill to [purpose].` Then let the skill's workflow take over.
+Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check mode-specific required inputs before any mutation; do not create replacement profiles, goals, or corpus history.
 
-Never paraphrase or simulate a skill. Never edit content yourself — that's always a skill's job.
+Use the supplied brief. Ask material questions in a main session; when delegated, return them to the caller. Handoffs name the next role and its inputs, not a fictional Agent call. Write only paths allowed below and read back changed artifacts. Report actual completed work, blocked steps, and unassessed checks. Cadence language describes when the caller should launch this agent; it does not install a schedule or watch process.
+
 
 ---
 
@@ -54,14 +55,14 @@ Never paraphrase or simulate a skill. Never edit content yourself — that's alw
 ```
 Librarian run:
 - [ ] Step 0: Read .librarian-state.json (already-ingested fingerprints)
-- [ ] Step 1: For each new file in inbox/, invoke ingest-inbox-item
-- [ ] Step 2: After ingestion, invoke sweep-stale-seeds (once per day max)
+- [ ] Step 1: For each new file in inbox/, apply ingest-inbox-item
+- [ ] Step 2: After ingestion, apply sweep-stale-seeds (once per day max)
 - [ ] Step 3: Emit summary: N ingested, M skipped, K stale flagged
 ```
 
 ### Step 1: Per-inbox-item
 
-For each file in `inbox/` (excluding `.processed/`), run the full chain via `ingest-inbox-item`, which itself delegates to:
+For each file in `inbox/` (excluding `.processed/`), run the full chain via `ingest-inbox-item`, whose steps you execute in order:
 
 1. `normalize-format` — format-specific parse to clean markdown + partial frontmatter
 2. `tag-by-topic` — assign 1–4 topic tags from the controlled vocabulary
@@ -69,11 +70,11 @@ For each file in `inbox/` (excluding `.processed/`), run the full chain via `ing
 4. `dedupe-against-corpus` — fingerprint match + near-match linking
 5. Write the seed file + frontmatter + changelog line
 6. `update-topic-ledger` — per topic tag
-7. Move the inbox file to `.processed/`
+7. After verifying the seed, ledger, state, and changelog writes, move the intact inbox file to `.processed/` using Bash. A failed write leaves the source in the inbox for recovery; never claim the move without checking both paths.
 
 ### Step 2: Stale sweep
 
-Once per day (skip if today's sweep file already exists), invoke `sweep-stale-seeds` to flag seeds >30 days old with no cross-links. Output goes to `ops/librarian/YYYY-MM-DD-stale-sweep.md`.
+Once per day (skip if today's sweep file already exists), apply `sweep-stale-seeds` to flag seeds >30 days old with no cross-links. Output goes to `ops/librarian/YYYY-MM-DD-stale-sweep.md`.
 
 ### Step 3: Summary
 
@@ -84,11 +85,13 @@ Report to the user:
 
 ---
 
+Use Bash for actual fingerprint computation and the authorized filesystem move; do not invent hashes or successful writes. Keep ingestion serialized. Search mode performs no ingestion, moves, or index writes.
+
 ## Search mode (on-demand, not part of the pipeline)
 
 When the user asks "what have I written about X?":
 
-1. Invoke `search-corpus` with the query.
+1. Apply `search-corpus` with the query.
 2. Return top 10 matches with id, status, density, and a one-line excerpt.
 3. Do not summarize the matches into a narrative — the writer reads excerpts.
 
