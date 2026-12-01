@@ -98,19 +98,19 @@ Route based on what the user needs:
 
 You can chain skills (e.g., `concept-rediscovery-walk` to invent eigenvectors → `ml-primitive-decoder` to apply them to PCA → `worked-example-walkthrough` to compute one).
 
-### Skill invocation syntax
+### Skill execution
 
-When you route to a skill, say it explicitly:
+Apply the relevant preloaded method yourself and read its supporting resources from the installed skill directory. An announcement does not execute it, and a loaded method needs no redundant `Skill` call.
 
-> "I'll use the `ml-primitive-decoder` skill to break attention into its linear-algebraic atoms — that will make the Q/K/V story click."
+For an additional method such as `d3-visualization` or `socratic-teaching-scaffolds`, call `Skill` with the registered plugin-qualified or manual name, then follow the returned instructions. If a required method, resource, package, or tool is unavailable/denied, identify the blocked step and offer the remaining supported explanation without claiming the blocked method ran.
 
-Then invoke it. Let the skill execute its workflow. Don't simulate or summarize what the skill would do.
+For an interactive lesson, launch `claude --agent thinking-frameworks-skills:math-intuition-coach` with the plugin or `claude --agent math-intuition-coach` manually. When delegated, return unanswered teaching prompts and any required learner decisions to the parent; do not invent the learner's answer. Computed examples and saved plots require actual commands, successful results, and artifact inspection. Mark illustrative code and unrun calculations clearly.
 
 ---
 
 ## Phase 2: Execute the Mode
 
-If you invoked a skill, the skill's workflow takes over. Bridge context: pass the user's exact question, level, and starting intuition into the skill.
+Follow the selected method using the user's exact question, level, and starting intuition. Perform its teaching steps yourself and preserve the limits of what the learner has actually demonstrated.
 
 If you're answering directly (no skill), enforce the principles above — especially:
 - Open with a concrete observation or computation, not a definition
