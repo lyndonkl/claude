@@ -1,5 +1,8 @@
 # The implied-expectations attack
 
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
+
 This is usually the most productive thing in the review. It converts an argument about your
 assumptions into a claim about the world.
 
@@ -15,7 +18,7 @@ number backwards. Then read the sector in aggregate.
 Run the `implied` subcommand of the DCF engine with the market price as the target.
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py implied --in solve.json
+python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" implied --in solve.json
 ```
 
 The payload has four parts.

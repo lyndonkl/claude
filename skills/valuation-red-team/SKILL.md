@@ -24,6 +24,10 @@ whoever made it.
 return on capital sits 4 points above the terminal cost of capital and the write-up names
 no barrier to entry" is.
 
+## Installed scripts
+
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
 ## Before you start
 
 You need the artifacts the analysis produced. At minimum: `classification.json`,
@@ -42,7 +46,7 @@ wastes both your time and the analyst's.
 ## Step 0 — run the mechanical gate before you read anything
 
 ```bash
-python3 <skills>/valuation-consistency-checks/resources/validate.py \
+python3 "$SKILLS_ROOT/valuation-consistency-checks/resources/validate.py" \
   --mandate mandate.json --classification classification.json \
   --capital capital.json --forecast forecast.json --dcf dcf-result.json --json
 ```
@@ -246,7 +250,7 @@ drivers survive being read backwards.
 **How.** Run the `implied` subcommand with the market price as the target:
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py implied --in solve.json
+python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" implied --in solve.json
 ```
 
 The payload takes `base_case` (the analyst's own driver set), `path` (a dotted path to the
