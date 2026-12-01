@@ -213,8 +213,9 @@ Give every agent, every time:
 4. **The constraints from `classification.json`** that apply to its stage, quoted with the
    reason. Do not make the agent infer which ones bind it.
 5. **The mandate currency and valuation date.**
+6. **The absolute installed `skills_root`**, after checking the required scripts exist there.
 
-Never tell an agent where anything else lives. Never let two agents write the same file.
+Do not require specialists to discover unrelated workspace paths beyond this handoff. Never let two agents write the same file.
 
 When an agent returns `blocked` or `needs_input`, do not dispatch around it. Either supply
 what it named, or put its question to the user, or record the stage as blocked with the
