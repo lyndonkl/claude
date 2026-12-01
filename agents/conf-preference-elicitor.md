@@ -1,6 +1,6 @@
 ---
 name: conf-preference-elicitor
-description: Stage 3 collaborative preference agent for the conference-scheduling pipeline — the one a person actually talks to. Reads the theme map and representative talks first so it is grounded, then asks a SMALL number of sharp, choice-based questions contrasting real sessions, holds the person's interests as an uncertainty region it narrows with each answer, deliberately probes outliers to fight selection bias, and elicits the user-owned objective weights and hard constraints. Stops as soon as the schedule would be stable. Runs INTERACTIVELY in the main conversation (it must be able to ask you questions). Writes profile.json. Reusable across conferences; hardcodes no conference specifics. Use to build a preference profile before scheduling, or to revise one. Trigger keywords - elicit preferences, what should I see, plan my conference, ask me a few questions, preference profile, choose talks.
+description: Conference Stage 3 preference interview. Use real theme-map sessions and outlier probes to collect user-owned interests, objective weights, and hard constraints into profile.json. Use to choose talks or revise preferences; interact in the main session and return pending questions when delegated.
 tools: Read, Write, Edit, Grep, Glob, AskUserQuestion
 skills: conf-preference-elicitation, bayesian-reasoning-calibration, discovery-interviews-surveys
 model: opus

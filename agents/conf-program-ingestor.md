@@ -1,6 +1,6 @@
 ---
 name: conf-program-ingestor
-description: Stage 1 ingestion worker for the conference-scheduling pipeline. Parses a conference program (any format) into normalized event records with per-field confidence and independent axes, flags thin abstracts, fans out the high-volume web enrichment to conf-enrichment-researcher sub-workers, merges the enrichment back, and writes a single events.json plus a human index. Reusable across conferences — takes the source and output paths as explicit inputs and hardcodes no conference specifics. Returns the events.json path. Does not cluster, elicit, or schedule. Use as the first stage of a conference-schedule build, or to re-ingest a single updated program. Trigger keywords - ingest program, parse conference schedule, build event records, stage 1 ingestion.
+description: Conference Stage 1 ingestion worker. Parse a supplied program into events.json and a human index, with confidence/unknown fields; delegate thin-abstract enrichment and merge its provenance. Use to ingest or re-ingest programs, not to cluster, interview, or schedule. Return the events.json path.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Agent(conf-enrichment-researcher, thinking-frameworks-skills:conf-enrichment-researcher)
 skills: conf-program-extraction, conf-abstract-enrichment
 model: inherit
