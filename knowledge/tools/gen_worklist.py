@@ -3,6 +3,7 @@
 import argparse
 import json, os, sys
 from pathlib import Path
+from _source_safety import assert_safe_outputs
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source-root", required=True, type=Path, help="historical source corpus directory")
@@ -17,7 +18,6 @@ if args.chunk_size <= 0:
     parser.error("--chunk-size must be positive")
 ROOT = str(args.source_root.resolve())
 CHUNK = args.chunk_size
-from pypdf import PdfReader
 
 # Exclusions are explicit: a different corpus may contain different editions.
 SKIP_PDF = set()
@@ -37,31 +37,44 @@ def slugify(path):
         .lower()
     )
 
-pdf_items = []
-total_pages = 0
+source_files = []
+pdf_paths = []
+slugs = {}
 for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames.sort()
     for fn in sorted(filenames):
+        path = os.path.join(dirpath, fn)
+        source_files.append(path)
         if not fn.lower().endswith(".pdf"):
             continue
-        path = os.path.join(dirpath, fn)
         if path in SKIP_PDF:
             continue
-        n = len(PdfReader(path).pages)
-        total_pages += n
         slug = slugify(path)
-        start = 1
-        while start <= n:
-            end = min(start + CHUNK - 1, n)
-            pdf_items.append({
-                "kind": "pdf",
-                "path": path,
-                "slug": slug,
-                "start": start,
-                "end": end,
-                "total": n,
-            })
-            start = end + 1
+        if slug in slugs:
+            parser.error(f"PDF slug collision: {slugs[slug]} and {path} both map to {slug}")
+        slugs[slug] = path
+        pdf_paths.append((path, slug))
+
+if args.output:
+    try:
+        assert_safe_outputs(source_files, [args.output])
+    except ValueError as error:
+        parser.error(str(error))
+
+from pypdf import PdfReader
+pdf_items = []
+total_pages = 0
+for path, slug in pdf_paths:
+    n = len(PdfReader(path).pages)
+    total_pages += n
+    start = 1
+    while start <= n:
+        end = min(start + CHUNK - 1, n)
+        pdf_items.append({
+            "kind": "pdf", "path": path, "slug": slug,
+            "start": start, "end": end, "total": n,
+        })
+        start = end + 1
 
 # Spreadsheet groups: unique files only (md5-verified dupes collapsed),
 # grouped so each agent gets one model family or a small related set.
@@ -160,6 +173,7 @@ out = {"pdf": pdf_items, "xls": xls_items, "total_unique_pages": total_pages,
        "excluded_pdf_paths": sorted(SKIP_PDF)}
 text = json.dumps(out, indent=1) + "\n"
 if args.output:
+    assert_safe_outputs(source_files, [args.output])
     args.output.write_text(text)
 else:
     print(text, end="")

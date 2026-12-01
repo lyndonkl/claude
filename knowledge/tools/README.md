@@ -25,6 +25,11 @@ absolute source paths, so do not publish a generated worklist containing private
 paths. `--skip-pdf RELATIVE_PATH` explicitly excludes a verified duplicate and
 records the exclusion. The old three hardcoded exclusions applied to the original
 corpus only; verify byte identity before excluding files in another corpus.
+Output paths that alias corpus files (including symbolic links and hardlinks)
+are rejected. PDF names that map to the same extraction slug are also rejected;
+rename/disambiguate the source copies before generating a worklist. Coverage
+rejects overlapping page assignments, conflicting sources for one slug,
+duplicate spreadsheet artifacts, and inconsistent totals before claiming success.
 
 Coverage requires the generated worklist: the historical `worklist.json` was not
 committed. It checks page headings and spreadsheet-note presence, not semantic
