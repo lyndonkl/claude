@@ -1,5 +1,8 @@
 # Macro sensitivity regressions
 
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
+
 The firm is a portfolio of projects. Rather than forecast a typical project, let the firm's
 own history describe what that portfolio is sensitive to, and design the debt to share
 those sensitivities.
@@ -52,7 +55,7 @@ local CPI, and the exchange rate against the firm's main revenue currency.
 ## Running them
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py regress --in macro.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" regress --in macro.json
 ```
 
 Payload shape, one macro variable and one observation per year, most recent first:

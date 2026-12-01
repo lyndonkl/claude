@@ -24,6 +24,10 @@ This skill owns stages S1, S2, S11 (the driver choices) and S18 of
 `knowledge/frameworks/intrinsic-valuation-playbook.md`. It produces `03-narrative/narrative.md` and
 `03-narrative/drivers.json`.
 
+## Installed scripts
+
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
 ## The sequence
 
 ```
@@ -224,7 +228,7 @@ mismatch is the most common silent error in DCF work.
 The arithmetic belongs to the engine. Hand it the payload:
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py value --in drivers.json > dcf-result.json
+python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" value --in drivers.json > dcf-result.json
 ```
 
 Then run `valuation-consistency-checks` before reading the answer. It re-runs the

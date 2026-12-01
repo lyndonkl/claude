@@ -1,5 +1,8 @@
 # Duration: the quantitative core of maturity matching
 
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
+
 Duration is the present-value-weighted average time at which a cash flow stream arrives.
 It is also the sensitivity of a value to interest rates. Those two readings are the same
 number, which is why it links assets to debt.
@@ -26,7 +29,7 @@ The denominator therefore equals the project's NPV.
 Steps 2 to 4 come out of the engine:
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py duration --in project.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" duration --in project.json
 ```
 
 The response carries the year-by-year present values, the weighted sum, `duration_years`,
