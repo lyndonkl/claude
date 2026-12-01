@@ -39,6 +39,13 @@ class ContextMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing preload"):
             measure(self.root)
 
+    def test_crlf_source_bytes_are_preserved(self):
+        path = self.root / "skills/shared/SKILL.md"
+        path.write_bytes("---\r\ndescription: Method\r\n---\r\né\r\n".encode("utf-8"))
+        skill = measure(self.root)["skills"]["shared"]
+        self.assertEqual(skill["body_chars"], 3)
+        self.assertEqual(skill["body_utf8_bytes"], 4)
+
     def test_cli_explicit_repo_from_unrelated_directory(self):
         script = Path(__file__).resolve().parents[1] / "scripts/measure_context.py"
         result = subprocess.run([sys.executable, str(script), "--repo", str(self.root)],

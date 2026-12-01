@@ -10,7 +10,8 @@ import yaml
 
 
 def read_component(path):
-    text = path.read_text(encoding="utf-8")
+    with path.open(encoding="utf-8", newline="") as source:
+        text = source.read()
     match = re.fullmatch(r"---\r?\n(.*?)\r?\n---(?:\r?\n|$)(.*)", text, re.S)
     if not match:
         raise ValueError(f"{path}: missing frontmatter")
