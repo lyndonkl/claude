@@ -14,7 +14,42 @@ if not args.knowledge_root.is_dir():
 if not args.worklist.is_file():
     parser.error("--worklist must be an existing file")
 KB = str(args.knowledge_root.resolve())
-w = json.loads(args.worklist.read_text())
+try:
+    w = json.loads(args.worklist.read_text())
+    if not isinstance(w, dict) or not isinstance(w.get("pdf"), list) or not isinstance(w.get("xls"), list):
+        raise ValueError("worklist must contain pdf and xls arrays")
+    pages, sources, spreadsheet_slugs = set(), {}, set()
+    for item in w["pdf"]:
+        slug = item["slug"]
+        if not isinstance(slug, str) or not slug or slug in (".", "..") or "/" in slug or "\\" in slug:
+            raise ValueError("invalid PDF slug")
+        start, end = item["start"], item["end"]
+        if type(start) is not int or type(end) is not int or start < 1 or end < start:
+            raise ValueError("invalid PDF page range")
+        source = item.get("path")
+        if source is not None:
+            if not isinstance(source, str) or not source:
+                raise ValueError("invalid PDF source path")
+            source = str(Path(source).resolve())
+            if slug in sources and sources[slug] != source:
+                raise ValueError(f"PDF slug has multiple source paths: {slug}")
+            sources[slug] = source
+        for page in range(start, end + 1):
+            key = (slug, page)
+            if key in pages:
+                raise ValueError(f"duplicate or overlapping PDF coverage: {slug} p.{page}")
+            pages.add(key)
+    if type(w.get("total_unique_pages")) is not int or w["total_unique_pages"] != len(pages):
+        raise ValueError("total_unique_pages disagrees with distinct expected pages")
+    for item in w["xls"]:
+        slug = item["slug"]
+        if not isinstance(slug, str) or not slug or slug in (".", "..") or "/" in slug or "\\" in slug:
+            raise ValueError("invalid spreadsheet slug")
+        if slug in spreadsheet_slugs:
+            raise ValueError(f"duplicate spreadsheet artifact: {slug}")
+        spreadsheet_slugs.add(slug)
+except (KeyError, TypeError, ValueError) as error:
+    parser.error(f"invalid worklist: {error}")
 
 missing_files, missing_pages, ok_pages = [], [], 0
 for it in w["pdf"]:

@@ -25,6 +25,11 @@ absolute source paths, so do not publish a generated worklist containing private
 paths. `--skip-pdf RELATIVE_PATH` explicitly excludes a verified duplicate and
 records the exclusion. The old three hardcoded exclusions applied to the original
 corpus only; verify byte identity before excluding files in another corpus.
+Output paths that alias corpus files (including symbolic links and hardlinks)
+are rejected. PDF names that map to the same extraction slug are also rejected;
+rename/disambiguate the source copies before generating a worklist. Coverage
+rejects overlapping page assignments, conflicting sources for one slug,
+duplicate spreadsheet artifacts, and inconsistent totals before claiming success.
 
 Coverage requires the generated worklist: the historical `worklist.json` was not
 committed. It checks page headings and spreadsheet-note presence, not semantic
@@ -52,7 +57,9 @@ Pass `--input /absolute/source/workbook` to each. For example:
   --input "/absolute/source/fcffsimpleginzu.xlsx" --output "/absolute/scratch/tables.md"
 ```
 
-Source and destination cannot be the same file. Existing destination files are
+Source and destination cannot identify the same file, including through a
+symbolic link or hardlink. Directory exporters check every destination filename
+before writing any output. Existing destination files are
 replaced, so use a scratch location and review the result. These are not generic
 spreadsheet parsers: a different workbook vintage may have incompatible sheets
 or row ranges. Formula cells read with `data_only=True` expose stored cached
