@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `2.0.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -73,15 +73,17 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `2.0.1`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
 ## Migrating from the earlier content
 
-This is a major plugin version because the cleanup removed a public skill/hook
-and changed handoff contracts. Installation still provides 85 agents and 270
-skills; the retired readability feature is excluded.
+Version 2.0.0 introduced the major cleanup: it removed a public skill/hook and
+changed handoff contracts. Version 2.0.1 corrects scientific-writing skill execution,
+adds its required `Skill`/`Write` access, and preserves missing evidence as gaps;
+see the [scientific-writing workflow](scientific-writing-workflow.md). Installation
+still provides 85 agents and 270 skills; the retired readability feature is excluded.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
