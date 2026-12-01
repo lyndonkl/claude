@@ -716,6 +716,8 @@ Describe your task and Claude can select a skill or delegate to an agent. To sel
 
 Replace `decision-matrix` or `writing-assistant` with another name from the catalog. Type `/` to find skills, or `@` and select an agent from the picker. In a plugin install, look for the `thinking-frameworks-skills:` prefix. Claude documents [plugin component names](https://code.claude.com/docs/en/plugins/components) and [explicit agent invocation](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly).
 
+The writing assistant applies its preloaded methods and uses the `Skill` tool for additional methods. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
+
 Typical requests and their catalog entry points:
 
 ```

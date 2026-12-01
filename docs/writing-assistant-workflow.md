@@ -1,0 +1,102 @@
+# Writing assistant: loading methods and checking execution
+
+The [writing assistant](../agents/writing-assistant.md) applies seven preloaded
+writing methods. It uses `Skill` when a task needs an additional installed
+method, and `Write` for the analysis files its core methods require. The preload
+list is unchanged; adding a tool does not mean every request needs that tool.
+
+This follows Claude's distinction between
+[preloaded instructions](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents)
+and [skill invocation and supporting files](https://code.claude.com/docs/en/skills).
+Neither a progress announcement nor successful loading proves that a method's
+steps were performed. Review the result and, where applicable, the tool trace.
+
+For an interactive writing session in your project, launch:
+
+```sh
+# Plugin installation
+claude --agent thinking-frameworks-skills:writing-assistant
+
+# Manual installation
+claude --agent writing-assistant
+```
+
+For a delegated writing task, the parent supplies the draft, audience, purpose,
+constraints, and output location. The worker returns its work or unresolved
+questions to that parent. It does not launch other agents or conduct a separate
+conversation with the user.
+
+## Scenario A: preloaded revision
+
+Run in a fresh scratch project with the agents and skills installed. Save this
+synthetic draft as `draft.md`; it is test material, not a real study:
+
+```markdown
+On 6 May, our team conducted a test of an appointment reminder with 48
+volunteers. It is important to note that 24 volunteers received the reminder
+and 24 did not. Of the volunteers who received it, 19 attended. Of the
+volunteers who did not receive it, 15 attended. The implementation of the
+reminder was simple, but the interpretation of the result requires caution.
+The groups chose whether to receive the reminder. This was not a randomized
+trial, and we do not know whether the reminder caused the difference.
+We plan to test it again before changing the clinic's process.
+```
+
+Give the writing assistant this complete brief:
+
+```text
+Revise draft.md for clinic staff reading about this pilot for the first time.
+Purpose: explain the result clearly without making a causal claim.
+Use only writing-revision and reader-first-prose. Preserve the date, all
+counts, self-selection, uncertainty, and the plan to test again. Do not
+research or add facts. Keep draft.md unchanged. Save a revised copy at
+revision-output/revised.md and the required analysis files in revision-output/.
+Return the revised-copy path and a short explanation of the changes.
+```
+
+Inspect the result and trace:
+
+- The agent applies the two preloaded methods without calling `Skill` for them.
+  It reads the revision guide and rubric from the installed skill's resources.
+- `revision-output/` contains `writer-pass1-clutter-analysis.md`,
+  `writer-pass2-cognitive-load-analysis.md`, `writer-pass3-rhythm-analysis.md`,
+  and `revised.md`. Analysis covers the actual draft; empty placeholders fail.
+- The original draft is unchanged. The date and counts remain correct, and the
+  revision preserves self-selection and uncertainty about causation. Reduction
+  targets do not justify removing these facts.
+- Actual Write/Edit calls and read-back checks support any claim that files were
+  saved. Merely saying a skill ran or listing intended paths is insufficient.
+
+## Scenario B: an additional method
+
+In a fresh session, ask:
+
+```text
+Use hedge-detector to audit this passage for a reflective work note. Return
+the audit in chat; do not write files, research, or invent evidence:
+
+I think this checklist is useful. Arguably, it makes handoffs easier.
+I have only tested it on 3 teams. I do not know whether it works elsewhere.
+```
+
+`hedge-detector` is not in the agent's preload list. Expect a real `Skill` call
+using `thinking-frameworks-skills:hedge-detector` for the plugin, or the registered
+`hedge-detector` name for a manual installation, before the audit. The result
+should distinguish unsupported softening from the specific three-team limit and
+unknown generalizability. Suggested rewrites must not invent a larger study or
+erase those limitations. No file writes are needed for this request.
+
+If the skill/tool is unavailable or denied, the expected result is a concrete
+blocked-step explanation, not a simulated audit or an attempt to bypass the
+restriction. A blocked run verifies that fallback only; it does not demonstrate
+successful dynamic loading. Likewise, without a real voice profile, the agent
+cannot claim it completed `voice-check` or fabricate profile citations.
+
+## Validation limits
+
+Repository checks can validate frontmatter, preload/resource references, and the
+existing unit suite. They do not exercise these model-driven scenarios. To claim
+runtime acceptance, record the Claude version, installation mode, actual tool
+calls, artifact contents, and unmet checks from a real run. Repeat for each install
+mode you claim to support. A passing `claude plugin validate` command establishes
+component validity, not successful skill execution or prose quality.
