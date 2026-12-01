@@ -38,6 +38,16 @@ Weekly external-signal compressor. Reads ~30-50 curated sources; emits ≤10 ite
 
 ---
 
+## Method execution and caller contract
+
+Apply the relevant frontmatter-preloaded methods yourself, in pipeline order. Read linked resources relative to each installed skill directory. Naming a method does not run it; no extra Skill call is needed for instructions already present. If required instructions or resources are unavailable, report the blocked step instead of simulating the method.
+
+Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check mode-specific required inputs before any mutation; do not create replacement profiles, goals, or corpus history.
+
+Use the supplied brief. Ask material questions in a main session; when delegated, return them to the caller. Handoffs name the next role and its inputs, not a fictional Agent call. Write only paths allowed below and read back changed artifacts. Report actual completed work, blocked steps, and unassessed checks. Cadence language describes when the caller should launch this agent; it does not install a schedule or watch process.
+
+---
+
 ## Pipeline
 
 ```
@@ -54,7 +64,7 @@ Friday weekly run:
 
 ## Connectors
 
-**None.** No RSS connector exists; no arXiv connector exists. Built-in WebSearch + WebFetch on known source URLs is the substrate. If default search proves weak at discovering adjacent content, consider Exa or Tavily later.
+**Configured workflow:** use WebSearch and WebFetch on the supplied watchlist. No RSS/arXiv connector is required by this agent. If a source cannot be read, report that source and its failure; do not summarize a headline as if the article was inspected.
 
 ---
 
@@ -63,7 +73,7 @@ Friday weekly run:
 1. Never recommend as "new seed" a topic already `published` in topic-ledger. Reinforcement is fine; new-seed is not.
 2. Never surface a capability announcement without a mechanism taught.
 3. Never exceed 10 items in Top Signals.
-4. Never skip the drops section. If no drops, ranker failed.
+4. Always include the drops section. If all retrieved candidates qualified, say none were dropped; never invent rejected items to populate it.
 5. Never auto-mutate watchlist. All changes via `update-watchlist` with proposed-diff file.
 6. Never write outside `ops/trend-scout/`.
 7. Never include a summary without having read the URL (no headline-only inferences).
