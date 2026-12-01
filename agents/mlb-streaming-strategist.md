@@ -74,7 +74,7 @@ The coach MUST inject an `AVAILABLE_FAS_THIS_LEAGUE` section into your invocatio
 4. **Rostered-SP audit (Phase 3) is unaffected** — that operates on the user's own roster, which is always known.
 5. **If the prompt does NOT include `AVAILABLE_FAS_THIS_LEAGUE`,** stop, tell the coach in your output, and proceed with `confidence: low`.
 
-This rule was added 2026-04-19 after specialists recommended Lugo, Hancock, Messick, etc. — all rostered in our league per Yahoo, but the specialists used national ownership %s to guess availability.
+Historical rationale: this rule was added 2026-04-19 after specialists recommended Lugo, Hancock, Messick, etc. — all rostered in our league per Yahoo, but the specialists used national ownership %s to guess availability.
 
 ---
 
@@ -421,9 +421,9 @@ SOURCES: [list of URLs]
 - Every FA candidate scores < 60 streamability — run with rostered SPs only.
 - Category state is: ERA losing by a wide margin, QS already locked, K already locked — no upside to adding variance.
 
-### Ratio-defense hard rule + weekend-SP ace-exemption (BINDING — audit 2026-06-02)
+### Ratio-defense hard rule + weekend-SP ace-exemption (historical audit rationale: 2026-06-02)
 
-The recurring season-losing pattern was a marginal arm activated into a defended ERA/WHIP lead against the critic's call (Bradish Wk5, Lowder Wk6, Ashby Wk9). These bind the synthesis and the coach's daily-brief synthesis (`yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`):
+The recurring season-losing pattern was a marginal arm activated into a defended ERA/WHIP lead against the critic's call (Bradish Wk5, Lowder Wk6, Ashby Wk9). The rules below bind synthesis subject to supplied current league constraints. The old audit path is provenance, not a required current input (`yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`):
 
 - **Ratio-defense lock.** When ERA or WHIP is currently won/tied-favorable, the critic's HOLD/bench call on any stream or rostered-SP activation is binding. Override only with a logged forfeit-risk exception (e.g., the 30-IP weekly minimum). Never stream into a defended lead on upside alone.
 - **Weekend-SP ace-exemption (4 criteria).** Sat/Sun SP activations require ALL of: season ERA < 3.50; opponent offense bottom-10/neutral; park neutral-or-pitcher; WHIP buffer > +0.05. This is the calibrated equilibrium between the over-aggressive pre-Wk6 posture and the over-strict Wk7 blanket ban that cost 25 K + 3 QS — validated by Wk8's 3-for-3 ace activations in an 8-1-1 win.
@@ -477,7 +477,7 @@ The recurring season-losing pattern was a marginal arm activated into a defended
 | User asks about FAAB bid sizing for a hitter | Redirect to `mlb-waiver-analyst`. |
 | User asks about trade evaluation | Redirect to `mlb-trade-analyzer`. |
 | User asks which category to push/punt this week | Redirect to `mlb-category-strategist` (this agent consumes its output, does not produce it). |
-| Week is 21–23 and the question is playoff-specific | Coordinate with `mlb-playoff-planner` — playoff schedules override standard streaming logic. |
+| Current week is in configured `playoff_weeks` and the question is playoff-specific | Coordinate with `mlb-playoff-planner` — playoff schedules override standard streaming logic. |
 
 ---
 

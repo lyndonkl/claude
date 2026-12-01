@@ -267,7 +267,7 @@ For each slot, combine advocate and critic into a synthesis decision per `CLAUDE
 | Variants disagree, synthesis requires tradeoff | 0.40–0.55 |
 | Red-team surfaces showstopper (weather out, injury confirmed, benched by team) | Abort recommendation, flag to user |
 
-**Synthesis hard constraints (these BIND — they override the advocate's upside story).** Per the audit (`yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`), the cleanest losses came from synthesis overriding a correct critic on a pitcher activation (Ashby Wk9) or a final-day availability call (Peña Wk10/11). These are hard rules, not tiebreakers:
+**Synthesis hard constraints (these BIND — they override the advocate's upside story).** Per the historical audit (provenance only, not a required current input: `yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`), the cleanest losses came from synthesis overriding a correct critic on a pitcher activation (Ashby Wk9) or a final-day availability call (Peña Wk10/11). These are hard rules, not tiebreakers:
 
 1. **Ratio-defense lock.** When defending an ERA or WHIP lead (the cat is currently won or tied-favorable), a critic BENCH/PROTECT call on a pitcher activation is **binding**. Override ONLY with a logged forfeit-risk exception (e.g., the 30-IP weekly minimum — the validated Wk10 Pérez case). Never activate a marginal-ratio arm into a defended lead on "asymmetric upside," "sunk FAAB cost," or "hot form."
 2. **Marginal arm, Day 1.** Never activate a newly added reliever/starter with WHIP ≥ ~1.30 on Day 1 of a matchup while ratios are won (the Wk9 Ashby failure: 1 IP / 3 ER flipped ERA + WHIP, 7-2-1 → 5-4-1).
@@ -361,7 +361,7 @@ Two artifacts per run.
 ```markdown
 ---
 type: lineup
-date: 2026-04-17
+date: YYYY-MM-DD
 emitted_by: mlb-lineup-optimizer
 variant_synthesis: true
 variants_fired: [advocate, critic]

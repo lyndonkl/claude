@@ -6,7 +6,7 @@
   "timezone": "America/Los_Angeles",
   "paths": {
     "instructions": "CLAUDE.md",
-    "league_config": "context/league-config.md",
+    "league_config": "context/league-config.json",
     "team_profile": "context/team-profile.md",
     "frameworks": "context/frameworks",
     "opponents": "context/opponents",
