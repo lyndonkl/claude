@@ -34,7 +34,9 @@ Run in a scratch project. These are manual scenarios, not claims of live success
 4. **Bounded drafting:** provide a validated architecture and reachable synthetic
    source artifacts, including one correlation and one explicit evidence gap.
    Request only named beat IDs. Expect a citation map, subtraction log, escalations,
-   ordered line-pass findings, and preserved uncertainty. The gap stays a gap; the
+   ordered line-pass findings, and preserved uncertainty. A missing caller-supplied
+   hedge-cluster result leaves slop check S8 unassessed; a genuinely clean
+   passage-level fidelity review needs evidence, not an invented defect. The gap stays a gap; the
    correlation never becomes a causal claim. The architecture remains unchanged.
 5. **Missing scope:** delegate with only “write the next section.” Expect a request
    for beat IDs returned to the parent, with no invented scope or separate agent call.

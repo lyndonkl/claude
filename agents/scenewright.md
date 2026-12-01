@@ -85,9 +85,9 @@ Execution run for scope S:
 
 **Step 6: Run the line passes.** Apply `prose-force-and-rhythm` for the nine passes in strict order. Preserve the claim-strength invariant through the force pass, and the protected hedges through brevity.
 
-**Step 7: Gate the invention.** Apply `narrative-fidelity-audit` for the bright lines and the "how do you know?" pass at sentence, paragraph and passage level. A clean report that never returns a passage-level defect means the passage-level questions were not run.
+**Step 7: Gate the invention.** Apply `narrative-fidelity-audit` for the bright lines and the "how do you know?" pass at sentence, paragraph and passage level. Record the passage-level questions actually checked and their evidence. A clean result is valid when supported; do not invent a defect to prove the pass ran.
 
-**Step 8: Final gate.** Apply `slop-detector` for the machine-register signatures. If prose remains too abstract to follow, return to the rung audit in Step 5.
+**Step 8: Final gate.** Apply `slop-detector` for the machine-register signatures. Its S8 check needs `hedge-detector` findings supplied by the caller; without them, mark S8 unassessed and return an incomplete gate rather than a clean pass. If prose remains too abstract to follow, return to the rung audit in Step 5.
 
 **Step 9: Emit.** Prose plus the three artifacts below. Prose alone is an incomplete return.
 
