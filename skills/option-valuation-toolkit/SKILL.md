@@ -19,15 +19,19 @@ not trade, no replicating portfolio can be built and no arbitrage disciplines th
 Treat the output as an estimate with a wide band around it, and never quote it to the
 dollar.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed `option-valuation-toolkit` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
 ## The script
 
 `resources/options.py` — pure standard library, no installation needed. Every subcommand
 reads JSON on stdin (or `--in FILE`) and prints JSON.
 
 ```bash
-python3 resources/options.py <subcommand> --example      # show the input shape
-python3 resources/options.py <subcommand> --in payload.json
-python3 resources/options.py selftest                    # verify the engine
+python3 "$SKILL_DIR/resources/options.py" <subcommand> --example      # show the input shape
+python3 "$SKILL_DIR/resources/options.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/options.py" selftest                    # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -106,7 +110,7 @@ The patent runs 17 years. Biotech industry variance of log value is 0.224, so vo
 ```bash
 echo '{"spot": 3422, "strike": 2875, "time_to_expiry": 17, "volatility": 0.47328637,
        "riskfree_rate": 0.067, "dividend_yield": 0.0589, "option_type": "call"}' \
-  | python3 resources/options.py black-scholes
+  | python3 "$SKILL_DIR/resources/options.py" black-scholes
 ```
 
 The result is $905m, against an intrinsic value of $547m. The published figure is $907m;
@@ -139,7 +143,7 @@ and will understate the option.
 ```bash
 echo '{"spot": 100, "strike": 100, "time_to_expiry": 1, "volatility": 0.3,
        "riskfree_rate": 0.05, "steps": 200, "option_type": "put", "american": true}' \
-  | python3 resources/options.py binomial
+  | python3 "$SKILL_DIR/resources/options.py" binomial
 ```
 
 That returns 9.863. The same put priced European is 9.354, so the right to exercise early
@@ -201,7 +205,7 @@ under a dozen passes and the output reports `iterations` and `converged`.
 echo '{"equity_value": 1000, "shares_outstanding": 100, "options_outstanding": 10,
        "average_strike_price": 10, "average_time_to_expiry": 10,
        "volatility": 0.40, "riskfree_rate": 0.04}' \
-  | python3 resources/options.py employee-options
+  | python3 "$SKILL_DIR/resources/options.py" employee-options
 ```
 
 XYZ has equity of $1,000m and 100 million shares, so $10.00 per share before the grant.
@@ -262,7 +266,7 @@ none of the extra downside.
 ```bash
 echo '{"firm_value": 800, "face_value_of_debt": 1000, "debt_maturity": 5,
        "firm_value_volatility": 0.40, "riskfree_rate": 0.05}' \
-  | python3 resources/options.py equity-as-option
+  | python3 "$SKILL_DIR/resources/options.py" equity-as-option
 ```
 
 Equity is worth $283m even though the firm owes $200m more than it is worth. The implied
@@ -311,7 +315,7 @@ the fit.
 ```bash
 echo '{"spot": 100, "strike": 100, "time_to_expiry": 1, "riskfree_rate": 0.05,
        "option_price": 14.23, "option_type": "call"}' \
-  | python3 resources/options.py implied-vol
+  | python3 "$SKILL_DIR/resources/options.py" implied-vol
 ```
 
 Two uses. Traded warrants or listed options on the company give a market view of volatility

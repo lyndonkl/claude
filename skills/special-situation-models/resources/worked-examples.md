@@ -1,5 +1,8 @@
 # Worked examples
 
+Before running these commands, set `SKILL_DIR` to the absolute installed `special-situation-models` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
+
 Every case here is in the `selftest`, so a change that breaks one is caught immediately.
 Payloads are trimmed to the fields that matter.
 
@@ -12,7 +15,7 @@ a market price of 653 per 1,000 of face.
 echo '{"bond": {"coupon_rate": 0.12, "maturity_years": 8,
                 "riskfree_rate": 0.05, "market_price": 653},
        "horizon_years": 10}' \
-  | python3 resources/special.py distress
+  | python3 "$SKILL_DIR/resources/special.py" distress
 ```
 
 Annual probability 13.5317%. Five-year cumulative 51.66%. Ten-year cumulative 76.63%.
@@ -69,8 +72,8 @@ flows. Pick one channel for failure risk, and let it be the probability weight.
 [financial-service-firms.md](financial-service-firms.md).
 
 ```bash
-python3 resources/special.py excess-return --example \
-  | python3 resources/special.py excess-return
+python3 "$SKILL_DIR/resources/special.py" excess-return --example \
+  | python3 "$SKILL_DIR/resources/special.py" excess-return
 ```
 
 Value of equity 83,990.76 against book equity of 17,997, so 74.94 per share.
@@ -99,8 +102,8 @@ Comparable high-end specialty retailers have an average unlevered beta of 1.18 a
 average regression R-squared of 25%.
 
 ```bash
-python3 resources/special.py private --example \
-  | python3 resources/special.py private
+python3 "$SKILL_DIR/resources/special.py" private --example \
+  | python3 "$SKILL_DIR/resources/special.py" private
 ```
 
 Correlation 0.50, so the total unlevered beta is 2.36. Levered at a 14.33% debt-to-equity
@@ -127,7 +130,7 @@ beta of 1.40, a 6.15% equity risk premium and a cost of capital falling from 11.
 Everything below that line is the IPO bridge.
 
 ```bash
-python3 resources/special.py ipo --example | python3 resources/special.py ipo
+python3 "$SKILL_DIR/resources/special.py" ipo --example | python3 "$SKILL_DIR/resources/special.py" ipo
 ```
 
 ```
@@ -179,7 +182,7 @@ echo '{"cost_of_equity": {"unlevered_market_beta": 1.18, "r_squared": 0.25,
        "debt": 928.23, "illiquidity_discount": 0.1288,
        "pre_ipo_shares": 100, "shares": {"common_shares": 100},
        "offering_discount": 0.15}' \
-  | python3 resources/special.py ipo
+  | python3 "$SKILL_DIR/resources/special.py" ipo
 ```
 
 Removing the illiquidity discount is worth 67. Moving off the total beta is worth another
@@ -248,8 +251,8 @@ Trailing revenues $1,117 million on a −36.71% margin. The mature end-state is 
 operating margin of the retail industry, and the sales-to-capital ratio is 3.00.
 
 ```bash
-python3 resources/special.py young-company --example \
-  | python3 resources/special.py young-company
+python3 "$SKILL_DIR/resources/special.py" young-company --example \
+  | python3 "$SKILL_DIR/resources/special.py" young-company
 ```
 
 | Year | Growth | Revenue | Margin | EBIT | Reinvestment |

@@ -13,6 +13,10 @@ Five kinds of company break one of those assumptions. This skill repairs the spe
 break. It does not replace the DCF, and for four of the five branches the answer still runs
 through `dcf-valuation-engine`.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed `special-situation-models` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
 ## Which branch applies
 
 Answer this before running anything. The branch is a judgment about the company, and the
@@ -71,9 +75,9 @@ the population.
 takes JSON on stdin (or `--in FILE`) and prints JSON.
 
 ```bash
-python3 resources/special.py <subcommand> --example    # show the input shape
-python3 resources/special.py <subcommand> --in payload.json
-python3 resources/special.py selftest                  # verify the engine
+python3 "$SKILL_DIR/resources/special.py" <subcommand> --example    # show the input shape
+python3 "$SKILL_DIR/resources/special.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/special.py" selftest                  # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -122,7 +126,7 @@ echo '{"bond": {"coupon_rate": 0.06375, "maturity_years": 7,
        "horizon_years": 10, "going_concern_value": 8.12,
        "distress": {"basis": "explicit", "proceeds": 2769,
                     "debt_face_value": 11000}}' \
-  | python3 resources/special.py distress
+  | python3 "$SKILL_DIR/resources/special.py" distress
 ```
 
 Two modelling assumptions are baked in: recovery in distress is zero, and discounting is at
@@ -204,7 +208,7 @@ echo '{"book_equity": 64609, "forecast_years": 10,
        "probability_of_equity_wipeout": 0.10,
        "stable": {"return_on_equity": 0.0944, "growth_rate": 0.01,
                   "cost_of_equity": 0.0944}}' \
-  | python3 resources/special.py excess-return
+  | python3 "$SKILL_DIR/resources/special.py" excess-return
 ```
 
 ### Reading the output
@@ -249,7 +253,7 @@ echo '{"buyer": "private",
        "illiquidity": {"revenues_millions": 1.2, "positive_earnings": true,
                        "cash_to_firm_value": 0.05},
        "equity_value": 520990}' \
-  | python3 resources/special.py private
+  | python3 "$SKILL_DIR/resources/special.py" private
 ```
 
 Three routes come back. The flat 25% rule of thumb, the Silber-refined restricted-stock
@@ -276,7 +280,7 @@ valuation at today's market price or the futures strip:
 echo '{"commodity": {"history": {"price": [...], "revenue": [...]},
                      "price": 40, "price_ladder": [30, 40, 50, 60, 80]},
        "base_operating_margin": 0.0301, "target_operating_margin": 0.0935}' \
-  | python3 resources/special.py cyclical
+  | python3 "$SKILL_DIR/resources/special.py" cyclical
 ```
 
 Pass `intercept` and `slope` instead of `history` if you fitted the regression elsewhere.
@@ -320,8 +324,8 @@ history to extrapolate, so specify the revenue scale, margin and return the busi
 have when it grows up, then let the intermediate years converge to it.
 
 ```bash
-python3 resources/special.py young-company --example > drivers.json
-python3 resources/special.py young-company --in drivers.json > out.json
+python3 "$SKILL_DIR/resources/special.py" young-company --example > drivers.json
+python3 "$SKILL_DIR/resources/special.py" young-company --in drivers.json > out.json
 ```
 
 ### The two shapes
@@ -394,7 +398,7 @@ row of `bridge` carries the equity value and the value per share before and afte
 adjustment.
 
 ```bash
-python3 resources/special.py ipo --example | python3 resources/special.py ipo
+python3 "$SKILL_DIR/resources/special.py" ipo --example | python3 "$SKILL_DIR/resources/special.py" ipo
 ```
 
 | Step | Driven by | Skipped when |

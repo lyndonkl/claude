@@ -12,15 +12,19 @@ The engine will not decide what is incremental for you, and it will not hide an 
 answer. A stream with two internal rates of return comes back with both roots and a note
 saying the IRR rule does not apply, rather than one root dressed up as the return.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed `project-investment-analysis` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
 ## The script
 
 `resources/project.py` — pure standard library, no installation needed. JSON on stdin (or
 `--in FILE`), JSON out.
 
 ```bash
-python3 resources/project.py <subcommand> --example      # show the input shape
-python3 resources/project.py <subcommand> --in payload.json
-python3 resources/project.py selftest                    # verify the engine
+python3 "$SKILL_DIR/resources/project.py" <subcommand> --example      # show the input shape
+python3 "$SKILL_DIR/resources/project.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/project.py" selftest                    # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -98,7 +102,7 @@ The `incremental` subcommand runs the adjustment route: start from cash flows as
 accounting system reports them and back out what the firm would have spent anyway.
 
 ```bash
-python3 resources/project.py incremental --example | python3 resources/project.py incremental
+python3 "$SKILL_DIR/resources/project.py" incremental --example | python3 "$SKILL_DIR/resources/project.py" incremental
 ```
 
 Building the stream directly from incremental revenue and cost lines is the other route.
@@ -122,7 +126,7 @@ still produce one total.
 ```bash
 echo '{"cash_flows": [-2000, -1000, -859, -267, 340, 466, 516, 555, 615, 681, 11990],
        "discount_rate": 0.0846, "profile_rates": [0.08, 0.12, 0.16, 0.20]}' \
-  | python3 resources/project.py npv
+  | python3 "$SKILL_DIR/resources/project.py" npv
 ```
 
 NPV is the expected increase in firm value from taking the project. Report it as a dollar
@@ -170,7 +174,7 @@ capital. The output also carries `pv_index_including_investment`, which is the s
 plus one, because both conventions are in circulation.
 
 ```bash
-python3 resources/project.py rationing --in projects.json
+python3 "$SKILL_DIR/resources/project.py" rationing --in projects.json
 ```
 
 Use the index only when capital is genuinely rationed. Applying it otherwise biases the
@@ -189,8 +193,8 @@ Raw NPVs are not comparable across different lives. The longer project accumulat
 over more years and ties up capital for longer, and the comparison rewards it for both.
 
 ```bash
-python3 resources/project.py different-lives --example \
-  | python3 resources/project.py different-lives
+python3 "$SKILL_DIR/resources/project.py" different-lives --example \
+  | python3 "$SKILL_DIR/resources/project.py" different-lives
 ```
 
 The engine reports both repairs. **Equivalent annuity** divides each NPV by the annuity
@@ -218,7 +222,7 @@ supplementary read, never as the decision rule.
 ## Accounting return and EVA
 
 ```bash
-python3 resources/project.py accounting-return --in project-books.json
+python3 "$SKILL_DIR/resources/project.py" accounting-return --in project-books.json
 ```
 
 Feed after-tax operating income by year and beginning-of-year book capital by year, plus
@@ -262,7 +266,7 @@ Two routes, both in the `synergy` subcommand.
 echo '{"mode": "cash_flows", "receiving_business": "Netflix Entertainment",
        "cash_flows": [56.25, 56.81, 57.38, 57.95, 58.53, 59.12, 59.71, 60.31, 60.91, 61.52],
        "discount_rate": 0.0893}' \
-  | python3 resources/project.py synergy
+  | python3 "$SKILL_DIR/resources/project.py" synergy
 ```
 
 `cash_flows` starts at year 1. Put zeros in front for the lag before the benefit arrives —
@@ -301,7 +305,7 @@ policies you would set, and subtract. Both valuations are full DCFs and belong i
 ```bash
 echo '{"status_quo_value": 955, "restructured_value": 2323, "shares_outstanding": 186.3,
        "probability_of_change": 0.595, "market_price_per_share": 9.50}' \
-  | python3 resources/project.py control-value
+  | python3 "$SKILL_DIR/resources/project.py" control-value
 ```
 
 A gap is only worth having if someone can close it, so the second input is the odds that
@@ -365,7 +369,7 @@ Pass an `acquisition` block to `synergy` and the engine computes that ceiling, t
 over stand-alone value, and how much synergy is left for the acquirer at a given price.
 
 ```bash
-python3 resources/project.py synergy --in deal.json
+python3 "$SKILL_DIR/resources/project.py" synergy --in deal.json
 ```
 
 The ceiling is a walk-away point, not a target. Paying the full synergy value as a premium
@@ -386,7 +390,7 @@ There are three value-based reasons to buy a company, and each has its own bench
 | Synergy | price < restructured value + synergy value |
 
 ```bash
-python3 resources/project.py deal --example | python3 resources/project.py deal
+python3 "$SKILL_DIR/resources/project.py" deal --example | python3 "$SKILL_DIR/resources/project.py" deal
 ```
 
 The output splits the gains. The seller takes the premium over stand-alone value, the

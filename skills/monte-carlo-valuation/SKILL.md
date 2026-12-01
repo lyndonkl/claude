@@ -17,15 +17,19 @@ The model is not reimplemented here. Every trial calls the engine in
 `dcf-valuation-engine`, so the simulation and the base case are the same code with
 different inputs.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed `monte-carlo-valuation` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
 ## The script
 
 `resources/simulate.py` — pure standard library, no installation needed. JSON on stdin
 (or `--in FILE`), JSON out.
 
 ```bash
-python3 resources/simulate.py simulate --example      # show the input shape
-python3 resources/simulate.py simulate --in run.json
-python3 resources/simulate.py selftest                # verify the engine
+python3 "$SKILL_DIR/resources/simulate.py" simulate --example      # show the input shape
+python3 "$SKILL_DIR/resources/simulate.py" simulate --in run.json
+python3 "$SKILL_DIR/resources/simulate.py" selftest                # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -116,7 +120,7 @@ Check a shape before you wire it in:
 ```bash
 echo '{"seed": 1, "trials": 20000, "distributions": [
   {"name": "growth", "distribution": {"type": "lognormal", "mean": 0.20, "sd": 0.06}}]}' \
-  | python3 resources/simulate.py sample
+  | python3 "$SKILL_DIR/resources/simulate.py" sample
 ```
 
 A lognormal given an arithmetic mean of 20% has a median near 19.1%. That gap is the
@@ -162,7 +166,7 @@ when you need more:
 ### 5. Run it
 
 ```bash
-python3 resources/simulate.py simulate --in run.json
+python3 "$SKILL_DIR/resources/simulate.py" simulate --in run.json
 ```
 
 Ten thousand trials settles the middle of the distribution. The 5th and 95th percentiles
@@ -261,7 +265,7 @@ When the doubt is about which story is true, use discrete scenarios. Each one is
 set of overrides with a probability, and the probabilities have to sum to 1.
 
 ```bash
-python3 resources/simulate.py scenarios --example | python3 resources/simulate.py scenarios
+python3 "$SKILL_DIR/resources/simulate.py" scenarios --example | python3 "$SKILL_DIR/resources/simulate.py" scenarios
 ```
 
 The output gives value per scenario, the probability-weighted expected value, the spread
