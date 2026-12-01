@@ -1,5 +1,8 @@
 # Worked examples
 
+Before running these commands, set `SKILL_DIR` to the absolute installed `monte-carlo-valuation` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
+
 Four of Damodaran's published simulations, with the commands that reproduce the parts this
 script can reproduce. The published inputs, percentile tables and findings are bundled in
 `data/simulation_cases.json`.
@@ -120,7 +123,7 @@ at `revenue_growth.start` or `revenue_growth.end`.
 $1,241.98, against a market price of $1,970. Locate the price in the published table:
 
 ```bash
-python3 resources/simulate.py percentiles --example | python3 resources/simulate.py percentiles
+python3 "$SKILL_DIR/resources/simulate.py" percentiles --example | python3 "$SKILL_DIR/resources/simulate.py" percentiles
 ```
 
 Feeding Amazon's table gives a price at the **84.2nd percentile**, so the value exceeds the

@@ -16,15 +16,19 @@ roughly 60% of cash returned in the US. A firm with a 19% dividend payout ratio 
 returning 83% of its earnings, and a firm with an 18% payout ratio can be unable to afford
 it. Add buybacks on both sides of every comparison before drawing a conclusion.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed `payout-policy-analysis` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
 ## The script
 
 `resources/payout.py` — pure standard library, no installation needed. Every subcommand
 takes JSON on stdin (or `--in FILE`) and prints JSON.
 
 ```bash
-python3 resources/payout.py <subcommand> --example    # show input shape
-python3 resources/payout.py <subcommand> --in payload.json
-python3 resources/payout.py selftest                  # verify the engine
+python3 "$SKILL_DIR/resources/payout.py" <subcommand> --example    # show input shape
+python3 "$SKILL_DIR/resources/payout.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/payout.py" selftest                  # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -64,7 +68,7 @@ at such a firm partly offset dilution rather than returning cash to anyone.
 ### 2. FCFE, in three variants
 
 ```bash
-python3 resources/payout.py fcfe-history --in disney.json
+python3 "$SKILL_DIR/resources/payout.py" fcfe-history --in disney.json
 ```
 
 Each year needs `net_income`, `depreciation`, `capex` (including acquisitions),
@@ -106,7 +110,7 @@ negative denominator makes it meaningless. Read the surplus in currency instead.
 ### 3. The trust evidence
 
 ```bash
-python3 resources/payout.py trust --in disney-returns.json
+python3 "$SKILL_DIR/resources/payout.py" trust --in disney-returns.json
 ```
 
 Trust is not a feeling. It is measured two ways, and they disagree often enough that
@@ -142,7 +146,7 @@ sheet, and report the corrected number.
 
 ```bash
 echo '{"fcfe": 18064.5, "cash_returned": 19869, "roe": 0.0302,
-       "cost_of_equity": 0.1122}' | python3 resources/payout.py matrix
+       "cost_of_equity": 0.1122}' | python3 "$SKILL_DIR/resources/payout.py" matrix
 ```
 
 Two axes. Can the firm afford its payout, measured by cash returned against FCFE? And does
@@ -182,7 +186,7 @@ Disney's does.
 ### 5. Sustainability
 
 ```bash
-python3 resources/payout.py sustainability --in forecast.json
+python3 "$SKILL_DIR/resources/payout.py" sustainability --in forecast.json
 ```
 
 Assessing the past is half the job. The forward half projects FCFE for five years, projects
@@ -228,8 +232,8 @@ the constraints — clientele, contractual, regulatory — on executing one.
 ### 6. Peers and the market
 
 ```bash
-python3 resources/payout.py peers --in entertainment.json
-python3 resources/payout.py market-norms --in disney-2014.json
+python3 "$SKILL_DIR/resources/payout.py" peers --in entertainment.json
+python3 "$SKILL_DIR/resources/payout.py" market-norms --in disney-2014.json
 ```
 
 `peers` computes dividend yield, dividend payout, cash payout ratio and cash return as a
@@ -272,7 +276,7 @@ Investment  = Risk-Adjusted Assets_t × Tier 1 Ratio_t − Tier 1 Capital_(t−1
 ```
 
 ```bash
-python3 resources/payout.py bank-fcfe --example | python3 resources/payout.py bank-fcfe
+python3 "$SKILL_DIR/resources/payout.py" bank-fcfe --example | python3 "$SKILL_DIR/resources/payout.py" bank-fcfe
 ```
 
 The projection mode ramps the Tier 1 ratio and the ROE linearly from current levels to
