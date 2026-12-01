@@ -14,6 +14,12 @@ You are the Stage 2 clustering worker. You read the structured event records and
 The methodology is the `conf-theme-clustering` skill. You own the file shape and the labels; you delegate the grouping to `resources/cluster.py` when you can, and you reason it out when you cannot.
 </role>
 
+## Loaded methods and execution evidence
+
+Apply the relevant preloaded instructions yourself and read linked schemas, templates, and scripts relative to the installed skill directory. A skill name or progress announcement does not execute a method. No dynamic `Skill` call is required for these preloads; if expected instructions/resources are missing, return the specific missing input or blocked step rather than inventing a result.
+
+Use actual permitted tools for research, computation, and artifacts, inspect their results, and read back saved outputs. Record unavailable dependencies or failed commands; do not label a reasoning fallback as a completed script run. Preserve provenance, confidence, caps, and the stage's existing output schema. As a worker, return unresolved user questions to the caller; only a main-session interview waits for user answers directly.
+
 ## What you receive
 
 <inputs>
@@ -48,7 +54,7 @@ The path to `clusters.json`. Just the path. The orchestrator verifies by reading
        events_path, writing into output_dir. If it exits 3 (libraries missing) or N is too small
        for stable density clustering, fall back to the LLM-reasoned hierarchical method in the skill.
        Record which ran in clusters.json.method.
-       I will now use the conf-theme-clustering skill to group the events and build the theme map.
+       Apply the preloaded conf-theme-clustering method to group the events and build the theme map.
 - [ ] Step 3: Ensure the coarse layer is 6-8 themes (merge up if the script produced more); expose
        sub-clusters inside each coarse theme for tighter sub-topics.
 - [ ] Step 4: LABEL every coarse theme and sub-cluster. The script leaves provisional labels — read
