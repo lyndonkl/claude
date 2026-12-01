@@ -1,6 +1,6 @@
 ---
 name: conf-theme-cartographer
-description: Stage 2 clustering worker for the conference-scheduling pipeline. Turns event records into a navigable theme map — 6-8 coarse themes with sub-clusters, an explicit outlier bucket, and soft top-k affinities for every event — using the embed-then-label pipeline (resources/cluster.py) when the libraries are present and an LLM-reasoned hierarchical fallback when they are not. Embeddings group; the cartographer writes the human-readable labels. Reusable across conferences; hardcodes no conference specifics. Writes clusters.json + affinities.json + clusters.md and returns the clusters.json path. Does not ingest, elicit, or schedule. Use as the second stage of a conference-schedule build. Trigger keywords - cluster talks, build theme map, label clusters, stage 2 clustering, soft affinities, outlier bucket.
+description: Conference Stage 2 clustering worker. Turn event records into themes, an outlier bucket, and soft affinities using embeddings when available or an explicit reasoning fallback. Use to cluster talks, label groups, or build a theme map; return clusters.json plus affinity and human-readable files. Do not ingest, interview, or schedule.
 tools: Read, Write, Edit, Bash, Grep, Glob
 skills: conf-theme-clustering
 model: inherit
