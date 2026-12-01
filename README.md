@@ -23,12 +23,12 @@ Pick the fastest entry point for what you're trying to do. Most users start with
 
 | I want to… | Start here |
 |---|---|
-| Value a company / analyze an M&A target / plan an IPO / evaluate a project | [`valuation-orchestrator`](agents/valuation-orchestrator.md) — one entry point, routes to 14 specialists |
+| Value a company / analyze an M&A target / plan an IPO / evaluate a project | [`valuation-orchestrator`](agents/valuation-orchestrator.md) — main-session entry point, routes to 14 specialists |
 | Research a thematic macro trend cluster (AI compute cycle, demographic shift, climate transition, etc.) | [`macroeconomic-analyst`](agents/macroeconomic-analyst.md) |
 | Reverse-engineer a real product's vision / strategy / tactics from public material, explained so a newcomer can follow it | [`product-strategist`](agents/product-strategist.md) |
 | Decide how to allocate capital (debt / dividends / projects) | [`valuation-orchestrator`](agents/valuation-orchestrator.md) in `corporate-finance` mode |
 | Manage my Yahoo Fantasy Baseball team | [`mlb-fantasy-coach`](agents/mlb-fantasy-coach.md) + 6 MLB specialists |
-| Run my FIFA World Cup Fantasy squad (evolutionary boards — agents propose, you decide) | [`wc-director`](agents/wc-director.md) + 9 team agents |
+| Run my FIFA World Cup Fantasy squad (evolutionary boards — agents propose, you decide) | [`wc-director`](agents/wc-director.md) in the main session + 9 team agents |
 | Run my household finances from PDF statements (drop in, briefing + dashboard out) | [`household-cfo`](agents/household-cfo.md) + 8 household specialists |
 | Write a paper / grant / recommendation letter | [`scientific-writing-editor`](agents/scientific-writing-editor.md) |
 | Improve any piece of writing (blog, memo, essay) | [`writing-assistant`](agents/writing-assistant.md) |
@@ -715,6 +715,8 @@ Describe your task and Claude can select a skill or delegate to an agent. To sel
 | Start a session as an agent, from your terminal | `claude --agent thinking-frameworks-skills:writing-assistant` | `claude --agent writing-assistant` |
 
 Replace `decision-matrix` or `writing-assistant` with another name from the catalog. Type `/` to find skills, or `@` and select an agent from the picker. In a plugin install, look for the `thinking-frameworks-skills:` prefix. Claude documents [plugin component names](https://code.claude.com/docs/en/plugins/components) and [explicit agent invocation](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly).
+
+For valuation and World Cup orchestration, launch the coordinator as the main session before providing the task. See the [launch guide](docs/orchestrator-launches.md) for plugin/manual commands, worker names, and workspace prerequisites. An @-mention delegates a task; it does not transfer the main-session role.
 
 The writing assistant applies its preloaded methods and uses the `Skill` tool for additional methods. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
 
