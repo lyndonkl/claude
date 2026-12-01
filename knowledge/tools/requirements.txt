@@ -1,0 +1,4 @@
+# Historical reconstruction helpers, not runtime agent dependencies.
+pypdf
+xlrd
+openpyxl
