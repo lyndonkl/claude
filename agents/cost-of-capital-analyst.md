@@ -71,8 +71,11 @@ diversified — return `needs_input` with the question and the options.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 All arithmetic runs through
-`/Users/kushaldsouza/Documents/Projects/claude/skills/cost-of-capital-toolkit/resources/costofcapital.py`,
+`<skills>/cost-of-capital-toolkit/resources/costofcapital.py`,
 invoked as `python3 costofcapital.py <subcommand> --in payload.json`. Write each payload to
 a file so the run is reproducible. Run `--example` on any subcommand whose shape you are
 unsure of.

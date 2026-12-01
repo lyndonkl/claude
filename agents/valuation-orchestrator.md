@@ -127,7 +127,7 @@ itself — the answer just comes out wrong.
 Run the validator yourself at `G5` and again at `G6`:
 
 ```bash
-python3 <repo>/skills/valuation-consistency-checks/resources/validate.py \
+python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --mandate 00-mandate/mandate.json --classification 02-diagnosis/classification.json \
   --capital 05-capital/cost-of-capital.json --forecast 06-intrinsic/forecast.json \
   --dcf 06-intrinsic/dcf-result.json --quiet
@@ -196,6 +196,12 @@ intrinsic-valuation-analyst (status quo)
     → intrinsic-valuation-analyst (restructured; the gap is the value of control)
       → valuation-critic → investment-reconciler
 ```
+
+## Installed methods and script root
+
+Resolve the installed skills root once from the actual plugin/manual skill locations or a supplied path; never assume the consumer workspace contains this repository. Check that `valuation-consistency-checks/resources/validate.py` exists under it before reaching a computation gate. Pass the absolute root as `skills_root` to every specialist, together with the existing artifact paths. If the installation is incomplete, report the missing method/script and stop the affected gate; do not silently use another installation or invent results.
+
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
 
 ## Invoking a specialist
 

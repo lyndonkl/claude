@@ -79,6 +79,9 @@ exactly the artifact or field you need. Do not substitute a guess and proceed.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Arithmetic runs through the scripts. Where a calculation below has no script, say so in
 the return rather than doing it in prose.
 
@@ -150,7 +153,7 @@ point, caps the tax benefit at available income, and returns the cost of capital
 step.
 
 ```bash
-python3 <skills>/cost-of-capital-toolkit/resources/costofcapital.py debt-schedule --in firm.json
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" debt-schedule --in firm.json
 ```
 
 Payload keys: `unlevered_beta`, `riskfree_rate`, `equity_risk_premium`, `ebit`,
@@ -279,7 +282,7 @@ pipeline. The parts with scripts:
 **Project duration**, when the firm has few, large, independent projects:
 
 ```bash
-python3 <skills>/project-investment-analysis/resources/project.py npv --in project.json
+python3 "<skills>/project-investment-analysis/resources/project.py" npv --in project.json
 ```
 
 Take the PV-weighted average of the year indices over the returned `present_values` array,
@@ -292,7 +295,7 @@ change in operating income, each against the ten-year bond rate, real GDP, infla
 the trade-weighted currency index.
 
 ```bash
-python3 <skills>/relative-valuation-toolkit/resources/multiples.py regress --in macro.json
+python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" regress --in macro.json
 ```
 
 Rate and inflation changes are absolute; GDP and currency changes are percentages. Mixing

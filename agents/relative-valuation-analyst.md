@@ -66,8 +66,11 @@ exactly what is needed. Do not substitute a default and proceed.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Every number comes from a script. Let `RVT` stand for
-`/Users/kushaldsouza/Documents/Projects/claude/skills/relative-valuation-toolkit/resources/multiples.py`.
+`<skills>/relative-valuation-toolkit/resources/multiples.py`.
 Each subcommand reads JSON and prints JSON:
 `python3 RVT <subcommand> --in payload.json`. Run `python3 RVT <subcommand> --example` when
 you need the input shape, and `python3 RVT selftest` if a result looks wrong.
