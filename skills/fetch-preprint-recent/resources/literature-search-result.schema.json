@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Literature search result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "records", "sources", "warnings", "errors"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["complete", "partial", "failed", "invalid_input"]},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/paper"}},
+    "sources": {
+      "type": "object",
+      "required": ["biorxiv", "medrxiv", "pubmed", "arxiv"],
+      "propertyNames": {"$ref": "#/$defs/source"},
+      "additionalProperties": {"enum": ["complete", "partial", "failed", "not_attempted"]}
+    },
+    "warnings": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}},
+    "errors": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "invalid_input"}}},
+      "then": {"properties": {
+        "records": {"maxItems": 0}, "errors": {"minItems": 1},
+        "sources": {"additionalProperties": {"const": "not_attempted"}}
+      }},
+      "else": {"properties": {"sources": {"additionalProperties": {"enum": ["complete", "partial", "failed"]}}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "complete"}}},
+      "then": {"properties": {"sources": {"$ref": "#/$defs/allComplete"}, "errors": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "failed"}}},
+      "then": {"properties": {"sources": {"$ref": "#/$defs/threeFailed"}, "errors": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "partial"}}},
+      "then": {
+        "properties": {"sources": {"not": {"anyOf": [{"$ref": "#/$defs/allComplete"}, {"$ref": "#/$defs/threeFailed"}]}}},
+        "anyOf": [{"properties": {"warnings": {"minItems": 1}}}, {"properties": {"errors": {"minItems": 1}}}]
+      }
+    }
+  ],
+  "$defs": {
+    "source": {"enum": ["biorxiv", "medrxiv", "pubmed", "arxiv"]},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "url": {"type": "string", "format": "uri", "pattern": "^https?://[^/\\s]+"},
+    "allComplete": {"additionalProperties": {"const": "complete"}},
+    "threeFailed": {
+      "anyOf": [
+        {"properties": {"biorxiv": {"const": "failed"}, "medrxiv": {"const": "failed"}, "pubmed": {"const": "failed"}}},
+        {"properties": {"biorxiv": {"const": "failed"}, "medrxiv": {"const": "failed"}, "arxiv": {"const": "failed"}}},
+        {"properties": {"biorxiv": {"const": "failed"}, "pubmed": {"const": "failed"}, "arxiv": {"const": "failed"}}},
+        {"properties": {"medrxiv": {"const": "failed"}, "pubmed": {"const": "failed"}, "arxiv": {"const": "failed"}}}
+      ]
+    },
+    "diagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "code", "message"],
+      "properties": {
+        "source": {"anyOf": [{"$ref": "#/$defs/source"}, {"type": "null"}]},
+        "code": {"$ref": "#/$defs/text"}, "message": {"$ref": "#/$defs/text"},
+        "record_id": {"$ref": "#/$defs/text"}
+      }
+    },
+    "paper": {
+      "type": "object",
+      "required": ["id", "title", "authors", "abstract", "date", "source", "url"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "title": {"$ref": "#/$defs/text"},
+        "authors": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "abstract": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "date": {"type": "string", "format": "date"},
+        "source": {"$ref": "#/$defs/source"}, "server": false,
+        "url": {"$ref": "#/$defs/url"},
+        "doi": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "pdf_url": {"anyOf": [{"$ref": "#/$defs/url"}, {"type": "null"}]},
+        "matched_keywords": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "also_versions": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["source", "url"],
+            "properties": {"source": {"$ref": "#/$defs/source"}, "url": {"$ref": "#/$defs/url"}}
+          }
+        }
+      }
+    }
+  }
+}

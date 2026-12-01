@@ -7,6 +7,12 @@ description: Fetches PubMed articles posted in a given date window matching a ke
 
 Fetch PubMed records for a date window + keyword set. Normalize the output to the same shape as `fetch-preprint-recent` so a calling agent can dedupe across sources.
 
+## Return contract and cache ownership
+
+Follow the [shared literature handoff contract](../fetch-preprint-recent/resources/literature-handoff.md). Return one source envelope with `server`, `records`, existing counts, `status` (`complete`, `partial`, or `failed`), `warnings`, and `fetch_errors`. Diagnostics are objects with `code`, `message`, and optional `record_id`/`cursor`; keep them inside the JSON. A complete retrieval with zero matches is distinct from a failed or capped retrieval. Source records retain `server`; the search worker maps it to `source` in the combined result.
+
+Keep absent/blank abstracts as `null`, match against the title when necessary, and add `missing_abstract`; do not fabricate text or discard a title match. A failed abstract request additionally makes coverage partial. This skill does not independently cache anything. Only a file-capable caller with actual raw responses and an assigned cache location may persist them; a search-only worker returns records and diagnostics without writes.
+
 ## Workflow
 
 ```
@@ -71,7 +77,7 @@ Batch the PMIDs (200 per esummary call). Pull:
 - DOI (`articleids[].idtype == 'doi'`)
 - Abstract (separate `efetch` call with `rettype=abstract` since esummary doesn't return abstracts)
 
-Abstract fetch is the slow part. Batch 100 PMIDs at a time. If abstract fetch fails for a record, keep it but with `abstract: null` and a `warnings` flag.
+Abstract fetch is the slow part. Batch 100 PMIDs at a time. If abstract fetch fails for a record, keep it but with `abstract: null` and a `missing_abstract` warning; record the failed request in `fetch_errors` and set `status: partial`.
 
 **Step 5 — Normalize**
 
@@ -104,12 +110,14 @@ URL pattern: `https://pubmed.ncbi.nlm.nih.gov/{pmid}/` — the canonical PubMed 
   "query": "(...full query string...)",
   "fetched_total": 47,
   "matched_total": 47,                       // PubMed filter is server-side, so fetched == matched
+  "status": "complete",
+  "warnings": [],
   "fetch_errors": [],
   "records": [ ... ]
 }
 ```
 
-Cache the raw search + metadata responses to `.cache/{YYYY-WW}-pubmed.json`.
+A parent may save this normalized envelope for re-use; it is not a raw-response cache. Follow the cache ownership contract above.
 
 ## Common Patterns
 
