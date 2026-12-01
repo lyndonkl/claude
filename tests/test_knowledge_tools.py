@@ -11,7 +11,8 @@ TOOLS = Path(__file__).resolve().parents[1] / "knowledge/tools"
 
 class KnowledgeToolTests(unittest.TestCase):
     def test_help_does_not_need_source_corpus_or_optional_libraries(self):
-        for name in ("gen_worklist.py", "verify_coverage.py"):
+        for name in ("gen_worklist.py", "verify_coverage.py", "gen_tables.py", "export_tables.py",
+                     "mk_tables_divginzu.py", "../spreadsheets/gen_tables.py"):
             result = subprocess.run([sys.executable, str(TOOLS / name), "--help"], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -22,6 +23,17 @@ class KnowledgeToolTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("existing directory", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+
+    def test_workbook_source_cannot_be_overwritten(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            workbook = Path(scratch) / "source.xls"
+            workbook.write_text("sentinel")
+            command = [sys.executable, str(TOOLS / "mk_tables_divginzu.py"),
+                       "--input", str(workbook), "--output", str(workbook)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("different paths", result.stderr)
+            self.assertEqual(workbook.read_text(), "sentinel")
 
     def test_coverage_uses_supplied_worklist_and_detects_a_missing_page(self):
         with tempfile.TemporaryDirectory(prefix="knowledge coverage ") as scratch:

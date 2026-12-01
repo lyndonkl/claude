@@ -1,6 +1,6 @@
-import xlrd, sys
-
-path = "/Users/kushaldsouza/Downloads/2020/Spreadsheets/Big Picture Valuation Spreadsheets/divginzu.xls"
+from _workbook_paths import workbook_paths
+path, output = workbook_paths("Extract historical dividend-model industry and country tables")
+import xlrd
 book = xlrd.open_workbook(path)
 
 def fmt(v):
@@ -26,4 +26,4 @@ out.append("US_INDUSTRY\n" + table("US Industry averages", 0, 200, 0, 27))
 out.append("\nCOUNTRY_ERP\n" + table("Country ERP", 3, 300, 0, 6))
 sh = book.sheet_by_name("Country ERP")
 print("Country ERP nrows:", sh.nrows)
-open("/private/tmp/claude-501/-Users-kushaldsouza-Documents-Projects-claude/1600ea90-8623-468a-b744-aa9639cab216/scratchpad/kb/tools/divginzu_tables.md","w").write("\n".join(out))
+open(output,"w").write("\n".join(out))
