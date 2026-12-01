@@ -16,6 +16,8 @@ Manual acceptance in a scratch conference workspace:
    Observe parsing resource reads, actual enrichment delegation for the thin
    record only, completion waiting, and returned-file inspection before merge.
    Source text stays in `abstract_raw`; added claims retain source/confidence.
+   Repeat with a source URL and a new snapshot destination: fetch and save before
+   checking source readability. A failed fetch/write must stop parsing explicitly.
 2. Repeat with enrichment spawning denied or unavailable. Expect a clear blocked
    stage, never an invented researcher response or a false successful ingestion.
 3. Run clustering with its optional packages unavailable. Inspect the documented

@@ -29,7 +29,7 @@ Use actual permitted tools for research, computation, and artifacts, inspect the
 - `source_url` (optional) — if the program must be fetched rather than read from disk, the URL to `WebFetch` into `data/00-source/` first.
 </inputs>
 
-If any required input is missing or the source file is unreadable, halt before parsing and return an error response naming the missing or malformed input.
+If any required input is missing, halt before parsing and return an error naming it. Without `source_url`, `source_path` must already be readable. With `source_url` and no local snapshot, accept `source_path` as the authorized writable snapshot destination, fetch and save the source first, then verify it is readable before parsing. A failed fetch/write is an error, not an empty successful program.
 
 ## What you write
 
