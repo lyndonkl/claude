@@ -15,6 +15,8 @@ It covers thinking frameworks, research, writing, design, and data/ML. It covers
 
 > **Note:** [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) needs `pandoc` and a LaTeX engine. See [Optional dependencies](#optional-native-dependencies) below.
 
+For the tested Claude Code baseline, update commands, and migration from the earlier plugin version, see [Compatibility and upgrades](docs/compatibility-and-upgrades.md). Plugin versions and Claude Code versions are separate.
+
 ---
 
 ## I want to…

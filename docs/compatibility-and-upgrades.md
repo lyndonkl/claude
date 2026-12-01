@@ -1,0 +1,126 @@
+# Compatibility and upgrades
+
+## Two independent versions
+
+| Version | Meaning |
+|---|---|
+| Plugin `2.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Claude Code `2.1.270` | The CLI version used for the offline checks described below |
+
+The CLI number is a validation baseline, not a proven minimum runtime version or
+a promise that every workflow works on every later release. No model-backed
+launch/delegation acceptance has been established for this cleanup. Current Claude
+documentation can describe features newer than the locally checked CLI.
+
+For the workflows documented here, the runtime needs custom agents, skill
+preloading, the relevant declared tools, plugin-qualified names for plugin installs,
+and `--agent` with main-session `Agent(...)` allowlists for coordinators. Newer
+nesting features are not required by the flat valuation/World Cup teams. Use the
+[launch guide](orchestrator-launches.md) and report a missing capability rather
+than silently changing the workflow.
+
+## What was checked
+
+On Claude Code 2.1.270:
+
+- Strict validation of agent components, the plugin manifest, and the marketplace.
+- Local plugin loading with `--plugin-dir` and inventory discovery: 85 agents and
+  270 skills.
+- A fresh manual-copy layout, with agent/skill component validation and existing
+  preload targets. Valuation and World Cup worker allowlists contain matching
+  manual and plugin-qualified names for the same workers.
+
+The repository also runs structural validation and its unit suite in Linux CI.
+These are configuration/fixture checks. They do not verify live skill injection,
+Agent calls, model output, external data access, or conversation waiting. A real
+GitHub-marketplace upgrade was not exercised by the local inventory check.
+
+To inspect a checkout without installing it into your normal plugin catalog, run
+from its root:
+
+```sh
+claude --version
+claude plugin validate --strict .claude-plugin/plugin.json
+claude plugin validate --strict .claude-plugin/marketplace.json
+claude plugin validate --strict agents
+claude plugin validate --strict skills
+claude --plugin-dir . plugin details thinking-frameworks-skills
+```
+
+For a manual-copy check, copy both directories into a fresh scratch project's
+`.claude/agents/` and `.claude/skills/`, then validate those directories with the
+same component-validation command. Do not mix manual and plugin copies while
+checking name resolution. For runtime acceptance, use the scenarios in the
+[launch guide](orchestrator-launches.md),
+[literature workflow](literature-workflow.md), and
+[writing workflow](writing-assistant-workflow.md), recording the CLI version and
+installation mode with the actual trace and artifacts.
+
+## Updating an installed plugin
+
+New repository commits alone may not update an installed cached copy when the
+manifest version is unchanged. Claude uses the declared version to detect an
+update; its [loading reference](https://code.claude.com/docs/en/plugins/loading#versions-and-updates)
+explains the version precedence and local-path exceptions.
+
+From your terminal, refresh this catalog and then update the plugin:
+
+```sh
+claude plugin marketplace update thinking-frameworks-marketplace
+claude plugin update thinking-frameworks-skills@thinking-frameworks-marketplace
+claude plugin list --json
+```
+
+The update command defaults to user scope. For a project/local installation, run
+it in that project with the matching `--scope project` or `--scope local` option.
+Check the reported version is `2.0.0`, then start a fresh Claude session. Refreshing
+the catalog alone does not update installed plugin files. See Claude's
+[update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
+
+## Migrating from the earlier content
+
+This is a major plugin version because the cleanup removed a public skill/hook
+and changed handoff contracts. Installation still provides 85 agents and 270
+skills; the retired readability feature is excluded.
+
+- **Retired readability integration:** remove any separately copied legacy
+  `readability-check` skill directory and any user/project hook command that
+  invokes `readability_hook.py`. Preserve unrelated hook entries and custom
+  skills. A plugin update does not remove independently copied files or hook
+  registrations from your settings.
+- **Manual installations:** update both agents and complete skill directories,
+  including resources. Copying over an existing directory replaces matching
+  files but does not remove retired files; review the legacy integration above.
+- **Literature callers:** consume the versioned JSON search envelope and retain
+  its coverage diagnostics; pass individual records to extraction. Adapt any
+  callers expecting a bare array. Follow the
+  [literature workflow](literature-workflow.md).
+- **Orchestrator callers:** use the documented main-session entry points and
+  registered worker names. Conference preference collection stays in the director;
+  MLB variant dispatch stays in the coach. Review the current
+  [conference](../agents/conf-director.md) and [MLB](../agents/mlb-fantasy-coach.md)
+  contracts if a project supplies its own prompts or handoffs.
+- **Writing callers:** the assistant now performs its preloaded methods directly,
+  can load additional methods through `Skill`, and can create required analysis
+  files through `Write`. Supply an output directory or request chat-only help.
+
+External workspaces, data, and native dependencies are still workflow-specific.
+Installing or updating the plugin does not create the World Cup project context
+or supply current financial/sports data. Output styles are a later configuration
+decision; this version does not install a replacement readability mechanism.
+
+## Version maintenance
+
+Keep the release version in `.claude-plugin/plugin.json`; the marketplace entry
+intentionally has no duplicate version. This repository uses semantic version
+labels: major for removals/incompatible handoffs, minor for compatible additions,
+and patch for compatible corrections. Claude itself does not validate semver.
+See the [manifest version reference](https://code.claude.com/docs/en/plugins/manifest-reference#version).
+
+Changes intended for installed users must advance the manifest version in the
+same release PR or an explicit follow-up release PR before users are told to
+update. Commits with an unchanged declared version are not a new installed
+release. Include migration notes for changed interfaces and record what was
+actually checked. Do not promote an offline pass into a claim of runtime support.
+Version/release changes follow the same maintainer-reviewed PR process as other
+repository changes.
