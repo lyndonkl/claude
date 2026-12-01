@@ -1,0 +1,34 @@
+{
+  "example_only": true,
+  "as_of": "2030-06-12",
+  "season": 2030,
+  "league_id": "fictional-league",
+  "team_id": "fictional-team",
+  "team_name": "Example Team",
+  "owner_name": "Example Owner",
+  "timezone": "America/Los_Angeles",
+  "current_week": 9,
+  "league_size": 10,
+  "playoff_spots": 6,
+  "playoff_planning_start": "2030-06-15",
+  "playoff_weeks": [
+    {
+      "week": 20,
+      "start": "2030-08-12",
+      "end": "2030-08-18"
+    },
+    {
+      "week": 21,
+      "start": "2030-08-19",
+      "end": "2030-08-25"
+    },
+    {
+      "week": 22,
+      "start": "2030-08-26",
+      "end": "2030-09-01"
+    }
+  ],
+  "trades_enabled": true,
+  "trade_deadline": "2030-07-31T17:00:00-07:00",
+  "faab_conservation_until": "2030-07-05"
+}
