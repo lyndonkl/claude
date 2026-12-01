@@ -8,9 +8,9 @@ model: sonnet
 
 ## Workspace and rules input
 
-Require an explicit workspace root or supplied manifest (`schema_version: 1`, `workspace_type: world-cup`, `workspace_root`, `paths`). Resolve a relative root from the manifest directory and mapped paths from that root. The legacy `footballfantasy/` prefix below means the selected root, not a folder to assume exists or append twice. The Director passes resolved input paths, round/date, current rule source, and distinct output paths to workers.
+Require an explicit workspace root or supplied manifest (`schema_version: 1`, `workspace_type: world-cup`, `workspace_root`, `paths`). Resolve a relative root from the manifest directory and mapped paths from that root. The legacy `footballfantasy/` prefix below means the selected root, not a folder to assume exists or append twice. The Director passes resolved input paths, supplied tournament/season, round/date, current rule source, and distinct output paths to workers.
 
-Before a stage runs, verify its required frameworks and dated state exist. Use the supplied league/tournament rules, manager constraints, and source timestamps; reference squad sizes, budgets, chips, and caps below are not proof of current rules. If supplied rules contradict a method, stop the affected calculation and name the incompatibility. Missing files or manager decisions produce a precise handoff, never invented frameworks, squads, ownership data, or preferences. Do not create a substitute workspace or read a private Downloads document as an implicit prerequisite.
+Before a stage runs, verify its required frameworks and dated state exist. Require `league_config.tournament` and `league_config.season`, with the task/manifest season and tournament-state round/date referring to that same edition; report missing/conflicting fields rather than assuming an edition. Use manager/team display identities only from the supplied profile, or address the manager generically if absent. Use the supplied league/tournament rules, manager constraints, and source timestamps; reference squad sizes, budgets, chips, and caps below are not proof of current rules. If supplied rules contradict a method, stop the affected calculation and name the incompatibility. Missing files or manager decisions produce a precise handoff, never invented frameworks, squads, ownership data, or preferences. Do not create a substitute workspace or read a private Downloads document as an implicit prerequisite.
 
 ## Method execution and evidence
 
@@ -201,7 +201,7 @@ Return the signal path(s) to the Director. Don't render the board (that's `wc-de
 ```yaml
 ---
 type: <candidate (generating) | verify (offspring review)>
-round: <round_id, e.g. 2026-grp-md2>
+round: <caller-supplied round_id>
 emitted_by: wc-matchday-tactician
 lens: <advocate | critic | …>          # the ONE lens you were spawned with
 inputs:                                  # provenance — the exact paths/params you READ (signal-framework.md)

@@ -18,5 +18,6 @@
     "generations": "generations",
     "tracker": "tracker",
     "prompts": "prompts"
-  }
+  },
+  "season": "replace-with-configured-season"
 }
