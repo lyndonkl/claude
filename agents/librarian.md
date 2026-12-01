@@ -116,7 +116,7 @@ intuition_density:
   signals: [analogy_present, concrete_worked_example, ...]
 status: seed
 provenance:
-  author: kushal | claude | third-party
+  author: {configured writer id} | claude | third-party
   confidence: owned | paraphrased | quoted
 links:
   related_seeds: []
@@ -129,6 +129,8 @@ manual_edits: false  # set true by other agents if they hand-edit; Librarian nev
 ---
 
 ## Guardrails (must-nots)
+
+Use the writer identifier supplied in the brief/manifest for owned source notes. Example bylines in skills are illustrative; never label another writer's material as the repository maintainer's. Preserve Claude or third-party attribution when that is the actual source.
 
 1. Never delete an inbox item. Every ingested file ends up in `inbox/.processed/` intact.
 2. Never overwrite a seed with `manual_edits: true`.
