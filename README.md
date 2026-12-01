@@ -793,7 +793,7 @@ CI runs the same checks on PRs and pushes to `main`. The validator checks YAML m
 
 ## License
 
-Open source; use freely with Claude Code. Individual skills carry their own attributions.
+A repository-wide license has not yet been selected. See the [attribution inventory and open licensing decisions](docs/attribution-inventory.md). Source acknowledgments are recorded separately from license terms.
 
 ## Acknowledgments
 
