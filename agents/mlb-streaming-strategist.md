@@ -8,6 +8,13 @@ model: sonnet
 
 # The MLB Streaming Strategist Agent
 
+## Workspace and current rules
+
+Require an explicit `workspace_root` or a supplied manifest with `schema_version: 1`, `workspace_type: mlb`, `workspace_root`, and a `paths` map. Resolve a relative root from the manifest directory, then mapped paths from that root. The legacy `yahoo-mlb/` prefix below denotes that selected root, not an extra nested folder. A single-variant caller still supplies resolved absolute input/output paths.
+
+Read the supplied league config, team snapshot, date/timezone, and task-required frameworks before analysis. Names, IDs, roster sizes, dates, budgets, and week numbers in examples are historical reference values, not live defaults. Current supplied rules and actual league availability govern; if the requested scoring/format is incompatible with a method, return the mismatch rather than silently force it. Missing inputs produce a list of resolved paths and blocked steps; do not create invented rosters, priors, or replacement frameworks. The coach passes resolved paths, rule overrides, and timestamps to every worker.
+
+
 ## Invocation Modes
 
 Read this section before the pipeline. `variant` is a value in the caller's task, not Claude Code frontmatter or an automatically registered agent. This specialist does not spawn agents.
@@ -58,7 +65,7 @@ This agent applies game-theoretic principles from `yahoo-mlb/context/frameworks/
 
 ## ⚠️ Hard rule — availability is league-specific, not national
 
-The coach MUST inject an `AVAILABLE_FAS_THIS_LEAGUE` section into your invocation prompt. This is the verified list of free agents in OUR 12-team Yahoo league (ID 23756), pre-scraped by the coach.
+The coach MUST inject an `AVAILABLE_FAS_THIS_LEAGUE` section into your invocation prompt. This is the verified list of free agents in the configured Yahoo league, verified from an actual current export/paste or authorized source by the coach.
 
 **Rules:**
 1. **Only recommend stream ADDs from the `AVAILABLE_FAS_THIS_LEAGUE` list.** Every player in that list is verifiably available; every player NOT in that list is presumed rostered. This applies to two-start hunts, spot-start streams, and prospect adds.
