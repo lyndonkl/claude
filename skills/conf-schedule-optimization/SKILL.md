@@ -11,6 +11,10 @@ The objective is genuinely multi-term and the terms are in real conflict: maximi
 
 Two disciplines keep it honest. **Conflict-surfacing**: when two talks overlap and both score high and the profile cannot break the tie, the system *flags it for the person* rather than quietly choosing — that flag is the natural output of a model that tracks its own uncertainty. And the **Goodhart caution**: any score you optimize produces a substitution effect somewhere the score did not name (optimize raw interest and you quietly sacrifice breaks; optimize breadth and you skip the one talk they cared about most). So the weights stay user-owned, the conflicts get surfaced, and the schedule reports what it traded away.
 
+## Script location
+
+Resolve `SKILL_DIR` to this installed skill directory before executing `schedule.py`. Run `python3 "$SKILL_DIR/resources/schedule.py" --help` to confirm its interface, then pass absolute paths for the caller’s inputs and outputs. Use the interpreter with NumPy installed. Keep generated files in the consumer project, outside the plugin cache. Missing paths or dependencies block that execution step; do not infer a maintainer-specific checkout.
+
 ## The output (schedule contract)
 
 ```json

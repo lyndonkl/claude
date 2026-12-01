@@ -47,10 +47,10 @@ Step 1.3: Write incrementally. Append each slot as you settle it, so a run that 
 
 **Step 2: Validate before handing off**
 
-Step 2.1: Run the validator. It reports every problem, not just the first:
+Step 2.1: Resolve `SKILL_DIR` to this skill's installed directory (the directory containing this `SKILL.md`), confirm the validator exists, and run it from the consumer project. Keep the architecture, corpus, and output paths in that project; quote absolute paths when delegating. If the installed directory is unknown, ask the caller rather than guessing. The validator reports every problem, not just the first:
 
 ```
-python3 resources/validate_architecture.py path/to/architecture.json \
+python3 "$SKILL_DIR/resources/validate_architecture.py" path/to/architecture.json \
     --corpus-root path/to/corpus --output-root path/to/pipeline/output
 ```
 
