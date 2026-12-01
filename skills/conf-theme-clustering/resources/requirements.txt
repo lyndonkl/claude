@@ -1,0 +1,6 @@
+# Optional embedding path. The skill documents a reasoning fallback.
+numpy
+sentence-transformers
+umap-learn
+hdbscan
+scikit-learn

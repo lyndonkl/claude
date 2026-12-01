@@ -54,7 +54,7 @@ Every event appears in `affinities` with its top-k theme affinities (descending)
 
 ### Pattern 1: The embed → reduce → cluster → label pipeline
 
-When embedding libraries are available (`resources/cluster.py`):
+When embedding libraries are available (`resources/cluster.py`; optional [requirements](resources/requirements.txt), with model weights possibly downloaded on first use):
 
 1. **Embed** each event's text (enriched abstract if present, else raw abstract + title + topics) into a vector. Text embeddings, not an LLM call per item.
 2. **Reduce** dimensionality (UMAP) so density structure is visible.
