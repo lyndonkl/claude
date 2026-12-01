@@ -763,6 +763,21 @@ Keep essential instructions in `SKILL.md` and link to supporting material with g
 
 ---
 
+## Workflow and maintenance guides
+
+| Area | Guides |
+|---|---|
+| Writing | [Scientific editing](docs/scientific-writing-workflow.md), [narrative execution](docs/narrative-workflow.md), [skill construction](docs/skill-construction-execution.md) |
+| Substack | [Workspace setup](docs/substack-workspace.md), [review](docs/substack-review-workflow.md), [operations](docs/substack-operations-workflow.md), [signals](docs/substack-signals-workflow.md) |
+| Learning and specialists | [Biostat workspace](docs/biostat-workspace.md), [biostat execution](docs/biostat-execution.md), [math coach](docs/math-coach-execution.md), [design/forecasting](docs/specialist-method-execution.md), [research artifacts](docs/research-artifact-checks.md) |
+| Sports | [MLB workspace](docs/mlb-workspace.md), [MLB methods](docs/mlb-method-execution.md), [World Cup workspace](docs/world-cup-workspace.md), [World Cup methods](docs/world-cup-method-execution.md) |
+| Conference and household | [Conference execution](docs/conference-method-execution.md), [household methods](docs/household-method-execution.md) |
+| Script setup | [Dependencies](docs/runtime-dependencies.md), [portable script calls](docs/portable-skill-scripts.md), [finance agent paths](docs/finance-script-paths.md) |
+| Maintenance | [Finance selftests](docs/finance-selftests.md), [finance data vintages](docs/finance-data-maintenance.md), [knowledge tools](knowledge/tools/README.md), [context measurements](docs/context-footprint.md) |
+
+Maintainers can follow the [cleanup PR review index and merge order](docs/cleanup-review-index.md).
+Its validation notes distinguish offline checks from live model acceptance.
+
 ## Contributing
 
 Fork, branch, and submit a PR. For skill changes:
