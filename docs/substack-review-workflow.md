@@ -5,9 +5,10 @@ and read the supporting resources. They return artifacts and handoffs to the
 caller; announcing a skill or naming another agent does not execute either.
 See Claude's [preloading documentation](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents).
 
-Supply an absolute `workspace_root` (directly or in a manifest), the source draft
-or topic, section when applicable, and the requested mode. Every `substacker/`
-prefix and unprefixed publication path resolves under that root. Required voice
+Supply `workspace_root` directly or in a manifest, the source draft or topic, section
+when applicable, and the requested mode. Relative manifest roots resolve from the
+manifest directory; relative `paths` overrides resolve under the root. Every
+`substacker/` prefix and unprefixed publication path uses this mapping. Required voice
 profiles, glossary entries, and prior-note search results are caller-owned inputs.
 These agents never create missing evidence or edit the writer's draft.
 
