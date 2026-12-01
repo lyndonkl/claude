@@ -57,7 +57,9 @@ Pass `--input /absolute/source/workbook` to each. For example:
   --input "/absolute/source/fcffsimpleginzu.xlsx" --output "/absolute/scratch/tables.md"
 ```
 
-Source and destination cannot be the same file. Existing destination files are
+Source and destination cannot identify the same file, including through a
+symbolic link or hardlink. Directory exporters check every destination filename
+before writing any output. Existing destination files are
 replaced, so use a scratch location and review the result. These are not generic
 spreadsheet parsers: a different workbook vintage may have incompatible sheets
 or row ranges. Formula cells read with `data_only=True` expose stored cached

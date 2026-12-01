@@ -1,5 +1,6 @@
 from _workbook_paths import workbook_paths
-path, output_dir = workbook_paths("Extract historical FCFE industry and country tables", output_directory=True)
+path, output_dir = workbook_paths("Extract historical FCFE industry and country tables", output_directory=True,
+                                  output_names=("_ind.md", "_cty.md"))
 import xlrd
 wb = xlrd.open_workbook(path)
 
