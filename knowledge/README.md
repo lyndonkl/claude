@@ -25,6 +25,8 @@ modes, the workspace layout, the gates, the artifact contracts, and the agent ro
 
 `tools/` holds the scripts that built and verified the extraction, including the coverage
 checker that confirms every page is accounted for.
+See the [reconstruction guide](tools/README.md) for explicit source/output paths,
+optional dependencies, and the limits of these historical tools.
 
 ## The playbooks
 
