@@ -73,9 +73,9 @@ Determine `today` and `horizon_days = 14` for upcoming-bill coverage.
 
 Compute, per cash account:
 - `current_balance_cents` from `balances.json` (latest snapshot per `account_id`).
-- `expected_outflows_14d_cents` = sum of `recurring.amount_cents_typical` where `next_expected_date <= today + 14d` AND `account_id == this_account`.
-- `expected_inflows_14d_cents` = sum of inflows similarly.
-- `projected_min_balance_cents` = `current + (inflows scheduled before each outflow) − cumulative outflows`.
+- Require a reconciled closed-day opening balance, with its as-of date; do not treat stale/intraday snapshots as current. Expand each active recurrence using its calendar rule for every occurrence in the next 14 days after that anchor, not only the next occurrence.
+- `expected_outflows_14d_cents = -sum(amount_cents_typical for negative flows)` is a positive magnitude; `expected_inflows_14d_cents = sum(positive flows)`.
+- Roll balances by **adding signed flows once**, then take the minimum. Equivalently subtract the positive outflow magnitude; never subtract a negative expense again. Show same-day ordering uncertainty if intraday coverage matters, and do not assert that an unknown paycheck arrives before a bill.
 
 If `projected_min_balance_cents < 0` for any account in the next 14 days:
 - Severity `high`.
