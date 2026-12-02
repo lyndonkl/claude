@@ -115,12 +115,13 @@ For `severity: medium`, defer to the monthly briefing — no real-time alert.
 
 Invoke `recurring-charge-detector` with:
 - `transactions` — last 540 days.
-- `existing_recurring` — current `recurring.json`.
+- `existing_recurring` — complete `recurring.json`, including non-active entries and their cycle history.
 - `today` — current date.
 - `lookback_days: 540` and actual account/source coverage; annual candidates may require older observations to meet the three-occurrence gate.
 
 Capture:
-- Updated `active[]` state for `recurring.json` — write back.
+- Updated `registry[]` — complete persisted state for `recurring.json`; retain non-active entries, stable IDs and cycle history. Never replace the registry with filtered `active[]`.
+- `active[]` — forecast/subscription view only, derived from the same complete registry.
 - `events[]` — log each. New recurring → narrate in the briefing. Dormant → flag for cancellation review. Amount-changed → narrate, especially price-hike merchants.
 
 **Quarterly audit (Jan/Apr/Jul/Oct):** in addition to the standard refresh, group active recurring by category and surface:

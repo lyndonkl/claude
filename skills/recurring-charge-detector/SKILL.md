@@ -25,7 +25,7 @@ It computes **annualized cost** for each active recurring entry — the single m
 The caller provides:
 
 - `transactions` — array with `{id, account_id, date, merchant, amount_cents, category, subcategory}`.
-- `existing_recurring` — current `recurring.json` state.
+- `existing_recurring` — the complete current `recurring.json` registry, including all lifecycle states, stable IDs, calendar rules, contributing transaction IDs and prior cycle assessments; never pass only the active view.
 - `lookback_days` (default 540, ~18 months) — only transactions within this window are clustered.
 - `today` — ISO date for status calculations.
 - Account/source coverage intervals — distinguish a missed expected occurrence from transactions not yet imported.
@@ -115,13 +115,13 @@ For each existing `recurring.json` entry, find the matching new cluster (by `mer
 - `last_seen`, `occurrences`, `amount_cents_typical`, `next_expected_date`.
 - If `abs(new_typical - old_typical) / abs(old_typical) > 0.15` (a zero prior amount requires review) → emit `event: "amount_changed"` with old and new.
 
-For new clusters not in existing → emit `event: "new_recurring"`. Preserve existing IDs; assign new IDs using account, merchant, direction and series identity, not merchant alone. Distinct accounts/series must not overwrite one another.
+For new clusters not in existing → emit `event: "new_recurring"`. Preserve existing IDs; assign new IDs using account, merchant, direction and series identity, not merchant alone. Distinct accounts/series must not overwrite one another. Merge updates into the complete existing registry by ID; retain unmatched entries and their history, including candidates, paused, suspected-dormant and cancelled entries. A limited lookback or missing import is not deletion evidence. Preserve user-confirmed paused/cancelled states until an authorized transition; detection alone must not silently reactivate them.
 
 ### Step 8 — Dormant detection
 
 For each `active` or `suspected_dormant` entry, expand its stored calendar rule into distinct expected cycles. For every elapsed cycle whose tolerance window has closed, require complete account/source coverage for that window through the check date. Missing imports leave the lifecycle state and miss count unchanged; mark the check unassessed with the missing interval.
 
-Persist cycle IDs `(recurring_id, expected_date)` and their observed/missed assessment. Count each covered missed cycle once: rerunning the same day cannot create a second miss. Reconcile late imports against the same cycle before updating consecutive misses.
+Persist each entry's `cycle_history` with cycle ID `(recurring_id, expected_date)`, expected date, observed/missed assessment and coverage evidence, plus `consecutive_missed_cycles`. Count each covered missed cycle once: rerunning the same day cannot create a second miss. Reconcile late imports against the same cycle before updating consecutive misses.
 - First distinct covered miss → `status: "suspected_dormant"`, `event: "missed_expected"`.
 - Second consecutive distinct covered miss → emit `event: "likely_cancelled"` and propose cancellation; retain `suspected_dormant` until confirmation.
 - A matched resumed cycle clears the consecutive-miss count and restores `active`; retain cycle history for audit.
@@ -144,9 +144,13 @@ cancelled
 
 ## Output contract
 
+Return `registry[]` as the **complete next persisted state**, preserving all prior entries and lifecycle/cycle history except explicitly authorized changes. This is the only output that may replace `recurring.json`. `active[]` is a derived view of `registry` entries whose status is exactly `active`; `candidates[]` and `events[]` are reporting views, not replacement state. The views must reference the same stable IDs and agree with the registry. If supplied state is incomplete or a required external schema cannot preserve these fields, report the blocked write and return proposed changes without dropping history.
+
+The synthetic example contains one active entry and one candidate; both remain in the full registry:
+
 ```json
 {
-  "active": [
+  "registry": [
     {
       "id": "rec_acc_cc_001_netflix_out_monthly",
       "merchant": "Netflix",
@@ -155,7 +159,12 @@ cancelled
       "amount_cents_typical": -1599,
       "amount_cents_variance": 0,
       "cadence": "monthly",
-      "calendar_rule": {"anchor_date": "2025-11-14", "month_interval": 1, "anchor_day": 14, "end_of_month": false},
+      "calendar_rule": {
+        "anchor_date": "2025-11-14",
+        "month_interval": 1,
+        "anchor_day": 14,
+        "end_of_month": false
+      },
       "first_seen": "2025-11-14",
       "last_seen": "2026-01-14",
       "occurrences": 3,
@@ -167,7 +176,55 @@ cancelled
         "tx_netflix_02",
         "tx_netflix_03"
       ],
-      "status": "active"
+      "status": "active",
+      "cycle_history": [],
+      "consecutive_missed_cycles": 0
+    },
+    {
+      "merchant": "Blue Bottle Coffee",
+      "account_id": "acc_cc_001",
+      "evidence_count": 2,
+      "needed": 3,
+      "reason": "below promotion threshold",
+      "id": "rec_acc_cc_001_blue_bottle_out_candidate",
+      "status": "candidate",
+      "transaction_ids": [
+        "tx_blue_bottle_01",
+        "tx_blue_bottle_02"
+      ],
+      "cycle_history": [],
+      "consecutive_missed_cycles": 0
+    }
+  ],
+  "active": [
+    {
+      "id": "rec_acc_cc_001_netflix_out_monthly",
+      "merchant": "Netflix",
+      "account_id": "acc_cc_001",
+      "category": "entertainment.streaming",
+      "amount_cents_typical": -1599,
+      "amount_cents_variance": 0,
+      "cadence": "monthly",
+      "calendar_rule": {
+        "anchor_date": "2025-11-14",
+        "month_interval": 1,
+        "anchor_day": 14,
+        "end_of_month": false
+      },
+      "first_seen": "2025-11-14",
+      "last_seen": "2026-01-14",
+      "occurrences": 3,
+      "next_expected_date": "2026-02-14",
+      "annualized_cost_cents": 19188,
+      "annualized_income_cents": 0,
+      "transaction_ids": [
+        "tx_netflix_01",
+        "tx_netflix_02",
+        "tx_netflix_03"
+      ],
+      "status": "active",
+      "cycle_history": [],
+      "consecutive_missed_cycles": 0
     }
   ],
   "candidates": [
@@ -176,7 +233,15 @@ cancelled
       "account_id": "acc_cc_001",
       "evidence_count": 2,
       "needed": 3,
-      "reason": "below promotion threshold"
+      "reason": "below promotion threshold",
+      "id": "rec_acc_cc_001_blue_bottle_out_candidate",
+      "status": "candidate",
+      "transaction_ids": [
+        "tx_blue_bottle_01",
+        "tx_blue_bottle_02"
+      ],
+      "cycle_history": [],
+      "consecutive_missed_cycles": 0
     }
   ],
   "events": [
