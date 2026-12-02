@@ -30,7 +30,7 @@ Build it before Pass 2. One row per claim-carrying sentence.
 | 19 | The assay suggests the compound binds ACE2. | S2 | "suggests" | Fig 3, internal report | Force | S5 | **VIOLATION, reverted** |
 | 27 | In this sample, churn rose roughly 4 points. | S4 | "in this sample", "roughly" | cohort file | Brevity | S5 | **VIOLATION, reverted** |
 
-The ledger diff goes in the run report. Reverts are reported, not hidden. In HIGH risk class (medical, legal, financial, safety, scientific), an unresolved violation blocks delivery.
+The ledger diff goes in the run report. Reverts are reported, not hidden. In every risk class, an unresolved claim-strength or load-bearing qualifier violation blocks delivery of the edited draft. Risk labels do not relax factual fidelity.
 
 ---
 

@@ -19,14 +19,14 @@ Copy into the run header and adjust for register.
 ```yaml
 # derived operational defaults, not published Hart figures
 register: analytical            # analytical | explanatory | narrative
-risk_class: HIGH                # HIGH blocks on claim-strength violations
+risk_class: HIGH                # structural escalation policy; fidelity binds in all classes
 sentence_length_mean: [15, 20]  # words; raise for academic, lower for general
 sentence_length_sd_min: 7       # or 0.6 * mean, whichever is lower
 short_sentence_per_words: 150   # at least one sentence under 8 words per N words
 long_sentence_ceiling: 45       # words, without a structural reason
 consecutive_similar_max: 2      # sentences within +/-2 words of each other
 brevity_cut_target: [0.10, 0.20]
-brevity_cut_alarm_low: 0.05     # below this, the pass did not run
+brevity_cut_alarm_low: 0.05     # explain low/no cut; never force deletion
 brevity_cut_alarm_high: 0.30    # above this, diff the propositions
 numbers_per_sentence_max: 1     # narrative passages
 numbers_per_paragraph_max: 3
@@ -40,7 +40,7 @@ numbers_per_paragraph_max: 3
 
 **Measure:** word count per sentence across the passage. Report mean and standard deviation, per paragraph and for the piece.
 
-**Read the diagnostic, then act at the clause level:**
+**Read the diagnostic, then consider clause-level edits only for an identified reading benefit. Preserve a justified no-change result; these are candidates, not mandatory transformations:**
 - Low SD with a high mean: the draft is all subordination. Split the longest sentence in each affected paragraph at its main clause boundary.
 - Low SD with a low mean: the draft is all simple declaratives. Merge two adjacent short sentences that share a subject, unless the pair is in the clarity split log.
 - Uniform paragraph lengths (every paragraph three sentences, 30 to 50 words) are a tell in their own right. Vary paragraph size as well.

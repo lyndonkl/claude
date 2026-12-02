@@ -58,8 +58,8 @@
         "1": "Variance maximized with fragments and one-word sentences; targets hit, register wrecked",
         "2": "Metrics driven directly; sentences chopped or padded to reach numbers",
         "3": "Metrics reported and used to guide edits, but no record of what was declined",
-        "4": "Metrics reported with the reading and the action taken; fixes made at clause level, not by fragments",
-        "5": "Metrics reported with reading, action, and an explicit 'declined' line; clarity split log respected so rhythm did not undo clarity"
+        "4": "Metrics reported with reading and action or justified no change; no minimum deletion or variation quota",
+        "5": "As 4, with concrete candidates accepted/declined and clarity split log respected; a zero-cut pass has evidence of coverage"
       }
     },
     {
@@ -88,14 +88,14 @@
     },
     {
       "name": "Slop Audit Execution",
-      "description": "Whether the final audit ran in its internal order, respected the hedge carve-out, and avoided the anti-slop tic",
+      "description": "Whether the canonical slop-detector workflow and statuses were used, missing inputs remained unassessed, and repairs preserved evidence and meaning",
       "weight": 1.0,
       "scores": {
         "1": "Audit skipped, or hedge removal stripped genuine evidential uncertainty",
         "2": "Audit run out of order; specificity sweep invented specifics it lacked",
-        "3": "Audit run in order; hedge carve-out respected but no meaning re-check at step 13",
-        "4": "Full 13 steps in order, carve-out respected, step 13 re-check performed, Mechanics re-run on changed lines",
-        "5": "All of the above, plus no overcorrection into a second uniformity (no categorical em-dash ban, no sprinkled fragments, no performed casualness), and unfillable specificity gaps stated openly"
+        "3": "Canonical scan applied and hedge protection respected, but coverage/repair rechecks incompletely reported",
+        "4": "Canonical ten-signature statuses reported honestly, unassessed checks left incomplete, edited claims rechecked and Mechanics rerun",
+        "5": "As 4, with no invented specifics or experience, no metric-driven fragments, and explicit repairs/reverts or justified no changes"
       }
     }
   ]
