@@ -8,7 +8,7 @@ dependencies for the workflow you intend to run, in a project-owned environment.
 |---|---|---|
 | Finance calculators and their selftests | Python standard library | Historical examples do not fetch current data |
 | Narrative architecture validator | Python standard library | Reads the supplied architecture and corpus paths |
-| Conference schedule optimizer | NumPy | No external solver required; pandas/networkx are not imported |
+| Conference schedule optimizer | Python standard library | No external packages or solver required |
 | Conference embedding/clustering | NumPy, sentence-transformers, umap-learn, hdbscan, scikit-learn | The skill also defines an LLM-reasoned fallback; the script does not generate that fallback itself |
 | Markdown-to-PDF | The converter selected in that skill (for example Pandoc plus a PDF engine) | See the [skill's setup options](../skills/markdown-to-pdf/SKILL.md); not required for other workflows |
 | Knowledge reconstruction | pypdf, xlrd for `.xls`, openpyxl for `.xlsx` | Maintainer tooling; not needed to use finance agents |
@@ -23,7 +23,6 @@ your consumer project, outside the installed plugin:
 ```sh
 SKILLS_ROOT="/absolute/path/to/installed/skills"
 python3 -m venv .venv-conference
-.venv-conference/bin/python -m pip install -r "$SKILLS_ROOT/conf-schedule-optimization/resources/requirements.txt"
 .venv-conference/bin/python "$SKILLS_ROOT/conf-schedule-optimization/resources/schedule.py" --help
 ```
 
@@ -38,8 +37,8 @@ produces exit code 3 and an installation hint. If installation/network/model
 loading is unavailable, report that condition; use the skill's documented
 LLM-reasoned method only when it is available and acceptable for the task. Record
 `method: "llm-reasoned"` and its stability limitation. Do not label a reasoning
-fallback as an embedding run. The scheduler requires NumPy and has no implemented
-pure-standard-library fallback.
+fallback as an embedding run. The scheduler itself uses only the Python standard
+library and needs no package installation.
 
 ## Consumer paths versus installed resources
 

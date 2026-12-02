@@ -6,13 +6,13 @@ Reads the canonical artifacts (events.json, affinities.json, profile.json) plus 
 conference config (rooms, travel-time matrix, day bounds) and writes schedule.json
 matching the SCHEDULE contract in the conf-schedule-optimization skill.
 
-NO EXTERNAL SOLVER DEPENDENCIES — numpy only (stdlib otherwise). This is the default
+NO EXTERNAL DEPENDENCIES — standard library only. This is the default
 path; the skill documents an optional ILP upgrade (pulp/ortools) when an exact optimum
 is wanted.
 
 What it does:
-  - Filters to a FEASIBLE plan (no time overlap; room-to-room travel time; capacity;
-    the attendee's forced-in / blacked-out constraints).
+  - Checks time overlap, room-to-room travel, day bounds, and the attendee's
+    forced-in / blacked-out constraints. Capacity requires caller verification.
   - Optimizes a USER-WEIGHTED objective (interest, breadth, pacing, serendipity) whose
     weights come from profile.objective_weights — never hard-coded here.
   - SURFACES unbreakable conflicts (overlapping candidates within epsilon that the
@@ -33,15 +33,19 @@ USAGE:
 import argparse
 import json
 import os
+import re
 from datetime import date
+from statistics import fmean
 
-import numpy as np
+
+class ScheduleInputError(ValueError):
+    """An input cannot support a feasible schedule; no output is written."""
 
 
 def to_min(hhmm):
-    if not hhmm or ":" not in str(hhmm):
-        return None
-    h, m = str(hhmm).split(":")[:2]
+    if not isinstance(hhmm, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", hhmm):
+        raise ScheduleInputError(f"expected a complete HH:MM time, received {hhmm!r}")
+    h, m = hhmm.split(":")
     return int(h) * 60 + int(m)
 
 
@@ -87,17 +91,42 @@ def travel_minutes(room_a, room_b, matrix, default):
 def compatible(ev, chosen, matrix, default_travel):
     """Feasible to add ev given already-chosen events on the same day: no overlap and
     enough travel time between different rooms."""
-    s, e = ev["_start"], ev["_end"]
-    for c in chosen:
-        cs, ce = c["_start"], c["_end"]
-        if s < ce and cs < e:  # time overlap
-            return False
-        # adjacency: ensure travel gap between back-to-back different-room picks
-        gap = s - ce if s >= ce else cs - e
-        need = travel_minutes(ev.get("room"), c.get("room"), matrix, default_travel)
-        if 0 <= gap < need:
-            return False
-    return True
+    ordered = sorted([*chosen, ev], key=lambda item: item["_start"])
+    return all(_ok_pair(first, second, matrix, default_travel)
+               for first, second in zip(ordered, ordered[1:]))
+
+
+def id_set(profile, key, known_ids):
+    values = profile.get(key)
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise ScheduleInputError(f"profile.{key} must be a list of event IDs (empty if none)")
+    unknown = set(values) - known_ids
+    if unknown:
+        raise ScheduleInputError(f"profile.{key} references unknown event IDs: {sorted(unknown)}")
+    return set(values)
+
+
+def read_day_bounds(config):
+    dates = config.get("dates")
+    bounds = config.get("day_bounds")
+    if not isinstance(dates, list) or not dates or not isinstance(bounds, dict):
+        raise ScheduleInputError("config requires nonempty dates and day_bounds for each date")
+    result = {}
+    for day in dates:
+        if not isinstance(day, str):
+            raise ScheduleInputError("config.dates entries must be ISO dates")
+        try:
+            date.fromisoformat(day)
+        except ValueError as exc:
+            raise ScheduleInputError(f"invalid conference date: {day!r}") from exc
+        entry = bounds.get(day)
+        if not isinstance(entry, dict):
+            raise ScheduleInputError(f"config.day_bounds missing start/end for {day}")
+        lo, hi = to_min(entry.get("start")), to_min(entry.get("end"))
+        if hi <= lo:
+            raise ScheduleInputError(f"config.day_bounds end must follow start for {day}")
+        result[day] = (lo, hi)
+    return result
 
 
 def objective(chosen, day_bounds, weights, n_themes, outlier_ids):
@@ -105,7 +134,7 @@ def objective(chosen, day_bounds, weights, n_themes, outlier_ids):
     if not chosen:
         return 0.0, {"interest": 0, "breadth": 0, "pacing": 0, "serendipity": 0}
     # interest: mean selected interest
-    interest = float(np.mean([c["_interest"] for c in chosen]))
+    interest = fmean(c["_interest"] for c in chosen)
     # breadth: distinct top-themes covered, diminishing returns
     themes = set(c.get("_top_theme") for c in chosen if c.get("_top_theme"))
     breadth = min(1.0, len(themes) / max(1, min(n_themes, len(chosen))))
@@ -129,7 +158,7 @@ def objective(chosen, day_bounds, weights, n_themes, outlier_ids):
         small = sum(1 for g in gaps if 0 < g < 30)  # fragmentation: many tiny gaps is bad
         span = max(1, hi - lo)
         pacing_vals.append(min(1.0, longest / span) - 0.1 * small)
-    pacing = float(np.clip(np.mean(pacing_vals), 0, 1)) if pacing_vals else 0.0
+    pacing = max(0.0, min(1.0, fmean(pacing_vals))) if pacing_vals else 0.0
     # serendipity: fraction of picks that are outliers/exploration + a little slack credit
     serendipity = min(1.0, sum(1 for c in chosen if c["event_id"] in outlier_ids) / max(1, len(chosen)) + 0.2 * (1 - interest))
     total = (weights.get("interest", 0) * interest + weights.get("breadth", 0) * breadth
@@ -149,11 +178,20 @@ def main():
     args = ap.parse_args()
 
     edata = load(args.events)
-    events = edata.get("events", edata if isinstance(edata, list) else [])
+    if not isinstance(edata, (list, dict)):
+        raise ScheduleInputError("events input must be a list or an object with an events list")
+    events = edata if isinstance(edata, list) else edata.get("events", [])
+    if not isinstance(events, list) or not events:
+        raise ScheduleInputError("events must be a nonempty list")
+    ids = [event.get("id") if isinstance(event, dict) else None for event in events]
+    if any(not isinstance(value, str) or not value for value in ids) or len(set(ids)) != len(ids):
+        raise ScheduleInputError("every event must have a distinct, nonempty string id")
     aff_doc = load(args.affinities)
     affinities = aff_doc.get("affinities", aff_doc)
     profile = load(args.profile)
     config = load(args.config)
+    if not isinstance(profile, dict) or not isinstance(config, dict):
+        raise ScheduleInputError("profile and config must be JSON objects")
 
     region = profile.get("region", {})
     point = profile.get("point_estimate", {})
@@ -162,35 +200,57 @@ def main():
         # The optimizer must not invent weights. If absent, halt loudly.
         raise SystemExit("schedule.py: profile.objective_weights missing — these are user-owned; "
                          "run conf-preference-elicitor before scheduling.")
-    forced_in = set(profile.get("forced_in", []))           # optional structured must-attend ids
-    blackouts = set(profile.get("blacked_out", []))         # optional structured drop ids
+    forced_in = id_set(profile, "forced_in", set(ids))
+    blackouts = id_set(profile, "blacked_out", set(ids))
+    if forced_in & blackouts:
+        raise ScheduleInputError(f"events are both required and blacked out: {sorted(forced_in & blackouts)}")
+    day_bounds = read_day_bounds(config)
 
     matrix = config.get("travel_time_matrix", {})
-    default_travel = int(matrix.get("default_minutes", 5))
+    if not isinstance(matrix, dict) or not isinstance(matrix.get("overrides", {}), dict):
+        raise ScheduleInputError("config.travel_time_matrix and its overrides must be objects")
+    for key, value in {"default_minutes": matrix.get("default_minutes", 5), **matrix.get("overrides", {})}.items():
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ScheduleInputError(f"travel time {key} must be a non-negative integer number of minutes")
+    default_travel = matrix.get("default_minutes", 5)
     outlier_ids = set()  # populated from clusters if the caller injects them; optional here
 
-    # Prepare events with parsed times + interest; skip events without a usable time/day.
+    # Do not invent event durations or silently omit required/untimed events.
     prepared = []
     for ev in events:
-        s, e = to_min(ev.get("start")), to_min(ev.get("end"))
-        if s is None or ev.get("day") is None:
+        if ev["id"] in blackouts:
             continue
-        if e is None:
-            e = s + 30  # default duration when only a start is given
+        if ev.get("day") not in day_bounds:
+            raise ScheduleInputError(f"event {ev['id']} has no configured conference day")
+        try:
+            s, e = to_min(ev.get("start")), to_min(ev.get("end"))
+        except ScheduleInputError as exc:
+            raise ScheduleInputError(f"event {ev['id']}: {exc}") from exc
+        if e <= s:
+            raise ScheduleInputError(f"event {ev['id']} must end after it starts on the same day")
+        lo, hi = day_bounds[ev["day"]]
+        if s < lo or e > hi:
+            if ev["id"] in forced_in:
+                raise ScheduleInputError(f"required event {ev['id']} is outside configured day bounds")
+            continue
         ev = dict(ev)
         ev["_start"], ev["_end"] = s, e
         ev["event_id"] = ev.get("id")
         ev["_interest"] = event_interest(ev["event_id"], affinities, region, point)
         top = affinities.get(ev["event_id"], [])
         ev["_top_theme"] = top[0]["theme_id"] if top else None
-        if ev["event_id"] in blackouts:
-            continue
         prepared.append(ev)
 
-    # Day bounds from config dates (fallback 08:00-19:00).
-    day_bounds = {}
-    for d in config.get("dates", []):
-        day_bounds[d] = (to_min("08:00"), to_min("19:00"))
+    required_by_day = {}
+    for ev in sorted(prepared, key=lambda item: (item["day"], item["_start"])):
+        if ev["event_id"] not in forced_in:
+            continue
+        previous = required_by_day.setdefault(ev["day"], [])
+        if not compatible(ev, previous, matrix, default_travel):
+            raise ScheduleInputError(
+                f"required event {ev['event_id']} conflicts with another must-attend on {ev['day']} "
+                "(overlap or travel time); return these constraints to the attendee")
+        previous.append(ev)
 
     n_themes = len({ev["_top_theme"] for ev in prepared if ev["_top_theme"]}) or 1
 
@@ -203,7 +263,7 @@ def main():
     for ev in ordered:
         day = ev["day"]
         day_chosen = chosen_by_day.setdefault(day, [])
-        if ev["event_id"] in forced_in or compatible(ev, day_chosen, matrix, default_travel):
+        if compatible(ev, day_chosen, matrix, default_travel):
             day_chosen.append(ev)
 
     # ---- Local search: try swaps (drop a weak pick to admit a better-objective set). ----
@@ -219,7 +279,12 @@ def main():
             if ev in dc:
                 continue
             conflicts = [c for c in dc if not _ok_pair(ev, c, matrix, default_travel)]
-            trial = [c for c in dc if c not in conflicts] + [ev]
+            remaining = [c for c in dc if c not in conflicts]
+            # Dropping an intermediate event can expose a new travel conflict
+            # between retained events when the configured matrix is non-metric.
+            if not compatible(ev, remaining, matrix, default_travel):
+                continue
+            trial = remaining + [ev]
             saved = chosen_by_day[day]
             chosen_by_day[day] = trial
             t_total, _ = objective(chosen_all(), day_bounds, weights, n_themes, outlier_ids)
@@ -255,7 +320,7 @@ def main():
 
     # ---- Free blocks per day. ----
     free_blocks = []
-    by_day = {}
+    by_day = {day: [] for day in day_bounds}
     for c in chosen:
         by_day.setdefault(c["day"], []).append(c)
     for d, evs in by_day.items():
@@ -290,11 +355,11 @@ def main():
         "unresolved_conflicts": unresolved,
         "constraints_applied": {
             "travel_time": f"default {default_travel} min + config overrides",
-            "capacity": "capacity_constrained events admitted; agent should verify seatability",
+            "capacity": "not checked by this runner; caller must verify seatability before handoff",
             "hard_constraints": sorted(list(forced_in)) + [f"drop:{b}" for b in sorted(blackouts)]},
         "tradeoffs_note": _tradeoff_note(weights),
     }
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(out, f, indent=2)
     print(f"schedule.py: {len(selections)} selections, {len(unresolved)} surfaced conflicts, "
@@ -302,10 +367,12 @@ def main():
 
 
 def _ok_pair(ev, c, matrix, default_travel):
+    if ev["_start"] > c["_start"]:
+        ev, c = c, ev
     s, e, cs, ce = ev["_start"], ev["_end"], c["_start"], c["_end"]
     if s < ce and cs < e:
         return False
-    gap = s - ce if s >= ce else cs - e
+    gap = cs - e
     need = travel_minutes(ev.get("room"), c.get("room"), matrix, default_travel)
     return not (0 <= gap < need)
 
@@ -328,4 +395,7 @@ def _tradeoff_note(weights):
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ScheduleInputError, json.JSONDecodeError, OSError) as exc:
+        raise SystemExit(f"schedule.py: {exc}") from exc
