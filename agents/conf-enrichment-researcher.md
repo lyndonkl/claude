@@ -1,6 +1,6 @@
 ---
 name: conf-enrichment-researcher
-description: Conference Stage 1 web-research worker for a thin or missing session abstract. Recover source-backed claims within a search cap, preserve confidence/provenance, and return the enrichment-record path. Use to enrich abstracts or research speakers; leave rich abstracts unchanged and do not parse or schedule the program.
+description: Conference Stage 1 research worker for thin session abstracts or speaker context. Returns sourced enrichment within a search cap; skips rich abstracts and does not parse programs, cluster talks, or schedule.
 tools: Read, Write, WebSearch, WebFetch
 skills: conf-abstract-enrichment
 model: inherit

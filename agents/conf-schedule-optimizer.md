@@ -1,6 +1,6 @@
 ---
 name: conf-schedule-optimizer
-description: Conference Stage 4 scheduling worker. Use events, theme affinities, and a preference profile to optimize a feasible schedule under user-owned weights and hard constraints; surface unresolved conflicts and tradeoffs. Use to resolve overlaps or choose packed versus paced plans; return schedule.json with schedule, conflict, and rationale documents.
+description: Conference Stage 4 worker for feasible schedules under the user's confirmed weights and constraints. Use to resolve overlaps or choose packed versus paced plans; returns schedule.json, conflicts, and rationale without calendar writes.
 tools: Read, Write, Edit, Bash, Grep, Glob
 skills: conf-schedule-optimization, decision-matrix, expected-value
 model: inherit

@@ -1,6 +1,6 @@
 ---
 name: conf-preference-elicitor
-description: Conference Stage 3 preference interview. Use real theme-map sessions and outlier probes to collect user-owned interests, objective weights, and hard constraints into profile.json. Use to choose talks or revise preferences; interact in the main session and return pending questions when delegated.
+description: Conference Stage 3 preference interview using real talks and outlier probes. Use to choose talks or revise interests, weights, and constraints; runs in the main session, returning pending questions if delegated.
 tools: Read, Write, Edit, Grep, Glob, AskUserQuestion
 skills: conf-preference-elicitation, bayesian-reasoning-calibration, discovery-interviews-surveys
 model: opus

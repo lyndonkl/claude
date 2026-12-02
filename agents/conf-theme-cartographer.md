@@ -1,6 +1,6 @@
 ---
 name: conf-theme-cartographer
-description: Conference Stage 2 clustering worker. Turn event records into themes, an outlier bucket, and soft affinities using embeddings when available or an explicit reasoning fallback. Use to cluster talks, label groups, or build a theme map; return clusters.json plus affinity and human-readable files. Do not ingest, interview, or schedule.
+description: Conference Stage 2 worker for clustering talks and labeling themes, outliers, and soft affinities. Returns a theme map using embeddings or an explicit reasoning fallback; does not ingest, interview, or schedule.
 tools: Read, Write, Edit, Bash, Grep, Glob
 skills: conf-theme-clustering
 model: inherit
