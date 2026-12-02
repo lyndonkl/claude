@@ -138,8 +138,8 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 **Step 2: Calculate average**
 - Average = (Clarity + Efficiency + Integrity + Aesthetics) / 4
-- **Pass threshold:** ≥3.5 average
-- **Critical failures:** Any individual score <3 requires attention
+- **Pass threshold:** ≥3.5 average AND every criterion ≥3
+- **Blocking failures:** Any individual score <3 prevents an overall pass; fix by the severity order below and re-score the affected criteria. A high average cannot compensate for a failed dimension.
 
 **Step 3: Identify weakest dimension** — primary improvement target
 
@@ -178,7 +178,7 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 - Integrity: 2/5 — ❌ Y-axis starts at 80 (exaggerates differences), no historical context
 - Aesthetics: 4/5 — Clean, professional
 
-**Average:** 3.75 (passes). **But** Integrity <3 = CRITICAL fix needed.
+**Average:** 3.75 meets the average threshold, but the overall verdict is **FAIL** because Integrity <3. This is a CRITICAL fix; do not mark the chart passed until it is corrected and re-evaluated.
 
 **Fixes:** Start y-axis at zero, add Q3 baseline, annotate top performer.
 

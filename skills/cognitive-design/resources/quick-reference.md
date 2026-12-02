@@ -79,7 +79,7 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 ---
 
 #### Question 2: Memory
-**"Is user required to remember anything that could be shown?"**
+**"Are the state and options needed for the task shown, rather than requiring recall?"**
 - [ ] Current state is visible (filters, progress, location)
 - [ ] Options are presented, not requiring recall
 - [ ] Concurrent elements fit in 4±1 chunks

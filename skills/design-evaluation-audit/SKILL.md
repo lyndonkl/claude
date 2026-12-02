@@ -49,7 +49,7 @@ Apply the Cognitive Design Checklist across all 8 dimensions: Visibility, Visual
 
 ### Step 2: Visualization Quality Audit (if applicable)
 
-If the design includes data visualizations, apply the 4-Criteria Visualization Audit. Score each criterion 1-5: Clarity, Efficiency, Integrity, Aesthetics. Calculate average and identify weakest dimension.
+If the design includes data visualizations, apply the 4-Criteria Visualization Audit. Score each criterion 1-5: Clarity, Efficiency, Integrity, Aesthetics. Calculate the average and identify the weakest dimension. An overall pass requires average ≥3.5 and every criterion ≥3; report a failed dimension even when the average is high.
 
 **Resource:** [Visualization Audit Framework](resources/visualization-audit.md)
 
@@ -121,7 +121,7 @@ Verify fixes don't harm other dimensions.
 **1. Attention** — "Is it obvious what to look at first?"
 - If NO: hierarchy and visibility issues
 
-**2. Memory** — "Is the user required to remember anything that could be shown?"
+**2. Memory** — "Are the state and options needed for the task shown, rather than requiring recall?"
 - If NO: memory support and chunking issues
 
 **3. Clarity** — "Can someone unfamiliar understand in 5 seconds?"
