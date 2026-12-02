@@ -318,14 +318,24 @@ def irr(p):
         if not deduped or abs(root - deduped[-1]) > ROOT_DEDUPE_TOLERANCE:
             deduped.append(root)
 
+    # The ordinary IRR-above-hurdle rule applies to an investment: outflows
+    # followed by inflows. A borrowing stream has one sign change too, but
+    # increasing its discount rate raises NPV and reverses that rule.
+    first_nonzero = next(value for value in flows if value != 0)
+    investment_pattern = changes == 1 and first_nonzero < 0
     out = {"cash_flows": flows, "sign_changes": changes,
-           "conventional": changes == 1, "roots": deduped,
+           "conventional": investment_pattern, "roots": deduped,
            "search_range": [IRR_SEARCH_LOW, IRR_SEARCH_HIGH]}
 
     if len(deduped) == 1:
         out["irr"] = deduped[0]
-        out["reliable"] = changes == 1
-        if changes > 1:
+        out["reliable"] = investment_pattern
+        if changes == 1 and not investment_pattern:
+            out["note"] = (
+                "This is a borrowing-style stream: inflows precede outflows. The usual "
+                "investment IRR-above-hurdle rule is reversed. Treat the rate as "
+                "descriptive and decide on NPV at the actual hurdle rate.")
+        elif changes > 1:
             out["note"] = (
                 "The stream changes sign %d times, so it is not conventional even though "
                 "only one root was found between %g and %g. Decide on NPV at the actual "
@@ -360,13 +370,15 @@ def irr(p):
         at_hurdle = _npv_at(hurdle, flows)
         out["hurdle_rate"] = hurdle
         out["npv_at_hurdle_rate"] = at_hurdle
+        # Use the directly computed NPV for the decision, including at the
+        # numerical root boundary where a rounded IRR can reverse the sign.
+        out["decision"] = "accept" if at_hurdle > 0 else "reject"
         if out.get("irr") is not None and out["reliable"]:
-            out["decision"] = "accept" if out["irr"] > hurdle else "reject"
-            out["decision_basis"] = "IRR versus hurdle rate, agreeing with NPV."
+            out["decision_basis"] = (
+                "NPV at the hurdle rate, corroborated by the conventional investment IRR.")
         else:
-            out["decision"] = "accept" if at_hurdle > 0 else "reject"
-            out["decision_basis"] = ("NPV at the hurdle rate, because the IRR rule does "
-                                     "not apply to this stream.")
+            out["decision_basis"] = ("NPV at the hurdle rate, because the ordinary "
+                                     "investment IRR rule does not apply to this stream.")
     return out
 
 
