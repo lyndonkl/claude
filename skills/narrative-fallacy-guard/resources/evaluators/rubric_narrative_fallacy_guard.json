@@ -10,7 +10,7 @@
         "1": "No slot audit; the inciting incident and turning points were chosen without asking when they became significant",
         "2": "Slots listed but only the event dates recorded; no earliest-significance date, so no tag is possible",
         "3": "All four dates recorded and slots tagged, but the substitution test was skipped on retrospective slots",
-        "4": "Slots tagged, substitution test run with two rival events named per retrospective slot, verbs downgraded where required",
+        "4": "Slots tagged; substitution search recorded with supported rival events or an honest evidence limit; verbs constrained to the ledger",
         "5": "All of level 4, plus the rejected candidates recorded with reasons, the instrument check run on any quantitative discontinuity, and the slot table shipped with the deliverable"
       }
     },
@@ -28,14 +28,14 @@
     },
     {
       "name": "Inevitability Control Without Overshoot",
-      "description": "Whether causal sentences carry live alternatives or stated overdetermination, whether the forecast-vs-outcome beat is present, and whether the piece still asserts anything",
+      "description": "Whether causal language matches the ledger, alternatives and expectations are sourced or marked unavailable, and the audit neither invents causal claims nor weakens documented mechanisms",
       "weight": 1.2,
       "scores": {
-        "1": "Teleological language throughout ('inevitably', 'matured into', 'the seeds of'), or the mirror failure: hedge fog with zero asserted causal claims",
-        "2": "Banned constructions mostly removed but replaced with vagueness; no contemporaneous expectations cited",
-        "3": "Causal sentences carry live alternatives or a stated binding constraint, but no forecast-vs-outcome beat and no overshoot count",
-        "4": "Live alternatives named, overdetermination stated where it applies, one documented wrong prediction included with the reasoning that made it reasonable",
-        "5": "All of level 4, plus the overshoot check passed with a small number of confidently asserted causal claims each carrying its counterfactual, and juxtaposition-level causal claims (headings, captions, scene cuts) audited"
+        "1": "Teleological claims exceed evidence, or a causal claim/failed forecast is invented to satisfy a quota",
+        "2": "Banned constructions mostly removed but replaced with vagueness; no source/availability record for expectations",
+        "3": "Causal claims checked against their tiers, but missing forecasts/alternatives or the overshoot comparison are not fully recorded",
+        "4": "Expectations and alternatives sourced or honestly marked unavailable; necessity justified only by documented binding constraints; wrong-forecast beat included only if supported",
+        "5": "As 4, plus every supported L1 claim compared with its prose strength, zero supported L1 claims accepted without invented causation, and headings/captions/scene cuts checked for implicit upgrades"
       }
     },
     {

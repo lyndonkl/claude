@@ -182,10 +182,10 @@ Required sections:
 
 1. **Source ledger.** One row per source: ID, publication date, event date, class, interest, sampled.
 2. **Selection rule.** The one-sentence statement of what the corpus is a sample of.
-3. **Slot table.** Every structural slot with its four dates and its retrospectivity tag. For each RETROSPECTIVE-ONLY slot, the two rival events named in the substitution test.
+3. **Slot table.** Every structural slot with its four dates and its retrospectivity tag. For each RETROSPECTIVE-ONLY slot, the substitution search scope and supported rival events (up to two), or the evidence limit.
 4. **Rejected inciting incidents.** For quantitative material, the change-point candidates rejected by the instrument check, with the instrument change that killed each.
 5. **Flip-test casualties.** Every evaluative sentence rewritten, with the before and after.
-6. **Inevitability audit.** The count of licensed and unlicensed causal sentences, the forecast-vs-outcome beat used, and the overshoot verdict (how many confident causal claims survive).
+6. **Inevitability audit.** The count of supported and unsupported causal sentences, the forecast-vs-outcome beat used or its unavailable/not-applicable status, and the overshoot verdict (supported L1 claims versus those retained at warranted strength; zero is valid when none is supported).
 7. **Graveyard result.** Which of the three legal outcomes applies to each success attribution, with the comparison entities named.
 8. **Counterfactual nodes.** Admitted and rejected, with the failing test for each rejection.
 9. **Proportion table.** Words, evidence tier, causal weight, flags, and the written justification for each flag.
