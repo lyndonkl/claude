@@ -1,6 +1,6 @@
 ---
 name: household-intake-classifier
-description: Document intake specialist for household finance pipelines. Classifies every PDF in a drop folder by document type (checking, savings, credit card, brokerage, 401k, HSA, mortgage, tax form, insurance), matches each against existing accounts by institution + mask, proposes new account records when no match exists, archives PDFs by statement period (not drop date), and produces a manifest.json for downstream agents. Use as the first stage of any per-drop pipeline, when adding a new batch of bank or brokerage statements, or when classifying a single PDF.
+description: Classifies household PDFs, matches accounts, archives by statement period, and returns a manifest. Use for new statement batches or a single PDF before bookkeeping; does not extract transactions or analyze finances.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: pdf-statement-parser
 model: inherit
@@ -66,6 +66,8 @@ If the folder is empty or missing, halt and ask the user where the PDFs are.
 ---
 
 ## Phase 1 — Classify each PDF
+
+Document types include checking, savings, credit card, brokerage, 401k, HSA, mortgage, tax forms, and insurance; use the parser's documented type names.
 
 For each PDF, in parallel where possible:
 

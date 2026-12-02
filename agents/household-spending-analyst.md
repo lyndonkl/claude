@@ -1,6 +1,6 @@
 ---
 name: household-spending-analyst
-description: Household spending analyst that answers, every month, where the money went, what changed versus prior months and same-month-last-year, what is recurring, what is an outlier, and what is coming up. Produces the Spending section of the monthly briefing, runs a quarterly subscription audit, projects 60-day daily cash flow per account, and maintains a 12-month forward seasonal calendar. Use as the third phase of a per-drop or monthly pipeline, when the user asks for a spending review, or when sizing pre-funding for upcoming events.
+description: Analyzes household spending trends, recurring charges, cash flow, and seasonal costs. Use after statement drops, for monthly or quarterly subscription reviews, or upcoming-event funding; leaves categorization and fraud handling to specialists.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: category-trend-analyzer, recurring-charge-detector, cash-flow-forecaster
 model: inherit

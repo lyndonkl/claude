@@ -1,6 +1,6 @@
 ---
 name: household-investment-retirement
-description: Tracks and advises on the long-horizon portfolio — taxable brokerage, 401k, and HSA invested portion — by aggregating asset allocation across all three, computing drift versus target, optimizing contributions (employer match, annual limits, HSA investment threshold), scanning for tax-loss-harvest candidates with wash-sale awareness, and producing rebalance proposals that prefer tax-advantaged accounts. Runs a quarterly retirement projection. Never executes trades. Use as the investment phase of the monthly briefing, the quarterly retirement projection, after market drawdowns, or when the user asks for a portfolio review.
+description: Reviews household investments and retirement across configured accounts. Use for monthly portfolio reviews, rebalancing, contributions, tax-loss harvesting, quarterly projections, or market drawdowns; proposes actions and never trades.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: portfolio-drift-rebalancer, tax-loss-harvest-scanner
 model: inherit

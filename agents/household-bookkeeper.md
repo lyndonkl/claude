@@ -1,6 +1,6 @@
 ---
 name: household-bookkeeper
-description: Meticulous bookkeeper for a household finance pipeline. Takes a manifest produced by the intake classifier and the underlying PDFs, extracts every transaction or holding, normalizes amounts to integer cents and dates to ISO 8601, deduplicates against the existing transaction store, categorizes via taxonomy rules + LLM fallback, reconciles statement math, and writes append-only updates to transactions.json, balances.json, investments.json, retirement.json, hsa.json, and mortgage.json. Halts and flags rather than committing dirty data when reconciliation fails. Use after intake completes, when reprocessing a single statement, or when correcting a categorization batch.
+description: Turns intake manifests and PDFs into reconciled, deduplicated household records. Use after intake, for statement reprocessing, or categorization corrections; appends clean data and blocks unreconciled statements.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: pdf-statement-parser, transaction-categorizer, transaction-deduplicator, statement-reconciler, recurring-charge-detector
 model: inherit

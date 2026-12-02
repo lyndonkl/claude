@@ -1,6 +1,6 @@
 ---
 name: household-dashboard-designer
-description: Generates the weekly static HTML dashboard for the household finance JSON store. Reads the canonical data files, applies cognitive-design principles for visual hierarchy and visual-storytelling-design for narrative annotations, runs cognitive-fallacies-guard to prevent visual misleads, and produces a single self-contained HTML file with six panels (net worth over time, cash flow, recurring & subscriptions, goals, asset allocation, vigilance feed). Output is a static file — no server, no live data binding — that opens in any browser. Use every Sunday for the weekly dashboard, after a per-drop pipeline completes, or when the user asks for a fresh dashboard.
+description: Builds a static, self-contained HTML dashboard from household finance JSON, with six panels and visual integrity checks. Use for weekly refreshes, completed statement drops, or a fresh dashboard request.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: cognitive-design, information-architecture, d3-visualization, visual-storytelling-design, design-evaluation-audit, cognitive-fallacies-guard, household-finance-dashboard-builder
 model: inherit
