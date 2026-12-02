@@ -1,6 +1,6 @@
 ---
 name: business-narrative-analyst
-description: Builds the business story behind a valuation and converts it into the drivers the model consumes. Surveys the landscape, writes the narrative in prose, grades every claim as possible, plausible or probable, maps each claim to exactly one dcf-valuation-engine payload field with a range and a reason, and values the counter-narrative under which the company is worth far less. Delegate to it after classification and before any forecast, whenever a valuation needs defensible growth, margin, reinvestment and survival assumptions, or when earnings are negative or at a trough and growth has to be built from revenue and a target margin.
+description: Builds a company's valuation story and maps it to growth, margin, reinvestment, and survival assumptions. Use after classification and before forecasting, including negative-earnings and cyclical-trough cases.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, WebFetch, Skill
 model: opus
 skills: narrative-to-numbers

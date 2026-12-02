@@ -1,6 +1,6 @@
 ---
 name: market-era-historian
-description: Researches the structure of an assigned market during an assigned time period and fills a provided field schema with sourced, calibrated claims. Receives the market, period, mechanism summary, schema spec, rigor spec, factual constraints, seed material, and output paths as inputs. Use when a research pipeline needs deep, citable market-structure history for one bounded period — who created, bought, sold, measured, priced, and at what scale.
+description: Reconstructs a market's structure during one bounded historical period. Use to populate a supplied schema with sourced, uncertainty-calibrated claims about participants, pricing, measurement, and scale.
 skills: estimation-fermi
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: inherit

@@ -1,6 +1,6 @@
 ---
 name: financial-data-collector
-description: Gathers every external input a company analysis needs — filings, footnotes, market data, macro series and the Damodaran reference tables — and reports honestly what it could not find. Accepts user-supplied statements and files, prefers them over anything it fetches, and searches only for what the user did not provide. Writes raw-financials.json, market-data.json, sources.md and gaps.json into the workspace data directory, with every figure traceable to a source and a retrieval date. Delegate to it as the first working stage of any valuation, corporate-finance, acquisition, project, IPO or restructuring run, before classification. Delegate to it again when a later stage reports a missing input, when reference tables need a vintage refresh, or when new filings have landed.
+description: Collects sourced filings, market data, and reference inputs for valuation and corporate-finance workflows. Use before classification or to fill gaps and refresh filings; prioritizes user-supplied data.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, WebFetch, Skill
 model: sonnet
 skills: financial-data-sourcing
