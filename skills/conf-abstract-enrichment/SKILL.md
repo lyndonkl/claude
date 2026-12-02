@@ -1,13 +1,13 @@
 ---
 name: conf-abstract-enrichment
-description: Thicken a thin or missing conference-session abstract through targeted web research so short, noisy text becomes classifiable — pulling the speaker's recent work, the linked repo or paper, and the company/product to add signal. Every enriched claim carries provenance (source URL + retrieval date) and a confidence, the enriched text is stored separately from the original (never overwriting it), and enrichment is gated so already-rich abstracts are left alone. Conference-agnostic. Use when an event record has been flagged thin by program extraction, when a session lacks enough text to classify, or when a key axis (depth, topic) is low-confidence. Trigger keywords - abstract enrichment, thicken abstract, enrich session, speaker research, thin abstract, runtime web search for talks.
+description: Enriches thin conference-session abstracts or unresolved classification axes through targeted web research, using linked artifacts, speakers' work, and company sources. Preserves the original text and records provenance, confidence, and a search cap. Skips sufficiently described events. Conference-agnostic. Use when extraction flags a thin abstract, a plausible session candidate has low depth confidence or no known topic, or a session needs sourced context to become classifiable.
 ---
 
 # Conference Abstract Enrichment
 
 Most of what a scheduler needs to know about a talk is not in its abstract, because the abstract is short, sometimes missing, and written to attract an audience rather than to be classified. This is the one stage in the pipeline where **runtime web search earns its keep**: a one-line blurb plus the speaker's recent work, the linked GitHub repo, and the sponsoring company is often enough to recover the topic, depth, and stakes that the program left out.
 
-Enrichment is powerful and therefore dangerous. Unconstrained, it invents plausible detail, over-enriches talks that were already fine, and launders a guess into the record as if it were sourced. This skill keeps it honest with four rails: a **gate** (only enrich what is actually thin), a **source-priority ladder** (search the most reliable signal first), **mandatory provenance** (every claim names where it came from), and **separation** (enriched text never overwrites the original — it lives beside it so the source of truth survives).
+Enrichment is powerful and therefore dangerous. Unconstrained, it invents plausible detail, over-enriches talks that were already fine, and launders a guess into the record as if it were sourced. This skill keeps it honest with four rails: a **gate** (thin text or evidenced classification uncertainty), a **source-priority ladder** (search the most reliable signal first), **mandatory provenance** (every claim names where it came from), and **separation** (enriched text never overwrites the original — it lives beside it so the source of truth survives).
 
 The output is an **enrichment record** written to the side; the ingestor merges it back into the event. Enrichment never edits the program's own words and never reclassifies on its own — it supplies *better text and clearer axis signals* with sources, and lets extraction/clustering do the classifying.
 
@@ -34,17 +34,17 @@ One JSON file per event, written to `enrichment/{event_id}.json`. Canonical — 
 }
 ```
 
-When the gate rejects an event (already-rich abstract), write `gated_out: true`, leave `abstract_enriched: null` and `axis_updates: {}`, and stop — the record still exists so the merge step and any audit can see the decision was made deliberately, not skipped silently.
+When neither gate condition applies, write `gated_out: true`, leave `abstract_enriched: null` and `axis_updates: {}`, and stop — the record still exists so the merge step and any audit can see the decision was made deliberately, not skipped silently. Record the gate reason in `notes` for both admitted and rejected events.
 
 ## Common Patterns
 
-### Pattern 1: Gate first — only enrich what is thin
+### Pattern 1: Gate first — enrich only missing classification signal
 
 Before any search, check whether enrichment is warranted. Enrich when **any** of:
 - the abstract is `null`, "TBA", or below the thinness threshold (~25 words / no concrete nouns), **or**
-- a load-bearing axis (`depth`, `topic`) is below ~0.4 confidence and the talk is a plausible schedule candidate.
+- the talk is a plausible schedule candidate **and** either `axes.depth.confidence < 0.4` or `axes.topic` contains no known topic (missing, empty, or only `"unknown"`). The canonical topic field is a string array, not a confidence object; do not read an invented `topic.confidence` field. For a malformed depth object, return the missing/invalid field to extraction instead of guessing a confidence.
 
-Otherwise `gated_out: true`. Enriching a rich abstract burns searches and invites a substitution effect — the model "improves" text that was already the best signal, drifting it toward whatever the web says about the speaker rather than what *this* talk is about. The cheapest correct enrichment is the one you correctly decline to do.
+Otherwise `gated_out: true`. A rich abstract with a known topic and adequate depth confidence needs no enrichment. A rich abstract that meets the unresolved-axis condition remains eligible, but research must target that gap rather than rewrite the original. The cheapest correct enrichment is the one you correctly decline to do.
 
 ### Pattern 2: Search the source-priority ladder, in order
 
@@ -92,7 +92,7 @@ Set a per-event search budget (default 4) and stop when it is spent, even if mor
 ### 1. Don't over-enrich
 **Danger**: Improving an already-good abstract drifts it toward the speaker's general reputation and away from this talk.
 **Guardrail**: The gate is mandatory. Default to `gated_out` when in doubt.
-**Red flag**: An enrichment record for a talk whose original abstract was three solid sentences.
+**Red flag**: Enriching a rich abstract without recording the qualifying unresolved-axis condition.
 
 ### 2. Provenance is non-negotiable
 **Danger**: A sourceless claim is indistinguishable from a hallucination.
@@ -133,11 +133,11 @@ Set a per-event search budget (default 4) and stop when it is spent, even if mor
 | Stated by a primary source | 0.6–0.85 | URL + claim recorded |
 | Inferred from sourced facts | 0.3–0.5 | basis names the inference |
 | Conflicting / absent sources | ≤ 0.3 | return low, do not pick a side |
-| Gated out (already rich) | n/a | `gated_out: true`, no claims |
+| Gated out (no qualifying gap) | n/a | `gated_out: true`, no claims |
 
 ## Related Skills
 
-- **conf-program-extraction**: produces the thin-abstract flags and low axis confidences that gate this skill in; defines the EventRecord whose fields the merge updates.
+- **conf-program-extraction**: produces thin-abstract flags, depth confidence, and topic values used by the gate; defines the EventRecord whose fields the merge updates.
 - **scout-mindset-bias-check**: guards against confirming the topic/depth you expected to find rather than the one the sources support.
 - **reference-class-forecasting**: for axis claims better made from a base rate (e.g., "vendor lightning talks are usually intro") than from this one listing.
 - **conf-theme-clustering**: the immediate consumer of richer abstracts and recovered topics.
