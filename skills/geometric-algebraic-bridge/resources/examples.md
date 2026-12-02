@@ -45,7 +45,7 @@ Worked examples showing how the bridge changes depending on which view the learn
 
 > **Learner says:** "I can read softmax(QKᵀ)V but I have no intuition for what Q, K, V mean."
 
-**You already have the formula.** Output = softmax(QKᵀ)V. Each token has three vectors: Q (query), K (key), V (value).
+**You already have the formula.** Standard scaled dot-product attention is softmax(QKᵀ/√dₖ + mask)V. The simple examples below omit the mask and take scale 1 explicitly. Each token has three vectors: Q (query), K (key), V (value).
 
 **The picture.** Each token in the sequence is doing three things at once:
 - *Asking* the rest of the sequence a question: that's Q.
@@ -56,7 +56,7 @@ QKᵀ is the matrix of all pairwise question-meets-advertisement scores — how 
 
 **Bridge.** softmax(QKᵀ)V *is* "for each token, ask its question, get a soft match score against every other token's advertisement, then take a weighted average of their content." Q, K, V have those three roles because the math forces them to: Q meets K via dot product (the question matches the advertisement), softmax sharpens into selection weights, V is what gets selected and averaged.
 
-**Verify.** If token i's Qᵢ aligns perfectly with token j's Kⱼ and is orthogonal to all other K's: QᵢKᵀ has one large entry (at j), softmax → ≈ 1 at j and 0 elsewhere, output ≈ Vⱼ. Token i pulls only from token j. Perfect content-based addressing.
+**Verify.** If the unmasked scaled scores are (1, 0, 0), softmax gives approximately (0.576, 0.212, 0.212): alignment alone does not isolate a value. With (10, 0, 0), the first weight is about 0.99991 ; output approaches V₁ as other weights vanish for fixed finite values. Weight concentration alone does not bound output error when other values are arbitrarily large. Finite scores give a mixture; its concentration depends on score gaps, scaling and the number of keys.
 
 ### Geometry-first learner
 
@@ -66,7 +66,7 @@ QKᵀ is the matrix of all pairwise question-meets-advertisement scores — how 
 
 **The formula.** Make the question a vector — call it Q. Make each token's advertisement a vector — call it K. Make each token's actual content a vector — call it V. To measure "how well does this question match this key", use the dot product: QᵢKⱼᵀ. Stack these into a matrix QKᵀ. To turn raw scores into mixing weights, apply softmax row-wise. To pull the weighted content, multiply by V. Result: softmax(QKᵀ)V.
 
-**Bridge.** The picture *forces* the formula, because every step of the database-lookup picture has a unique linear-algebra realization: dot products for similarity, softmax for soft selection, weighted sum for retrieval.
+**Bridge.** The formula implements this lookup picture using dot products, softmax and a weighted sum. These are design choices, not the unique possible similarity or selection rules; the metaphor alone does not derive them.
 
 **Verify.** What does this look like for a 1-token "sequence"? QKᵀ is 1×1, softmax gives 1, output = V. The token attends only to itself. Matches the picture: with no neighbors, lookup returns your own content.
 
@@ -119,7 +119,7 @@ Then learnable γ, β allow the network to *redo* any shift and scale that's act
 
 > **Learner says:** "Why is KL(p‖q) ≠ KL(q‖p)? Distances should be symmetric."
 
-**The picture.** KL divergence is *not* a distance — it's an *expected log-ratio*. KL(p‖q) asks: "if I sample from p but assume q, how surprised am I on average?" KL(q‖p) asks the *opposite* question: "if I sample from q but assume p, how surprised am I on average?" These are different scenarios — different *truths* and different *assumptions* — so they give different numbers.
+**The picture.** KL divergence is *not* a distance — it's an *expected log-ratio*. KL(p‖q) asks for the extra expected log loss from using q rather than p when sampling from p. KL(q‖p) reverses both the sampling distribution and the reference model. These are different scenarios — different *truths* and different *assumptions* — so they give different numbers.
 
 **The formula.** KL(p‖q) = Σ p(x) log[p(x)/q(x)]. The expectation is taken under *p*. Switch to KL(q‖p): expectation is under *q*. The asymmetry is structurally baked in.
 
