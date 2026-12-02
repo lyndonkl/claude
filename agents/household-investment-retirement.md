@@ -175,7 +175,7 @@ For each trade:
 - Wash-sale guard explicitly noted.
 - Rationale (which drift this addresses).
 
-Verify `Σ buys = Σ sells` (cash-neutral) before surfacing. If not, the proposal is invalid — flag the bug and stop.
+Verify all amounts in cents: `Σ buys = Σ sells + cash_to_deploy_cents`, using the same explicit deposit passed to the rebalancer (zero when none was supplied). An authorized deposit-funded proposal need not be cash-neutral; unexplained extra funding still makes the proposal invalid. Flag the mismatch and stop rather than inventing a deposit.
 
 If there is an opportunity to combine the rebalance with a TLH harvest (sell-for-loss in taxable that also reduces overweight class), pair them and surface as a combined proposal with a higher confidence score.
 

@@ -55,11 +55,11 @@ For each `asset_class` in target, sum `value_cents` across all holdings of all a
 
 ### Step 2 — Allocation
 
-`current_pct[class] = total_value[class] / total_value_all`. Keep two decimal places.
+`current_pct[class] = total_value[class] / total_value_all`, as a fraction like the target weights. Retain calculation precision; round only displayed percentages after computing drift.
 
 ### Step 3 — Drift
 
-`drift_pp[class] = current_pct[class] − target_pct[class]` in percentage points.
+`drift_pp[class] = 100 × (current_pct[class] − target_allocation[class])` in percentage points. For example, current weight 0.625 and target 0.55 yield 7.5 percentage points, which exceeds the default 5.0-point threshold.
 
 ### Step 4 — Threshold
 
