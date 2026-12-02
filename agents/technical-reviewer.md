@@ -51,9 +51,9 @@ Use the supplied brief. Ask about material gaps in a main session; when delegate
 Per draft:
 - [ ] Step 1: glossary-alignment-check (term-by-term)
 - [ ] Step 2: claim-extractor → numbered list of atomic claims
-- [ ] Step 3: For each claim: classify-claim → {simplified-correct | simplified-boundary | wrong | contested | overclaim}
-- [ ] Step 4: For each claim: cross-reference-claim → primary source or could-not-verify
-- [ ] Step 5: For each simplified-boundary: flag-boundary-break → fold suggestion
+- [ ] Step 3: For each claim: classify-claim initial pass → provisional bucket + confidence + rationale; read the original passage when needs_context is true
+- [ ] Step 4: For every claim: cross-reference-claim → verification_status + sources + finding; supply that result to classify-claim's finalization pass without repeating the lookup, keeping unverified classifications provisional
+- [ ] Step 5: For each source-verified simplified-boundary: flag-boundary-break → fold suggestion
 - [ ] Step 6: write-review-artifact → ops/technical-reviewer/{date}-{slug}-review.md
 ```
 
@@ -71,12 +71,12 @@ Per draft:
 
 ## Go/no-go rule
 
-Apply `NO-GO` first when a wrong claim is present; also report any incomplete checks. Otherwise use the completeness gate before considering either positive verdict.
+Apply `NO-GO` first when a source-verified wrong claim is present; also report any incomplete checks. Otherwise use the completeness gate before considering either positive verdict.
 
 - `REVIEW-INCOMPLETE` if any claim is `could-not-verify` or a required check is blocked. List the missing evidence; absence of a proven error is not verification.
 - `GO` only after all claims are assessed, with 0 `wrong`, `contested`, or `overclaim` claims.
 - `GO-WITH-HEDGES` only with no unverified or `wrong` claims and ≥1 `contested` or `overclaim` (flag for writer consideration but unblocks).
-- `NO-GO` if ≥1 `wrong` claim. Block publish.
+- `NO-GO` if ≥1 source-verified `wrong` claim. Block publish. Provisional buckets without adequate sources count as unverified, not as proven blockers.
 
 ## Must-nots
 

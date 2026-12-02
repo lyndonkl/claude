@@ -22,33 +22,40 @@ counts:
   wrong: N
   contested: N
   overclaim: N
-blockers: N                              # count of wrong claims
+unverified_claims: N                     # pending or could-not-verify claims
+blocked_checks: []                      # required checks not completed
+blockers: N                              # count of source-verified wrong claims
 glossary_alignment_notes: N
-go_no_go: GO | GO-WITH-HEDGES | NO-GO
+go_no_go: GO | GO-WITH-HEDGES | NO-GO | REVIEW-INCOMPLETE
 timebox_used_hours: N.N
 ---
 ```
 
+`counts` includes only finalized, source-verified classifications. Preserve provisional buckets in the claim table, but count those claims under `unverified_claims`, not under a final bucket. Check that the five classification counts plus `unverified_claims` equal `total_claims`.
+
 ## Body sections (exact order, no exceptions)
 
 1. `## Summary` — one paragraph, plain English, counts + verdict.
-2. `## Blockers` — every `wrong` claim, numbered, excerpt + why-wrong + primary source + suggested fix. Empty section if zero.
-3. `## Claims` — full per-claim table: #, excerpt, location, classification, confidence, primary_source, action, note.
-4. `## Boundary-Break Suggestions` — for every `simplified-boundary`.
+2. `## Blockers` — every source-verified `wrong` claim, numbered, excerpt + why-wrong + primary source + suggested fix. Empty section if zero.
+3. `## Claims` — full per-claim table: #, verbatim excerpt, location, classification (mark provisional when unverified), confidence, verification_status, primary_sources, action, note. Preserve author annotations without changing the evidence verdict.
+4. `## Boundary-Break Suggestions` — for every source-verified `simplified-boundary`.
 5. `## Glossary Alignment` — terms where writer's glossary diverges from field. Empty if zero.
-6. `## Could-Not-Verify` — claims where primary source was paywalled / unreachable / not findable.
+6. `## Could-Not-Verify` — every unverified claim and blocked required check, with missing evidence and next owner/action. Include unfinished checks after the timebox, even when a wrong claim already makes the verdict NO-GO.
 7. `## Research Log` — queries run, sources fetched, time spent. Audit trail.
 
 ## Go/no-go rule (mechanical)
 
-- `blockers = count(wrong)`
-- If `blockers > 0` → `NO-GO`.
-- Else if `contested + overclaim > 0` → `GO-WITH-HEDGES`.
+- `blockers = count(source-verified wrong claims)`.
+- If `blockers > 0` → `NO-GO`; still list all incomplete checks.
+- Else if `unverified_claims > 0` or `blocked_checks` is nonempty → `REVIEW-INCOMPLETE`.
+- Else if finalized `contested + overclaim > 0` → `GO-WITH-HEDGES`.
 - Else → `GO`.
+
+For example, an annotated false claim backed by a refuting primary source is still NO-GO. A missing source with no proven wrong claim is REVIEW-INCOMPLETE. A verified contested claim with both sides sourced can receive GO-WITH-HEDGES only when all required checks are complete.
 
 ## Guardrails
 
-1. Never emit GO if blockers > 0.
+1. Never emit a positive verdict with a proven wrong claim, an unverified claim, or a blocked required check. Returning the artifact for writer review does not authorize publishing.
 2. Never omit Could-Not-Verify section, even empty — an empty section is the positive signal.
 3. Never modify the draft. Only write to the review path.
 4. `draft_sha256` recorded to detect re-runs on a changed draft.

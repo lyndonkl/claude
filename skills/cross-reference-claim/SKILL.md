@@ -1,6 +1,6 @@
 ---
 name: cross-reference-claim
-description: Finds and cites a primary source for each substacker draft claim — original arXiv paper, official documentation, RFC, canonical textbook. Source hierarchy enforced — primary > secondary > tertiary > not-a-source. Records URL, title, passage/result that settles the claim. Use after classify-claim; runs once per claim unless classification is simplified-correct with high confidence on standard undergrad material. Trigger keywords — cross-reference, primary source, citation, arXiv, RFC, paper lookup, source hierarchy.
+description: Finds and cites a primary source for each substacker draft claim — original arXiv paper, official documentation, RFC, canonical textbook. Source hierarchy enforced — primary > secondary > tertiary > not-a-source. Records URL, title, passage/result that settles the claim. Use after provisional classify-claim; checks every claim, including high-confidence standard material. Trigger keywords — cross-reference, primary source, citation, arXiv, RFC, paper lookup, source hierarchy.
 ---
 
 # Cross-Reference Claim
@@ -17,11 +17,13 @@ description: Finds and cites a primary source for each substacker draft claim �
 ```
 Per claim:
 - [ ] Step 1: WebSearch with claim + likely source terms
-- [ ] Step 2: WebFetch top candidate; extract specific result/passage
-- [ ] Step 3: If paywalled, fall back one tier; note fallback explicitly
-- [ ] Step 4: If nothing authoritative within 10 min on one claim, mark could-not-verify
-- [ ] Step 5: Return {url, title, passage_or_result, tier}
+- [ ] Step 2: WebFetch the primary candidate; extract the specific result/passage and determine whether it supports, refutes, or limits the claim
+- [ ] Step 3: If paywalled or unavailable, seek an accessible primary version; secondary sources may guide the search but cannot complete verification
+- [ ] Step 4: If sufficient primary evidence is unavailable within 10 min on one claim, mark could-not-verify; for a contested classification, check primary evidence for both sides
+- [ ] Step 5: Return {verification_status, sources: [{url, title, passage_or_result, tier}], finding, attempted_queries}; return findings to the caller for classify-claim's finalization pass; do not restart its initial pass
 ```
+
+A `verified` status means the primary-source check is complete, not that the claim is true. A refuted claim may be verified and classified `wrong`. Use `could-not-verify` when evidence is missing or insufficient; retain any sources found with their actual tiers and state the gap in `finding`. Do not fill absent source fields with invented values.
 
 ## Guardrails
 
@@ -29,5 +31,5 @@ Per claim:
 2. Never cite model's own recall as source.
 3. Never invent a URL. `could-not-verify` with attempted-queries is better than fabrication.
 4. 48h wall-clock cap is enforced at the agent level; per-claim cap is 10 minutes of research.
-5. `could-not-verify` doesn't block GO. It lands in the Could-Not-Verify section of the review; the writer decides whether to ship anyway.
+5. `could-not-verify` blocks both GO and GO-WITH-HEDGES. The review is `REVIEW-INCOMPLETE` unless a source-verified `wrong` claim already requires `NO-GO`; in that case report both the blocker and incomplete checks. The writer retains the publishing decision, but an incomplete review provides no clearance.
 6. Primary source must contain the specific result/passage — not a reference to a result. Fetch the paper, not a blog that cites the paper.
