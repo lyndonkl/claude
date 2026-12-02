@@ -1,5 +1,10 @@
 # Category Allocation Best-Response — Template
 
+The numeric examples below use independent binary category outcomes and an integer
+threshold, without fractional tie points. They illustrate arithmetic, not verified
+live Yahoo scoring. Confirm the caller's rules before applying the probability step;
+incompatible fractional-tie scoring blocks binary PB and needs a compatible simulator.
+
 ## Input Schema
 
 ```yaml
@@ -47,14 +52,14 @@ inverse_cats:
 ## Output Schema
 
 ```yaml
+locked_cats: []
+  # list[cat] -- per_cat_win_probability > 0.85; none in this MLB example.
+  # Counts toward allocation coverage, but does not represent guaranteed wins.
+
 pushed_cats:
   # list[cat] -- cats with per_cat_win_probability in [0.70, 0.85],
   # ordered by win prob descending.
   - SB
-  - QS
-  - WHIP
-  - ERA
-  # ...
 
 conceded_cats:
   # list[cat] -- cats with per_cat_win_probability < 0.25 (dominated strategies).
@@ -64,39 +69,45 @@ conceded_cats:
 contested_cats:
   # list[cat] -- cats with per_cat_win_probability in [0.25, 0.70).
   # Highest marginal leverage. This is where contested-cat plays live.
-  - HR
+  - QS
+  - WHIP
+  - ERA
+  - R
+  - OBP
+  - K
   - RBI
+  - HR
 
 leverage_weights:
   # dict[cat, float] in {0.0, 1.0, 1.2, 1.5}.
   # Downstream lineup / streaming / waiver skills multiply daily_quality
   # by leverage to get competitive score.
-  R: 1.2
+  R: 1.5
   HR: 1.5
   RBI: 1.5
   SB: 1.2
-  OBP: 1.2
-  K: 1.2
-  ERA: 1.2
-  WHIP: 1.2
-  QS: 1.2
+  OBP: 1.5
+  K: 1.5
+  ERA: 1.5
+  WHIP: 1.5
+  QS: 1.5
   SV: 0.0
 
 k_of_n_win_probability:
   # float in [0, 1] -- P(win >= K of N cats) under this allocation,
   # computed via Poisson-binomial recurrence over per_cat_win_probability.
-  value: 0.605
+  value: 0.525
 
 rationale:
   # 2-4 sentences of plain-English allocation logic.
-  # Must name at least one conceded cat and one contested cat.
+  # Name conceded and contested cats when present; state when a bucket is empty.
   # If k_of_n_win_probability < 0.40, flag variance-pivot.
   text: |
     SV is conceded (8% flip probability) -- do not spend a reliever slot on a
-    pure-SV arm. The 7 pushed cats (SB, QS, WHIP, ERA, K, R, OBP) defend the
-    6-cat threshold on median. The two contested cats (HR, RBI) are where
-    marginal resources flip the matchup -- one power bat from waivers lifts
-    both simultaneously. Computed k_of_n_win_probability = 0.605.
+    pure-SV arm. One pushed cat and eight contested cats give nine defensible
+    cats against the six-cat target, which passes the allocation coverage check.
+    Compare moves across the contested cats, including a power bat for HR/RBI.
+    The independent-category calculation gives k_of_n_win_probability = 0.525.
 ```
 
 ## Worked Example 1: MLB H2H 10-cat (Yahoo 5x5)
@@ -127,28 +138,29 @@ rationale:
 | SV | 0.08 | conceded | 0.0 |
 | HR | 0.35 | contested | 1.5 |
 | RBI | 0.47 | contested | 1.5 |
-| R | 0.64 | pushed | 1.2 |
-| OBP | 0.64 | pushed | 1.2 |
-| K | 0.64 | pushed | 1.2 |
-| ERA | 0.65 | pushed | 1.2 |
-| WHIP | 0.68 | pushed | 1.2 |
-| QS | 0.69 | pushed | 1.2 |
+| R | 0.64 | contested | 1.5 |
+| OBP | 0.64 | contested | 1.5 |
+| K | 0.64 | contested | 1.5 |
+| ERA | 0.65 | contested | 1.5 |
+| WHIP | 0.68 | contested | 1.5 |
+| QS | 0.69 | contested | 1.5 |
 | SB | 0.72 | pushed | 1.2 |
 
-**Threshold check**: `pushed + contested = 9 cats >= 6` — satisfied.
+**Threshold check**: `locked + pushed + contested = 0 + 1 + 8 = 9 cats >= 6` — allocation coverage satisfied, not a guaranteed win.
 
 **Poisson-binomial computation** (per-cat probs `[0.64, 0.35, 0.47, 0.72, 0.64, 0.64, 0.65, 0.68, 0.69, 0.08]`, threshold 6):
 
-`k_of_n_win_probability = 0.605`
+`k_of_n_win_probability = 0.525`
 
 **Outputs**:
 
-- `pushed_cats`: `[SB, QS, WHIP, ERA, K, R, OBP]`
+- `locked_cats`: `[]`
+- `pushed_cats`: `[SB]`
 - `conceded_cats`: `[SV]`
-- `contested_cats`: `[HR, RBI]`
-- `leverage_weights`: `{R: 1.2, HR: 1.5, RBI: 1.5, SB: 1.2, OBP: 1.2, K: 1.2, ERA: 1.2, WHIP: 1.2, QS: 1.2, SV: 0.0}`
-- `k_of_n_win_probability`: `0.605`
-- `rationale`: *"SV is conceded against a closer-heavy opponent — a reliever slot is strictly worse than redeploying to a power bat. 7 pushed cats defend the 6-cat threshold; the two contested cats (HR, RBI) carry the 1.5x leverage, so the best move is one FAAB bid on a power bat (~$20) who contributes ~3 HR and ~10 RBI per week."*
+- `contested_cats`: `[QS, WHIP, ERA, R, OBP, K, RBI, HR]`
+- `leverage_weights`: `{R: 1.5, HR: 1.5, RBI: 1.5, SB: 1.2, OBP: 1.5, K: 1.5, ERA: 1.5, WHIP: 1.5, QS: 1.5, SV: 0.0}`
+- `k_of_n_win_probability`: `0.525`
+- `rationale`: *"SV is conceded against a closer-heavy opponent — a reliever slot is strictly worse than redeploying to a power bat. One pushed and eight contested cats pass the six-category coverage check. Compare affordable moves across contested categories, including a power bat that contributes to HR and RBI; winning is still uncertain at the computed 52.5% probability."*
 
 ## Worked Example 2: NBA H2H 9-cat
 
@@ -184,31 +196,48 @@ rationale:
 | 3PM | 0.82 | pushed | 1.2 |
 | FT% | 0.92 | locked | 1.0 |
 
-**Threshold check**: `pushed + contested = 6 cats >= 5` — satisfied. (Plus `FT%` locked = 1 guaranteed win.)
+**Threshold check**: `locked + pushed + contested = 1 + 1 + 5 = 7 cats >= 5` — allocation coverage satisfied. FT% counts toward coverage but retains its 0.92 probability, not a guaranteed win.
 
 **Note on borderline**: `REB = 0.25` sits exactly at the classification boundary. Convention: closed-open intervals — `[0.25, 0.70)` is contested, so `REB` goes into `contested_cats` with leverage 1.5. If `REB` had been `0.24`, it would be conceded with a possible upgrade (in the `[0.20, 0.25)` band).
 
-**Note on upgrade consideration**: `FG% = 0.22` is in the upgrade band `[0.20, 0.25)`. But we already have 6 non-conceded cats vs a 5-cat threshold, so Step 4 is satisfied and we do not upgrade FG%. Resources are better spent on the five contested cats.
+**Note on upgrade consideration**: `FG% = 0.22` is in the upgrade band `[0.20, 0.25)`. But we already have 7 non-conceded cats vs a 5-cat threshold, so Step 4 is satisfied and we do not upgrade FG%. Resources are better spent on the five contested cats.
 
-**Poisson-binomial**: `k_of_n_win_probability = 0.706`.
+**Poisson-binomial**: `k_of_n_win_probability = 0.520`.
 
 **Outputs**:
 
+- `locked_cats`: `[FT%]`
 - `pushed_cats`: `[3PM]`
 - `conceded_cats`: `[FG%, BLK]`
 - `contested_cats`: `[AST, STL, PTS, TO, REB]`
 - `leverage_weights`: `{PTS: 1.5, REB: 1.5, AST: 1.5, STL: 1.5, BLK: 0.0, 3PM: 1.2, "FG%": 0.0, "FT%": 1.0, TO: 1.5}`
-- `k_of_n_win_probability`: `0.706`
-- `rationale`: *"FG% and BLK are conceded against this roster shape — the FT%-punt opponent runs Giannis-type bigs who dominate BLK and FG%, and no marginal move flips either. FT% is locked (0.92). The leverage action is across the 5 contested cats (AST, STL, PTS, TO, REB); a streamer start on a low-TO guard moves three contested cats simultaneously. Computed k_of_n_win_probability = 0.706."*
+- `k_of_n_win_probability`: `0.520`
+- `rationale`: *"FG% and BLK are conceded against this roster shape — the FT%-punt opponent runs Giannis-type bigs who dominate BLK and FG%, and no marginal move flips either. FT% is locked (0.92). The leverage action is across the 5 contested cats (AST, STL, PTS, TO, REB); a streamer start on a low-TO guard moves three contested cats simultaneously. Computed k_of_n_win_probability = 0.520."*
+
+## Worked Example 3: Locked-majority boundary
+
+Synthetic inputs: ten categories A–J, threshold 6, probabilities 0.95 for A–F
+and 0.10 for G–J. `locked_cats = [A, B, C, D, E, F]`, `pushed_cats = []`,
+`contested_cats = []`, and `conceded_cats = [G, H, I, J]`. Locked leverage is 1.0;
+conceded leverage is 0.0. The coverage count is `6 + 0 + 0 = 6`, so skip the
+borderline-upgrade step. Do not invent a contested category to fill the rationale.
+
+The independent-category Poisson-binomial result is approximately **0.817**.
+All ten probabilities remain in the computation: six locked categories are not
+six guaranteed wins. If all ten categories instead have probability 0.10,
+coverage is zero and the skill reports a coverage shortfall; it still computes
+a nonzero chance of reaching six rather than declaring mathematical impossibility.
 
 ## Rationale Template
 
 The rationale field should follow this structure (2–4 sentences):
 
-1. **Sentence 1**: Name the conceded cats and the reason (`"X is conceded because..."` or `"X and Y are dominated strategies against this opponent shape"`).
-2. **Sentence 2**: Name the contested cats and the highest-leverage resource move (`"The leverage action is on contested cats A, B; one roster add on a C-type player lifts both"`).
+1. **Sentence 1**: Name the conceded cats when present and the reason (`"X is conceded because..."` or `"X and Y are dominated strategies against this opponent shape"`).
+2. **Sentence 2**: Name the contested cats when present and the highest-leverage resource move (`"The leverage action is on contested cats A, B; one roster add on a C-type player lifts both"`).
 3. **Sentence 3 (optional)**: Note any borderline upgrade (`"Upgrading Z from conceded: spend 1 slot + $15 FAAB on a power bat"`).
 4. **Sentence 4 (optional, if `k_of_n_win_probability < 0.40`)**: Variance-pivot flag (`"Presumptive underdog (38% win prob) — flagging for variance-strategy-selector"`).
+
+If a bucket is empty, say so. Mention locked categories when they explain why the coverage target is met; never equate the label with certainty.
 
 **Do not**:
 

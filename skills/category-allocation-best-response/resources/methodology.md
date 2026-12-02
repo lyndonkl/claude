@@ -37,15 +37,15 @@ See Roberson (2006) "The Colonel Blotto game" for the canonical mixed-strategy s
 
 ## The H2H Categories Variant: K-of-N, Not Winner-Takes-All
 
-Yahoo H2H Categories matchups are won by reaching `K` cat-wins out of `N`, where `K = ceil(N/2) + 1` typically (6 of 10 for MLB 5x5, 5 of 9 for NBA). This changes the strategic structure meaningfully:
+For a binary K-of-N category-win model, strict majority means `K = floor(N/2) + 1` (6 of 10, 5 of 9). The caller's configured threshold is authoritative; do not infer live league scoring from these examples. This changes the strategic structure meaningfully:
 
 **Winner-takes-all Blotto** (classical): Every battlefield win matters equally up to majority. Losing by 4–6 is indistinguishable from losing by 0–10. Optimal play distributes troops broadly and trusts the coin flips.
 
 **K-of-N Blotto** (H2H Cats): Once you reach K wins, additional wins are worthless this week. This creates a cliff at K, which drives three behaviors:
 
-1. **Concede freely**. If you already have `K` defensible cats, losing 1 more cat at 0.15 probability is free — you don't need it. Don't fight dominated cats.
-2. **Push to K, not past K**. A 7-0 matchup is the same win as a 6-4 matchup. Marginal resources beyond the 6th win have zero value this week. (They may have trade/waiver-market value in future weeks, but that is a separate calculation.)
-3. **Weight contested cats heaviest**. When you are threshold-limited, the cats whose outcome is uncertain (0.25–0.70) are where your win probability lives. A cat at 0.95 is already a win; a cat at 0.05 is already a loss; neither moves much with marginal effort. The 0.50 cats are where the coin is still in the air.
+1. **Consider the opportunity cost of a concession.** Having `K` defensible categories can support concentrating resources elsewhere, but does not make another category free to lose: the defensible outcomes remain uncertain. Compare the proposed allocation with the actual scenario probabilities.
+2. **Target the threshold without treating forecasts as results.** Once `K` wins are realized, extra wins do not change that binary matchup outcome. Before outcomes are known, improving another category can still increase the chance of reaching `K`; weigh its marginal benefit against competing moves and future-week value.
+3. **Weight contested cats heaviest**. When you are threshold-limited, the cats whose outcome is uncertain (0.25–0.70) are where your win probability lives. A cat at 0.95 is highly likely to win; a cat at 0.05 is highly likely to lose; neither outcome is certain. The 0.50 cats are where the coin is still in the air.
 
 This motivates the four-tier classification: locked (>0.85), pushed (0.70–0.85), contested (0.25–0.70), conceded (<0.25). See [Why These Thresholds](#why-these-thresholds).
 
@@ -53,9 +53,9 @@ This motivates the four-tier classification: locked (>0.85), pushed (0.70–0.85
 
 When both teams have identical per-cat distributions (`our_capacity == opp_projection` for every cat with identical variance), the per-cat win probability is 0.5 everywhere. Every cat is contested. The equilibrium allocation is uniform: spread resources evenly across all N cats, and let variance determine who wins the K-of-N threshold.
 
-Expected cats-won under uniform symmetric allocation: `N * 0.5 = N/2`. With `K = N/2 + 1` (strict majority), the matchup is a coin flip — the Poisson-binomial distribution over N independent 0.5-Bernoullis is symmetric around `N/2`, so `P(sum >= N/2 + 1) ≈ 0.5`.
+Expected cats-won under uniform symmetric allocation: `N * 0.5 = N/2`. For odd N, a strict-majority win has probability 0.5. For even N, the middle outcome is an overall category-count tie, so `P(strict-majority win) = (1 - P(sum = N/2)) / 2`. With N=10 and K=6, this is 0.376953125; the tie probability is 0.24609375. A symmetric matchup is not a 50% strict-win event when ties are possible.
 
-This is the baseline: absent asymmetry, absent variance differences, the game is 50-50. Any deviation from this baseline comes from (a) asymmetric capacities or (b) asymmetric variances.
+Use the configured event and threshold consistently. Counting an overall tie as half a win is a different score/expectation from the probability of reaching K wins.
 
 **Implication for this skill**: if `per_cat_win_probability` clusters tightly around 0.5 (all cats between 0.40 and 0.60), every cat is contested. Resources should distribute broadly. If the skill returns "all cats contested", that's not a bug — that's the symmetric case correctly identified.
 
@@ -70,7 +70,7 @@ The heuristic best-response procedure (what this skill implements):
 3. **Defend the locked**. Any cat with `> 0.85` gets leverage 1.0 (default, not elevated). Don't over-invest in cats already in the bag.
 4. **Push the pushed**. Cats in `[0.70, 0.85]` get leverage 1.2 — defend with ordinary care but don't splurge.
 5. **Weight the contested heaviest**. Cats in `[0.25, 0.70)` get leverage 1.5 — this is where marginal resources have the highest flip impact.
-6. **Count**. Verify `pushed + contested >= K`. If not, the matchup is mathematically losing on the median — apply borderline upgrades or pivot to variance.
+6. **Count**. Verify `locked + pushed + contested >= K`, with disjoint buckets covering all categories. If the count falls short, examine affordable borderline upgrades and report any remaining coverage gap. The cutoffs are allocation heuristics: a shortfall does not prove defeat, and passing the count does not guarantee victory. Compute the matchup probability over every category before choosing a variance response.
 
 This is a heuristic — it is not provably optimal in the game-theoretic sense. Two simplifications:
 
@@ -157,8 +157,8 @@ The only way to distinguish the two is to compute win probability from the full 
 
 1. Caller invokes `matchup-win-probability-sim` first. Captures `per_cat_win_probability` dict and `matchup_win_probability` scalar.
 2. Caller invokes this skill (`category-allocation-best-response`) passing `per_cat_win_probability` directly from step 1.
-3. This skill computes `k_of_n_win_probability` via its own Poisson-binomial. Sanity check: `abs(this.k_of_n_win_probability - upstream.matchup_win_probability) < 0.03` (within PB approximation error).
-4. If divergence is larger than 0.03, investigate: is the caller using a different threshold? Are per-cat probabilities being re-processed somewhere?
+3. This skill computes `k_of_n_win_probability` via its own independent-category Poisson-binomial calculation. Compare only with the upstream result for the same scenario; any evaluated roster move requires fresh upstream probabilities.
+4. If divergence is larger than 0.03, investigate the threshold, input scenario, and correlation assumptions. A correlated upstream simulation can legitimately differ from this independence approximation; disclose that limitation rather than changing probabilities to force agreement.
 
 ## Poisson-Binomial Recurrence
 
@@ -184,13 +184,13 @@ Matchup win probability:
 k_of_n_win_probability = sum_{k = K}^{N} P_N(k)
 ```
 
-With ties counted as half-wins (Yahoo default), the threshold comparison uses `k >= K` with a half-unit added to the count of tied cats. In practice, with continuous stats and rounded display, exact ties are vanishingly rare — the `k >= K` strict comparison suffices for operational use.
+This recurrence counts binary category wins only: each category contributes 0 or 1. It cannot add half-points for category ties, nor resolve an overall matchup tiebreaker. It is valid when supplied probabilities mean strict wins and ties count as zero, or when category ties are impossible. If fractional category-tie points affect the configured threshold, mark this probability stage blocked and require a compatible upstream simulation; do not assume ties are rare or silently round away half-points. Overall-tie awards likewise need a separately specified event; `P(sum >= K)` is only the configured binary threshold event.
 
 **Why PB, not Monte Carlo, here**: this skill lives inside the decision loop (we may call it many times while exploring lineup options). Deterministic PB is sub-millisecond; MC is 100–200ms for 10k sims. Since the upstream `matchup-win-probability-sim` already ran MC (in the caller's initial invocation), using PB here is fine for downstream consistency.
 
 ## What to Do When Our Roster Is Simply Worse
 
-Sometimes the classification returns `pushed + contested < K`, even after borderline upgrades. This happens when our roster is genuinely worse than the opponent's — most of our cats sit below 0.25, we can't realistically reach the threshold with normal allocation. Two responses:
+Sometimes the classification returns `locked + pushed + contested < K`, even after evaluated borderline upgrades. This means too few categories meet the heuristic non-concede cutoff, not that winning is mathematically impossible. Report the allocation shortfall and compute the probability using all categories. If that probability is below 0.40, consider the following responses:
 
 **1. Accept the asymmetry and pivot to variance-seeking play**
 
