@@ -119,9 +119,12 @@ For new clusters not in existing → emit `event: "new_recurring"`. Preserve exi
 
 ### Step 8 — Dormant detection
 
-For each active entry where `today > next_expected_date + tolerance`, first require complete source coverage for that account from the expected date minus tolerance through the check date. Missing imports leave the existing lifecycle status unchanged and mark this check unassessed with the missing interval, not a missed bill. If coverage is complete and no matching transaction exists in that window:
-- First miss → `status: "suspected_dormant"`, `event: "missed_expected"`.
-- Two consecutive misses → propose `status: "cancelled"` with `event: "likely_cancelled"`.
+For each `active` or `suspected_dormant` entry, expand its stored calendar rule into distinct expected cycles. For every elapsed cycle whose tolerance window has closed, require complete account/source coverage for that window through the check date. Missing imports leave the lifecycle state and miss count unchanged; mark the check unassessed with the missing interval.
+
+Persist cycle IDs `(recurring_id, expected_date)` and their observed/missed assessment. Count each covered missed cycle once: rerunning the same day cannot create a second miss. Reconcile late imports against the same cycle before updating consecutive misses.
+- First distinct covered miss → `status: "suspected_dormant"`, `event: "missed_expected"`.
+- Second consecutive distinct covered miss → emit `event: "likely_cancelled"` and propose cancellation; retain `suspected_dormant` until confirmation.
+- A matched resumed cycle clears the consecutive-miss count and restores `active`; retain cycle history for audit.
 
 The agent layer confirms before flipping to `cancelled`.
 
@@ -134,7 +137,7 @@ active
    ↓ [missed expected date]                 ↓ [user confirms]
 suspected_dormant ─ [resumed] → active     paused
    ↓ [missed twice in a row]
-likely_cancelled
+suspected_dormant (likely_cancelled proposal)
    ↓ [user confirms]
 cancelled
 ```

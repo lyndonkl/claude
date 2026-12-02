@@ -138,7 +138,7 @@ Write `reports/spending/subscription-audit-YYYY-Qn.md` on the quarterly cadence.
 Invoke `cash-flow-forecaster` with:
 - `accounts` — all cash accounts (checking, savings) with `current_balance_cents` and `balance_as_of` from `balances.json` (reconciled through the common closed-day anchor; roll forward older snapshots only with complete actual coverage) and a `safety_floor_cents` per account (default $1,000 for checking, $0 for savings).
 - `recurring` — `recurring.json` filtered to `status: active`.
-- `transactions` — last 180 days.
+- `transactions` — up to 180 days plus explicit fully covered intervals per cash account/source. Pass each recurring cluster's contributing `transaction_ids` so the forecaster excludes those rows from discretionary spend; missing coverage or linkage leaves the affected component unassessed.
 - `today` — common reconciled closed-day anchor, labeled with its actual date.
 - `horizon_days: 60`.
 - `category_overrides` — materialize only exact dated/account-bound events from `seasonal-calendar.json` and user-confirmed one-time flows. Convert a positive expense magnitude to a negative `amount_cents` once; preserve already-signed inputs. Events copied from `recurring.json` are not added again. Month-only or unknown-account estimates remain planning notes until resolved; never guess the debit date/account. Include stable IDs and explicit replacement links when applicable.
