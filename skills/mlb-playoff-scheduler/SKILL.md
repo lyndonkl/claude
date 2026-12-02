@@ -1,6 +1,6 @@
 ---
 name: mlb-playoff-scheduler
-description: Counts MLB games per team during the Yahoo fantasy playoff window (weeks 21, 22, 23 -- Aug 17 through Sep 6, 2026) and grades the quality of each team's opponents. Emits three signals per rostered player -- playoff_games (int, max ~21), playoff_matchup_quality (0-100), holding_value (0-100) -- that drive trade-deadline and playoff-lineup decisions. Use when the user mentions playoff weeks, weeks 21-23, playoff schedule, game count, holding value, or asks whether to keep/trade a player for the playoff run. Pre-July 1 this skill returns "insufficient signal -- too early"; from July 1 onward it fires weekly.
+description: Counts MLB games per team during the supplied fantasy playoff windows and grades opponent quality. Emits playoff_games, playoff_matchup_quality, and holding_value for trade and lineup decisions. Use for playoff schedules, game counts, holding value, and deadline planning. Before the configured playoff_planning_start, returns an explicit null-valued stub; missing calendar fields block the task rather than supplying historical dates.
 ---
 
 ## Runtime inputs
@@ -47,9 +47,9 @@ Copy this checklist and track progress:
 
 ```
 MLB Playoff Scheduler Progress:
-- [ ] Step 1: Check date gate (today >= 2026-07-01)
-- [ ] Step 2: Define the three playoff week windows (Mon-Sun)
-- [ ] Step 3: For each MLB team, pull the schedule for weeks 21-23
+- [ ] Step 1: Check date gate (as_of >= configured playoff_planning_start)
+- [ ] Step 2: Read the ordered configured playoff week windows
+- [ ] Step 3: For each MLB team, pull the schedule for the configured windows
 - [ ] Step 4: Count games per team per week
 - [ ] Step 5: Score each opponent (wOBA for hitters, ERA for pitchers)
 - [ ] Step 6: Compute playoff_matchup_quality per team (volume-weighted)
@@ -60,37 +60,27 @@ MLB Playoff Scheduler Progress:
 
 **Step 1: Check the date gate**
 
-Today's date is inside the prompt. If today < 2026-07-01, skip Steps 2-8 and emit the "insufficient signal" stub (see [resources/methodology.md](resources/methodology.md#pre-july-stub)). Do not guess or pre-compute; schedule churn (July trades, rotation flux, call-ups) breaks pre-July projections.
+Use the supplied `as_of` and timezone. Validate `playoff_planning_start` and the ordered `playoff_weeks` entries first; missing or invalid fields return `needs_input` with no computed signal. If `as_of` is earlier than the activation date, skip Steps 2–8 and emit the null-valued stub with that date as the next eligible run. See [resources/methodology.md](resources/methodology.md#pre-gate-stub).
 
 **Step 2: Define playoff week windows**
 
-Per `yahoo-mlb/context/league-config.md`, playoffs are weeks 21, 22, 23 and end Sunday Sep 6, 2026. Working backward (weeks are Mon-Sun):
-
-| Fantasy Week | Start (Mon) | End (Sun) |
-|---|---|---|
-| Week 21 | 2026-08-17 | 2026-08-23 |
-| Week 22 | 2026-08-24 | 2026-08-30 |
-| Week 23 | 2026-08-31 | 2026-09-06 |
-
-Total: 21 calendar days. Max games per team = ~21 (only if no off-days, rare).
+Read every `{week, start, end}` from the supplied league config; do not reconstruct dates from the original weeks 21–23. Require valid, nonoverlapping ordered intervals in the configured season/timezone. Build one grid column per configured week. Use the union of those dates for schedule lookup, excluding gaps between windows. Record `window_calendar_days` for the volume normalization; game counts may exceed calendar days because doubleheaders count twice.
 
 **Step 3: Pull each MLB team's schedule**
 
 Web-search mlb.com/schedule and FanGraphs team schedule pages. See [resources/methodology.md](resources/methodology.md#schedule-lookup) for queries and fallbacks. Cite every URL.
 
-- [ ] MLB.com /schedule: filter by team, date range 2026-08-17 to 2026-09-06
+- [ ] MLB.com /schedule: filter by team, each configured playoff date range
 - [ ] Cross-check against FanGraphs team page (catches recent reschedules / doubleheaders)
 - [ ] Note confirmed doubleheaders (count as 2 games on the same calendar day)
 - [ ] Flag any postponement risk (team in a rain-heavy city with makeup games pending)
 
 **Step 4: Count games per team per week**
 
-For each of the 30 MLB teams, tally games in each of the three playoff weeks. Output a 30-row grid. See [resources/template.md](resources/template.md#per-team-games-grid) for the output format.
+For each of the 30 MLB teams, tally games in each configured playoff week. Output a 30-row grid. See [resources/template.md](resources/template.md#per-team-games-grid) for the output format.
 
-- [ ] Games in Week 21 (integer)
-- [ ] Games in Week 22 (integer)
-- [ ] Games in Week 23 (integer)
-- [ ] Total = sum of the three (this is the per-team `playoff_games` figure)
+- [ ] Integer games for every configured playoff week
+- [ ] Total = sum across those windows (the per-team `playoff_games` figure)
 
 **Step 5: Score each opponent**
 
@@ -102,7 +92,7 @@ See [resources/methodology.md](resources/methodology.md#opponent-quality-scoring
 
 **Step 6: Compute `playoff_matchup_quality`**
 
-Volume-weighted across all games in weeks 21-23:
+Volume-weighted across all games in the configured playoff windows:
 
 ```
 For hitters on team T:
@@ -123,7 +113,7 @@ Anchor: 50 = neutral opponent strength. See [resources/methodology.md](resources
 Blend volume and quality:
 
 ```
-volume_score = (playoff_games / 21) x 100
+volume_score = min(100, (playoff_games / window_calendar_days) x 100)
 holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality
                (clamped [0, 100])
 ```
@@ -136,13 +126,13 @@ Every rostered player on team T inherits team T's three signals. Pitchers furthe
 
 **Step 9: Emit and validate**
 
-Write to `signals/YYYY-MM-DD-playoff.md` using [resources/template.md](resources/template.md). Call `mlb-signal-emitter` for schema validation. Score the output against [resources/evaluators/rubric_mlb_playoff_scheduler.json](resources/evaluators/rubric_mlb_playoff_scheduler.json). Minimum standard: average 3.5+.
+Prepare the payload using [resources/template.md](resources/template.md). Before any write, resolve the supplied framework's exact `playoff-push` type and filename: the historical `signals/YYYY-MM-DD-playoff.md` convention requires an explicit mapping. Validate every active or deferred payload via `mlb-signal-emitter`; missing naming/type/provenance or nullable-field support returns the payload inline with `needs_schema`, not an invented alias or direct write. Score the output against [resources/evaluators/rubric_mlb_playoff_scheduler.json](resources/evaluators/rubric_mlb_playoff_scheduler.json). Minimum standard: average 3.5+.
 
 ## Signal Outputs
 
 | Signal | Range | Meaning |
 |---|---|---|
-| `playoff_games` | int 0-21 | Games scheduled across fantasy weeks 21+22+23 (Aug 17 - Sep 6). Max ~21 assuming no off-days. |
+| `playoff_games` | nonnegative integer | Games scheduled across the configured windows; retain doubleheaders even when the count exceeds calendar days. |
 | `playoff_matchup_quality` | 0-100 | Volume-weighted opponent strength. 50 = neutral. >50 = softer opponents (good to hold). Hitter view uses opposing staff wOBA allowed; pitcher view uses opposing lineup wOBA vs this pitcher's hand. |
 | `holding_value` | 0-100 | 0.6 x volume + 0.4 x quality. Primary signal for hold-vs-trade decisions. >70 = strong hold; <40 = trade candidate if you can get a higher-value bat/arm back. |
 
@@ -150,7 +140,7 @@ Downstream: `mlb-trade-analyzer` uses `holding_value` to value both sides of any
 
 ## Guardrails
 
-1. **Pre-July 1, return the stub.** Do not pre-compute. Before July, 30-40% of teams will see rotation, bullpen, or lineup churn that invalidates opponent-quality scoring. The stub is honest; a precomputed signal is false precision.
+1. **Before the supplied activation date, return the stub.** Missing activation/calendar inputs block the task instead. Never substitute July 1 or invent a completed schedule.
 
 2. **50 is neutral, always.** Every 0-100 score anchors to 50 at league average. If your distribution doesn't hit 50 at the median MLB team, re-anchor.
 
@@ -160,29 +150,22 @@ Downstream: `mlb-trade-analyzer` uses `holding_value` to value both sides of any
 
 5. **Use handedness-specific opponent wOBA for pitchers.** A LHP facing the Yankees (heavy LHB lineup) is not the same as a RHP facing the Yankees. Use opposing lineup wOBA vs LHP for LHP pitchers, vs RHP for RHP.
 
-6. **Season-to-date wOBA, not projection.** The opponent quality score uses actual season stats as of the run date. Do not project forward -- projections add noise without adding signal for this short 3-week window.
+6. **Season-to-date wOBA, not projection.** The opponent quality score uses actual season stats as of the run date. Do not project forward -- projections add noise without adding signal for the supplied playoff window.
 
-7. **Max games = ~21, not 21 exactly.** A team playing every day would log 21 games but off-days are built into the MLB schedule. Typical range is 17-20. A team with 21 games has a doubleheader somewhere; flag it (DH games are often bullpen games, which changes matchup quality).
+7. **Keep observed game counts.** Count each scheduled game within the supplied windows, including doubleheaders; do not impose a 21-game cap.
 
 8. **Holding value is not trade value.** `holding_value` answers "is this player more valuable for MY playoff run than the replacement-level player available?" It is not a generic trade-market price. The trade-analyzer combines `holding_value` with market value to reach the final verdict.
 
-9. **Re-run weekly after July 1.** Schedules change (rainouts, makeup games, early-September call-ups alter opponent lineups). The playoff-planner fires every Sunday; refresh these signals each time.
+9. **Refresh when requested after activation.** Schedule changes may stale a prior signal. Use the caller's cadence; this method creates no recurring job.
 
 ## Quick Reference
 
-**Playoff week windows (2026)**:
-
-```
-Week 21: Mon 2026-08-17 -> Sun 2026-08-23
-Week 22: Mon 2026-08-24 -> Sun 2026-08-30
-Week 23: Mon 2026-08-31 -> Sun 2026-09-06
-Total: 21 calendar days; max ~21 games per team
-```
+**Playoff windows**: use the supplied ordered `playoff_weeks`; `window_calendar_days` is the size of their date union, excluding gaps.
 
 **Key formulas**:
 
 ```
-playoff_games = games_wk21 + games_wk22 + games_wk23
+playoff_games = sum(games in each configured playoff window)
 
 For hitters:
   playoff_matchup_quality = 100 - (avg_opp_staff_wOBA_allowed - 0.300) x 1000
@@ -192,12 +175,12 @@ For pitchers:
   playoff_matchup_quality = 100 - (avg_opp_lineup_wOBA_vs_hand - 0.300) x 1000
   (same clamp)
 
-volume_score = (playoff_games / 21) x 100
+volume_score = min(100, (playoff_games / window_calendar_days) x 100)
 
 holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality
                (clamped [0, 100])
 
-Pre-July 1: playoff_games = null, playoff_matchup_quality = null,
+Before configured activation: playoff_games = null, playoff_matchup_quality = null,
             holding_value = null, confidence = 0.0,
             body = "insufficient signal -- too early"
 ```
@@ -208,14 +191,14 @@ Pre-July 1: playoff_games = null, playoff_matchup_quality = null,
 - FanGraphs team schedule: https://www.fangraphs.com/teams/{team}/schedule
 - Team staff wOBA allowed: https://www.fangraphs.com/leaders.aspx (pitching leaders, team totals)
 - Team lineup wOBA vs RHP/LHP: https://www.fangraphs.com/leaders.aspx (batting, splits -> team totals)
-- Park factors (for cross-check): https://www.fangraphs.com/guts.aspx?type=pf&season=2026
+- Park factors (for cross-check): https://www.fangraphs.com/guts.aspx?type=pf&season={configured_season}
 
-**Inputs required**: run date (always passed in); optionally, a roster list to scope output (else, emit all 30 teams).
+**Inputs required**: as_of/timezone, playoff_planning_start, ordered playoff_weeks, current schedule sources; optionally a roster to scope output (otherwise all MLB teams).
 
-**Outputs produced**: one signal file at `signals/YYYY-MM-DD-playoff.md` with YAML frontmatter, a 30-row per-team games grid, per-team opponent-quality table, and per-player mapping for rostered players. Fails-open pre-July 1 with the stub.
+**Outputs produced**: one signal file at `signals/YYYY-MM-DD-playoff.md` with YAML frontmatter, a 30-row per-team games grid, per-team opponent-quality table, and per-player mapping for rostered players. Before activation, emits a clearly marked stub that downstream consumers must not treat as a computed schedule.
 
 **Key resources**:
 
 - **[resources/template.md](resources/template.md)**: Signal file template, per-team games grid, per-player mapping table
-- **[resources/methodology.md](resources/methodology.md)**: Schedule lookup procedure, opponent quality scoring, normalization formulas, pre-July stub behavior, handedness adjustments
+- **[resources/methodology.md](resources/methodology.md)**: Schedule lookup procedure, opponent quality scoring, normalization formulas, pre-gate stub behavior, handedness adjustments
 - **[resources/evaluators/rubric_mlb_playoff_scheduler.json](resources/evaluators/rubric_mlb_playoff_scheduler.json)**: 8-criterion quality rubric

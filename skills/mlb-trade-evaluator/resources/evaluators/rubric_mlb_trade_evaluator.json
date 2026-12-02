@@ -51,14 +51,14 @@
     {
       "name": "playoff_impact Computation",
       "1": "playoff_impact skipped or set to arbitrary value regardless of date",
-      "3": "Pre-July set to 50/neutral with note, July+ attempts computation using team schedules",
-      "5": "Date-gated (pre-July = 50 with N/A note), July 1-14 computed at normal weight, July 15+ computed and double-weighted in verdict, games×matchup_quality pulled from mlb-playoff-scheduler signal with source URL, pitcher playoff_games converted to projected STARTS (not team games) via Roster Resource probables grid, clamped to 0-100 with 50 neutral anchor"
+      "3": "Before configured activation returns null with deferral note; after activation uses the supplied windows and sourced schedules",
+      "5": "Date-gated (before configured activation = null with a deferral note), configured active phase computed at normal weight, configured late-weight phase computed and double-weighted in verdict, games×matchup_quality pulled from mlb-playoff-scheduler signal with source URL, pitcher playoff_games converted to projected STARTS (not team games) via Roster Resource probables grid, clamped to 0-100 with 50 neutral anchor"
     },
     {
       "name": "Verdict-Ladder Correctness",
       "1": "Did not apply the +15% / −20% ladder on delta_pct, used old +$5/−$5 dollar thresholds, pure-rejected in the middle band, or accepted below the +15% threshold",
       "3": "Computed delta_pct = trade_value_delta_adjusted / Σ$_OUT, applied the three-tier ladder (ACCEPT ≥ +15%, COUNTER middle band, REJECT ≤ −20%), produced a counter when verdict is COUNTER",
-      "5": "Computed delta_pct correctly on the post-haircut adjusted delta; enforced ACCEPT only when delta_pct ≥ +15% AND advocate/critic variants agree AND no cat with pressure ≥ 80 has negative weighted delta; enforced REJECT only when delta_pct ≤ −20% AND prior_ev_probability ≤ 0.35 (otherwise downgraded to COUNTER with a more demanding ask); applied the always-counter rule in the middle band (never pure-REJECT); when only one REJECT condition held, downgraded to COUNTER; forced-REJECT overrides (high-pressure cat negative, IL unknown, July 15+ playoff ≤ 40) evaluated explicitly; tie at boundary resolved toward COUNTER; rationale explicitly names which condition(s) drove the verdict; even on REJECT, the counter we would have sent is documented in the signal for relationship log"
+      "5": "Computed delta_pct correctly on the post-haircut adjusted delta; enforced ACCEPT only when delta_pct ≥ +15% AND advocate/critic variants agree AND no cat with pressure ≥ 80 has negative weighted delta; enforced REJECT only when delta_pct ≤ −20% AND prior_ev_probability ≤ 0.35 (otherwise downgraded to COUNTER with a more demanding ask); applied the always-counter rule in the middle band (never pure-REJECT); when only one REJECT condition held, downgraded to COUNTER; forced-REJECT overrides (high-pressure cat negative, IL unknown, configured late-weight phase with playoff impact ≤ 40) evaluated explicitly; tie at boundary resolved toward COUNTER; rationale explicitly names which condition(s) drove the verdict; even on REJECT, the counter we would have sent is documented in the signal for relationship log"
     },
     {
       "name": "Counter-Offer Specificity",
@@ -127,9 +127,9 @@
     "Playoff-week schedule arbitrage (July+)": {
       "target_score": 4.2,
       "key_requirements": [
-        "Pull weeks 21-23 game counts per team from mlb.com/schedule",
+        "Pull configured playoff-window game counts per team from mlb.com/schedule",
         "For SPs, convert to projected starts using Roster Resource probables grid",
-        "Double-weight playoff_impact for trades proposed July 15 or later",
+        "Double-weight playoff_impact for trades proposed the configured playoff_trade_weight_from or later",
         "Playoff-impact positive swings can tip close COUNTER cases into ACCEPT only if delta_pct is already within ~3% of +15%"
       ],
       "common_pitfalls": [

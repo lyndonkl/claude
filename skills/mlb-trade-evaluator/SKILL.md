@@ -1,6 +1,6 @@
 ---
 name: mlb-trade-evaluator
-description: Computes the full impact of a proposed MLB fantasy trade across all 10 H2H categories (R/HR/RBI/SB/OBP, K/ERA/WHIP/QS/SV), rest-of-season dollar value, positional flexibility, slot-value optionality, adverse-selection prior, and weeks 21-23 playoff impact. Produces a signed verdict (accept / counter / reject) with rationale and a specific counter if applicable. Use when user mentions "trade evaluation", "trade value", "should I accept", "trade delta", "counter offer", or pastes in a trade proposal from Yahoo. Defaults to COUNTER in the middle band — pure REJECT is reserved for clearly predatory offers.
+description: Computes the full impact of a proposed MLB fantasy trade across all 10 H2H categories (R/HR/RBI/SB/OBP, K/ERA/WHIP/QS/SV), rest-of-season dollar value, positional flexibility, slot-value optionality, adverse-selection prior, and configured-window playoff impact. Produces a signed verdict (accept / counter / reject) with rationale and a specific counter if applicable. Use when user mentions "trade evaluation", "trade value", "should I accept", "trade delta", "counter offer", or pastes in a trade proposal from Yahoo. Defaults to COUNTER in the middle band — pure REJECT is reserved for clearly predatory offers.
 ---
 
 ## Runtime inputs
@@ -89,7 +89,7 @@ Trade Evaluation Progress:
 - [ ] Step 6: Compute slot_value_delta (optionality bonus)
 - [ ] Step 7: Invoke @skills/adverse-selection-prior/ and apply the haircut
 - [ ] Step 8: Assess positional_flex_delta
-- [ ] Step 9: Compute playoff_impact (weeks 21-23 only, July+)
+- [ ] Step 9: Compute playoff_impact for the configured windows after activation
 - [ ] Step 10: Render verdict + counter via the +15% / -20% ladder
 ```
 
@@ -199,16 +199,16 @@ Score −100 to +100 based on how the trade changes roster flexibility. See [res
 - Gaining multi-position eligibility = positive
 - Consolidating two bench players into one starter = positive (frees bench)
 
-**Step 9: Compute `playoff_impact` (July 1+ only)**
+**Step 9: Compute `playoff_impact` (after configured activation)**
 
-For trades made July 1 or later, evaluate specifically for championship weeks 21, 22, 23. Read the `mlb-playoff-scheduler` signal file for `playoff_games` and `playoff_matchup_quality` per player.
+At or after playoff_planning_start, evaluate the supplied playoff_weeks. Before the gate, record playoff_impact as not applicable (null), not a computed neutral score. Missing gate/windows block that component; do not substitute historical dates. Read the `mlb-playoff-scheduler` signal file for `playoff_games` and `playoff_matchup_quality` per player.
 
 ```
 playoff_impact = Sum(playoff_games × matchup_quality of IN)
                − Sum(playoff_games × matchup_quality of OUT)
 ```
 
-Normalize to 0-100 where 50 = neutral.
+Normalize to 0-100 where 50 = neutral. Require `playoff_trade_weight_from` (date or explicit `none`) before applying late-window weighting; missing policy returns `needs_input` for that component. Trades disabled or past the configured deadline return `not_applicable` for actionable offers.
 
 **Step 10: Render verdict via the +15% / −20% ladder**
 
@@ -256,7 +256,7 @@ See [resources/template.md#verdict-block](resources/template.md#verdict-block) f
 
 **Pattern 5: Playoff-week schedule arbitrage (July+)**
 - Incoming player has 20 games in weeks 21-23; outgoing has 14. Even if ROS dollar value is flat, playoff value differs.
-- **Rule**: double-weight `playoff_impact` for any trade proposed July 15 or later. Use playoff_impact positive swings to tip close COUNTER cases into ACCEPT.
+- **Rule**: double-weight `playoff_impact` for a trade at or after the supplied playoff_trade_weight_from (unless explicitly none). Use playoff_impact positive swings to tip close COUNTER cases into ACCEPT.
 
 ## Guardrails
 
@@ -316,9 +316,9 @@ Adverse-selection haircut (via @skills/adverse-selection-prior/):
 Percent expression:
   delta_pct = trade_value_delta_adjusted / Σ($_OUT)
 
-Playoff impact (July+):
-  playoff_impact = Σ(games_21_23 × matchup_q of IN)
-                 − Σ(games_21_23 × matchup_q of OUT)
+Playoff impact (after configured activation):
+  playoff_impact = Σ(configured_window_games × matchup_q of IN)
+                 − Σ(configured_window_games × matchup_q of OUT)
 ```
 
 **Verdict ladder (principle #8):**
@@ -355,7 +355,7 @@ Playoff impact (July+):
 - Opponent archetype from `context/opponents/<team>.md` (written by `mlb-opponent-profiler`)
 - `regression_index` signal (from `mlb-regression-flagger`) for buy-low/sell-high check and info-asymmetry scoring
 - Injury status (RotoWire)
-- If July+: `playoff_games` and `playoff_matchup_quality` per player
+- If activated by the supplied calendar: `playoff_games` and `playoff_matchup_quality` per player
 - Adverse-selection output from `@skills/adverse-selection-prior/` (Step 7)
 
 **Outputs produced:**
@@ -370,7 +370,7 @@ Playoff impact (July+):
 - `trade_value_delta_adjusted` ($)
 - `delta_pct` (trade_value_delta_adjusted / Σ$_OUT)
 - `positional_flex_delta` (±100)
-- `playoff_impact` (0-100, July+)
+- `playoff_impact` (0-100 after configured activation; null before it)
 - `verdict` (accept / counter / reject) with rationale (includes `bayesian_rationale` from adverse-selection skill)
 - Counter package: always specified unless verdict is ACCEPT (even on REJECT, include the counter we would have sent as context)
 - Signal file written to `signals/YYYY-MM-DD-trade-<opponent>.md`

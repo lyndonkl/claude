@@ -1,10 +1,10 @@
 # MLB Playoff Scheduler Templates
 
-Signal file template, per-team games grid, per-opponent quality table, and per-player mapping for fantasy playoff weeks 21-23 (2026-08-17 to 2026-09-06).
+Signal file template, per-team games grid, per-opponent quality table, and per-player mapping for the caller-supplied playoff windows. Concrete rows below are historical examples, not current values; regenerate column labels, dates, URLs, counts, and normalizers from config.
 
 ## Table of Contents
-- [Signal File Template (Post-July)](#signal-file-template-post-july)
-- [Pre-July Stub Template](#pre-july-stub-template)
+- [Signal File Template (After Activation)](#signal-file-template-after-activation)
+- [Pre-Gate Stub Template](#pre-gate-stub-template)
 - [Per-Team Games Grid](#per-team-games-grid)
 - [Per-Team Opponent Quality Table](#per-team-opponent-quality-table)
 - [Per-Player Mapping Table](#per-player-mapping-table)
@@ -12,7 +12,7 @@ Signal file template, per-team games grid, per-opponent quality table, and per-p
 
 ---
 
-## Signal File Template (Post-July)
+## Signal File Template (After Activation)
 
 Write to `signals/YYYY-MM-DD-playoff.md`. YAML frontmatter per `yahoo-mlb/context/frameworks/signal-framework.md`.
 
@@ -60,9 +60,9 @@ run_metadata:
 
 ---
 
-## Pre-July Stub Template
+## Pre-Gate Stub Template
 
-When today < 2026-07-01, emit this minimal file at `signals/YYYY-MM-DD-playoff.md` and stop.
+When as_of < configured playoff_planning_start, emit this minimal file at `signals/YYYY-MM-DD-playoff.md` and stop.
 
 ```markdown
 ---
@@ -78,14 +78,15 @@ run_metadata:
   playoff_window_start: 2026-08-17
   playoff_window_end: 2026-09-06
   stub: true
-  stub_reason: "pre-July-1 gate"
+  stub_reason: "before configured playoff_planning_start"
+  playoff_planning_start: <configured activation date>
 ---
 
 # MLB Playoff Scheduler -- Insufficient Signal
 
-Today is 2026-04-17. Playoff weeks 21-23 (Aug 17 - Sep 6) are ~4 months away.
+As of <run date>, the supplied playoff windows are <configured week IDs/date ranges>.
 
-**Insufficient signal -- too early.** Pre-July schedule projections are unreliable because:
+**Deferred until <configured activation date>.** Schedule projections may change because:
 
 1. ~30-40% of opponent lineups will change (deadline trades, call-ups, demotions).
 2. Rotation and bullpen composition is in flux through the All-Star break.
@@ -99,7 +100,7 @@ All three signals emit `null`; downstream agents must not read them.
 | `playoff_matchup_quality` | null |
 | `holding_value` | null |
 
-**Next re-run**: 2026-07-05 (first Sunday after July 1). From that point, the playoff-planner fires weekly.
+**Next eligible run**: <configured playoff_planning_start>. The caller chooses the actual run/cadence.
 ```
 
 ---
@@ -224,7 +225,7 @@ Pitchers need a separate `playoff_matchup_quality` because the opposing lineup t
 
 Before writing the signal file:
 
-- [ ] Date gate checked (stub if pre-July-1)
+- [ ] Supplied date gate checked (stub only before activation; missing gate blocks)
 - [ ] All 30 MLB teams in the games grid
 - [ ] Doubleheaders explicitly noted
 - [ ] Opponent wOBA sourced for each opponent (URL captured)
