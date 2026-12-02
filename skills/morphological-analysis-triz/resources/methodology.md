@@ -10,6 +10,8 @@
 
 ---
 
+Examples below are concept-generation illustrations, not completed engineering validations or verified contradiction-matrix lookups. Record the selection basis described in `template.md`. Claims that a trade-off is resolved remain hypotheses until tested against the stated constraints.
+
 ## 1. Trends of Technical Evolution
 
 ### Concept
@@ -208,7 +210,7 @@ Four separation principles:
 - Apply standard solutions
 
 **Step 7: Apply TRIZ Principles**
-- If not solved yet, use contradiction matrix
+- If not solved yet, consult an identified matrix source and record its entry; otherwise label principle selection heuristic
 - Try 2-3 most relevant principles
 
 **Step 8: Analyze Solution**
@@ -234,7 +236,7 @@ Four separation principles:
 
 **Step 7:** TRIZ - Principle #40 (composite materials): Use hardened steel inserts in lightweight frame. Principle #2 (taking out): Secure bike to immovable object, lock just prevents separation.
 
-**Step 8:** Solution - Lightweight cable with selective hardening + alarm. Achieves security without excessive weight.
+**Step 8:** Candidate - Lightweight cable with selective hardening + alarm. Test attack resistance, detection reliability and mass; an alarm does not establish cutting resistance.
 
 ---
 
@@ -278,7 +280,7 @@ Four separation principles:
 - Contradiction: Solar (needs light, outdoor) vs Wood (damages in weather)
 - TRIZ Solution: Principle #30 (flexible shell) - Protective cover deploys when outdoors, retracts indoors
 
-**Outcome:** Both configurations now viable without compromises
+**Outcome:** Both configurations are candidate solutions; evaluate acoustic performance, energy supply, weather protection, cost and new trade-offs before calling either viable.
 
 ---
 
@@ -444,7 +446,7 @@ Do I have clearly defined parameters with discrete options?
 
 ```
 Is problem well-defined with clear contradiction?
-├─ YES → Use contradiction matrix + principles (template.md)
+├─ YES → Use a sourced matrix lookup or labeled heuristic principles (template.md)
 └─ NO → Is problem complex/ambiguous?
     ├─ YES → Use ARIZ algorithm (Section 3)
     └─ NO → Model as substance-field (Section 2)
@@ -455,7 +457,7 @@ Is problem well-defined with clear contradiction?
 ```
 Did first principle fully solve contradiction?
 ├─ YES → Done, move to evaluation
-└─ NO → Try 2-3 principles recommended by matrix
+└─ NO → Try further sourced or explicitly heuristic principles
     Partial solution?
     ├─ YES → Combine principles (Section 5)
     └─ NO → Re-examine contradiction (may be mis-stated)

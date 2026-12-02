@@ -5,28 +5,28 @@
   "criteria": [
     {
       "name": "Parameter Selection (Morphological)",
-      "description": "Evaluates quality of parameters chosen for morphological box - independence, completeness, essentiality",
+      "description": "Evaluates quality of parameters chosen for morphological box - distinct dimensions, compatibility, completeness, essentiality",
       "weight": 1.1,
       "scale": {
         "1": {
           "label": "Poor parameter selection",
-          "description": "Parameters are dependent (choosing one forces another), redundant, or missing critical dimensions. <3 parameters or >7 parameters making analysis unmanageable."
+          "description": "Dependencies are unexamined, parameters are redundant, or critical dimensions are missing. <3 parameters or >7 parameters making analysis unmanageable."
         },
         "2": {
           "label": "Weak parameters",
-          "description": "Some parameters are reasonable but significant dependencies exist, or key dimensions are missing. 3-7 parameters but some are trivial or redundant."
+          "description": "Some parameters are reasonable but significant dependencies are unexamined, or key dimensions are missing. 3-7 parameters but some are trivial or redundant."
         },
         "3": {
           "label": "Acceptable parameters",
-          "description": "3-7 parameters that are mostly independent and cover major dimensions. Some minor dependencies or missing dimensions acceptable. Parameters are relevant to problem."
+          "description": "3-7 parameters that are distinct and cover major dimensions, with basic compatibility screening. Minor gaps documented. Parameters are relevant to problem."
         },
         "4": {
           "label": "Good parameters",
-          "description": "3-7 parameters that are independent, essential (each meaningfully affects solution), and collectively cover solution space. Clear rationale for each parameter. Minor gaps acceptable."
+          "description": "3-7 parameters that are distinct, compatibility-screened, essential (each meaningfully affects solution), and collectively cover solution space. Clear rationale for each parameter. Minor gaps acceptable."
         },
         "5": {
           "label": "Excellent parameters",
-          "description": "3-7 parameters that are provably independent (changing one doesn't force changes in others), essential (each significantly affects objectives), complete (cover all major dimensions), with clear justification for inclusion/exclusion. Optimal granularity."
+          "description": "3-7 distinct parameters with dependencies and compatibility exclusions documented, essential (each significantly affects objectives), complete (cover all major dimensions), with clear justification for inclusion/exclusion. Optimal granularity."
         }
       }
     },
@@ -126,11 +126,11 @@
         },
         "3": {
           "label": "Basic application",
-          "description": "2-3 principles applied with some adaptation to problem. Solution concepts generated but may not fully eliminate trade-off. Principles are from recommended list (contradiction matrix)."
+          "description": "2-3 principles applied with some adaptation to problem. Solution concepts generated but may not fully eliminate trade-off. Principles come from a verified matrix entry or are explicitly labeled heuristic choices with rationale."
         },
         "4": {
           "label": "Effective application",
-          "description": "3-4 principles from contradiction matrix applied creatively. Multiple solution concepts per principle. Solutions address contradiction and are technically feasible. Some principles combined for stronger solutions."
+          "description": "Relevant principles from a verified matrix entry or documented heuristic selection applied creatively. Multiple solution concepts per principle. Solutions address contradiction and are technically feasible. Some principles combined for stronger solutions."
         },
         "5": {
           "label": "Masterful application",
@@ -225,7 +225,7 @@
       "morphological_only": {
         "focus": "Emphasize parameter selection, option generation, and configuration evaluation. TRIZ criteria not applicable.",
         "typical_scores": "Parameter selection and option generation weighted most heavily. Configuration evaluation distinguishes good from excellent.",
-        "common_issues": "Too many or too few parameters, dependent parameters, insufficient option variety, no systematic evaluation"
+        "common_issues": "Too many or too few parameters, unexamined dependencies, insufficient option variety, no systematic evaluation"
       },
       "triz_only": {
         "focus": "Emphasize contradiction identification, principle application, and solution inventiveness. Morphological criteria not applicable.",
@@ -260,7 +260,7 @@
     }
   },
   "common_failure_modes": {
-    "parameters_not_independent": "Choosing option A for parameter 1 forces specific choice in parameter 2. Fix: Redefine parameters or merge dependent ones.",
+    "parameters_not_independent": "Unrecorded compatibility constraints make nominal counts look feasible. Fix: Record and screen coupled choices, or redefine redundant parameters.",
     "too_many_parameters": ">7 parameters creates exponential explosion (5^8 = 390,625 configs). Fix: Combine or eliminate less critical parameters.",
     "options_overlap": "Options are not mutually exclusive (e.g., 'small', 'medium-small', 'medium'). Fix: Define clear boundaries or use different parameter.",
     "no_evaluation": "Morphological box created but no configurations explored. Fix: Generate 5-10 promising combinations and evaluate.",
@@ -270,7 +270,7 @@
     "unfeasible_solutions": "Creative solutions that violate constraints or require impossible technology. Fix: Ground-truth against current capabilities."
   },
   "excellence_indicators": [
-    "Parameters are provably independent (tested by varying one while holding others constant)",
+    "Parameters are distinct; dependencies and incompatible combinations are documented and screened",
     "Options span full practical design space without gaps or excessive breadth",
     "10+ configurations evaluated systematically with scored comparison matrix",
     "Contradictions are quantified (specific values for improving/worsening parameters)",
@@ -284,6 +284,6 @@
   "evaluation_notes": {
     "scoring": "Calculate weighted average across applicable criteria. For morphological-only, exclude TRIZ criteria. For TRIZ-only, exclude morphological criteria. Minimum passing score: 3.0 (basic quality). Production-ready target: 3.5+. Excellence threshold: 4.2+.",
     "context": "Adjust expectations based on problem complexity and domain. Physical products should score higher on feasibility (proven physics). Software/services may score lower on feasibility (unproven approaches acceptable). Breakthrough innovations may score lower on feasibility but higher on inventiveness.",
-    "iteration": "Low scores indicate specific improvement areas. Prioritize fixing contradiction clarity and parameter independence first (highest impact). Then improve principle application and evaluation rigor. Iterate based on prototyping/testing results."
+    "iteration": "Low scores indicate specific improvement areas. Prioritize fixing contradiction clarity and parameter compatibility first (highest impact). Then improve principle application and evaluation rigor. Iterate based on prototyping/testing results."
   }
 }

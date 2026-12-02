@@ -6,7 +6,7 @@
 1. Define 3-7 parameters → 2-5 options each → Build matrix → Evaluate combinations
 
 **For TRIZ:**
-1. State contradiction (improve A worsens B) → Look up in matrix → Apply 3-4 recommended principles
+1. State contradiction (improve A worsens B) → Record a sourced matrix lookup or explicitly heuristic principle selection → Develop and test concepts
 
 **For Both:**
 Use morphological analysis to explore space, TRIZ to resolve contradictions in configurations.
@@ -38,14 +38,14 @@ Use morphological analysis to explore space, TRIZ to resolve contradictions in c
 
 ## Part 2: Morphological Analysis
 
-### Step 1: Identify 3-7 Independent Parameters
+### Step 1: Identify 3-7 Distinct Parameters
 
 **Parameter 1:** [Name] - [Why essential]
 **Parameter 2:** [Name] - [Why essential]
 **Parameter 3:** [Name] - [Why essential]
 [Continue for 3-7 parameters]
 
-**Independence check:** Can I change Parameter 1 without forcing changes in Parameter 2? (Yes = independent)
+**Compatibility check:** Identify redundant dimensions, coupled choices, and incompatible option pairs. The nominal product counts configurations before these exclusions; it does not certify feasibility.
 
 ### Step 2: List 2-5 Options Per Parameter
 
@@ -66,7 +66,8 @@ Use morphological analysis to explore space, TRIZ to resolve contradictions in c
 | [Param 2]      | [A]   | [B]   | [C]   | -     | -     |
 | [Param 3]      | [A]   | [B]   | [C]   | [D]   | [E]   |
 
-Total: [N1 × N2 × N3...] = [Total configs]
+Nominal total: [N1 × N2 × N3...] = [Total before compatibility exclusions]
+Feasible subset: [Count only if actually screened; otherwise unassessed]
 ```
 
 ### Step 4: Generate 5-10 Promising Configurations
@@ -82,6 +83,8 @@ Total: [N1 × N2 × N3...] = [Total configs]
 [Repeat for 5-10 configurations]
 
 ### Step 5: Score and Rank
+
+Define consistent score direction and weights before comparing: higher means better for every column (the Cost column measures affordability, not dollars spent). Keep missing feasibility/cost evidence unassessed and state what would resolve it.
 
 | Config | Obj 1 | Obj 2 | Obj 3 | Cost | Feasibility | Total | Rank |
 |--------|-------|-------|-------|------|-------------|-------|------|
@@ -141,9 +144,13 @@ Total: [N1 × N2 × N3...] = [Total configs]
 
 ### Step 3: Lookup Recommended Principles
 
-**From TRIZ Contradiction Matrix:** [Lookup improving × worsening]
+A complete contradiction matrix is **not bundled**. The lists below are references, not matrix cells.
 
-**Recommended Principles:** [#N, #M, #P, #Q]
+**Selection basis:** [Verified matrix lookup / heuristic principle selection]
+**Matrix source/version and entry:** [URL or supplied file, improving/worsening parameter IDs; or unavailable]
+**Candidate principles:** [IDs and rationale; report as matrix-recommended only when the entry was verified]
+
+If a required matrix lookup cannot be verified, return `needs_input` for that source. You may continue explicitly labeled heuristic exploration, without claiming the matrix recommended those principles.
 
 **40 Inventive Principles (Brief):**
 1. Segmentation - Divide into parts
@@ -187,7 +194,7 @@ Total: [N1 × N2 × N3...] = [Total configs]
 39. Inert Atmosphere - Use inert environment
 40. Composite Materials - Change to composite
 
-**For detailed principle examples, see [methodology.md](methodology.md).**
+**For illustrative applications (not verified matrix lookups), see [methodology.md](methodology.md).**
 
 ### Step 4: Apply Principles
 
@@ -261,11 +268,11 @@ Total: 3 × 2 × 3 × 3 = 54 configurations
 Promising: Battery + LED + App + Desk (portable smart lamp)
 ```
 
-**TRIZ (Electric Vehicle):**
+**TRIZ (Electric Vehicle; heuristic concept, not a verified matrix lookup):**
 ```
 Contradiction: Increase range → worsens cost (large battery expensive)
-Principles: #6 (Universality - battery is structure), #35 (Parameter change - different chemistry)
-Solution: Structural battery pack with high energy density cells
+Heuristic candidates: #6 (Universality - battery is structure), #35 (Parameter change - different chemistry)
+Proposed concept: Structural battery pack with high energy density cells; verify safety, repairability, mass, cost and performance before claiming resolution
 ```
 
 **Combined MA + TRIZ:**
@@ -282,7 +289,7 @@ Solution: Structural battery pack with high energy density cells
 
 **Morphological Analysis:**
 - Keep 3-7 parameters (too many = explosion)
-- Ensure independence (changing one doesn't force another)
+- Record dependencies and incompatible choices; screen them before feasible-count claims
 - Don't enumerate all combinations (focus on promising clusters)
 
 **TRIZ:**
@@ -295,4 +302,4 @@ Solution: Structural battery pack with high energy density cells
 - Trends of evolution → See methodology.md Section 1
 - Substance-field analysis → See methodology.md Section 2
 - ARIZ algorithm → See methodology.md Section 3
-- Detailed principle examples → See methodology.md Section 4
+- Illustrative principle applications → See methodology.md Sections 4–6
