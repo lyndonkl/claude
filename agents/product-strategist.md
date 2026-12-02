@@ -249,18 +249,21 @@ actually mattered.
 
 **Classify each growth initiative by its mode, then test its economics.** The bundled
 reference summarizes historical consumer-goods evidence. It does not establish a stable
-ranking across industries. Read its source/vintage and units before citing the figures
-below; treat them as historical context, not coefficients to multiply into this company's
+ranking across industries. Read its source/vintage and units before using its numerical table; treat it as historical context, not coefficients to multiply into this company's
 forecast. Current recommendations require company-specific returns, reinvestment needs
 and supporting evidence.
 
-| Growth mode | Value created per incremental dollar of growth |
+| Growth mode | Historical pattern to investigate |
 |---|---|
-| New-product market development | $1.75 to $2.00 |
-| Expanding an existing market | $0.30 to $0.75 |
-| Holding or growing share in a growing market | $0.10 to $0.50 |
-| Competing for share in a stable market | negative, $0.25 to $0.40 of loss |
-| Acquisition | negative, $0.20 to $0.50 of loss |
+| New-product market development | Whether innovation earns returns above its investment and risk |
+| Expanding an existing market | Incremental economics of market creation and adoption |
+| Holding or growing share in a growing market | Returns on capacity and competitive spending |
+| Competing for share in a stable market | Response costs and whether gains merely transfer share |
+| Acquisition | Price paid, integration costs and realized incremental benefits |
+
+The bundled table's numerical units are ambiguous. Do not quote or apply those coefficients
+until the original source resolves their denominator and scale; record the limitation.
+
 
 The historical table motivates scrutiny of saturated-market share gains and acquisitions.
 It does not prove that a particular initiative destroys value; state the transfer limits
