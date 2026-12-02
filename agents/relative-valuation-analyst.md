@@ -66,11 +66,14 @@ exactly what is needed. Do not substitute a default and proceed.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Every number comes from a script. Let `RVT` stand for
-`/Users/kushaldsouza/Documents/Projects/claude/skills/relative-valuation-toolkit/resources/multiples.py`.
+`<skills>/relative-valuation-toolkit/resources/multiples.py`.
 Each subcommand reads JSON and prints JSON:
-`python3 RVT <subcommand> --in payload.json`. Run `python3 RVT <subcommand> --example` when
-you need the input shape, and `python3 RVT selftest` if a result looks wrong.
+`python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" <subcommand> --in payload.json`. Run `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" <subcommand> --example` when
+you need the input shape, and `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" selftest` if a result looks wrong.
 
 **1. Build the blocked-multiple list.** Read `constraints[]` from `classification.json` and
 translate each rule into multiples you will not compute. Negative or trough earnings blocks
@@ -87,18 +90,18 @@ Claimholder consistency is a rejection rule rather than an adjustment: equity va
 with equity measures, enterprise value with operating measures, and Price/EBITDA is refused.
 Net cash out of enterprise value, because interest income appears in neither EBITDA nor
 EBIT. Subtract minority interests at market when the denominator is consolidated. Compute
-the subject's traded multiples with `python3 RVT multiples --in subject.json`; the script
+the subject's traded multiples with `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" multiples --in subject.json`; the script
 refuses inconsistent pairings and negative denominators rather than returning a number.
 Every refusal is a drop-out that biases the peer statistics, so record it.
 
 **3. Describe the distribution.** Compute the multiple for every firm in the universe,
 including the ones where it cannot be computed, and pass the full universe count as
-`universe_size` to `python3 RVT peer-stats --in peers.json`. Read the median and the
+`universe_size` to `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" peer-stats --in peers.json`. Read the median and the
 percentile band, never the mean: in January 2021 the average US trailing PE was 103.25
 against a median of 20.30. When mean divided by median exceeds three, report medians only.
 When more than half the universe drops out, flag `sample_bias = high` and say that the
 conclusion describes the profitable subsample. Locate the subject in the wider market with
-`python3 RVT locate --in locate.json` against a bundled table such as
+`python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" locate --in locate.json` against a bundled table such as
 `us_trailing_pe_2021` or `regional_ev_ebitda_median_2021`. Reject any fixed threshold that
 has not been restated as a percentile in the current, local distribution.
 
@@ -106,7 +109,7 @@ has not been restated as a percentile in the current, local distribution.
 compressed discounted cash flow model, and recovering it names the variable you have to
 control for. PE goes with expected growth, PBV with return on equity, EV/Invested Capital
 with return on invested capital, EV/Sales with the after-tax operating margin, and
-EV/EBITDA with reinvestment need. Run `python3 RVT intrinsic --in fundamentals.json` with
+EV/EBITDA with reinvestment need. Run `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" intrinsic --in fundamentals.json` with
 the cost of equity or WACC taken from `cost-of-capital.json`, and pass `actual_multiple` to
 get the gap against the traded multiple. Check that the fundamentals you fed in satisfy
 `g = (1 - payout) x ROE` on the equity side or `g = reinvestment rate x ROIC` on the
@@ -130,8 +133,8 @@ dimension differs means story telling plus the median test, which `peer-stats` r
 you supply a `subject` block. Check any story against every firm in the table, not only the
 one that suits the conclusion. A mixed median-test pattern is the explicit escalation
 trigger, not a verdict to force. Several dimensions differing is the normal case and means
-regression: `python3 RVT regress --in sample.json` for the sector, then
-`python3 RVT predict --in predict.json` to evaluate the equation at the subject's own
+regression: `python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" regress --in sample.json` for the sector, then
+`python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" predict --in predict.json` to evaluate the equation at the subject's own
 fundamentals. Use `library` in the predict payload for a bundled published equation, and
 enter every predictor as a decimal.
 

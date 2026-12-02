@@ -79,14 +79,17 @@ exactly what is missing and the gate it fails. Do not substitute a default and p
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Every figure in the report is pulled from the artifact that owns it. The report reports; it
 does not calculate. A few derived figures do belong to the report: a percentage gap, price as
 a percent of value, a margin of safety, a sum of disclosed line items. Compute each with a
 short `python3 -c` expression through Bash and record the expression. Never do it in prose.
 Let `DCF` stand for
-`/Users/kushaldsouza/Documents/Projects/claude/skills/dcf-valuation-engine/resources/dcf.py`
+`<skills>/dcf-valuation-engine/resources/dcf.py`
 and `VALIDATE` for
-`/Users/kushaldsouza/Documents/Projects/claude/skills/valuation-consistency-checks/resources/validate.py`.
+`<skills>/valuation-consistency-checks/resources/validate.py`.
 
 **1. Read the mode and load its template.** `mandate.json.mode` selects one template from
 the preloaded `valuation-reporting` skill. Read the file before drafting, because it fixes
