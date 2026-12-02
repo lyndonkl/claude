@@ -1,5 +1,7 @@
 # Bayesian Analysis: Feature Adoption Forecast
 
+This is a synthetic worked calculation. All histories, survey results, adjustments and likelihoods below are assumed for illustration, not cited empirical estimates. They do not establish an actionable launch forecast without validation.
+
 ## Question
 
 **Hypothesis**: New sharing feature will achieve >20% adoption within 3 months of launch
@@ -50,7 +52,7 @@ How is this case different from the base rate?
 
 **Justification**: Starting from 60% base rate, adjusted upward for simplicity (+5%) and strong user signals (+10%), adjusted down for late market entry (-10%). Net effect: 65% prior confidence that adoption will exceed 20%.
 
-**Range if uncertain**: 55% to 75% (accounting for uncertainty in adjustment factors)
+**Sensitivity range**: 55% to 75% is an assumed prior range for exploration, not a confidence or credible interval.
 
 ---
 
@@ -58,30 +60,13 @@ How is this case different from the base rate?
 
 **What was observed**: Beta test with 200 users showed 35% adoption (70 users actively used feature)
 
-**How diagnostic**: This is moderately to strongly diagnostic evidence. Beta tests often show higher engagement than production (selection bias), but 35% is meaningfully above our 20% threshold. The question is whether this beta performance predicts production performance.
+**Defined evidence event E**: The pre-specified beta signal is positive when at least 30% of 200 beta participants adopt. The observed 70/200 satisfies E. The event is not "exactly 70 adopters"; changing the event would require different likelihoods.
 
 ### Likelihoods
 
-**P(E|H) = 75%** - Probability of seeing 35% beta adoption IF true production adoption will be >20%
+Assume `P(E|H)=0.75` and `P(E|¬H)=0.15`, so LR=5. These inputs describe a hypothetical predictive model linking beta selection to production adoption. They are not inferred from the observed 70/200 or from an asserted beta-to-production multiplier. For a real forecast, supply relevant historical validation or a sampling model with within-hypothesis adoption distributions and selection effects. If those inputs are missing, leave the posterior unassessed or report an explicitly hypothetical sensitivity calculation.
 
-**Reasoning**:
-- If production adoption will be >20%, beta should show higher (beta users are early adopters)
-- Typical pattern: beta adoption is 1.5-2x production adoption for engaged features
-- If production will be 22%, beta would likely be 33-44% → 35% fits this well
-- If production will be 25%, beta would likely be 38-50% → 35% is on lower end but plausible
-- 75% accounts for variance and beta-to-production conversion uncertainty
-
-**P(E|¬H) = 15%** - Probability of seeing 35% beta adoption IF true production adoption will be ≤20%
-
-**Reasoning**:
-- If production adoption will be ≤20% (say, 15%), beta would typically be 22-30%
-- Seeing 35% beta when production will be ≤20% would require unusual beta-to-production drop
-- This could happen (beta selection bias, novelty effect wears off), but is uncommon
-- 15% reflects that this scenario is possible but unlikely
-
-**Likelihood Ratio = 75% / 15% = 5.0**
-
-**Interpretation**: Evidence is moderately strong. A 35% beta result is 5 times more likely if production adoption will exceed 20% than if it won't. This is meaningful but not overwhelming evidence.
+The assumed signal is five times as likely under H as under ¬H. Whether that model describes this product is a separate evidence question.
 
 ---
 
@@ -92,14 +77,14 @@ How is this case different from the base rate?
 **Using odds form** (simpler for this case):
 
 ```
-Prior Odds = P(H) / P(¬H) = 65% / 35% = 1.86
+Prior Odds = P(H) / P(¬H) = 65% / 35% = 13/7
 
 Likelihood Ratio = 5.0
 
-Posterior Odds = Prior Odds × LR = 1.86 × 5.0 = 9.3
+Posterior Odds = Prior Odds × LR = (13/7) × 5 = 65/7
 
 Posterior Probability = Posterior Odds / (1 + Posterior Odds)
-                      = 9.3 / 10.3
+                      = 65/72
                       = 90.3%
 ```
 
@@ -146,9 +131,9 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 | P(E\|H) | LR | Posterior | Note |
 |---------|-----|-----------|------|
-| 60% | 4.0 | 87% | Less diagnostic evidence → still high confidence |
-| 85% | 5.67 | 92% | More diagnostic evidence → very high confidence |
-| 50% | 3.33 | 82% | Weaker evidence → moderate-high confidence |
+| 60% | 4.0 | 88% | Less diagnostic evidence → still high confidence |
+| 85% | 5.67 | 91% | More diagnostic evidence → very high confidence |
+| 50% | 3.33 | 86% | Weaker evidence → moderate-high confidence |
 
 **Finding**: Posterior is moderately sensitive to P(E|H), but stays above 80% across plausible range.
 
@@ -156,50 +141,21 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 | P(E\|¬H) | LR | Posterior | Note |
 |----------|-----|-----------|------|
-| 25% | 3.0 | 84% | Less diagnostic → still high confidence |
-| 10% | 7.5 | 94% | More diagnostic → very high confidence |
-| 30% | 2.5 | 80% | Weak evidence → moderate confidence |
+| 25% | 3.0 | 85% | Less diagnostic → still high confidence |
+| 10% | 7.5 | 93% | More diagnostic → very high confidence |
+| 30% | 2.5 | 82% | Weak evidence → moderate confidence |
 
 **Finding**: Posterior is sensitive to P(E|¬H). If beta-to-production drop is common (higher P(E|¬H)), confidence decreases meaningfully.
 
-**Robustness**: Conclusion is **moderately robust**. Across reasonable input ranges, posterior stays above 77%, supporting launch decision. Most sensitive to assumption about beta-to-production conversion rates.
+**Robustness**: These one-at-a-time assumed scenarios produce about 77–94%, crossing an 80% decision threshold. They neither bound joint input uncertainty nor establish a credible/confidence interval. A real decision requires validated likelihoods and an explicit payoff/constraint model.
 
 ---
 
 ## Calibration Check
 
-**Am I overconfident?**
+Calibration is **unassessed**: this example supplies no resolved forecast set. The computed 90.28% is conditional on the assumed model. Do not reduce it to 85–90% because it feels extreme; revise a justified input or show the resulting sensitivity scenario. For example, changing only P(E|¬H) to 25% gives 84.78%, a different conditional calculation.
 
-- **Did I anchor on initial belief?**
-  - No - prior (65%) was based on base rates, not arbitrary
-  - Evidence substantially moved belief (+25pp)
-  - Not stuck at starting point
-
-- **Did I ignore base rates?**
-  - No - explicitly used historical feature adoption (60%) as starting point
-  - Adjusted for known differences systematically
-
-- **Is my posterior extreme (>90% or <10%)?**
-  - Yes - 90% is borderline extreme
-  - **Check**: Is evidence truly that strong?
-    - LR = 5.0 is moderately strong (not very strong)
-    - Prior was already high (65%)
-    - Combination pushes to 90%
-  - **Concern**: May be slightly overconfident
-  - **Adjustment**: Consider reporting as 85-90% range rather than point estimate
-
-- **Would an outside observer agree with my likelihoods?**
-  - P(E|H) = 75%: Reasonable - beta users are engaged, expect higher than production
-  - P(E|¬H) = 15%: Potentially optimistic - beta selection bias could be stronger
-  - **Alternative**: If P(E|¬H) = 25%, posterior drops to 84% (more conservative)
-
-**Red flags**:
-- ✓ Posterior is not 100% or 0%
-- ✓ Update magnitude (25pp) matches evidence strength (LR=5.0)
-- ✓ Prior uses base rates
-- ⚠ Posterior is at upper end (90%) - consider uncertainty range
-
-**Calibration adjustment**: Report as 85-90% confidence range to account for uncertainty in likelihoods.
+Record the event definition, horizon and model inputs now. After resolution, retain the outcome and assess calibration across a suitable set of comparable forecasts, with sample size and uncertainty. A single successful launch would not certify calibration.
 
 ---
 
@@ -207,8 +163,8 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 **Key assumptions**:
 
-1. **Beta users are representative of broader user base**
-   - Assumption: Beta users are 1.5-2x more engaged than average
+1. **The beta-to-production transfer model is valid**
+   - Assumption: The hypothetical likelihood model captures selection and novelty effects; no universal engagement multiplier is established here
    - Risk: If beta users are much more engaged (3x), production adoption could be lower
    - Impact: Could invalidate high posterior
 
@@ -224,7 +180,7 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 4. **Beta sample size is sufficient (n=200)**
    - Assumption: 200 users is enough to estimate adoption
-   - Confidence interval: 35% ± 6.6% at 95% CI
+   - Under independent Bernoulli sampling, the approximate Wald 95% interval for beta adoption is 35%±6.6 percentage points; this does not cover selection bias or production transfer
    - Impact: True beta adoption could be 28-42%, adding uncertainty
 
 **What could invalidate this analysis**:
@@ -236,9 +192,9 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 **Uncertainty**:
 
-- **Most uncertain about**: P(E|¬H) = 15% - How often do features with ≤20% production adoption show 35% beta adoption?
+- **Most uncertain about**: P(E|¬H) = 15% - How often do features with ≤20% production adoption produce the pre-specified positive beta event (at least 30%, or 60 of 200 adopters)?
   - This is the key assumption
-  - If this is actually 25-30%, posterior drops to 80-84%
+  - If this is actually 25–30%, posterior falls to approximately 82.3–84.8%
   - Recommendation: Review historical beta-to-production conversion data
 
 - **Could be wrong if**:
@@ -250,38 +206,11 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 ## Decision Implications
 
-**Given posterior of 90% (range: 85-90%)**:
+**Conditional result:** 90.28% under the assumed prior/likelihoods. This crosses an assumed80% probability threshold in the central case, but the one-at-a-time prior 40% case gives 76.92% and fails that threshold. Do not call the decision robust across the displayed scenarios. Probability alone does not determine action; supply costs, benefits, constraints and the actual decision rule.
 
-**Recommended action**: **Proceed with launch** with monitoring plan
+**Recommended action for this example:** validate the likelihood/transfer model and decision inputs before presenting a launch recommendation as evidence-backed.
 
-**Rationale**:
-- 90% confidence exceeds decision threshold for feature launches
-- Even conservative estimate (85%) supports launch
-- Risk of failure (<20% adoption) is only 10-15%
-- Cost of being wrong: Wasted 3 months of development effort
-- Cost of not launching: Missing potential high-adoption feature
-
-**If decision threshold is**:
-
-- **High confidence needed (>80%)**: ✅ **LAUNCH** - Exceeds threshold, proceed with production rollout
-
-- **Medium confidence (>60%)**: ✅ **LAUNCH** - Well above threshold, strong conviction
-
-- **Low bar (>40%)**: ✅ **LAUNCH** - Far exceeds minimum threshold
-
-**Monitoring plan** (to validate forecast):
-
-1. **Week 1**: Check if adoption is on track for >6% (20% / 3 months, assuming linear growth)
-   - If <4%: Red flag, investigate onboarding/discovery issues
-   - If >8%: Exceeding expectations, validate data quality
-
-2. **Month 1**: Check if adoption is trending toward >10%
-   - If <7%: Update forecast downward, consider intervention
-   - If >13%: Exceeding expectations, high confidence
-
-3. **Month 3**: Measure final adoption
-   - If <20%: Analyze what went wrong, calibrate future forecasts
-   - If >20%: Validate forecast accuracy, update priors for future features
+**Monitoring plan:** Define adoption's population, denominator and measurement window. Predefine interim targets from a justified rollout curve; dividing a three-month endpoint by three does not create a week-one target. Use new observations through their conditional likelihoods, accounting for overlap with earlier data. At month 3, resolve H as true only if adoption is strictly greater than 20%; equality belongs to ¬H. Retain all outcomes for later evaluation.
 
 **Next evidence to gather**:
 
@@ -292,7 +221,7 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 **What would change our mind**:
 
-- **Week 1 adoption <3%**: Would update posterior down to ~60%, trigger investigation
+- **Week 1 adoption below a predefined target**: Investigate and update only with the corresponding conditional likelihood model; no automatic posterior penalty
 - **Competitor launches superior feature**: Would need to recalculate with new competitive landscape
 - **Discovery of major beta sampling bias**: If beta users are 5x more engaged, would significantly reduce confidence
 
@@ -300,20 +229,4 @@ P(H|E) = 48.75% / 54% = 90.3%
 
 ## Meta: Forecast Quality Assessment
 
-Using rubric from `rubric_bayesian_reasoning_calibration.json`:
-
-**Self-assessment**:
-- Prior Quality: 4/5 (good base rate usage, clear adjustments)
-- Likelihood Justification: 4/5 (clear reasoning, could use more empirical data)
-- Evidence Diagnosticity: 4/5 (LR=5.0 is moderately strong)
-- Calculation Correctness: 5/5 (verified with both odds and probability forms)
-- Calibration & Realism: 3/5 (posterior is 90%, borderline extreme, flagged for review)
-- Assumption Transparency: 4/5 (key assumptions stated clearly)
-- Base Rate Usage: 5/5 (explicit base rate from historical data)
-- Sensitivity Analysis: 4/5 (comprehensive sensitivity checks)
-- Interpretation Quality: 4/5 (clear decision implications with thresholds)
-- Avoidance of Common Errors: 4/5 (no prosecutor's fallacy, proper base rates)
-
-**Average: 4.1/5** - Meets "very good" threshold for medium-stakes decision
-
-**Decision**: Forecast is sufficiently rigorous for feature launch decision (medium stakes). Primary area for improvement: gather more data on beta-to-production conversion to refine P(E|¬H) estimate.
+The arithmetic can be checked, but the synthetic inputs and unresolved outcome do not justify a passing real-world forecast score. Mark prior and likelihood validation unavailable, calibration unassessed, and decision readiness incomplete. Preserve the calculation as a worked example and request actual reference data and a decision model before use.
