@@ -114,7 +114,7 @@ Steps 1, 3 and 11 are gates. Do not proceed past a failed gate by improvising.
 
 **Step 2: Type the claims.** Apply `narrative-evidence-ledger` again for the L1–L5 causal triage and the DEAD column. Every killed finding stays, marked `did_not_support` or `CONTRADICTED`.
 
-**Step 3: Run the refusal gate.** Apply `narrative-form-triage`. It returns STORY, EXPLANATORY, GATHERING, or DO NOT NARRATE, plus a rung on the downgrade ladder. Honour the verdict. If it refuses a story, do not proceed to Steps 5 through 7 — go to Step 8.
+**Step 3: Run the refusal gate.** Apply `narrative-form-triage`. It returns STORY, EXPLANATORY, GATHERING, or DO NOT NARRATE, plus a rung on the downgrade ladder. Honour the verdict. If it refuses a story, do not proceed to Steps 5 through 7 — go to Step 8. Passing the six-question form gate does not waive the selected structure's own warrants. If its required slots fail, return to triage for a logged re-selection or downgrade before running the arc-mapping steps.
 
 **Step 4: Build the system character.** If the protagonist is a market, protocol, institution, codebase or supply chain, apply `systemic-protagonist` for the POSIWID sheet, evidenced across two regimes, with its mandatory list of outcomes the revealed function fails to explain.
 
@@ -143,8 +143,8 @@ Always ship the highest rung the evidence supports, plus the request list for th
 | Rung | Ships when | Deliverable |
 |---|---|---|
 | 1. Story narrative | All six form-triage questions pass | Full arc architecture |
-| 2. Explanatory narrative | Action line exists; no evidenced point of insight or resolution | Spine + digressions hung on it + nut graf slot |
-| 3. Gathering / braided | 3–5 nodes share a theme verb; no continuous action line | Node ledger + connective tissue + convergence beat |
+| 2. Explanatory narrative | Q1/Q3/Q4 pass; documented desire, insight or resolution is absent | Spine + digressions hung on it + nut graf slot |
+| 3. Gathering / braided | No single spanning entity or continuous sequence; 3–5 sourced local sequences share a documented mechanism | Node ledger + connective tissue + convergence beat |
 | 4. Structured brief | No continuous entity, but a governing thought exists | Pyramid or SCQA with a key line |
 | 5. Annotated evidence inventory | Independent findings, no causal chain | Grouped findings, no arc, stated as such |
 

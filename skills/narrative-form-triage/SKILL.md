@@ -108,11 +108,12 @@ Answer each YES-with-citation or NO. No citation means NO. These mechanize the s
 | 5 | Is there an evidenced point of insight, a moment the entity or its participants saw the world differently? | You can name it but nobody's behavior changed after it |
 | 6 | Is there a resolution: a new stable state? | The situation is ongoing |
 
-**Scoring:**
-- YES to 1-6 → **STORY NARRATIVE**. Build the arc.
-- YES to 1-4, NO to 5 and/or 6 → **EXPLANATORY NARRATIVE**. You have an action line and no transformation. Use the action line as a spine to hang explanation on. Do not manufacture a climax.
-- YES to 1-2 only, or the action sequence is discontinuous → **MULTI-NODE GATHERING**. 3-5 nodes, all instantiating the same causal verb.
-- NO to 4 → **DO NOT NARRATE**. Write analytical prose with narrative texture (a concrete opener, specific detail) and no arc. Say so explicitly in the plan.
+**Scoring (ordered, first matching rule wins):**
+1. Apply the ABT guard first: AAA material has no story spine; return **DO NOT NARRATE** with an analytical structure. Resolve DHY by a documented split/set-aside before testing a single narrative spine, or use a taxonomy.
+2. YES to 1–6 → **STORY NARRATIVE**. The form permits an arc; the selected structure still must pass its own slot and opponent-warrant tests.
+3. YES to 1, 3 and 4, with at least one of 2, 5 or 6 NO → **EXPLANATORY NARRATIVE**. A sourced action line can carry explanation without documented desire, transformation or closure. Record every missing element; do not manufacture it.
+4. If a single spanning entity or continuous action sequence is absent, **MULTI-NODE GATHERING** is available only when 3–5 documented nodes have their own supported local sequences and a sourced shared mechanism. Cite the node evidence and connection; a discontinuity alone does not qualify, and a shared verb is not proof of causation.
+5. Otherwise → **DO NOT NARRATE**. Write analytical prose with sourced narrative texture and no arc. In particular, NO to 4 without the independently warranted gathering route is a refusal, not permission to invent nodes.
 
 Question 5 has a hard evidential test: a point of insight exists only if behavior demonstrably changed after it, with a source. Otherwise record "NO POINT OF INSIGHT" and downgrade the form. Promoting the largest number in the dataset or the most recent event into a turning point is the single most common way an honest analysis becomes a false dramatic claim.
 
@@ -125,7 +126,7 @@ Key on: contradiction count (AAA/ABT/DHY), subject (person or system), audience 
 | **Truby / full story arc** | ABT + person subject + documented desire + warranted opponent + documented change of state + outcome unknown to audience | Nowhere; exposition must be blended | Any of the four evidence conditions is missing |
 | **Explanatory narrative (layer cake)** | ABT + system subject + a followable action line + voluntary audience + dense material | Inside a digression a preceding scene paid for, up to that scene's length | No action line exists (a traveling unit that touches 4+ nodes) |
 | **Pyramid / SCQA** | Obligated audience must decide; or AAA material; or outcome already known | Below the key line only | The governing thought is not falsifiable in one sentence |
-| **OCAR / LDR** | Peer or technical audience, empirical claim, authority comes from method | In Action (methods, results); O, C and R must survive alone | Deleting the Action still leaves a finding — that means there was no Challenge |
+| **OCAR / LDR** | Peer or technical audience, empirical claim, authority comes from method | In Action (methods, results); O, C and R must survive alone | Deleting the Action leaves O + C + R unable to communicate the question and finding |
 | **PR/FAQ (working backwards)** | Obligated audience, subject does not exist yet, decision is go/no-go | Nowhere in the body; density exiled to appendices | No internal-FAQ answer materially weakens the proposal |
 | **Duarte sparkline** | Audience must act and feel; a change is already underway they half-believe | Nowhere; any stretch without an oscillation is a leak | The "what is" beats are one problem in several costumes |
 | **Raskin five-slot** | Audience must be repositioned; the audience is the protagonist; no human protagonist in the material | Nowhere before the evidence slot | The enemy slot can only be filled by a named party whose intent is undocumented |
@@ -162,7 +163,7 @@ Procedure, in this order:
 **Nesting rules.** A story scene may nest inside an explanatory spine at any depth. An explanatory spine may nest inside a story at **one level only** — the nut graf. Deeper nesting is structure-shopping wearing a disguise.
 - Every nested scene must be an instance of a specific claim stated within two paragraphs of it. If the scene could be swapped for a different scene without changing any claim, it is decoration; cut it.
 - Attach each digression to the moment the reader feels the lack, not where the information is logically prior, and never before tension exists.
-- The nut graf arrives before the reader decides whether to continue, states stakes and claim rather than scope, and never appears in a story narrative at all.
+- A nut graf states stakes and claim rather than scope before the reader decides whether to continue. A pure story need not contain one; if the frozen story contract nests explanation, permit the single nut graf declared above, with no deeper explanatory spine.
 - Label every opening anecdote's position in the corpus distribution: median, tail or unique. Do not open with a tail case unless the piece is about the tail.
 
 ## Guardrails
