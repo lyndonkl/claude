@@ -791,7 +791,7 @@ CI runs the same checks on PRs and pushes to `main`. The validator checks YAML m
 
 ## License
 
-A repository-wide license has not yet been selected. See the [attribution inventory and open licensing decisions](docs/attribution-inventory.md). Source acknowledgments are recorded separately from license terms.
+Original code, agent and skill definitions, and documentation are licensed under the [MIT License](LICENSE). Third-party material remains subject to its applicable terms. See the [attribution inventory](docs/attribution-inventory.md) for the license scope and outstanding source-specific rights reviews; attribution alone does not establish permission to reuse source material.
 
 ## Acknowledgments
 
