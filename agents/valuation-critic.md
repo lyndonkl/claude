@@ -115,11 +115,12 @@ python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
 ```
 
 Convert the output. An `ERROR` becomes a `high` finding quoting the check name and the two
-numbers that contradict. A `WARN` becomes a `medium` finding, unless the write-up already
-carries a written defence of it. An `INFO` becomes nothing at all. A `SKIP` is the one to
-watch: a path typo makes the run exit zero with almost every check unrun, so a missing file
-reads exactly like a clean pass. Confirm each file you passed exists before you trust the
-exit code, and say in `challenge.md` how many checks actually ran.
+numbers that contradict, or the named artifact/input error when no calculation could run.
+A `WARN` becomes a `medium` finding, unless the write-up already carries a written defence.
+An `INFO` becomes nothing at all. A `SKIP` means an omitted artifact or field left a check
+unrun: supply required inputs or record why the route makes the check inapplicable. Pass
+only artifacts that apply to this review, but never omit a required one to evade an error.
+Say in `challenge.md` how many checks actually ran.
 
 **3. Work the attack sequence in order.** Order matters, because an early failure can make a
 later attack moot. There is no point pricing the terminal value of a model that should never

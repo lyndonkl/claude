@@ -213,10 +213,12 @@ python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --forecast <forecast.json> --dcf <dcf-result.json>
 ```
 
-Fix the offending input, not the output, and re-run until zero errors. Read the SKIP lines as
-well as the exit code: a path that does not exist is read as an artifact that was not
-supplied, so a typo looks exactly like a clean pass. Every remaining warning needs a written
-defence in `intrinsic.md`. A warning you cannot defend is an error you have not admitted.
+Fix the offending input, not the output, and re-run until zero errors. An unreadable or
+invalid supplied artifact is an ERROR. Read the SKIP lines as well as the exit code: omitted
+artifacts or fields can leave required checks unrun. Supply those inputs before declaring
+done; record a route-specific reason for any inapplicable check. Every remaining warning
+needs a written defence in `intrinsic.md`. A warning you cannot defend is an error you have
+not admitted.
 
 **14. Read the diagnostics before writing the report.** Terminal value share of total.
 Marginal ROIC over the forecast against what the best firms in the business earn. The implied

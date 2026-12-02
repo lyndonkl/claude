@@ -123,10 +123,12 @@ python3 VALIDATE --mandate <mandate.json> --classification <classification.json>
   --dcf <dcf-result.json> --relative <relative-result.json> --json
 ```
 
-Read the `SKIP` lines as well as the exit code, because a mistyped path looks exactly like a
-clean pass. Any `ERROR` goes back to the owning agent through your return; you do not fix it
-and you do not publish around it. Every `WARN` needs a written defence in the report, and a
-warning you cannot defend is an error nobody has admitted yet.
+Pass only route-applicable artifacts; an unreadable or invalid supplied artifact is an
+ERROR. Read `skipped` as well as the exit code: omitted artifacts or fields can leave
+required checks unrun. Return those gaps to the owning agent, or record why the route makes
+a check inapplicable. Any `ERROR` goes back through your return; you do not fix it or publish
+around it. Every `WARN` needs a written defence in the report, and a warning you cannot
+defend is an error nobody has admitted yet.
 
 **4. Assemble the estimate table.** One row per method, each carrying its benchmark and its
 fit. Current price first. Then the intrinsic base, with the low and the high from the sensitivity

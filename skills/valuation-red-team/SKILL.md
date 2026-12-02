@@ -60,14 +60,15 @@ Convert its output as follows.
 
 | Validator result | Becomes |
 |---|---|
-| `ERROR` | a `high` finding, quoting the check name and the two numbers that contradict |
+| `ERROR` | a `high` finding quoting the check and conflicting numbers, or the named artifact/input error |
 | `WARN` | a `medium` finding, unless the write-up already carries a written defence |
 | `INFO` | nothing; do not report checks that passed |
-| `SKIP` | investigate — a missing file reads exactly like a clean pass |
+| `SKIP` | investigate — an omitted artifact or field left the check unrun |
 
-The `SKIP` lines matter more than they look. A path typo makes the gate exit 0 with almost
-every check unrun. Confirm each artifact you passed actually exists before you trust the
-exit code.
+Pass only artifacts applicable to the route; an unreadable or invalid supplied file is
+an ERROR. Inspect `skipped` as well as the exit code. Supply inputs for every required check
+that did not run, or record why a check is inapplicable; never omit a required artifact to
+turn an input error into a pass.
 
 ## The attack sequence
 
