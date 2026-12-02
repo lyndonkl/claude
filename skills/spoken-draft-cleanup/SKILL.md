@@ -36,9 +36,9 @@ Speech-to-text mangles exactly the terms this domain lives on: homophones, jargo
 
 Flag inline with a bracketed tag the writer can scan for, and log it:
 
-> "…the model uses **best linear unbiased prediction** to estimate breeding values, and the **`[?]` heritability `[?]`** — `[transcription? "narrow-sense heritability"? sounded like "narrow sense heritage"]` — caps the accuracy."
+> "…the model uses best linear unbiased prediction to estimate breeding values, and the narrow sense heritage [?: "narrow-sense heritability"?] caps the accuracy."
 
-Inline marker convention: wrap the suspect span and append `[?: your best guess, as a question]`. Leave the original words in place. The writer resolves every `[?]` during the first advisory pass.
+Inline marker convention: leave the suspect words in place and append `[?: your best guess, as a question]`. Do not replace the original span with the marker. The writer resolves every `[?]` during the first advisory pass.
 
 High-risk flag categories in this domain:
 
@@ -86,12 +86,12 @@ Every cleaned draft ships with a log so the writer can audit exactly what you to
 > um so the thing that surprised me was like the the model got worse when i added more markers which uh shouldnt be possible right because more data is supposed to help but it turns out past a certain point the the markers are just tagging the same a deal over and over
 
 **Cleaned draft:**
-> The thing that surprised me was the model got worse when I added more markers, which shouldn't be possible — more data is supposed to help. But it turns out past a certain point the markers are just tagging the same **`[?: "allele"? sounded like "a deal"]`** over and over.
+> So the thing that surprised me was the model got worse when I added more markers, which shouldn't be possible, right? Because more data is supposed to help. But it turns out past a certain point the markers are just tagging the same a deal [?: "allele"?] over and over.
 
 **Log:**
-- Cut fillers "um", "so", "like", "uh"; cut repeated "the the" (x2).
-- Restored capitalization, periods, the comma after "markers", and the em dash the speaker paused on (within their voice — they pause that way).
-- Kept "which shouldn't be possible right" structure; the colloquial "right" is voice, not filler — left it (rendered as a clause, not flagged).
-- FLAGGED: `[?: "allele"?]` — did not substitute.
+- Cut fillers "um", "like", "uh"; cut repeated "the the" (x2).
+- Restored capitalization, sentence punctuation, commas around "which shouldn't be possible", and the apostrophe in "shouldn't". No audio was supplied, so no pause or delivery style was inferred.
+- Kept "so", "right", and "because" in their original order; these carry the speaker's connective phrasing and voice.
+- FLAGGED original words "a deal" with `[?: "allele"?]` immediately after them — did not substitute or remove them.
 
 Notice what did *not* happen: no tightening, no reordering, no "improving" the run-on. The draft still sounds exactly like the writer talking. That is the deliverable. The next step is the writer resolving the flags and handing the draft to [[advisory-edit]].
