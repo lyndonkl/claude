@@ -111,7 +111,7 @@ Compute `E[save_points] = Σ_s P(s saves during scoring exposure) × save_points
 ```
 + λ_defact · P(player hits the CBI/tackles threshold this match)
 ```
-From the scout's per-90 defensive-action rate and the fixture (a defender vs a side that attacks a lot sees more clearance/interception volume → higher threshold-hit probability). This is the term that gives a busy attacking full-back or a destroyer-mid a floor independent of clean sheets, and it is why such players are not pure clean-sheet lottery tickets.
+From the scout's per-90 defensive-action rate and the fixture (a defender vs a side that attacks a lot sees more clearance/interception volume → higher threshold-hit probability). This is the term that gives a busy attacking full-back or a destroyer-mid a potential source of points when a clean sheet fails, without assuming statistical independence, and it is why such players are not pure clean-sheet lottery tickets.
 
 **7. Signed card and conceding terms.**
 
