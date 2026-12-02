@@ -255,7 +255,7 @@ For any evidence-led structure, determine conclusions before chronology.
 
 ## Emplotment disclosure
 
-Genre is chosen before the evidence is consulted, and it decides which facts become salient. Most agents perform this choice silently.
+Genre can silently decide which facts become salient before the evidence is consulted. Guard against that failure: run this comparison after the evidence inventory is assembled, using that same inventory for both readings. It does not authorize selecting a genre first or inventing missing events.
 
 1. Name the genre in the working notes using a fixed vocabulary: TRAGEDY (capable agent, internal flaw, fall), COMEDY (misalignment resolved), ROMANCE (quest, obstacle transcended), SATIRE (agents defeated by conditions they cannot see), CHRONICLE (sequence without resolution).
 2. Write a 200-word summary of the material in the chosen genre.

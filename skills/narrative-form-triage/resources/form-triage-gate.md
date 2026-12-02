@@ -27,7 +27,7 @@ Carry these into any output that names a source.
 
 ## The six questions, with evidence tests
 
-Each question takes YES-with-citation or NO. An uncited YES is a NO.
+Each question takes YES-with-citation or NO. An uncited YES is a NO. Apply the ordered scoring in SKILL.md: explanatory form requires Q1/Q3/Q4, not a documented want; a discontinuous sequence qualifies as a gathering only with independently evidenced nodes and their shared mechanism. Otherwise refuse narration.
 
 **Q1. A single continuous entity whose state is tracked start to finish?**
 Person or system both qualify. The system version is a traveling unit: one container of potatoes, one packet, one dollar of a fee, one patient sample, one training batch, one purchase order, one wafer. Test: does it appear in the record at both ends of the period the piece covers?
@@ -50,7 +50,7 @@ Hard test: name the behavior that changed after it, and the source showing the c
 - *Promotion.* The largest number in the dataset, or the most recent event, gets nominated because the template has a slot.
 - *Wrong subject.* The insight belongs to the analyst reading the corpus, not to anyone inside the material. Hart's point of insight is inside the story.
 
-If no row qualifies, record NO POINT OF INSIGHT and downgrade to explanatory narrative.
+If no row qualifies, record NO POINT OF INSIGHT and rerun the ordered form rules. Explanatory narrative is available only if its action-line prerequisites hold; otherwise test the gathering route or refuse narration.
 
 **Q6. A resolution: a new stable state?**
 If the situation is ongoing, say so in the piece rather than inventing closure. An unresolved ending is a legitimate ending. A manufactured one is a false claim about the world.
@@ -59,15 +59,16 @@ If the situation is ongoing, say so in the piece rather than inventing closure. 
 
 **Run A — a market history (semiconductor capacity, 2019-2024).**
 Q1 YES: a single fab's capacity, tracked quarterly, sourced to filings. Q2 NO: the fab operator's "want" appears only in retrospective analyst commentary; contemporaneous filings state capital plans, not goals. Q3 YES: an export-control rule with a date and a text. Q4 YES: eleven dated events, four with named participants and recorded actions. Q5 NO: no source shows any participant's model being falsified and their behavior changing. Q6 NO: ongoing.
-→ **EXPLANATORY NARRATIVE**, failing 2, 5, 6. Action line is the wafer. Structure: layer cake. Runner-up: pyramid, which lost because the audience is voluntary and the material rewards accumulation.
+→ **EXPLANATORY NARRATIVE**, failing 2, 5, 6. The capacity timeline supports the explanatory form. Layer cake is a candidate, but a wafer traveling across four documented nodes is not established by these inputs: request that evidence before selecting that device, or select the analytical pyramid alternative. Do not freeze a layer-cake spine by inventing the traveling unit.
 
 **Run B — an ML research writeup.**
 Q1 YES: one model family across six training runs. Q2 YES: the project's stated objective is in the original proposal, dated before results. Q3 YES: run 4 diverged, logged. Q4 NO: two renderable moments, not three; the rest is metrics without participants.
+No separate set of 3–5 sourced local action sequences with a shared mechanism is available.
 → **DO NOT NARRATE**, failing 4. Deliverable is OCAR mapped to IMRaD, opened with the one strong concrete moment as texture. No arc language anywhere. The team wanted "the story of how we found it"; the honest output is that the record supports a finding, not a story.
 
 **Run C — a supply-chain incident review.**
 Q1 YES. Q2 YES. Q3 YES. Q4 YES: six renderable moments across four sites. Q5 YES: the shift supervisor's own incident note records that she stopped trusting the sensor reading, and the log shows her procedure changed that night. Q6 YES: a new stable state, the revised procedure, in force since.
-→ **STORY NARRATIVE**, all six pass. Now run the opponent warrant before writing anything: the "opponent" here is a calibration drift, so it is environmental pressure, not an adversary. Verbs restricted accordingly.
+→ **STORY NARRATIVE**, all six pass at the form gate. Now test the selected structure separately: the "opponent" here is calibration drift, so it is environmental pressure, not an adversary. This does not satisfy the catalog's Truby-specific 3-of-3 opponent test; return that missing structural warrant and reselect/downgrade through triage rather than inventing an antagonist. Verbs remain restricted to the documented mechanism.
 
 ## ABT development card
 
