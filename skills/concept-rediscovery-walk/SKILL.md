@@ -13,19 +13,19 @@ description: Guides a learner to invent a math or ML concept themselves through 
 5. [Guardrails](#guardrails)
 6. [Quick Reference](#quick-reference)
 
-The principle is simple: a learner who *guesses* the equation `Av = λv` from "what would survive a transformation unchanged?" owns eigenvectors in a way that no exposition can match. This skill structures the walk that makes that guess possible.
+The principle is simple: a learner who *guesses* the equation `Av = λv` from "which lines does a transformation map into themselves?" owns eigenvectors in a way that no exposition can match. This skill structures the walk that makes that guess possible.
 
 **Quick example (Eigenvectors):**
 
-> **Set the seed:** "Picture any 2D matrix as a transformation that bends the plane — most arrows get rotated and stretched. But are there special arrows that *only* get stretched, not rotated?"
+> **Set the seed:** "Picture any 2D matrix as a transformation that bends the plane — most arrows get rotated and stretched. Are there nonzero arrows whose images stay on their original lines, even if reversed or collapsed?"
 >
 > **Let them guess:** "What would such an arrow satisfy, if A is the matrix?"
 > *Learner:* "Av is parallel to v?"
 >
-> **Tighten:** "Right — and 'parallel' means equal up to a scalar. So we need…?"
+> **Tighten:** "Right — more precisely the image stays in the line, including the zero image. Keep v nonzero. So we need…?"
 > *Learner:* "Av = λv for some number λ."
 >
-> **Name what they invented:** "You just wrote the eigenvector equation. v is an eigenvector, λ is its eigenvalue. Now we never have to introduce them — you derived them."
+> **Name what they invented:** "You just wrote the eigenvector equation. For v ≠ 0, v is an eigenvector and λ is its eigenvalue. Now we never have to introduce them — you derived them."
 
 Ten lines. The learner did most of the talking. That is the move.
 
@@ -55,7 +55,7 @@ The seed is a concrete observation or scenario that makes the motivating questio
 
 - **A specific transformation the learner can picture** ("Consider the matrix [[2, 1], [1, 2]] applied to the plane…")
 - **A familiar problem with a missing piece** ("You want to combine 3 scores into a probability distribution. The scores can be negative. Adding doesn't work. What might?")
-- **A phenomenon they've seen but not named** ("In any high-dim Gaussian, samples cluster near a thin shell, not at the origin. Why might that be?")
+- **A phenomenon they've seen but not named** ("For X ∼ N(0, I_d) at large d, norms concentrate around √d. Why might that be?")
 
 Pick the seed that requires the least background to grasp. Bad seeds open with formalism ("Let A be a square matrix over ℝ…"); good seeds open with a picture or a problem.
 
@@ -81,7 +81,7 @@ The ratio matters: aim for the learner to type more than you do during this phas
 After the last rung, do this in two beats:
 
 1. **Name it:** "You just wrote the eigenvector equation."
-2. **Restate cleanly:** "Eigenvector: a vector v such that Av = λv. Eigenvalue: the scalar λ. Geometrically: the direction A doesn't rotate; the factor it stretches by."
+2. **Restate cleanly:** "Eigenvector: a nonzero vector v such that Av = λv. Eigenvalue: the scalar λ. In the real picture the line maps into itself; λ can stretch, shrink, reverse, or collapse the arrow."
 
 This is the *only* moment the formal definition appears. It appears at the end, as a compression of what the learner already understands. Sanderson's principle, applied: definitions are the ending point, not the start.
 
@@ -92,7 +92,7 @@ Ownership ≠ recognition. Test with a question they haven't been walked through
 - "If A = 2I (the identity scaled by 2), what are its eigenvectors? Why does that answer feel weird?"
 - "If A is a 90° rotation, what are its real eigenvectors? Why?"
 
-Answers reveal whether the picture stuck. A learner who sees the rotation case has no real eigenvectors *because no real direction is left unrotated* has the picture. A learner who says "I'd have to compute the characteristic polynomial" has memorization, not understanding — back to Step 4 with a different angle.
+Answers reveal whether the picture stuck. A learner who sees the rotation case has no real eigenvectors *because no real direction is left unrotated* has the picture. Choosing to compute does not prove a lack of understanding. Ask the learner to connect that calculation to the picture; revisit Step 4 only if the connection is missing.
 
 ## The Three Cuts
 
@@ -157,7 +157,7 @@ For one full walked example per pattern, see [resources/examples.md](resources/e
 
 | Concept | Seed | Final rung |
 |---|---|---|
-| Eigenvectors | "Most arrows get rotated and stretched. Are there ones that only get stretched?" | "Av = λv" |
+| Eigenvectors | "Which lines map into themselves, including reversal or collapse?" | "Av = λv, v ≠ 0" |
 | Gradient | "On a hilly surface, you want to climb fastest. Which way?" | "The vector of partial derivatives" |
 | Dot product | "When are two vectors 'similar'?" | "a·b = \|a\|\|b\|cos θ" |
 | Softmax | "Turn arbitrary scores into a probability distribution." | "exp(xᵢ)/Σexp(xⱼ)" |

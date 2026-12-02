@@ -17,11 +17,11 @@ Worked examples showing how the bridge changes depending on which view the learn
 
 > **Learner says:** "I can compute eigenvalues by solving det(A − λI) = 0 but I don't know what they *mean*."
 
-**You already have the formula.** Av = λv, eigenvalues are roots of det(A − λI) = 0 — that part you've got.
+**You already have the formula.** Av = λv with v ≠ 0, eigenvalues are roots of det(A − λI) = 0 — that part you've got.
 
-**The picture.** A 2×2 matrix is a transformation of the plane. Pick any arrow; A bends it into a new direction *and* changes its length. Most arrows experience both. But some matrices have special arrows that A only stretches, never rotates. The eigenvectors *are* those special arrows. The eigenvalues are how much they stretch.
+**The picture.** A 2×2 matrix is a transformation of the plane. Pick any arrow; A bends it into a new direction *and* changes its length. Most arrows experience both. Real eigenvectors are nonzero arrows whose images stay on their original lines: the eigenvalue scales the arrow, with a negative value reversing it and zero collapsing it.
 
-**Bridge.** Av = λv is the algebraic way of saying "v's direction is left alone, only its length scales by λ" — because λv is just v rescaled, with no change in direction.
+**Bridge.** Av = λv is the algebraic way of saying "the line through nonzero v maps into itself" — because λv is a scalar multiple, allowing reversal or collapse.
 
 **Verify.** A = [[2, 0], [0, 3]] stretches x by 2 and y by 3, no rotation. The eigenvectors are (1, 0) and (0, 1) (the special directions). The eigenvalues are 2 and 3 (the stretch factors). Same numbers as the formula gives.
 
@@ -29,11 +29,11 @@ Worked examples showing how the bridge changes depending on which view the learn
 
 > **Learner says:** "I get the picture — directions a transformation doesn't rotate. But how do I find them?"
 
-**You already have the picture.** Eigenvectors are the special directions A leaves alone (up to stretching). Eigenvalues are the stretch factors.
+**You already have the picture.** Real eigenvectors span lines A maps into themselves. Eigenvalues give signed scaling factors, including zero.
 
-**The formula.** "Direction left alone, only stretched" means Av is just v rescaled: Av = λv. To solve for v, rewrite as (A − λI)v = 0. For a non-zero v to satisfy this, the matrix (A − λI) must be singular, which means det(A − λI) = 0. That equation gives the eigenvalues; substituting each back into (A − λI)v = 0 gives the corresponding eigenvectors.
+**The formula.** "The line maps into itself" means Av is v rescaled: Av = λv, with v ≠ 0. To solve for v, rewrite as (A − λI)v = 0. For a non-zero v to satisfy this, the matrix (A − λI) must be singular, which means det(A − λI) = 0. That equation gives the eigenvalues; substituting each back into (A − λI)v = 0 gives the corresponding eigenvectors.
 
-**Bridge.** The "no rotation" picture forces the equation Av = λv, because λv is the only way for the result to be v with just a length change.
+**Bridge.** The invariant-line picture gives Av = λv because every point on the line is a scalar multiple of nonzero v. Check A = diag(−2, 0): both coordinate axes are eigenvector lines, with reversal and collapse respectively.
 
 **Verify.** A 90° rotation matrix has *no* real eigenvectors — every direction gets rotated. Algebraically: det(A − λI) = λ² + 1, which has no real roots. The picture and the algebra agree.
 

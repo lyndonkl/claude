@@ -13,7 +13,7 @@ A seed is the first sentence of the walk — the door the learner steps through.
 A few seed templates that work across many concepts:
 
 - **The leftover question:** "Most X get Y'd. Are there special X that don't?"
-  - Eigenvectors: "Most arrows get rotated *and* stretched. Are there ones that only get stretched?"
+  - Eigenvectors: "Which lines map into themselves, including reversal or collapse?"
   - Fixed points: "Most points move under the function. Are there ones that don't?"
 
 - **The natural ingredient question:** "We want to do X. What's the most obvious thing to try? Why does it fail? What might fix it?"
@@ -86,7 +86,7 @@ A good verification question has three properties:
 
 For the eigenvector walk, "what are the eigenvectors of a 90° rotation?" diagnostics:
 - "None — every direction gets rotated." → ✓ owns the geometric picture.
-- "I'd compute det(A − λI) = 0." → has the algorithm, not the picture. Insert a geometric coda.
+- "I'd compute det(A − λI) = 0." → ask for the connection to the picture; using an algorithm alone does not establish a misunderstanding.
 - "(1, 0) and (0, 1)?" → wrong picture. Re-walk with a different angle.
 
 If the verification question has only one good answer ("the eigenvectors are…"), it's not a good verification question — it's a quiz. Reword to require the *reason*, not just the result.

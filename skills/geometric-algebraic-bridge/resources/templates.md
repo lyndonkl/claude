@@ -18,11 +18,11 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Eigenvectors and eigenvalues
 
-**Geometric view.** A matrix A acts on the plane (or higher) as a transformation — rotating and stretching. Most arrows get bent into a new direction. But for some matrices, there are special arrows that *only* get stretched, never rotated. Those are the eigenvectors. The factor by which they stretch is the eigenvalue.
+**Geometric view.** A matrix A acts on the plane (or higher) as a transformation — rotating and stretching. Most arrows get bent into a new direction. A real eigenvector is a nonzero arrow whose image stays on its original line: positive eigenvalues scale it, negative ones reverse it, and zero collapses it to the origin. Some real matrices have no real eigenvectors.
 
-**Algebraic view.** An eigenvector v of A satisfies Av = λv, where λ is the eigenvalue. Equivalently, (A − λI)v = 0, so eigenvalues are roots of det(A − λI) = 0.
+**Algebraic view.** An eigenvector v ≠ 0 of a square matrix A satisfies Av = λv, where λ is the eigenvalue. Equivalently, (A − λI)v = 0, so eigenvalues are roots of det(A − λI) = 0.
 
-**Bridge.** The equation Av = λv is the algebraic statement of "left in place direction-wise" — because λv is just v rescaled, no rotation. The picture and the formula are the same fact written in two languages.
+**Bridge.** The equation Av = λv is the algebraic statement of "the line through v maps into itself" — because λv is a scalar multiple, including reversal or collapse. The picture and the formula are the same fact written in two languages.
 
 **Verify on a tiny example.** Take A = [[2, 0], [0, 3]]. Geometrically: stretches x-axis by 2, y-axis by 3. Algebraically: eigenvectors are (1, 0) with λ = 2, and (0, 1) with λ = 3. Same picture, same numbers.
 
@@ -30,7 +30,7 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Dot product
 
-**Geometric view.** Take two arrows a and b. The dot product measures how much one points along the other — specifically, the projection of a onto b's direction, multiplied by b's length. If they're perpendicular, the projection is 0 → dot product is 0. If parallel, projection equals |a| → dot product is |a||b|.
+**Geometric view.** Take two arrows a and b. The dot product measures how much one points along the other — specifically, the projection of a onto b's direction, multiplied by b's length. If they're perpendicular, the projection is 0 → dot product is 0. If parallel in the same direction, the dot product is |a||b|; opposite directions give −|a||b|. If either vector is zero, the dot product is zero and its angle is undefined.
 
 **Algebraic view.** a · b = a₁b₁ + a₂b₂ + … + aₙbₙ. Equivalently: a · b = |a| |b| cos θ.
 
@@ -54,11 +54,11 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Covariance matrix and PCA
 
-**Geometric view.** A cloud of data points in n dimensions has a *shape* — it's spread out more in some directions than others. That shape is an ellipsoid. The covariance matrix Σ encodes this ellipsoid: its eigenvectors are the ellipsoid's axes, and its eigenvalues are the spread (variance) along each axis.
+**Geometric view.** A cloud of data points in n dimensions has a *shape* — it's spread out more in some directions than others. Its covariance summarizes second moments, not the entire cloud shape. The associated ellipsoid has principal axes given by covariance eigenvectors and standard-deviation axis lengths √λ; a multimodal cloud need not be ellipsoidal.
 
 **Algebraic view.** Σᵢⱼ = E[(xᵢ − μᵢ)(xⱼ − μⱼ)], the average product of centered features. Eigenvectors of Σ give orthogonal directions of variance; eigenvalues give the variance along each.
 
-**Bridge.** The covariance matrix *is* the ellipsoid's shape because applying it to the unit ball produces an ellipsoid with the same shape as the data cloud — and the eigenvectors of any matrix are the axes of the ellipsoid it produces.
+**Bridge.** For symmetric positive semidefinite Σ, applying Σ½ to the unit ball gives the covariance ellipsoid because it scales each orthonormal eigenvector by √λ; applying Σ itself would scale by λ. For a general matrix, image-ellipsoid axes come from left singular vectors, not its eigenvectors.
 
 **Verify on a tiny example.** Data: points along the line y = x. Σ ≈ [[1, 1], [1, 1]]. Eigenvectors: (1, 1) with λ = 2 (the long axis), (1, −1) with λ = 0 (the perpendicular, where there's no spread). Matches: cloud is a line along (1, 1), zero spread perpendicular.
 
@@ -78,7 +78,7 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Jacobian
 
-**Geometric view.** For a function f: ℝⁿ → ℝᵐ, near any point p there's a linear approximation — a linear map that best matches f's behavior in a tiny neighborhood. That linear map is the Jacobian. It's the m × n matrix that *represents* the derivative.
+**Geometric view.** For a function f: ℝⁿ → ℝᵐ differentiable at p, there is a local linear approximation — a linear map that best matches f's behavior in a tiny neighborhood. That linear map is the Jacobian. It's the m × n matrix that *represents* the derivative.
 
 **Algebraic view.** J(f)ᵢⱼ = ∂fᵢ/∂xⱼ. The (i, j) entry is the partial of the i-th output with respect to the j-th input, evaluated at p.
 
@@ -90,11 +90,11 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## SVD
 
-**Geometric view.** Every matrix A — *every* matrix, even non-square — can be decomposed into three transformations: a rotation, an axis-aligned scaling, and another rotation. SVD is the decomposition that finds these three.
+**Geometric view.** Every real m×n matrix A decomposes into an orthogonal input basis change, an axis-aligned scaling/dimension change, and an orthogonal output basis change. Orthogonal maps can include reflections. SVD finds these factors.
 
-**Algebraic view.** A = U Σ Vᵀ, where U and V are orthogonal (rotations/reflections) and Σ is diagonal with non-negative entries (scalings). The diagonal entries of Σ are the *singular values* of A.
+**Algebraic view.** A = U Σ Vᵀ, where U is m×m and V is n×n orthogonal (rotations/reflections), and Σ is m×n rectangular diagonal with non-negative entries (scalings). The diagonal entries of Σ are the *singular values* of A.
 
-**Bridge.** Every linear transformation, no matter how complicated, *is* a rotate-scale-rotate sequence — because Vᵀ rotates the input into a frame where A acts diagonally (Σ scales each axis), and U then rotates the result into the output frame. The singular values are how much the transformation stretches each axis.
+**Bridge.** Every real linear transformation is an orthogonal-basis-change/scale/orthogonal-basis-change sequence because Vᵀ puts the input into singular-vector coordinates, Σ scales and handles dimensions, and U maps to the output frame. The singular values are how much the transformation stretches each axis.
 
 **Verify on a tiny example.** A = [[3, 0], [0, 1]]. Already diagonal. SVD: U = I, Σ = [[3, 0], [0, 1]], Vᵀ = I. Stretches x by 3, y by 1. The singular values (3, 1) are the stretch factors.
 
@@ -102,11 +102,11 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Outer product
 
-**Geometric view.** The outer product u vᵀ is a *rank-1 matrix*: every row is a scaled copy of v, and every column is a scaled copy of u. As a transformation, it projects every input onto the direction of v, then scales by u's length and points in u's direction. It collapses everything onto a single line.
+**Geometric view.** For nonzero u and v, the outer product u vᵀ is a *rank-1 matrix* (rank zero if either is zero): every row is a scaled copy of v, and every column is a scaled copy of u. As a transformation, it projects every input onto the direction of v, then multiplies that signed projection by |v| and the vector u. It collapses everything onto a single line.
 
 **Algebraic view.** (u vᵀ)ᵢⱼ = uᵢ vⱼ. Each entry is just the product of one component of u with one component of v.
 
-**Bridge.** The matrix u vᵀ *is* a rank-1 collapse-and-stretch, because (u vᵀ) x = u (vᵀ x) — first project x onto v (giving a scalar vᵀ x), then scale u by that scalar.
+**Bridge.** The matrix u vᵀ *is* a rank-1 collapse-and-stretch, because (u vᵀ) x = u (vᵀ x) — first take the dot product vᵀx (the signed projection times |v|), then scale u by that scalar.
 
 **Verify on a tiny example.** u = (1, 2), v = (3, 4). u vᵀ = [[3, 4], [6, 8]]. Apply to x = (1, 1): vᵀ x = 7, then 7 · u = (7, 14). Matrix multiplication: [[3, 4], [6, 8]] · (1, 1) = (7, 14). Match.
 
