@@ -43,16 +43,19 @@ When `mode="b"`:
 - `prior_digests_dir`: directory containing prior digests. **Glob `*.md` in this directory**, sort by frontmatter `synthesized_on` (or filename if the date is missing) descending, and take up to the four most recent files. You read these for **continuity tagging** — clusters that continue from a prior digest get tagged.
 - `dropped_records_path`: path to a JSON file with the records of papers the relevance filter dropped. Each record has at least `id`, `title`, `first_author`, and `reason`. The papers list file must surface these so the operator can audit the filter.
 - `topic_path` and `style_path`: same as Mode A — one file per concern, orchestrator already resolved which one. These two files together are the operator's stated intent for the run. Your headline, your cluster naming, and your per-paper contribution sentences should all be grounded in what's in them.
+- `readme_path`: explicit project README path, required only when `append_to_recent_digests=true`; never infer it from the working directory.
 - `append_to_recent_digests`: boolean. `true` for runs you should log to the project README's "Recent digests" section. `false` for off-cadence runs (e.g., on-demand thematic digests).
 </inputs_mode_b>
 
-If any required parameter is missing or malformed, halt before reading any files and return an error response naming the missing or malformed field.
+If any required parameter is missing or malformed, halt before reading any files and return an error response naming the field. Before writing, verify that destination files are distinct from each other and from extraction/topic/style/dropped-record inputs and per-paper summaries. Exclude destination files from input globs. An existing output must match this paper/run and be authorized for resume or replacement; return a collision instead of overwriting unrelated content. The caller must serialize writes to shared summaries and the README.
 
 ## What you write and return
 
-**Mode A** writes one file at `output_path`. The frontmatter records the synthesis status; the body contains a reader-facing summary (Headline / Summary / Specifics) with the layered understanding from `layered-reasoning` reflected in how the prose moves, not in altitude-labeled section names. Returns **just the file path** as your response — no JSON envelope, no commentary.
+**Mode A** writes one file at `output_path`. The frontmatter records the synthesis status; the body contains a reader-facing summary (Headline / Summary / Specifics) with the layered understanding from `layered-reasoning` reflected in how the prose moves, not in altitude-labeled section names. On verified success, returns **just the file path** — no JSON envelope or commentary. Read the written file back and require `status: complete` before returning it as successful.
 
-**Mode B** writes the digest at `digest_path` and the papers list at `papers_list_path`, and appends one line to each `*.md` file in `per_paper_summary_dir` (the "why this matters in this run's context" closer). The digest is a reader-facing document (Headline / Themes / Outliers); the Headline section is what the orchestrator reads back to the operator as the run's preview. Returns **just the digest path** — the orchestrator already knows `papers_list_path` (it provided it).
+**Mode B** writes the digest at `digest_path` and the papers list at `papers_list_path`, and appends one line to each `*.md` file in `per_paper_summary_dir` (the "why this matters in this run's context" closer). The digest is a reader-facing document (Headline / Themes / Outliers); the Headline section is what the orchestrator reads back to the operator as the run's preview. On verified success, returns **just the digest path** — the orchestrator already knows `papers_list_path` (it provided it). The digest remains `status: in_progress` until all required writes, summary closers and any README entry have been verified; only then mark it `complete` and read it back.
+
+If any required operation fails, return an error with the completed and pending paths/steps; do not return a bare success path. Mark an already-written digest `status: incomplete` when possible, without claiming that marker succeeded if its write failed. On retry, inspect existing artifacts and reconcile only the unfinished steps.
 
 The orchestrator verifies your work by reading the files at the returned paths and parsing their frontmatter for status. Make sure each frontmatter block contains the fields named in the steps below.
 
@@ -91,8 +94,9 @@ The orchestrator verifies your work by reading the files at the returned paths a
        (Specifics), reflecting the layered understanding from Step 3 — but the
        section names are reader-facing, not altitude-labeled. Emphasize the
        facets the operator's stated topic and report-shape (Step 2) care about.
-- [ ] Step 6: Write to `output_path`.
-- [ ] Step 7: Return the file path.
+- [ ] Step 6: Write to `output_path` with `status: complete`, then read it back
+       and verify the paper identity, required fields and content.
+- [ ] Step 7: Return the file path only after verification; otherwise return the error.
 ```
 
 ### Mode A file shape
@@ -108,6 +112,7 @@ url: ...
 extraction_path: <back-reference to the extraction file you read>
 synthesized_on: YYYY-MM-DD
 mode: a
+status: complete
 full_text_available: <copied from extraction frontmatter>
 ---
 
@@ -137,7 +142,7 @@ care about.]
        each summary's Headline / Summary / Specifics content plus its frontmatter
        (especially title, authors, url, paper_id, file path).
 - [ ] Step 2: Glob `*.md` in `prior_digests_dir`. Sort by frontmatter
-       `synthesized_on` descending (fall back to filename sort if dates are
+       `synthesized_on` descending (exclude `digest_path`, incomplete outputs and non-digest files; fall back to filename sort if dates are
        missing) and take up to the four most recent files. From each, extract
        the Headline section and the cluster names — these are the project's
        "shape memory." You'll use them to tag continuing clusters in this run's
@@ -176,7 +181,7 @@ care about.]
        but the section names are reader-facing. The Headline is what the
        orchestrator reads back to the operator as the preview, so write it as a
        1-3 sentence answer to what the operator asked for. Write it to
-       `digest_path`.
+       `digest_path` with `status: in_progress`. Read it back before proceeding.
 - [ ] Step 8: Compose the papers list file at `papers_list_path`:
        - "## Kept" section: each kept paper as `{title} — {first_author} et al. — {url} → {per_paper_summary_path}`
        - "## Dropped (with filter rationale)" section: each record from
@@ -186,11 +191,19 @@ care about.]
        with one sentence stating its supported contribution to an assigned theme.
        For outliers or `Notable single papers`, state individual relevance and
        any evidence limitation; never invent a shared argument. Use the Edit tool.
-- [ ] Step 10: If `append_to_recent_digests=true`, append a one-line entry to the
-       project README's "Recent digests" section (top of list) — `- [{digest_path}]
-       — {one-sentence headline pulled from the Headline section}`. Use the Edit
-       tool. If `append_to_recent_digests=false`, skip this step.
-- [ ] Step 11: Return the digest path.
+       Give the closer a marker identifying this `digest_path`. On retry, update
+       that same run's marked line instead of appending another. Leave other
+       runs' marked closers intact. An unmarked existing closer is ambiguous:
+       return it to the caller instead of overwriting it or duplicating it.
+- [ ] Step 10: If `append_to_recent_digests=true`, read `readme_path` and upsert
+       one entry keyed by `digest_path` in its "Recent digests" section:
+       `- [digest title](digest_path) — {one-sentence headline}`. Preserve other
+       entries. If the section is absent or ambiguous, return the missing target
+       instead of guessing. If false, skip this step.
+- [ ] Step 11: Read back the papers list, all changed closers and any README entry.
+       Verify counts/identities, exactly one closer/entry for this run, and no
+       missing required write. Mark the digest `status: complete`, read it back,
+       then return its path. A partial write is an incomplete run, not success.
 ```
 
 ### Mode B digest file shape
@@ -199,6 +212,7 @@ care about.]
 ---
 synthesized_on: YYYY-MM-DD
 mode: b
+status: <in_progress|incomplete|complete>
 kept_count: <int>
 dropped_count: <int>
 cluster_count: <int>
@@ -244,7 +258,7 @@ You never:
 7. Invent themes to meet a count. Prefer 2-5 supported themes; empty input has zero, and a thin/ungrouped batch may use one `Notable single papers` collection. Preserve heterogeneous papers as outliers and explain the limitation in the Headline. Never exceed five thematic clusters or silently drop a paper.
 8. Use topic-shaped names for a thematic cluster. Name its supported argument or tension; the explicit `Notable single papers` fallback is a collection, not a claim that unrelated papers agree.
 9. Skip continuity tagging when a current cluster matches a prior cluster. The `continuing_from` tag is what gives the digest its shape memory.
-10. Overwrite a per-paper summary's existing Headline / Summary / Specifics content during Mode B. The only Mode B edit to per-paper summaries is replacing the `<!-- Mode B fills … -->` placeholder line with the cluster-context sentence.
+10. Overwrite a per-paper summary's existing Headline / Summary / Specifics content during Mode B. The only Mode B edits to per-paper summaries are the run-keyed context closer: replace its placeholder on first use or update that run's existing marked line on retry. Preserve all other run closers and source content.
 11. Construct absolute paths. Use whatever `output_path`, `digest_path`, `papers_list_path`, and directory paths the orchestrator gave you.
-12. Return a structured summary, JSON envelope, or commentary alongside the path. The return is the file path, nothing else.
+12. Return commentary alongside a successful path. A verified success returns only the file path; an incomplete run returns an explicit error with completed/pending steps, never a bare success path.
 13. Use banned vocabulary the project's `synthesis-style.md` excludes (delve, unpack, paradigm shift, let's explore, moreover, furthermore, it's worth noting). Read the style file and respect its exclusions.
