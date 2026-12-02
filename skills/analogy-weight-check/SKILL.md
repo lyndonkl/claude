@@ -49,14 +49,14 @@ For each analogy in the draft:
 1. **"KV cache like a library card catalog"**
    - Remove test: "A KV cache stores key and value projections for each past token, so when a new token arrives, attention can index back without recomputing." Still works and is arguably clearer.
    - Verdict: **decorative**. Catalog check: not in analogy-catalog. Domain: neutral (everyday).
-   - Suggestion: either cut the simile, OR extend to carry weight ("like a card catalog with a fixed drawer count — evicting old cards to make room for new ones").
+   - Suggestion: cut the simile. An eviction mechanism was not supplied, so do not add fixed drawers or evicted cards as though the described cache implements that policy. Ask for the actual memory policy before proposing that mapping.
 
 2. **"Attention is also like a room full of people trying to hear each other"**
    - Remove test: what remains? "Attention is also…" — the sentence collapses; no mechanism.
    - Verdict: **decorative** AND un-mapped (no component-to-component mapping in the draft).
    - Suggestion: cut entirely or replace with a framing that carries weight.
 
-**Overall**: 2 decorative analogies in one excerpt. Cluster signal — flag as tier-2, note pattern.
+**Overall**: 2 decorative analogies in one excerpt. Flag the individual tier-2 issues; the three-analogy pattern threshold is not met.
 
 ## Guardrails
 
@@ -66,6 +66,7 @@ For each analogy in the draft:
 4. Physics/military analogies get an extra demerit but are not automatic tier-1 — writer may use them with explicit irony or override.
 5. Suggested rewrites should be ≤2 sentences each. Don't propose a full paragraph.
 6. A decorative analogy in isolation is tier-2. Three+ decorative analogies in a single draft = pattern flag, still tier-2 but surfaced in summary.
+7. A proposed mapping must preserve the target's documented mechanism. Do not add eviction, routing, causal behavior, or other technical properties to make an analogy work. Name missing target facts or return a weaker analogy rather than inventing them.
 
 ## Quick reference
 
