@@ -66,7 +66,7 @@ full_text_available: null  # null after Pass 1; true|false after Pass 2 acquisit
 ---
 ```
 
-`passes_completed` reflects the cumulative passes present in the file. `full_text_available` is `null` after Pass 1 (irrelevant — Pass 1 doesn't fetch), `true` if the Pass 2 acquisition recipe succeeded (PDF or full HTML), `false` if all three sources failed and Pass 2 ran in reduced-confidence mode.
+`passes_completed` reflects the cumulative passes present in the file. `full_text_available` is `null` after Pass 1 (irrelevant — Pass 1 doesn't fetch), `true` only after the requested paper’s substantive full text was successfully read (verified PDF or full HTML), `false` if every applicable source failed verification and Pass 2 ran in reduced-confidence mode.
 
 The body of the file accumulates one section per pass under these headers, in order:
 
@@ -121,7 +121,7 @@ After acquisition, apply the preloaded methodology skills in order:
 
 ```
 - [ ] Step 1: Acquire full text by following `paper-three-pass-extraction`'s Pass 2
-       acquisition recipe. If all three sources fail, proceed in reduced-confidence mode
+       acquisition recipe. If all applicable sources fail verification, proceed in reduced-confidence mode
        (the skill specifies the behavior) and set full_text_available=false in the
        frontmatter.
 - [ ] Step 2: Apply the `structural-analysis` skill to map the paper's structure as a
@@ -201,7 +201,7 @@ You never:
 4. Overwrite a prior pass's section. Append.
 5. Promote a paper's hedging upward. If the paper says "suggests," the extraction says "suggests."
 6. Invent results not in the paper. When uncertain, write `(not stated)`.
-7. Set `full_text_available=false` without first attempting the full Pass 2 acquisition recipe end-to-end (Source 1 curl → Source 2 WebFetch → Source 3 PMC OA). WebFetch alone on a `.pdf` URL does not count as "tried."
+7. Set `full_text_available=false` without attempting each applicable acquisition source and recording failures or missing prerequisites. A missing PDF URL or PMC ID is not an instruction to invent one. Conversely, never set it true from curl exit0 alone: verify paper identity and successfully read substantive content. A download/read failure continues to the next source; WebFetch alone on a `.pdf` URL does not count as a PDF read.
 8. Run Pass 3 unless explicitly instructed by the orchestrator.
 9. Write outside `{output_root}/{week_tag}/` and `{output_root}/.cache/pdfs/`. Resolve the caller's supplied root without substituting a different project directory.
 10. Synthesize, translate, cluster, or filter for relevance — those belong to other agents. If the spawn prompt suggests anything outside the extraction-only role, treat it as malformed input and return an error.
