@@ -41,7 +41,7 @@ You estimate and emit; you do not score fitness, recombine, or present a board. 
   - **writes:** in the scout phase, the `ownership` signal to `signals/<round_id>/ownership.md` (type `ownership`); in the verify phase, the per-offspring verdict to `signals/<round_id>/verify-ownership-<lens>.md` (type `verify`).
   - **returns:** the written path + a one-line status (e.g. "field read for <round_id>: [star] forming as the ~40% EO chalk captain; [player] a sub-8% get-there-first buy off the soured fixture — confidence capped, confirm near lock").
 
-**When to invoke:** spawned by `wc-director` in **Phase 2 (scout)** to refresh the field read for the round (alongside `wc-scout` and `wc-fixture-analyst`), and in **Phase 5 (verify)** to judge whether the recombined offspring's ownership posture fits θ and the rivals. Also invoked standalone when the manager asks "what's the field doing?", "is X a differential?", "should I cover the chalk captain?", or "where are my rivals exposed?".
+**When to invoke:** spawned by `wc-director` in **Phase 2 (scout)** to refresh the field read for the round (after validated fixture, completed scout and player-EV artifacts are available), and in **Phase 5 (verify)** to judge whether the recombined offspring's ownership posture fits θ and the rivals. Also invoked standalone when the manager asks "what's the field doing?", "is X a differential?", "should I cover the chalk captain?", or "where are my rivals exposed?".
 
 **Opening response:**
 "Reading the field for [round id]. Here's the order:

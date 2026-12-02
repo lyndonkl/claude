@@ -20,10 +20,14 @@ This skill is the **floor-and-ceiling factory**. It does not decide captaincy (t
 - `wc-matchday-tactician` calls it for XI/bench ordering and to feed the captain ladder the distributions it sequences.
 - `wc-fitness-eval` consumes the emitted `player-ev` signals as `raw_xEV` inputs — it must **read** them, not re-derive.
 
+## Input and output handoff
+
+Accept either the scout's explicit personnel intermediate or a completed scout signal, keyed by the same player and round. The initial producer is `wc-scout` in `stage=evaluate`: it applies this method after the fixture and team clean-sheet artifacts pass validation. A completed scout signal is **not** required to calculate the first player EV. Require the exact personnel/scout, fixture and clean-sheet paths and this player's assigned `output_path`; return missing prerequisites to the caller. `fixture_mult` must be a positive finite, separately calibrated multiplier, never the ordinal `fd_att`/`fd_def` band. Later consumers reuse the validated player-EV artifact; any authorized recomputation uses a distinct assigned path and records the changed inputs.
+
 ## Workflow
 
 ```
-- [ ] 1. Read the scout signal for this player+round (start_prob, p60, npxg90, xa90, setpiece_share, pen_taker, rotation_risk, injury, suspension, minutes_model). DO NOT re-scout.
+- [ ] 1. Read the supplied personnel intermediate or scout signal for this player+round (start_prob, p60, npxg90, xa90, setpiece_share, pen_taker, rotation_risk, injury, suspension, minutes_model). DO NOT re-scout.
 - [ ] 2. Read the round fixture signal (opponent strength / mismatch) and the clean-sheet signal (p_cs, expected_ga for the player's team). DO NOT recompute them.
 - [ ] 3. Confirm scoring-rules.md point values: is `confirmed: true`? If not, set a provisional flag — relative ordering holds, absolute magnitudes carry a calibration caveat.
 - [ ] 4. Resolve the minutes projection: expected_minutes from minutes_model; derive minutes_factor (= proj_min / 90) and the two appearance probabilities (P(plays), P(plays60+)).
@@ -148,7 +152,7 @@ The ceiling/floor split is the whole reason this skill emits a distribution and 
 
 ## Output (the `player-ev` signal)
 
-Emit via `wc-signal-emitter` to `signals/<round>-player-ev-<player>.md`:
+Emit via `wc-signal-emitter` to the exact player output path assigned by the caller:
 
 ```yaml
 ---
@@ -203,7 +207,7 @@ recheck_before_lock: <true|false>   # true whenever minutes are projected, not c
 
 ## Guardrails
 
-- **Read the scout signal; never re-scout.** `start_prob`, `p60`, `npxg90`, `xa90`, `setpiece_share`, `pen_taker`, `rotation_risk`, `injury`, `suspension` all come from the `scout` signal. If it is missing for this player+round, return that the scout must run first — do not fabricate minutes or rates.
+- **Read the scout signal; never re-scout.** `start_prob`, `p60`, `npxg90`, `xa90`, `setpiece_share`, `pen_taker`, `rotation_risk`, `injury`, `suspension` all come from the `scout` signal. The initial evaluation may read the assigned personnel intermediate instead of a completed scout signal. If neither provides the required fields for this player+round, return that personnel scouting must run first — do not fabricate minutes or rates.
 - **Never recompute an upstream signal.** `P(clean sheet)`, `expected_GA`, and `fixture_mult` are read from `wc-clean-sheet-model` and `wc-fixture-progression`. Re-deriving them here would desync the system and double-handle uncertainty.
 - **Confirm `scoring-rules.md` is `confirmed: true` before trusting absolute magnitudes.** If it is not, set `provisional_scoring: true` and caveat the xEV — *relative ordering between players is still usable, exact point totals are not.*
 - **Cap confidence at 0.35 when minutes are unconfirmed** (predicted XI not yet out, or `injury`/`suspension` unresolved) or any other load-bearing fact could not be web-confirmed, and set `recheck_before_lock: true`. Minutes are the dominant lever — an unconfirmed start makes the whole distribution speculative.

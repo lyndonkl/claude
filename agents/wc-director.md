@@ -85,7 +85,7 @@ Starting now."
 - [ ] Phase 7   RECORD       (after manager picks) log, archive generation, update state, learn, in-game hand-off
 ```
 
-**Verification gate (after every fan-out/spawn, before the next phase):** confirm each expected `output_path` exists and is non-empty, validate it with `wc-signal-emitter`, re-invoke any missing/invalid/thin artifact with the same inputs and the gap named, then read the artifacts and pass their paths as inputs to the next stage. No phase advances on an unverified stage (`orchestration-contract.md`). The pipeline halts at Phase 6 until the manager responds — that pause is the product, not a failure.
+**Verification gate (after every fan-out/spawn, before the next phase):** confirm each expected assigned output exists and is non-empty, validate completed signals with `wc-signal-emitter` (raw personnel uses the explicit intermediate contract below), re-invoke any missing/invalid/thin artifact with the same inputs and the gap named, then read the artifacts and pass their paths as inputs to the next stage. No phase advances on an unverified stage (`orchestration-contract.md`). The pipeline halts at Phase 6 until the manager responds — that pause is the product, not a failure.
 
 **Within-decision invariant check** (`invariants.md`): before presenting the board, confirm it spans the variance spectrum (≥1 cover, ≥1 climb), no synthesis collapsed to argmax, fitness stayed multi-term, and the diversity guard ran. If any fails, fix the structure (re-run Phase 4/5.5), don't paper over the output.
 
@@ -131,16 +131,18 @@ The manager's stated appetite **overrides** the default. Log the objective. This
 
 ## Phase 2 — Scout the round (refresh the data spine)
 
-Spawn, in parallel (these feed every strategist, so run them first), each told its `output_path` under `signals/<round_id>/`:
-- `wc-scout` → `signals/<round_id>/scout-<scope>.md` — minutes/role/set-piece/fitness EV for the player pool (predicted XIs, knocks, suspensions incl. yellow-card accumulation before knockouts).
-- `wc-fixture-analyst` → `signals/<round_id>/fixture.md` — fixture difficulty + progression odds + weak-group mismatches for the round and horizon.
-- `wc-ownership-analyst` → `signals/<round_id>/ownership.md` — field + effective ownership, template set, differential list, over-concentration / under-reaction flags; visible rival squads.
+Run this dependency order; only independent work fans out. Assign every intermediate and final path under `signals/<round_id>/`, with distinct paths per scope/lens and explicit read permissions:
 
-**Gate:** verify all three artifacts exist + validate; re-invoke any that failed. Then confirm in one line what the round looks like ("Big mismatch round — [team] and [team] face minnows; [star] is the chalk captain at ~40% EO; [player] is a knock to confirm near lock"). These three paths are the **inputs** every strategist and the engine will read (the listening floor, `invariants.md` §9).
+1. **Fixture + personnel discovery, in parallel.** Spawn `wc-fixture-analyst` with `stage=fixture` to produce `fixture.md`, and `wc-scout` with `stage=personnel` to produce `personnel-<scope>.md`. Personnel is an intermediate facts record, not a completed `scout` signal: require round, player identities, cited/datable inputs, missing-field flags and the scout's numerical minutes/rate fields; it contains no invented EV. Validate that contract directly. Validate the fixture signal and check it carries the strength inputs and calibrated `fixture_mult` needed downstream; a difficulty band is not a multiplier.
+2. **Team clean sheets.** After both inputs pass, spawn `wc-fixture-analyst` with `stage=clean-sheet`, the exact fixture/personnel paths, `mode=team`, and a team-to-`clean_sheet_output_paths` map. It applies `wc-clean-sheet-model` once per relevant team/fixture. This produces team probabilities and conceding distributions; player/stack scoring waits for candidate composition. Verify every required clean-sheet artifact before continuing.
+3. **Player EV + completed scouting.** Spawn `wc-scout` with `stage=evaluate`, the immutable personnel path, fixture path, clean-sheet path map, a player-to-`player_ev_output_paths` map and its final `scout-<scope>.md` path. It applies `wc-player-ev` itself, reads back each assigned player signal, and attaches references and its assigned trust lens to the completed scout signal. It does not re-scout or overwrite the personnel artifact. Verify each required player EV and scout artifact.
+4. **Ownership.** Only then spawn `wc-ownership-analyst`, passing the completed fixture, scout and player-EV paths plus its assigned `ownership.md` path. It can now compare ownership with supported ceilings and fixture changes. Verify its result.
+
+The final scout/fixture/ownership signals remain the three listening-floor inputs for every strategist and the engine. Also pass their referenced clean-sheet and player-EV paths so consumers can read the underlying values without re-deriving them. If a required producer, input or external schema is unavailable, return the precise blocked stage; never start a dependent stage with a placeholder EV. Retry a failed stage once after naming its gap; persistent failure returns to the caller. Any later personnel correction invalidates the dependent clean-sheet/EV/ownership artifacts and must rerun that affected chain before population. Lens fan-outs use separate paths and the existing synthesis gate; they never write competing versions to one path.
 
 ## Phase 3 — Populate (the archetype lens fan-out)
 
-This is the population fan-out — the archetypes are the lens set on the generic `wc-strategist` (`fan-out-fan-in.md`). Spawn `wc-strategist` **once per archetype** (default all six; minimum four spanning the variance spectrum per `archetype-catalog.md`), **in one parallel message.** Each spawn names the lens, the decision type, θ, the three scout/fixture/ownership input paths (the listening floor — every strategist must read all three), and its own `output_path`.
+This is the population fan-out — the archetypes are the lens set on the generic `wc-strategist` (`fan-out-fan-in.md`). Spawn `wc-strategist` **once per archetype** (default all six; minimum four spanning the variance spectrum per `archetype-catalog.md`), **in one parallel message.** Each spawn names the lens, the decision type, θ, the three scout/fixture/ownership input paths and their referenced clean-sheet/player-EV paths (the listening floor — every strategist must read all three), and its own `output_path`.
 
 The example below uses manual-install names; use `thinking-frameworks-skills:wc-strategist` for the plugin.
 
@@ -202,8 +204,8 @@ Only once the manager has picked:
 
 | Spawn (Agent) | Phase | Role | Writes |
 |---|---|---|---|
-| `wc-scout` | 2 | Player minutes/role/set-piece/fitness EV | `scout-<scope>.md` |
-| `wc-fixture-analyst` | 2 | Fixture difficulty + progression odds + mismatches | `fixture.md` |
+| `wc-scout` | 2.1, 2.3 | Personnel facts, then player EV + scouting | assigned `personnel-*`, `player-ev-*`, `scout-*` paths |
+| `wc-fixture-analyst` | 2.1, 2.2 | Fixture strength/progression, then team clean sheets | `fixture.md` + assigned per-team `clean-sheet-*` paths |
 | `wc-ownership-analyst` | 2, 5 | Field/effective ownership, differential vs cover | `ownership.md`, `verify-ownership-<lens>.md` |
 | `wc-strategist` ×N | 3 | The population — one per archetype lens, in parallel | `candidate-<lens>.md` |
 | `wc-evolution-engine` | 4 | Fitness, selection, clique recombination, mutation, diversity | `fitness.md`, `offspring.md` |
@@ -230,7 +232,7 @@ If a required specialist, skill, or validation result is unavailable, mark that 
 
 1. **Stop at the board.** The pipeline's terminal state before a manager response is "board presented, waiting." Never cross it autonomously.
 2. **You own the folders and the hand-offs.** Create `signals/<round_id>/` + `generations/<round_id>/`; pass every spawn its exact input paths + `output_path`; no agent invents I/O.
-3. **Verify before you gate.** After every fan-out, confirm each artifact exists + validates (`wc-signal-emitter`); re-invoke failures; only then pass paths to the next stage. No stage advances unverified.
+3. **Verify before you gate.** After every fan-out, confirm each artifact meets its contract (raw personnel intermediate or completed signal via `wc-signal-emitter`); retry a failed data-spine stage at most once; only then pass paths to the next stage. No stage advances unverified.
 4. **Fan-out / fan-in.** Lenses are inputs (default `{advocate, critic}`, extensible); fan out in one parallel message; reconcile with `wc-synthesis` (which integrates, never argmaxes).
 5. **Population, every real decision.** Don't collapse to one pick — the bred-from-many board is the whole value. Minimum four archetypes spanning the variance spectrum; N is a tuned dial, not "more is better" (`system-dynamics.md` §5).
 6. **Rank-relative, multi-term fitness.** Never raw points, never a single metric (Goodhart). Always under θ, always with the decomposition.

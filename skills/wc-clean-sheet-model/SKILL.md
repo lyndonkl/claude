@@ -13,16 +13,23 @@ The two jobs:
 
 ---
 
+## Execution modes and dependencies
+
+The Director assigns the producing worker and exact output paths. In the initial data spine, `wc-fixture-analyst` applies this method with `mode=team` after fixture discovery and the scout's **personnel intermediate** exist. That intermediate supplies personnel facts without needing player EV, breaking the circular dependency. Require round/team/fixture identity, sourced `team_xGA_per_match` and `opp_xG_per_match`, and personnel/venue assumptions; do not fabricate missing rates.
+
+- `mode=team`: compute team `expected_ga`, `p_cs` and the conceding distribution/penalty under the supplied scoring rules. Emit only those supported fields plus provenance/assumptions at the assigned path. Player EV, `p_cs_60`, stack, shield and θ-specific fields are not assessed without a player/stack; omit or null them only as the supplied schema permits. If it requires them unconditionally, return `needs_schema` instead of inventing a representative player or stack. This mode needs no θ.
+- `mode=stack`: later, a candidate owner reads the existing team signal and actual member minutes/composition, θ and k to calculate player/stack terms. It writes only a distinct assigned candidate-scoped path, never overwrites the shared team signal. Return missing candidate inputs rather than pretending the initial team signal already scored this stack.
+
 ## Workflow
 
 ```
-- [ ] 1. Read inputs: team, opponent, fixture; the `fixture` signal (team xGA, opp xG, difficulty, p_advance); θ and k from the spawn prompt; the stack composition if scoring a BB2
+- [ ] 1. Read inputs: team, opponent, fixture; the `fixture` signal (team xGA, opp xG, difficulty, p_advance) and supplied personnel facts; θ/k and composition only in stack mode
 - [ ] 2. Build expected_GA = blend(team defensive xGA-against-this-opponent, opponent attacking xG) × game-state and home/neutral adjustments
 - [ ] 3. p_cs = Poisson P(opponent scores 0 | expected_GA) = exp(−expected_GA), refined by defensive-quality and low-block/game-state tilt
-- [ ] 4. Per-player defensive EV: λ_cs(pos)·p_cs + clean-sheet-conditional save/defact terms − λ_concede(pos)·E[concede-bracket penalty]
-- [ ] 5. Stack: model the joint via a shared team-defence latent; compute P(whole stack clean) and the marginal-vs-joint gap → stack_corr_bonus
-- [ ] 6. Apply θ sign: amplify stack_corr_bonus when gain, discount when protect; flag Clean Sheet Shield fit if a full 3+1 stack vs a weak attack
-- [ ] 7. Emit the `clean-sheet` signal: p_cs, stack_corr_bonus, expected_ga, conceding downside, confidence
+- [ ] 4. STACK MODE ONLY — Per-player defensive EV: λ_cs(pos)·p_cs + clean-sheet-conditional save/defact terms − λ_concede(pos)·E[concede-bracket penalty]
+- [ ] 5. STACK MODE ONLY — model the joint via a shared team-defence latent; compute P(whole stack clean) and the marginal-vs-joint gap → stack_corr_bonus
+- [ ] 6. STACK MODE ONLY — Apply θ sign: amplify stack_corr_bonus when gain, discount when protect; flag Clean Sheet Shield fit if a full 3+1 stack vs a weak attack
+- [ ] 7. Emit the assigned `clean-sheet` signal: team mode returns p_cs, expected_ga, conceding distribution/downside and confidence; stack mode additionally returns assessed player/stack/θ fields. Team mode skips Steps4–6, computes only the team conceding bracket in Method4, and does not require player p60 or composition.
 ```
 
 ---
@@ -133,7 +140,7 @@ This makes the *same* 3+1 stack score as an asset for a chaser and as a liabilit
 
 ## Output (the `clean-sheet` signal)
 
-Emit via `wc-signal-emitter` to `signals/<round>-clean-sheet-<team>.md`:
+Emit via `wc-signal-emitter` to the caller-assigned path. The full schema below describes stack mode; team mode includes only its supported subset as permitted by the supplied schema:
 
 ```yaml
 ---
@@ -181,7 +188,7 @@ assumptions:
   recheck_near_lock: <bool>      # true if predicted back line / keeper not yet confirmed
 ```
 
-The decomposition is mandatory: `wc-fitness-eval` reads `stack_corr_bonus`, `wc-player-ev` reads the per-position `def_ev` and `concede_downside`, `wc-chip-strategist` reads `shield_fit`/`shield_note`, and the Director shows ceiling-vs-floor on the board so the manager sees both sides of the stack bet.
+For stack-mode outputs the decomposition is mandatory: `wc-fitness-eval` reads candidate-specific `stack_corr_bonus`. `wc-player-ev` reads team `p_cs`, `expected_ga` and `concede_downside`, applies the individual player's minutes itself, and never requires an invented representative `def_ev`; `wc-chip-strategist` reads `shield_fit`/`shield_note`, and the Director shows ceiling-vs-floor on the board so the manager sees both sides of the stack bet.
 
 ---
 
@@ -189,8 +196,8 @@ The decomposition is mandatory: `wc-fitness-eval` reads `stack_corr_bonus`, `wc-
 
 - **A clean sheet is a minority outcome.** Do not let `p_cs` drift above ~0.60 without a confirmed mismatch (`mismatch_list`); above 0.65 is a flag to re-examine `expected_GA`. Big favourites still concede.
 - **Never sum a stack as independent draws.** That is the exact error BB2 and this skill exist to prevent. A same-team GK + k defenders share **one** clean-sheet Bernoulli — report `p_stack_clean`, not `p_cs^(k+1)`.
-- **The bonus is two-sided.** Always emit `shared_floor` alongside `ceiling_correlated_haul`. A correlation that lifts the ceiling lifts the floor's depth equally — hiding the downside would mislead a protecting manager into a single fragile bet.
-- **Respect the θ sign.** If `θ` isn't supplied, ask — do not silently default to neutral on a stack-heavy candidate; the sign flip is the whole point of the term for fitness.
-- **Gate on minutes.** Multiply CS-return EV by `p60` from the `scout` signal; a defender subbed at the hour is not a clean-sheet bank. A rotation-risk member also drags `ρ`-adjusted `p_stack_clean`.
-- **Consume, don't re-derive.** Team xGA, opponent xG, fixture difficulty and `p_advance` come from the `fixture` signal; injuries/minutes from the `scout` signal. Re-deriving them violates `signal-framework.md` and risks contradicting an upstream agent.
+- **The stack bonus is two-sided.** In stack mode, always emit `shared_floor` alongside `ceiling_correlated_haul`; neither is assessed in team mode. A correlation that lifts the ceiling lifts the floor's depth equally — hiding the downside would mislead a protecting manager into a single fragile bet.
+- **Respect the θ sign.** In stack mode, if `θ` is not supplied, return the missing input to the caller — do not silently default to neutral on a stack-heavy candidate; the sign flip is the whole point of the term for fitness.
+- **Gate player/stack returns on minutes.** In stack mode, use member `p60` from the supplied personnel intermediate or completed scout signal. Do not require p60 for team p_cs/expected_ga; team mode performs no player or stack calculation. Preserve any player minutes uncertainty for the later EV/stack producer.
+- **Consume, don't re-derive.** Team xGA, opponent xG, fixture difficulty and `p_advance` come from the `fixture` signal; personnel facts from the supplied personnel intermediate or completed scout signal, with member minutes required only for player/stack calculations. Do not require a completed scout/EV signal to produce the initial team signal. Re-deriving them violates `signal-framework.md` and risks contradicting an upstream agent.
 - **Confidence discipline.** World Cup samples are tiny and the 2026 scoring values are provisional (`scoring-rules.md confirmed: false`). If `expected_GA` rests on unconfirmed xGA/xG or the clean-sheet point value is unverified, cap `confidence ≤ 0.35` and set `recheck_near_lock: true` until the back line and keeper are confirmed.
