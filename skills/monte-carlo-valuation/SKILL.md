@@ -300,8 +300,8 @@ stories belong in a base case.
 | Which drivers to distribute | `dcf-valuation-engine sensitivity` — distribute what moves the answer |
 | The cost of capital and its range | `cost-of-capital-toolkit wacc`, read `wacc` |
 | Normalized margins and returns for a cyclical | `financial-statement-normalization normalize-earnings` |
-| Employee option value for the bridge | `option-valuation-toolkit employee-options`, read `value_of_options` |
-| A check on the base case before simulating | `valuation-consistency-checks --dcf base_case.json` |
+| Employee option value for the bridge | `option-valuation-toolkit employee-options`, read `total_option_value` |
+| A check on the base case before simulating | `valuation-consistency-checks` with `--forecast` pointing to the base-case payload and `--dcf` to its computed result; also supply available mandate/classification/capital artifacts |
 
 ## Reference data
 

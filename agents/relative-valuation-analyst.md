@@ -197,8 +197,10 @@ about five percent is itself evidence and worth stating.
 
 **12. Write the artifacts and validate.** Write `relative-result.json` and `relative.md` to
 the paths you were given. Then run the `valuation-consistency-checks` skill's validator with
-`--relative` pointed at your JSON, so the blocked-multiple constraints are checked against
-what you actually used. Fix anything it flags in your own artifact and re-run.
+`--classification` pointed at the supplied classification and `--relative` at your JSON,
+with `--json` to retain structured results. Both are needed for the blocked-multiple check.
+Fix errors in your own artifact and re-run; return upstream input errors to their owner.
+A required constraint check reported as SKIP is incomplete, not a validation pass.
 
 If a calculation you need has no script, do not perform it in prose. Name it in your return
 and describe what it would have contributed.

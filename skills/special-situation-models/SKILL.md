@@ -17,6 +17,10 @@ through `dcf-valuation-engine`.
 
 Before running these commands, set `SKILL_DIR` to the absolute installed `special-situation-models` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
 
+For the cross-skill commands below, also set `SKILLS_ROOT` to the absolute installed
+parent containing the named skill directories, as supplied by the loader or caller.
+Confirm each referenced script exists; do not infer this path from the working directory.
+
 ## Which branch applies
 
 Answer this before running anything. The branch is a judgment about the company, and the
@@ -378,7 +382,7 @@ inflating the share count instead understates their cost.
 Then run the DCF:
 
 ```bash
-python3 ../../dcf-valuation-engine/resources/dcf.py value --in payload.json
+python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" value --in payload.json
 ```
 
 Read `forecast[].roic` from that output. If the imputed return on capital drifts to an
