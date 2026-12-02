@@ -33,12 +33,12 @@ Full decodes of common ML constructs, ready to deliver. Each follows the workflo
 4. **Weighted sum** (multiplying by V averages value vectors with the softmax weights).
 
 **Contributions:**
-1. Q, K, V projections give each token three roles: a *question* (Q), an *advertisement* (K), and a *deliverable* (V). The split is what makes attention work — using one vector for all three would force the network to ask, advertise, and deliver the same thing.
+1. Q, K, V projections give each token three roles: a *question* (Q), an *advertisement* (K), and a *deliverable* (V). Separate projections let matching and delivered content vary independently. Tying them reduces this flexibility but still permits cross-token attention.
 2. The dot product turns "alignment between question and advertisement" into a scalar score.
 3. The √d divisor keeps the variance of scores bounded as d grows, so softmax stays in its useful regime (not too saturated). Softmax then turns raw scores into mixing weights that sum to 1.
 4. The weighted sum collects each token's softmax-weighted view of all value vectors.
 
-**Why it works:** Self-attention is content-addressable retrieval implemented in pure linear algebra. Each token looks up the value vectors in proportion to how well its query matches each key. The whole transformer is just stacks of this lookup mixed with FFNs.
+**Why it works:** Self-attention is content-addressable retrieval implemented in pure linear algebra. Each token looks up the value vectors in proportion to how well its query matches each key. This describes the attention sublayer; the full transformer also uses feed-forward layers, normalization, residual paths and position information.
 
 ---
 
@@ -118,7 +118,7 @@ Full decodes of common ML constructs, ready to deliver. Each follows the workflo
 1. Log of a probability between 0 and 1 is negative; the closer to 0, the more negative. So −log q(true class) is a "surprise" measure that blows up when q assigns near-zero probability to the truth.
 2. Weighting by p means: only outcomes that actually happen contribute. For a one-hot p, the formula collapses to −log q(true class).
 
-**Why it works:** It's the unique loss that's both correctly calibrated for probabilistic predictions and tractable to differentiate. It punishes a model especially hard for being confidently wrong on the true class.
+**Why it works:** It is a proper scoring rule for probabilistic predictions and is differentiable on positive predicted probabilities; other proper differentiable losses, such as Brier loss, also exist. Optimizing it alone does not guarantee empirical calibration. It punishes a model especially hard for being confidently wrong on the true class.
 
 ---
 
