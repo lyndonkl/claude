@@ -71,13 +71,15 @@ Dashboard Build Progress:
 ### Step 1 — Snapshot
 
 Compute the headline numbers:
-- `net_worth_cents` — sum of cash + invested + home equity estimate − liabilities (mortgage + other).
+- `net_worth_cents` — cash + invested + home equity estimate − non-mortgage liabilities, where home equity = home value − mortgage principal. The mortgage is deducted exactly once. Equivalently, use cash + invested + home value − mortgage principal − other liabilities; never mix the two forms. Use positive magnitudes for liabilities in these formulas; normalize signed account balances before combining them and count each account once.
 - `delta_vs_prior_cents` — vs. the prior snapshot if available.
 - `month_to_date_spend_cents`, `month_to_date_income_cents`, `month_to_date_savings_rate`.
 - `goals_on_track`, `goals_behind`, `goals_ahead` counts.
 - `alerts_open` count.
 
 If any required file is missing, fall back gracefully: hide that panel and surface a `data_gap` line in the footer.
+
+Use the latest supported snapshot at or before `as_of` for each component, recording its date and source. Historical points require historical component snapshots; do not apply today's mortgage balance or home estimate to every past month. If the household owns a home but its value is unavailable, do not assume zero or present a partial total as full net worth: omit the net-worth headline/delta and label any supported subtotal with its exclusions. A household with no home does not require a home valuation. Compare deltas only across the same included accounts, assets, liabilities, and valuation basis; otherwise show the coverage change instead of a growth claim.
 
 ### Step 2 — Panel datasets
 
@@ -128,9 +130,9 @@ Write to `output_path`. Emit a footer with generation timestamp, schema version,
 
 ### Panel 1 — Net worth over time
 
-**Data**: monthly net worth points from `balances.json` + `investments.json` + `mortgage.json` (current_principal as liability) + home equity estimate (home value - current_principal).
+**Data**: monthly component snapshots from `balances.json`, `investments.json`, `mortgage.json`, and the sourced home-value estimate. Compute cash + investments + home equity − non-mortgage debt using the Step 1 rules. Credit-card or other debt already represented in signed balances must not be subtracted again. Missing historical components produce a gap, not a fabricated point.
 
-**Chart**: line chart with annotated key events (mortgage origination, large contributions, market dislocations). Y-axis starts at 0 (this is a net-worth scale where 0 matters); X-axis covers the full history.
+**Chart**: line chart with annotated key events (mortgage origination, large contributions, market dislocations). The Y-axis includes zero and the full signed observed range; never clip negative net-worth points. X-axis covers the full supported history, with missing points shown as gaps.
 
 **Headline annotation**: latest value + delta vs prior snapshot.
 

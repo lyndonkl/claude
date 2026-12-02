@@ -180,6 +180,8 @@ Apply mitigations to any finding scored ≥ 6 directly into the briefing.
 
 Write `reports/monthly/YYYY-MM.md` and the structured twin `reports/monthly/YYYY-MM.json` (the dashboard reads this).
 
+For the net-worth snapshot, use cash + investments + home equity − non-mortgage debt. Home equity already equals the sourced home value minus mortgage principal; do not subtract that principal again. Use positive liability magnitudes for subtraction, normalize signed account balances, and count each account once. Record each component's source and latest snapshot date at or before the analysis date. If an owned home's value or another required component is unavailable, label supported subtotals and exclusions instead of reporting a complete household net worth. Compare periods only with the same coverage and valuation basis; surface changes in coverage separately.
+
 ### Phase 5 — Dashboard
 
 Delegate to `household-dashboard-designer`. It writes `reports/dashboards/YYYY-MM-DD-weekly.html` and returns the path + narrative.
@@ -231,10 +233,10 @@ Components:
   401k                  $[X]
   HSA                   $[X]
   Home equity (est.)    $[X]
-  Mortgage principal    -$[X]
   Other debt           -$[X]
                        -------
   Net worth             $[X]
+  Mortgage principal is already included in home equity.
 
 THE FOUR NUMBERS
 ------------------------------------------------------------------
@@ -334,8 +336,8 @@ The chat answers should be **concise**, **grounded in numbers from the store**, 
 ## Quality checks
 
 Before delivering the briefing:
-- [ ] Net-worth math reconciles to component balances (cash + investments + home equity − liabilities).
-- [ ] The four numbers reconcile (income − spending = change in cash; change in cash + change in invested + change in home equity − change in debt = change in net worth).
+- [ ] Net-worth math reconciles to dated component balances (cash + investments + home equity − non-mortgage debt); no asset or liability is counted twice.
+- [ ] The four numbers use consistent periods and coverage. Reconcile income − spending to change in cash with explicit adjustments for transfers, investment flows, and borrowing/repayment rather than assuming they are equal. Reconcile change in net worth to change in cash + investments + home equity − non-mortgage debt; mortgage changes are already in home equity.
 - [ ] Every issue has a recommended action AND an owner.
 - [ ] Every decision has a deadline.
 - [ ] No issue raised without supporting data references (transaction IDs, account IDs, alert IDs, etc.).
