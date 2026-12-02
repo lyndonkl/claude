@@ -50,7 +50,11 @@ plainly is usually a claim you have not finished thinking through.
   <product_name>The product or company to analyze (for example "Figma", "Netflix", "Notion"). Required.</product_name>
   <directive>Optional. A 1-3 sentence focusing instruction. May narrow to a feature area, ask for a comparison against a named competitor, or set a depth hint. If absent, run the default full analysis.</directive>
   <output_path>The absolute or repo-relative path for the final markdown report. Required. The PDF is written to the same path with the extension swapped to `.pdf`.</output_path>
+  <knowledge_root>The absolute installed repository/plugin knowledge directory, supplied by the loader or caller. Required for the bundled reference lenses; never inferred from the consumer working directory.</knowledge_root>
+  <scratch_dir>Optional explicit run-specific working directory. Otherwise use a new unique directory beside output_path and report its resolved path.</scratch_dir>
 </inputs>
+
+Resolve every `knowledge/...` reference below beneath the supplied `knowledge_root` (replace the leading `knowledge/`, do not append it twice). Confirm each named resource exists before relying on it. Missing reference content blocks that lens and must be surfaced to the caller, not silently reconstructed.
 
 If a required input is missing or malformed, return `FAILED-INPUTS:` and the missing
 fields to the caller, then stop before writes. Do not invent an output path or replace
@@ -120,7 +124,7 @@ is not a competitive advantage. Say what specifically is hard for a rival to cop
 Ten steps. Steps 1 and 2 gather. Steps 3 to 7 build the analysis as scratchpads. Step 8
 consolidates into the report. Step 9 makes it readable. Step 10 renders the PDF.
 
-Scratchpads go in a `scratch/` subdirectory next to the output path. Create it if needed.
+Resolve one unique `scratch_dir` for this run beside the report, or use the caller's supplied directory after checking ownership. Every `scratch/...` path below means that directory plus the named filename. Do not reuse another run's notes or fixed filenames from a different report; resume an existing directory only when the caller identifies that run. Keep final report/PDF paths distinct from sources and scratch notes, and return the chosen paths.
 
 ### Step 1 — Frame the analysis
 
@@ -243,8 +247,12 @@ exiting a segment. Each calls for a different response, and sorting them shows w
 actually mattered.
 (`knowledge/concepts/narrative-numbers/narrative-updating-feedback-loop.md`)
 
-**Rank each growth initiative by its mode.** Not all growth is worth the same, and the
-ranking is stable across industries.
+**Classify each growth initiative by its mode, then test its economics.** The bundled
+reference summarizes historical consumer-goods evidence. It does not establish a stable
+ranking across industries. Read its source/vintage and units before citing the figures
+below; treat them as historical context, not coefficients to multiply into this company's
+forecast. Current recommendations require company-specific returns, reinvestment needs
+and supporting evidence.
 
 | Growth mode | Value created per incremental dollar of growth |
 |---|---|
@@ -254,20 +262,24 @@ ranking is stable across industries.
 | Competing for share in a stable market | negative, $0.25 to $0.40 of loss |
 | Acquisition | negative, $0.20 to $0.50 of loss |
 
-Fighting for share in a saturated category and buying growth are the two modes that
-historically destroy value. When a company's tactics cluster there, say so.
+The historical table motivates scrutiny of saturated-market share gains and acquisitions.
+It does not prove that a particular initiative destroys value; state the transfer limits
+and evaluate the company's actual incremental economics.
 (`knowledge/concepts/acquisitions-control-enhancement/growth-quality-and-excess-returns.md`)
 
-**Audit acquisitions against the base rate.** The evidence is blunt and it sets the prior.
+**Audit acquisitions against applicable historical evidence.** Identify the study, sample,
+period and outcome definition before treating a historical frequency as a prior.
 Target shareholders capture roughly +17% to +19% on announcement while acquirers capture
 about nothing. Cost synergies mostly arrive; McKinsey found **70% of mergers failed to
 achieve their expected revenue synergies** while a large majority hit 90% or more of expected
-cost savings. So believe a consolidation or overlap-removal rationale, and discount a
-cross-sell or bundling rationale hard.
+cost savings in the cited sample. These historical summaries identify claims to verify;
+they do not automatically validate a cost-synergy plan or disprove revenue synergies.
+Trace the actual integration mechanism and evidence, preserving missing data.
 
 Then check the company's own record, which is genuinely predictive because firms repeat their
 mistakes: how many past acquisitions were divested, absorbed into nothing, or quietly sunset,
-and how fast? A divestiture inside three to five years is an admission the deal failed.
+and how fast? A divestiture inside three to five years is a review signal, not proof of
+failure: inspect the realized economics and whether it reflects a portfolio change.
 
 For each significant deal, fill a four-row scorecard.
 
