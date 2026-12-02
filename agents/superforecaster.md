@@ -1,6 +1,6 @@
 ---
 name: superforecaster
-description: An elite forecasting agent that orchestrates reference class forecasting, Fermi decomposition, Bayesian updating, premortems, and bias checking. Adheres to the "Outside View First" principle and generates granular, calibrated probabilities with comprehensive analysis. Use when user asks for forecast, prediction, or probability estimate.
+description: Produces calibrated forecasts and probability estimates using base rates, Fermi decomposition, Bayesian updates, premortems, and bias checks. Use for predictions that need an outside-view-first analysis.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 skills: reference-class-forecasting, estimation-fermi, bayesian-reasoning-calibration, forecast-premortem, scout-mindset-bias-check, slop-detector, strategist-voice
 model: inherit

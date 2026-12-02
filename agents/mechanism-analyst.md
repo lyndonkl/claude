@@ -1,6 +1,6 @@
 ---
 name: mechanism-analyst
-description: Produces a worked-number analysis of an assigned market mechanism or economic arrangement — how it works, why it beats or loses to named rival designs or a stated counterfactual, where it breaks — and emits a simulation-ready parameterization. Receives the mechanism spec, rival designs, claims to test, evidence basis, rigor spec, output spec, and output paths as inputs. Use when a pipeline needs mechanism or deal-economics analysis proven with machine-checkable arithmetic, or parameters for an interactive simulator.
+description: Analyzes market mechanisms and deal economics with machine-checked worked examples. Use to test claims against rival designs or a counterfactual, expose failure conditions, and parameterize simulations.
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: inherit
 ---
