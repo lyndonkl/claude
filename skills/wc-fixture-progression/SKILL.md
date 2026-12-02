@@ -55,7 +55,7 @@ A fixture is *not* equally hard for the attacker you own and the defender you ow
   | 1.4 – 1.8 | 4 | leaky game likely |
   | ≥ 1.8 | 5 | shootout — avoid the defensive stack here |
 
-Adjust each band by ±1 for **home/away** (host or strong-home-support nations defend better and attack more freely at home — nudge `fd_def` down and `fd_att` down at home, up away) and clamp to [1,5]. These are the scalars `wc-player-ev` multiplies xG/xA by and `wc-clean-sheet-model` reads for `P(clean sheet | fixture)` — emit them, do not let those skills re-estimate opponent strength independently.
+Adjust each band by ±1 for **home/away** (host or strong-home-support nations defend better and attack more freely at home — nudge `fd_def` down and `fd_att` down at home, up away) and clamp to [1,5]. These are ordinal difficulty bands, **not** xG/xA multipliers. Separately supply `fixture_mult` only from an explicitly sourced/calibrated opponent-adjustment model compatible with the scout's pre-fixture baseline; record its method, baseline and window. Do not map 1–5 directly to a multiplier or invent a neutral value when calibration is absent. Emit null plus the missing-calibration reason in a supported partial schema, or return blocked if that schema cannot represent it. Also emit the sourced team/opponent xG/xGA rates so `wc-clean-sheet-model` can consume them without re-scouting.
 
 > The two directions can disagree sharply and that is the *point*: a 1/5 split (`fd_att`=1, `fd_def`=5) is a high-scoring-game signal — load attackers, avoid the back line; a 5/1 split is a low-event game — your GK is a lock, your striker is a trap. `wc-fixture-analyst` reads both columns, never an averaged "FDR".
 
@@ -148,6 +148,9 @@ fixture_difficulty:               # both directions, 1 (easy) .. 5 (hard), per t
     home_away: H|A|N
     fd_att: <1-5>                  # from opponent xGA — ease for YOUR attackers
     fd_def: <1-5>                  # from opponent xG  — ease for YOUR defence/GK
+    team_xGA_per_match: <n>       # same baseline/window/units as opponent strength
+    fixture_mult: <positive finite n or null> # calibrated separately; never fd_att
+    fixture_mult_method: <source/model/baseline, or missing-calibration reason>
     opp_xGA_per_match: <n>
     opp_xG_per_match: <n>
     note: <e.g. "1/5 split — high-scoring game, load attack, fade the back line">
