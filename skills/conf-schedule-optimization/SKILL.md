@@ -73,7 +73,7 @@ When two (or more) talks overlap, both score within an epsilon of each other, an
 
 ### Pattern 5: Solve with greedy + local search by default, ILP when available
 
-- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. This is what `resources/schedule.py` implements with numpy/pandas/networkx only.
+- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. `resources/schedule.py` requires NumPy and otherwise uses the standard library; install its [requirements](resources/requirements.txt) in the consumer environment. Missing NumPy blocks this script; no pure-standard-library fallback is implemented.
 - **Exact (optional)**: formulate as an ILP and solve with `pulp`/`ortools` when installed and an optimum is wanted. Document the upgrade; do not require it.
 
 Record which ran in `method`.
