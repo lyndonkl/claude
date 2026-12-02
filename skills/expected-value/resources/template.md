@@ -92,7 +92,7 @@ Estimate probability for each outcome using multiple methods, then reconcile.
 | Method | Estimate | Notes |
 |--------|----------|-------|
 | **Base rates** (reference class) | [X%] | [Similar situations: N cases, frequency] |
-| **Inside view** (causal model) | [Y%] | [Key factors: p_A × p_B × p_C] |
+| **Inside view** (causal model) | [Y%] | [p(A) × p(B|A) × p(C|A,B); use marginal probabilities only with justified independence] |
 | **Expert judgment** | [Z%] | [Average of expert estimates] |
 | **Data/model** | [W%] | [Forecast, confidence interval] |
 
