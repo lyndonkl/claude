@@ -781,7 +781,7 @@ Fork, branch, and submit a PR. For skill changes:
 - Keep the frontmatter name consistent with the skill folder, and describe both what the skill does and when to use it.
 - Keep the entry point concise, using the under-500-line body target above. Include supporting files that the workflow uses and link them from `SKILL.md`.
 - Document required tools, packages, inputs, and configuration, including what happens when they are unavailable.
-- Validate the changed components with `claude plugin validate skills` (or `claude plugin validate agents` for agent changes). Exercise representative scenarios and report the checks actually run. Where a rubric is provided, self-assess against it (target ≥ 3.5).
+- Run the repository checks below for agent/skill metadata, preload references, and links. Validate plugin packaging separately with `claude plugin validate --strict .claude-plugin/plugin.json` and `claude plugin validate --strict .claude-plugin/marketplace.json`. Exercise representative scenarios and report the checks actually run. Where a rubric is provided, self-assess against it (target ≥ 3.5).
 
 Use Claude's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) for progressive disclosure and evaluation guidance. A rubric score complements scenario checks; it does not establish that the workflow has been tested.
 
