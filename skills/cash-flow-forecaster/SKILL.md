@@ -27,12 +27,12 @@ It surfaces the days where projected balance dips below a configurable safety fl
 
 The caller provides:
 
-- `accounts` — array of cash accounts: `{id, type, current_balance_cents, safety_floor_cents}`.
+- `accounts` — array of cash accounts: `{id, type, current_balance_cents, balance_as_of, safety_floor_cents}`.
 - `recurring` — `recurring.json` filtered to `status: active`.
-- `transactions` — last 180 days of categorized transactions for each cash account.
-- `today` — ISO date.
+- `transactions` — categorized transactions plus explicit account coverage for the historical window (up to 180 days); recurring entries must identify the contributing transaction IDs.
+- `today` — ISO date of the common closed-day forecast anchor. Each opening balance must be reconciled through that day; a stale/intraday balance without covered roll-forward is not a current closed-day balance.
 - `horizon_days` — default 60.
-- `category_overrides` (optional) — explicit one-time outflows the user knows about (e.g., upcoming travel deposit).
+- `category_overrides` (optional) — `{id, date, account_id, amount_cents, reason, replaces_occurrence?}` with an exact date, cash account and signed integer cents. Positive means inflow; negative means outflow. A month-only calendar estimate is not a scheduled transaction.
 
 ## Workflow
 
@@ -45,18 +45,18 @@ Forecast Progress:
 - [ ] Step 5: Apply category_overrides
 - [ ] Step 6: Compute daily ending balance
 - [ ] Step 7: Flag below-floor days; identify trough
-- [ ] Step 8: Compute confidence interval around projection
+- [ ] Step 8: Report supported uncertainty scenarios or an explicit unavailable range
 ```
 
 ### Step 1 — Initialize
 
-For each account, create `ledger[account_id][day] = 0` for each day in `[today, today + horizon_days]`. Set `ledger[account_id][today].opening = current_balance_cents`.
+Require a positive integer horizon. Record the reconciled closing balance at `today` as the anchor, without applying today's already-booked flows again. Project exactly `horizon_days` future days from `today + 1` through `today + horizon_days`, inclusive. If `balance_as_of` is earlier, roll it forward only with complete observed transaction coverage; otherwise return that account unassessed with the missing dates. Never relabel an old snapshot as today's balance.
 
 ### Step 2 — Project recurring
 
-For each active recurring entry, walk forward from `next_expected_date` adding by `cadence` until past the horizon. For each occurrence, push `amount_cents_typical` to `ledger[recurring.account_id][occurrence_date].flows`.
+For active recurring entries belonging to the cash account, walk their stored calendar recurrence from `next_expected_date` through the horizon, keeping only dates after the anchor. Add signed `amount_cents_typical` once per occurrence: negative bills lower cash, positive paychecks raise it. Give each occurrence a stable `(recurring_id, date)` identity. Credit-card purchases do not directly reduce checking; project the supported checking payment instead, without counting both.
 
-Handle weekends/holidays for paychecks: most direct deposits land on weekdays. If `next_expected_date` falls on a weekend, advance to the next weekday for inflows; outflows stay on the calendar date.
+Apply weekend/holiday shifts only from a supplied employer/bank or bill rule. Earlier versus later processing is not universal; if unknown, retain the stated date with a timing uncertainty or return alternate scenarios. Do not assert a next-weekday rule by default.
 
 ### Step 3 — Compute discretionary tail
 
@@ -70,17 +70,17 @@ discretionary_total_180d = Σ amount_cents over last 180 days
                             and tx_id not in any recurring cluster
 ```
 
-`discretionary_daily_avg = discretionary_total_180d / 180` (this is negative — discretionary spend).
+Use the number of **fully covered calendar days**, up to 180, as the denominator; include covered zero-spend days. Do not divide a partial import by 180. For expense categories, purchases are negative and refunds positive; report the net signed amount and any net-refund anomaly rather than forcing a negative sign. Missing recurring transaction linkage or coverage makes this component unassessed, not zero.
 
 ### Step 4 — Spread discretionary
 
-The simplest approach: subtract `discretionary_daily_avg` from every day in the horizon for that account.
+Add the signed daily average as a discretionary flow on each future day. For example, −180000 cents across 180 covered days gives −1000 cents/day; starting at 10000 cents yields 9000 after one otherwise empty day. Subtracting that negative value would incorrectly increase cash. Store integer cents: distribute rounding residuals deterministically so daily discretionary allocations sum to the rounded horizon total.
 
 A better approach when day-of-week patterns matter: compute per-DOW averages (Mondays differ from Fridays) and apply by day-of-week. Default to the simple approach unless `transactions` has at least 90 days of data and the per-DOW variance is materially different.
 
 ### Step 5 — Apply overrides
 
-For each entry in `category_overrides`, add the explicit `{date, account_id, amount_cents, reason}` to that day's flows.
+Validate each override's ID, date, account and signed amount before adding it. Reject/return unassessed entries missing an exact date/account. Skip duplicate IDs. A calendar item referencing an already projected recurring occurrence is informational, not a second flow; an explicit `replaces_occurrence` substitutes for that occurrence exactly once. A genuinely incremental payment uses a distinct ID. Name any baseline discretionary spend being replaced so it is not counted twice.
 
 ### Step 6 — Roll forward
 
@@ -98,9 +98,9 @@ For each account, find days where `balance[t] < safety_floor_cents`. Identify:
 - `first_breach_date` — first day below floor.
 - `breach_days` — count of days below floor.
 
-### Step 8 — Confidence interval
+### Step 8 — Uncertainty range
 
-The discretionary spread carries variance. Compute the 30-day rolling stddev of discretionary spend and express the projection as a band: `balance ± 1.5σ × √days_from_today`. Surface `lower_balance_cents` and `upper_balance_cents` on the trough day so the user sees the range, not a false-precision point estimate.
+If supported daily residual data and an explicit independence model are available, `balance ± 1.5 × daily_residual_stddev × √elapsed_days` may be reported as a **heuristic sensitivity band**, without a confidence/coverage claim. Monthly spend variability cannot be substituted for daily residual standard deviation. Serial dependence or timing uncertainty needs its own stated model/scenarios. If no supported range is available, return `trough_band_cents: null` and the limitation; do not manufacture endpoints or label the heuristic calibrated.
 
 ## Discretionary modeling
 
@@ -110,39 +110,79 @@ Refinements (apply only when supported by data):
 
 - **Day-of-week.** Saturdays and Sundays are typically heavier — apply per-DOW factors.
 - **Month start vs end.** Discretionary tends to spike around paydays. If recurring inflows land on the 1st and 15th, consider a small post-payday boost.
-- **Seasonal.** Holiday spending in November–December is real. If forecast horizon crosses these months, allow a +20% multiplier and document it.
+- **Seasonal.** Holiday spending in November–December is real. If forecast horizon crosses these months, apply only a data-supported adjustment or an explicitly user-selected sensitivity scenario; do not invent a default uplift.
 
 Document any refinement in the output's `methodology` field so the user can see exactly what was assumed.
 
 ## Output contract
 
+A complete synthetic two-day forecast (the usual horizon may be longer):
+
 ```json
 {
-  "horizon": { "start": "2026-04-25", "end": "2026-06-24", "days": 60 },
+  "horizon": {
+    "start": "2026-04-26",
+    "end": "2026-04-27",
+    "days": 2
+  },
   "accounts": [
     {
       "account_id": "acc_chk_001",
-      "starting_balance_cents": 1247500,
-      "ending_balance_cents": 932100,
-      "trough_balance_cents": 124300,
-      "trough_date": "2026-05-30",
-      "trough_band_cents": [82100, 166500],
-      "first_breach_date": null,
-      "breach_days": 0,
-      "safety_floor_cents": 100000
+      "starting_balance_cents": 10000,
+      "ending_balance_cents": 6401,
+      "trough_balance_cents": 6401,
+      "trough_date": "2026-04-27",
+      "trough_band_cents": null,
+      "first_breach_date": "2026-04-27",
+      "breach_days": 1,
+      "safety_floor_cents": 8000
     }
   ],
   "daily": [
-    { "date": "2026-04-25", "balances": { "acc_chk_001": 1247500 }, "flows": [] },
-    { "date": "2026-05-01", "balances": { "acc_chk_001": 1093200 },
+    {
+      "date": "2026-04-26",
+      "balances": {
+        "acc_chk_001": 9000
+      },
       "flows": [
-        { "account_id": "acc_chk_001", "amount_cents": -273500, "label": "Mortgage P&I", "type": "recurring" },
-        { "account_id": "acc_chk_001", "amount_cents": -78000,  "label": "Mortgage escrow", "type": "recurring" }
+        {
+          "account_id": "acc_chk_001",
+          "amount_cents": -1000,
+          "label": "Discretionary estimate",
+          "type": "discretionary"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-27",
+      "balances": {
+        "acc_chk_001": 6401
+      },
+      "flows": [
+        {
+          "account_id": "acc_chk_001",
+          "amount_cents": -1000,
+          "label": "Discretionary estimate",
+          "type": "discretionary"
+        },
+        {
+          "account_id": "acc_chk_001",
+          "amount_cents": -1599,
+          "label": "Recurring bill",
+          "type": "recurring"
+        }
       ]
     }
   ],
-  "alerts": [],
-  "methodology": "Daily discretionary derived from 180-day rolling average across 23 non-recurring categories; 1.5σ confidence band; weekend-adjusted paychecks; no seasonal multiplier in this horizon."
+  "alerts": [
+    {
+      "type": "projected_below_floor",
+      "account_id": "acc_chk_001",
+      "first_breach_date": "2026-04-27",
+      "trough_balance_cents": 6401
+    }
+  ],
+  "methodology": "Synthetic two-day example with a reconciled April 25 closing balance; -180000 cents over 180 covered days gives -1000 cents/day. No supported uncertainty model; range unavailable."
 }
 ```
 
@@ -162,8 +202,8 @@ When a breach is detected:
         { "date": "2026-05-15", "amount_cents": -350000, "label": "Property tax (annual)" }
       ],
       "suggested_actions": [
-        "Move $50,000 from savings before 2026-05-14",
-        "Defer discretionary spend by $20,000 across the next 3 weeks"
+        "Compute the transfer needed to reach the configured safety floor from the signed trough; check the source account can fund it",
+        "Evaluate a dated, quantified discretionary reduction and rerun the forecast"
       ]
     }
   ]
@@ -174,6 +214,6 @@ When a breach is detected:
 
 - **Never forecast for non-cash accounts.** Brokerage/401k/HSA balances are not cash flows; they're holdings. Skip them.
 - **Mortgage prepayments are explicit, not implicit.** A user's standard mortgage payment is recurring; an extra principal payment is a `category_override`. Do not project extra principal.
-- **Discretionary average is a tail, not a forecast.** The band exists to remind the user this is an estimate; the trough's lower bound is the planning number, not the central one.
+- **Discretionary average is a tail, not a forecast.** The band exists to remind the user this is an estimate; use a supported adverse scenario for planning; a heuristic or missing range is not a guaranteed lower bound.
 - **Don't double-count.** Recurring entries are excluded from the discretionary calculation by definition (a transaction tied to a recurring cluster is not in the discretionary set).
 - **Refresh frequently.** A 60-day forecast becomes stale in days as new transactions land. The agent layer should re-run after every drop.

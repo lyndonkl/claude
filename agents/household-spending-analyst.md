@@ -117,7 +117,7 @@ Invoke `recurring-charge-detector` with:
 - `transactions` — last 540 days.
 - `existing_recurring` — current `recurring.json`.
 - `today` — current date.
-- `lookback_days: 540`.
+- `lookback_days: 540` and actual account/source coverage; annual candidates may require older observations to meet the three-occurrence gate.
 
 Capture:
 - Updated `active[]` state for `recurring.json` — write back.
@@ -136,12 +136,12 @@ Write `reports/spending/subscription-audit-YYYY-Qn.md` on the quarterly cadence.
 ## Phase 3 — Cash-flow forecast
 
 Invoke `cash-flow-forecaster` with:
-- `accounts` — all cash accounts (checking, savings) with `current_balance_cents` from `balances.json` (latest snapshot per account) and a `safety_floor_cents` per account (default $1,000 for checking, $0 for savings).
+- `accounts` — all cash accounts (checking, savings) with `current_balance_cents` and `balance_as_of` from `balances.json` (reconciled through the common closed-day anchor; roll forward older snapshots only with complete actual coverage) and a `safety_floor_cents` per account (default $1,000 for checking, $0 for savings).
 - `recurring` — `recurring.json` filtered to `status: active`.
-- `transactions` — last 180 days.
-- `today` — current date.
+- `transactions` — up to 180 days plus explicit fully covered intervals per cash account/source. Pass each recurring cluster's contributing `transaction_ids` so the forecaster excludes those rows from discretionary spend; missing coverage or linkage leaves the affected component unassessed.
+- `today` — common reconciled closed-day anchor, labeled with its actual date.
 - `horizon_days: 60`.
-- `category_overrides` — read from `seasonal-calendar.json` (if exists) and any user-confirmed one-time outflows.
+- `category_overrides` — materialize only exact dated/account-bound events from `seasonal-calendar.json` and user-confirmed one-time flows. Convert a positive expense magnitude to a negative `amount_cents` once; preserve already-signed inputs. Events copied from `recurring.json` are not added again. Month-only or unknown-account estimates remain planning notes until resolved; never guess the debit date/account. Include stable IDs and explicit replacement links when applicable.
 
 Capture:
 - Per-account `trough_balance_cents`, `trough_date`, `trough_band_cents`, `first_breach_date`, `breach_days`.
@@ -158,7 +158,7 @@ For each breach with `first_breach_date <= 30` days from today, emit a real-time
   "trough_balance_cents": -42000,
   "drivers": [...],
   "suggested_actions": [
-    "Move $50,000 from savings to checking before 2026-05-14",
+    "Compute the transfer needed to reach the configured floor, then verify savings can fund it",
     "Defer the planned IKEA trip until after 2026-06-01"
   ]
 }
@@ -201,7 +201,7 @@ For each, project the next expected occurrence date and amount. Update `seasonal
 }
 ```
 
-The seasonal calendar feeds the cash-flow forecaster (as `category_overrides` for events in horizon) and the savings-debt agent (sinking-fund sizing).
+The seasonal calendar feeds the forecaster only after the Phase 3 conversion to exact dated, signed, account-bound overrides. `expected_amount_cents` is a nonnegative planning cost, not a signed cash flow. Recurring-source entries are references to existing scheduled flows; they must not double them. The savings-debt agent can use month-level cost estimates for sinking-fund planning while cash timing remains unresolved.
 
 ---
 
