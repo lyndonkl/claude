@@ -8,7 +8,7 @@
       "levels": {
         "1": "No systematic test design",
         "2": "Basic tests, insufficient samples",
-        "3": "Proper sample sizes, good coverage",
+        "3": "Justified sampling scope and counts, with missing tests explicitly NOT_RUN",
         "4": "Comprehensive tests with edge cases",
         "5": "Statistically rigorous with multiple test types"
       }
@@ -31,7 +31,7 @@
         "1": "No interpretation of results",
         "2": "Basic pass/fail only",
         "3": "Clear interpretation with thresholds",
-        "4": "Nuanced interpretation with recommendations",
+        "4": "Separate task evidence from model consistency; preserve FAIL, ERROR and NOT_RUN with conditional recommendations",
         "5": "Actionable conclusions with alternatives"
       }
     },
@@ -42,7 +42,7 @@
         "1": "No group structure tests",
         "2": "Identity test only",
         "3": "Closure and inverse tests",
-        "4": "Full group axiom verification",
+        "4": "Sampled axiom checks with mathematical justification and explicit limits",
         "5": "Complete with algebraic closure for Lie groups"
       }
     },
