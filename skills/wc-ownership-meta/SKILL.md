@@ -40,7 +40,9 @@ where `captaincy_share` = the fraction **of owners** who captain him this round 
 **Worked example.** A forward owned by 50% of the field, captained by 30% of those owners:
 `EO = 50 x (1 + 0.30) = 65%`. Effectively 65% of the field's *scoring exposure* sits on this player once the armband is counted. A 40%-owned mid captained by only 5% of owners: `EO = 40 x 1.05 = 42%` — heavily owned but not a captaincy threat, so missing him costs floor, not the doubled swing. A 6%-owned differential captained by 1% of its owners: `EO ≈ 6.06%` — missing him costs almost nothing to your rank; owning *and* it hauling is where rank is won.
 
-EO is the quantity every other section consumes. It is capped conceptually at the doubling ceiling (a player 100% owned and 100% captained has EO = 200%, i.e. the field's entire doubled exposure).
+**Canonical units:** serialize `own_pct` and `EO` as percentages: 50 means 50%, and 65 means 65%. `captaincy_share` is a fraction of owners: 0.30 means 30% of owners, not 30% of all managers. Convert an all-manager captain poll to the conditional share only when its denominator and ownership population match; zero ownership implies zero captain exposure. Reject an incompatible or ambiguous denominator. For the supplied rules' doubling-captain model, EO ranges from 0 to 200%. If those rules use another multiplier, return the affected model as incompatible.
+
+For point-valued arithmetic below, derive `EO_fraction = EO / 100` exactly once; never subtract a percentage from 1. A 6.06% EO player with a 10-point ceiling has `leap_value = 10 × (1 - 0.0606) = 9.394` points, while a 65% EO player has `miss_risk = 0.65 × 10 = 6.5` points. These are heuristic exposure contributions, not measured rank changes. Read declared units on older signals; missing units block the affected arithmetic rather than guessing from magnitude.
 
 ### 2. The three regimes (classify every player vs our squad)
 
@@ -48,7 +50,7 @@ For each player, cross "do we own him?" with "is his EO high or low?" and read t
 
 | Our holding | Player EO | If he HAULS | Read |
 |---|---|---|---|
-| **We own** | **high-EO** | We **hold station** — everyone else got it too | Necessary to not fall behind; insufficient to climb. This is the cost of staying in the race. |
+| **We own** | **high-EO** | Relative exposure depends on our captain multiplier | Owning once can still underweight EO above 100%; compare our scoring exposure with `EO_fraction`. |
 | **We MISS** | **high-EO** | We **drop, hard** | The template-protection risk. The single reason a leader covers chalk. The doubled chalk captain we don't own is the classic lead-killer. |
 | **We own** | **low-EO** | We **leap the field** | Where rank is won. The differential. One of these per round jumps thousands of places. |
 | We own | low-EO | (he blanks) | Costs us almost nothing vs the field — the field didn't have him either. The cheap downside that makes differentials asymmetric. |
@@ -63,13 +65,13 @@ These are the two lists every consumer reads off this signal.
 
 **TEMPLATE SET** = the high-EO core you cannot afford to *miss* when protecting. Construction:
 - Rank all players by EO; take everyone in the template-grade band (top-decile EO, plus any player whose `captaincy_share` alone makes him a doubled-haul threat even at moderate ownership).
-- For each, record `EO`, `miss_risk` = `EO x ceiling[player]` (the rank damage if he hauls and we're not on him — ceiling from the player-ev signal), and whether **we currently cover him**.
+- For each, record `EO`, `miss_risk` = `EO_fraction x ceiling[player]` (a point-exposure heuristic if he hauls and we do not own him — ceiling from the player-ev signal), and whether **we currently cover him**.
 - The template set is the protect-objective shopping list: every uncovered member is a fitness penalty under `θ=protect` (§5). The chalk captain is its most important single entry.
 
 **DIFFERENTIAL LIST** = the live-ceiling, low-ownership picks that *gain* rank when chasing. Construction:
 - Filter to differential-grade EO (sub ~10–15% EO, ideally sub-10% field ownership).
 - Keep only those with a **live ceiling this round** — a real route to a haul (penalty taker, set-piece threat, nailed starter with xGI vs a weak opponent, a clean-sheet defender from a favourite vs a minnow). A low-owned player with no ceiling is not a differential, just an unowned bad pick.
-- Score each on `leap_value` = `ceiling[player] x (1 − EO[player])` — the rank-gain weight, high when the ceiling is real and the field isn't there. This is exactly the weight `θ=gain` rewards in §5.
+- Score each on `leap_value` = `ceiling[player] x (1 − EO_fraction[player])` — the rank-gain weight, high when the ceiling is real and the field isn't there. This is exactly the weight `θ=gain` rewards in §5.
 - Rank descending; this is the gain-objective shopping list.
 
 A picked-over differential (one whose ownership is *rising* round on round — see §4 under-reaction) is annotated "closing": its leverage decays as the field arrives, so its value is highest **now**.
@@ -85,7 +87,7 @@ The field is predictable in aggregate. Project its likely moves each round from 
 4. **In knockouts ownership COMPRESSES onto survivors.** As nations are eliminated, the field's squads converge onto the 8–16 surviving favourites; ownership concentrates, differentials get scarce and precious, and EO on the surviving stars climbs toward saturation. Differential value rises in knockouts precisely because there are fewer live differentials to go around.
 
 **The two flags (the deliverable):**
-- **field_concentration_flags (FADE ops).** Where the field is *over-concentrated* — a player (especially a captain) carrying EO so high that if he blanks, simply **not owning him gains you rank** while the field stalls. A 40%-captained forward against a defence that is tougher than its reputation is the textbook fade: the field is paying full chalk price for a coin-flip. Flag the player, his EO, the reason the concentration is mispriced, and the rank gained if he blanks.
+- **field_concentration_flags (FADE ops).** Where the field is *over-concentrated* — a player (especially a captain) carrying EO so high that if he blanks, simply **not owning him gains you rank** while the field stalls. A 40%-captained forward against a defence that is tougher than its reputation is the textbook fade: the field is paying full chalk price for a coin-flip. Flag the player, his EO, the reason the concentration is mispriced, and the exposure avoided if he blanks; do not claim a numeric rank gain without a supported field-score model.
 - **under_reaction_flags (GET-THERE-FIRST ops).** Where the field is *under-reacting* — a fixture swing, a rotation/role change, an injury return, a newly-confirmed penalty duty the field hasn't priced yet. These are tomorrow's chalk at today's differential ownership. Flag the player, the catalyst, current vs projected-next-round ownership, and the "buy now" window before the lag closes.
 
 These two flags are the actionable output of the field model: fade the over-loved chalk, front-run the under-reacted edge.
@@ -98,16 +100,16 @@ These two flags are the actionable output of the field model: fade the over-love
 
 ```
 ownership_leverage(c | protect) = − w_protect · Σ_{p ∈ template_set, p ∉ c} miss_risk[p]
-                                = − w_protect · Σ_{uncovered template p} EO[p] · ceiling[p]
+                                = − w_protect · Σ_{uncovered template p} EO_fraction[p] · ceiling[p]
 ```
 
-Every uncovered template member subtracts; the chalk captain (highest `EO·ceiling`) dominates the sum. A protect-candidate scores well by leaving no high-EO haul uncovered.
+Every uncovered template member subtracts; the chalk captain (highest `EO_fraction·ceiling`) dominates the sum. A protect-candidate scores well by leaving no high-EO haul uncovered.
 
 **θ = gain (chasing) — differentiate-reward.** Reward being *overweight* low-ownership pieces with live ceilings. A differential haul the field doesn't own is where rank is won:
 
 ```
 ownership_leverage(c | gain) = + w_gain · Σ_{p ∈ differential_list, p ∈ c} leap_value[p]
-                             = + w_gain · Σ_{owned differential p} ceiling[p] · (1 − EO[p])
+                             = + w_gain · Σ_{owned differential p} ceiling[p] · (1 − EO_fraction[p])
 ```
 
 Every owned, live-ceiling differential adds; the term is largest when the ceiling is real and EO is near zero. A gain-candidate scores well by carrying differentials the field is not on.
@@ -148,6 +150,7 @@ source_urls:
 ---
 
 objective: { theta: protect|gain|neutral, leverage_weight: <w> }
+units: { own_pct: percent, EO: percent, captaincy_share: fraction_of_owners }
 
 field_ownership:                   # field ownership %, 0–100, web-searched
   <player>: { own_pct: <0–100>, captaincy_share: <0–1>, source: <url|estimated|manager-provided> }
@@ -158,7 +161,7 @@ effective_ownership:               # EO = own_pct x (1 + captaincy_share)
 template_set:                      # high-EO core you cannot afford to MISS (protect shopping list)
   - player: <name>
     EO: <0–200>
-    miss_risk: <EO x ceiling>
+    miss_risk: <(EO / 100) x ceiling, points>
     we_cover: <true|false>
     is_chalk_captain: <true|false>
 
@@ -166,7 +169,7 @@ differential_list:                 # live-ceiling low-ownership picks (gain shop
   - player: <name>
     EO: <0–200>
     own_pct: <0–100>
-    leap_value: <ceiling x (1 − EO)>
+    leap_value: <ceiling x (1 − EO / 100), points>
     ceiling_basis: <pen taker | set-piece threat | CS defender vs weak attack | xGI vs soft opp>
     trend: <stable|closing>        # "closing" = ownership rising, value is highest now
 
@@ -203,7 +206,7 @@ rival_overlay:                     # mini-league rival-relative leverage (overri
 - **Ownership is web-searched or estimated — cite the trend.** There is no ownership API here. Every `own_pct` and `captaincy_share` traces to a public ownership-trend source URL or is marked `estimated` / `manager-provided`. An ownership table with no source is not persisted as fact.
 - **National ≠ game ownership → cap confidence.** If only *national-team* popularity is available (how popular the nation is) but not actual in-game selection %, that is a proxy, not the signal. Mark those entries `estimated` and **cap the signal confidence at 0.35** with a "needs ownership confirmation before lock" flag — per the load-bearing-fact rule in `signal-framework.md`. Do not let a guessed ownership number drive a high-confidence fade.
 - **EO not raw ownership for any rank read.** A player heavily owned but rarely captained is a different rank object from a heavily-captained one. Always pass EO (with the captaincy share) downstream, never bare ownership — the captaincy multiplier *is* the leverage.
-- **Leverage sign must flip with θ.** Cover-penalty under protect, differentiate-reward under gain. If the same candidate's `ownership_leverage` doesn't change sign between a leader and a chaser, the term is mis-wired (the symmetric check `wc-fitness-eval` relies on).
+- **Leverage follows θ.** Cover-penalty under protect, differentiate-reward under gain. For nonnegative weights, the protect contribution is nonpositive and the gain contribution is nonnegative; either can be zero when its applicable set is empty. Do not invent a nonzero adjustment merely to force a sign change.
 - **A differential needs a live ceiling.** Never list a low-owned player as a differential without a concrete route to a haul this round (pen/set-piece/role/fixture). Low ownership alone is not an edge — it is just an unowned bad pick.
 - **Mini-league overrides the global field when they conflict** — the prize is the friends' table, not the global percentile. But mark `rival_overlay.visibility` honestly: rival squads are only partially observable, so rival-relative leverage carries lower confidence than global EO and must say so.
 - **Read, don't re-derive.** Ceilings come from the `player-ev` signal and clean-sheet probabilities from `clean-sheet`; do not recompute them here — this skill turns *ownership* into leverage, nothing else.
