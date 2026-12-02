@@ -26,7 +26,7 @@
 
 **Temperature stages**: 120-130°F myosin denatures (rare steak), 140-150°F collagen shrinks squeezing water (drier), 160°F+ actin denatures (well-done, dry), 180°F+ collagen converts to gelatin (braising temp for tough cuts).
 
-**Implications**: Tender cuts cook to 125-145°F, tough cuts with collagen cook to 180°F+ (collagen → gelatin), fish 120-140°F (delicate), eggs 145°F whites set, 155°F yolks set, 180°F rubbery.
+**Implications**: Protein texture changes are not pathogen-reduction guarantees. Use the food-specific safety endpoints in [the recipe template](template.md#verified-home-cooking-minimums); tougher cuts may need further cooking for tenderness. Do not infer safe doneness from a denaturation temperature.
 
 **Techniques**: Brining (salt denatures proteins, allows water retention), marinades (acid denatures surface, can make mushy if too long), resting (proteins relax and reabsorb liquid).
 
@@ -126,21 +126,21 @@
 
 **Principle**: Cook in vacuum-sealed bag in water bath at precise temp for even, edge-to-edge doneness.
 
-**Benefits**: Perfect doneness throughout, impossible to overcook (at target temp), tenderization over long times (tough cuts at 140-165°F for 24-72h).
+**Benefits**: Precise temperature control can improve evenness; time still affects both texture and safety.
 
-**Method**: (1) Season, seal in bag, (2) set water bath to target final temp (130°F for medium-rare), (3) cook (steaks 1-4h, chicken 1-3h, short ribs 48-72h), (4) sear after for crust (30 sec/side, screaming hot pan).
+**Method**: Select an authoritative, validated protocol for the actual food, thickness, starting temperature, and equipment. Distinguish time to heat the center from the required pasteurization hold, and include cooling/storage limits if not serving immediately. Only then give bath temperature and duration. If these conditions are unavailable, request them or use conventional cooking endpoints; do not apply a generic 130°F setting and 1–3 hour window to chicken or other foods.
 
-**Limitations**: No Maillard crust (must sear after), requires equipment.
+**Limitations**: Bath temperature alone does not establish safety. A finishing sear adds crust; it does not repair an unverified center-temperature/hold schedule.
 
 ### Confit
 
-**Principle**: Cook and preserve in fat at low temp (180-200°F) until tender, store in fat.
+**Principle**: Cook in fat at low heat until tender, verifying the food-specific safety endpoint. Fat coverage alone is not a preservation process.
 
 **Traditional**: Duck confit (legs in duck fat 2-3h). **Modern**: Olive oil confit (garlic, tomatoes, fish at 180°F until tender).
 
-**Method**: (1) Season (salt, herbs), (2) submerge in fat, (3) cook low (180-200°F) until tender (1-3h duck, 30-60min fish/garlic), (4) cool in fat, store submerged (weeks in fridge), (5) reheat by crisping in oven.
+**Method**: (1) Season, (2) submerge in fat, (3) follow a food-specific recipe and verify safe internal temperature, (4) cool promptly in shallow containers and refrigerate at 40°F/4°C or below, (5) follow safe reheating guidance. Use cooked meat/poultry leftovers within 3–4 days or freeze; do not promise weeks of storage. [USDA handling guidance](https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely).
 
-**Science**: Low temp tenderizes without drying, fat seals from oxygen (preservation).
+**Storage limit for garlic in oil**: Refrigerate at 40°F/4°C or below for no more than 4 days, or freeze. An oxygen-poor oil environment can support botulism; oil does not make garlic safe for extended storage. [NCHFP guidance](https://nchfp.uga.edu/how/freeze/vegetables/freezing-garlic-in-oil).
 
 ### Braising
 
@@ -158,9 +158,9 @@
 
 **Common applications**: Lacto-fermentation (vegetables + salt → lactic acid, sauerkraut/kimchi), koji fermentation (rice + *Aspergillus oryzae* → miso/soy sauce), wild fermentation (sourdough).
 
-**Quick ferment** (3-7 days): (1) Submerge vegetables in 2-3% salt brine (20-30g per liter water), (2) keep submerged (weight down), (3) room temp loosely covered, (4) taste daily (tangier over time), (5) refrigerate when desired.
+**Home fermentation**: Use a tested recipe for the actual vegetable, with its salt basis, ingredient proportions, temperature, time, and storage directions. Do not substitute a universal 2–3% brine or taste-only completion test. If a validated process is unavailable, return that missing requirement rather than improvise preservation instructions. [NCHFP guidance](https://nchfp.uga.edu/how/ferment/general-information-on-ferment/general-information-on-fermenting/).
 
-**Benefits**: Umami, probiotic, shelf-stable, complex acid.
+**Benefits**: Flavor development and acidity. Fermentation alone does not make a product shelf-stable; follow the tested process for refrigeration or any subsequent canning step.
 
 ---
 
@@ -275,7 +275,7 @@
 
 ### Tasting & Adjustment
 
-**When to taste**: (1) After each major ingredient addition, (2) after seasoning increments, (3) before service (final adjustment).
+**When to taste**: Only when ingredients are safe to sample; never taste raw animal products or food with unsafe/unknown storage. For safe cooked food: after major ingredient additions, seasoning increments, and before service.
 
 **What to assess**: Salt level (enough? too much?), acid balance (bright enough? too sour?), fat/body (rich enough? too heavy?), texture (right consistency? need thickening/thinning?), temperature (taste at serving temp—affects perception).
 

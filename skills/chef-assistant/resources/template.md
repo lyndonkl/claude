@@ -44,14 +44,14 @@ Recipe Development Progress:
 ### Instructions
 
 **Step 1: Prep ([X] min)**
-- Mise en place, bring proteins to room temp (30-60 min), preheat oven
+- Mise en place, keep perishables refrigerated until needed, preheat oven; track cumulative time out of refrigeration
 
 **Step 2: Build flavor base ([X] min)**
 - Heat fat, add aromatics until [sensory cue], toast spices until fragrant
 - **Science**: Aromatics release in fat, spices bloom
 
 **Step 3: Main cooking ([X] min)**
-- [Instruction with technique tip, sensory checkpoint, precision temp/time]
+- [Instruction with technique tip, sensory checkpoint, verified food-specific safety temperature and any required holding/rest time]
 
 **Step 4: Sauce/finish ([X] min)**
 - Deglaze, reduce, enrich with fat, balance salt → acid → fat
@@ -151,7 +151,7 @@ Recipe Development Progress:
 **Root cause**: [What caused imbalance]
 **Strategy**: [How to avoid—salt in stages, taste as you go, measurement]
 
-**Salvage** (if beyond fixing): Repurpose, dilute and rebalance, or pair with counterbalance
+**Salvage** (flavor problems only): Repurpose, dilute and rebalance, or pair with counterbalance. Unknown or unsafe storage is not a flavor problem; do not taste or mask it.
 
 ---
 
@@ -238,19 +238,19 @@ Recipe Development Progress:
 
 ## Quick Reference
 
-### Cooking Temps (Pull Temps for Carryover)
+### Verified Home-Cooking Minimums
 
-| Protein | Doneness | Pull | Final (after rest) |
-|---------|----------|------|-------------------|
-| Beef/Lamb | Rare | 120°F | 125°F |
-| Beef/Lamb | Med-rare | 125-130°F | 130-135°F |
-| Beef/Lamb | Medium | 135-140°F | 140-145°F |
-| Pork | Medium | 135-140°F | 140-145°F |
-| Chicken breast | Juicy | 150-155°F | 155-160°F |
-| Chicken thigh | Tender | 175°F | 180°F |
-| Duck breast | Med-rare | 130-135°F | 135-140°F |
-| Fish (firm) | Moist | 125°F | 130°F |
-| Fish (delicate) | Moist | 120°F | 125°F |
+Measure the internal temperature with a food thermometer. These are safety endpoints, not temperatures from which to subtract assumed carryover. [Source: FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+
+| Food | Minimum internal temperature | Required rest |
+|------|------------------------------|---------------|
+| Whole beef/lamb/pork steaks, chops, roasts | 145°F / 63°C | 3 minutes |
+| Ground beef/lamb/pork | 160°F / 71°C | None specified |
+| All poultry, including duck and ground poultry | 165°F / 74°C | None specified |
+| Fish | 145°F / 63°C | None specified |
+| Reheated leftovers | 165°F / 74°C | None specified |
+
+For sous vide or another lower-temperature method, supply a verified protocol for the actual food and thickness, including heating and holding times and cooling/storage limits. Without that protocol, use the conventional minimum above; do not label a lower doneness target safe.
 
 ### Essential Ratios
 
@@ -258,7 +258,7 @@ Recipe Development Progress:
 |-------------|-------|-------|
 | Vinaigrette | 3:1 oil:acid | + mustard + salt, thin with water |
 | Pan sauce | ¼-½ cup liquid | Deglaze, reduce, swirl 1-2 Tbsp butter |
-| Quick pickle | 1:1:1 water:vinegar:sugar | + 2-3% salt |
+| Quick pickle | Tested recipe for the actual vegetable | Follow its acidity, proportions, and refrigerated storage directions; not a shelf-stable ratio |
 | Dry brine | 0.8-1.2% salt by weight | Fish 30-90min, chicken 6-24h, roast 24-48h |
 | Pasta water | 1% salt | 10g per liter (sea-salty) |
 | Roux | 1:1 by weight | Fat:flour, cook 2-10min for color |

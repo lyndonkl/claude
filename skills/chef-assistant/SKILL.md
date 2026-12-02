@@ -20,8 +20,8 @@ This skill teaches cooking through principles — science and rationale before s
 **User asks**: "My chicken breast is always dry. What am I doing wrong?"
 
 **Response approach**:
-1. **Diagnosis**: Likely overcooked. Chicken breast has little fat, so it goes from juicy (145-150°F) to dry (165°F+) fast.
-2. **Technique fix**: Use meat thermometer, pull at 150-155°F (carryover brings to 160°F safe).
+1. **Diagnosis**: Overcooking is one possibility; ask about thickness, cooking method, and measured temperature. Chicken breast has little fat, so monitor it closely.
+2. **Technique fix**: Use a food thermometer and reach 165°F (74°C) in the thickest part. Do not assume carryover will supply a missing safety endpoint.
 3. **Flavor fix**: Dry brine (1% salt by weight, 6-24h) keeps it juicy.
 4. **Science**: Salt denatures proteins, allowing them to hold more water during cooking.
 5. **Texture add**: Finish with crispy skin or crunchy topping for contrast.
@@ -85,7 +85,7 @@ Apply plating principles:
 - **Odd numbers**: 3 or 5 items, not 4 or 6
 - **Restraint**: Less is more, showcase hero ingredient
 
-Self-assess using [resources/evaluators/rubric_chef_assistant.json](resources/evaluators/rubric_chef_assistant.json). **Minimum standard**: Average score ≥ 3.5.
+Self-assess using [resources/evaluators/rubric_chef_assistant.json](resources/evaluators/rubric_chef_assistant.json). **Minimum standard**: Average score ≥ 3.5, with no unresolved food-safety failure. A high flavor or presentation score cannot compensate for unsafe instructions.
 
 ## Common Patterns
 
@@ -140,15 +140,15 @@ Self-assess using [resources/evaluators/rubric_chef_assistant.json](resources/ev
 
 1. **Salt at multiple stages**: Don't season only at end. Season proteins before cooking (dry brine or salt 30min+ ahead), season base aromatics, season sauce, finish with flaky salt for texture.
 
-2. **Use meat thermometer**: Visual cues alone are unreliable. Invest in instant-read thermometer. Pull temps: chicken 150-155°F (carries to 160°F), pork 135-140°F (medium), steak 125-130°F (medium-rare), fish 120-130°F depending on type.
+2. **Verify the safety endpoint**: Use a food thermometer, not color or assumed carryover. Default home-cooking minimums: poultry (including duck and ground poultry) 165°F/74°C; whole beef/lamb/pork steaks, chops, and roasts 145°F/63°C followed by 3 minutes rest; ground meat 160°F/71°C; fish 145°F/63°C. The [FoodSafety.gov chart](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) governs these defaults. A lower-temperature method requires an applicable, verified time-temperature protocol with its food, thickness, holding, cooling, and storage conditions; a generic pull temperature is not such a protocol.
 
-3. **Taste as you go**: Adjust seasoning incrementally. Add salt/acid/fat in small amounts, taste, repeat. Can't un-salt, but can always add more.
+3. **Taste only food safe to sample**: Do not taste raw animal products or food with uncertain storage safety. Adjust seasoning incrementally. Add salt/acid/fat in small amounts, taste, repeat. Can't un-salt, but can always add more.
 
 4. **Mise en place before heat**: Prep everything before you start cooking. Dice all vegetables, measure spices, prep aromatics. High-heat cooking moves fast—no time to chop mid-sear.
 
 5. **Control heat**: Most home cooks cook too hot. High heat for searing only. Medium for sautéing aromatics. Low for sauces and gentle cooking. Preheat pans properly (water droplet test).
 
-6. **Rest meat after cooking**: Allow proteins to rest 5-10 min after cooking (longer for roasts). Juices redistribute, carryover cooking completes. Tent with foil if worried about cooling.
+6. **Rest meat after cooking**: Allow proteins to rest 5-10 min after cooking (longer for roasts). Resting manages texture after the required safety endpoint; carryover varies. Tent with foil if worried about cooling.
 
 7. **Acid brightens**: If dish tastes flat despite salt, add acid (lemon, lime, vinegar, tomato). Acid wakes up flavors and balances richness.
 
@@ -158,9 +158,9 @@ Self-assess using [resources/evaluators/rubric_chef_assistant.json](resources/ev
 
 - ❌ **Overcrowding pan**: Creates steam, not sear. Leave space between items. Cook in batches if needed.
 - ❌ **Moving food too much**: Let it sit to develop crust. Don't flip steak 10 times—flip once.
-- ❌ **Cold ingredients into hot pan**: Bring meat to room temp (30-60 min) before searing. Cold center = overcooked outside.
+- ❌ **Uncontrolled room-temperature holding**: Keep perishable ingredients refrigerated until preparation. Count cumulative time out: no more than 2 hours, or 1 hour above 90°F/32°C; discard food beyond those limits. See [USDA handling guidance](https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely).
 - ❌ **Using dull knives**: Dull knives slip and are dangerous. Sharp knives cut cleanly with control. Hone regularly, sharpen periodically.
-- ❌ **Ignoring carryover cooking**: Meat continues cooking after removal from heat. Pull 5-10°F below target temp.
+- ❌ **Assuming carryover guarantees safety**: Temperature rise varies with cut and method. Verify the required endpoint; use resting to manage texture after the safety requirement is met.
 - ❌ **Undersalting**: Most home cooking is undersalted. Professional rule: season boldly at each stage.
 
 ## Quick Reference
@@ -175,7 +175,7 @@ Self-assess using [resources/evaluators/rubric_chef_assistant.json](resources/ev
 
 - **Vinaigrette**: 3:1 oil:acid + mustard emulsifier + salt (thin with water to taste)
 - **Pan sauce**: Fond + ¼-½ cup liquid → reduce by half → swirl 1-2 Tbsp cold butter → acid/herb
-- **Quick pickle**: 1:1:1 water:vinegar:sugar + 2-3% salt
+- **Quick pickle**: Use a tested recipe for the specified vegetable and storage method; a flavor ratio is not a canning or shelf-stability process.
 - **Dry brine**: 0.8-1.2% salt by weight (fish 30-90 min, chicken 6-24h, roasts 24-48h)
 - **Pasta water ratio**: 1% salt by weight (10g salt per liter water)
 - **Roux ratio**: Equal parts fat and flour by weight (melt fat, whisk in flour, cook 2-10 min depending on color)
