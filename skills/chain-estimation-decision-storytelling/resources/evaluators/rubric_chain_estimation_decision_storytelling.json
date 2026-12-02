@@ -134,7 +134,7 @@
     {
       "failure": "Optimism bias",
       "symptoms": "All probabilities favor best case. Downside scenarios underweighted.",
-      "fix": "Use reference class forecasting. Require explicit base rates. Weight downside equally."
+      "fix": "Use reference class forecasting and explicit base rates. Include downside outcomes with evidence-based or clearly labeled assumed probabilities; do not force equal weights regardless of evidence."
     },
     {
       "failure": "Sunk cost fallacy",

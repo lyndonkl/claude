@@ -19,23 +19,19 @@ Three phases: Estimation (quantify uncertain variables with ranges and probabili
 ```markdown
 # Should we build custom analytics or buy a SaaS tool?
 
-## Estimation
-Build custom: $200k-$400k dev cost (60% likely $300k), $50k/year maintenance
-Buy SaaS: $120k/year subscription, $20k implementation
+## Estimation (synthetic assumptions, all amounts undiscounted)
+Build development: 70% chance $300k, 30% chance $600k; $50k/year maintenance
+Buy SaaS: $20k implementation +$120k/year subscription
+Compare the same three-year cost horizon; this simple illustration omits discounting.
 
 ## Decision
-Expected 3-year cost:
-- Build: $300k + (3 × $50k) = $450k
-- Buy: $20k + (3 × $120k) = $380k
-- Difference: $70k savings with Buy
-
-Expected value with risk adjustment:
-- Build: 30% chance of 2x cost overrun → $510k expected
-- Buy: 95% confidence in pricing → $380k expected
-- Recommendation: Buy (lower cost, lower risk)
+Base-case Build cost: $300k +3×$50k=$450k
+Expected Build cost: .70×$300k +.30×$600k +3×$50k=$540k
+Buy cost: $20k +3×$120k=$380k
+Expected cost difference: $160k in favor of Buy
 
 ## Story
-"We evaluated building custom analytics vs. buying a SaaS solution. While building seems cheaper initially ($300k vs. $380k over 3 years), custom development carries significant risk—30% of similar projects experience 2x cost overruns, bringing expected cost to $510k. The SaaS solution offers predictable pricing, faster time-to-value (2 months vs. 8 months), and proven reliability. Recommendation: Buy the SaaS tool, saving $130k in expected costs and delivering value 6 months earlier."
+"Under these assumed costs and probabilities, Buy costs $380k over three years versus $540k expected for Build, a $160k difference. The modeled build overrun drives part of that gap. Recommend Buy on these cost assumptions, subject to checking requirements and funding. Timing and reliability have not been estimated here."
 ```
 
 ## Workflow
@@ -61,11 +57,11 @@ For each alternative, quantify costs (fixed, variable, opportunity), estimate be
 
 **Step 3: Analyze decision with expected value**
 
-Calculate expected outcomes for each alternative (probability-weighted averages), compare using decision criteria (NPV, payback period, IRR, utility), identify dominant option (best expected value or risk-adjusted return), and test robustness (does conclusion hold across reasonable input ranges?). Document assumptions explicitly. See [Common Patterns](#common-patterns) for decision-type specific approaches.
+Check hard constraints before ranking: if no option is feasible, report that result and any conditional funding/scope request; a high EV does not authorize a budget exception. Calculate expected outcomes for each alternative (probability-weighted averages), compare using decision criteria (NPV, payback period, IRR, utility), identify dominant option (best expected value or risk-adjusted return), and test robustness (does conclusion hold across reasonable input ranges?). Document assumptions explicitly. See [Common Patterns](#common-patterns) for decision-type specific approaches.
 
 **Step 4: Craft persuasive narrative**
 
-Structure story with: problem statement (why this decision matters), alternatives considered (show you did the work), analysis summary (key numbers and logic), recommendation (clear choice with reasoning), next steps (what happens if approved). Tailor to audience: executives want bottom line and risks, technical teams want methodology and assumptions, finance wants numbers and sensitivity.
+Structure story with: problem statement (why this decision matters), alternatives considered (show you did the work), analysis summary (key numbers and logic), recommendation (clear choice with reasoning), next steps (what happens if approved). Carry only the numbers, probabilities, evidence, and conditions actually established by the analysis into the narrative; do not add timing, reliability, or historical claims to make it persuasive. Tailor to audience: executives want bottom line and risks, technical teams want methodology and assumptions, finance wants numbers and sensitivity.
 
 **Step 5: Validate and deliver**
 

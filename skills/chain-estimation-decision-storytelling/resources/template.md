@@ -330,7 +330,7 @@ NPV = Σ (Cash Flow_t / (1 + discount_rate)^t)
 **Length:** 4-6 sentences, fits in one paragraph
 
 **Example:**
-> "We evaluated building custom analytics vs. buying a SaaS tool. Recommendation: Buy the SaaS solution. Key factors: (1) $130k lower expected cost due to build risk, (2) 6 months faster time-to-value, (3) proven reliability vs. custom development uncertainty. Requesting $20k implementation budget and $120k annual subscription approval. Implementation begins next month with value delivery in 8 weeks."
+> "Using the synthetic three-year cost assumptions in SKILL.md, Buy costs $380k versus $540k expected for Build, a $160k difference. Recommend Buy on cost, subject to requirements and budget approval. Requesting $20k implementation funding and $120k annually. Confirm the delivery schedule and reliability evidence before making claims about either."
 
 ### Detailed Analysis (for stakeholders)
 
@@ -381,7 +381,7 @@ Before finalizing, verify:
 - [ ] Dominant option identified with clear rationale
 
 **Narrative quality:**
-- [ ] Clear recommendation stated upfront
+- [ ] Clear recommendation stated upfront, with funding/feasibility conditions retained
 - [ ] Problem statement explains why decision matters
 - [ ] Alternatives shown (proves due diligence)
 - [ ] Analysis summary appropriate for audience
@@ -392,7 +392,7 @@ Before finalizing, verify:
 **Communication quality:**
 - [ ] Tailored to audience (exec vs technical vs finance)
 - [ ] Jargon explained or avoided
-- [ ] Key numbers highlighted
+- [ ] Key numbers highlighted and reconciled to the same scope/time horizon in the calculation; no new unsupported factual claims
 - [ ] Visual aids used where helpful (tables, charts)
 - [ ] Length appropriate (not too long or too short)
 

@@ -1,5 +1,7 @@
 # Decision: Build Custom Analytics Platform vs. Buy SaaS Solution
 
+**Synthetic worked example:** All company data, vendor quotes, historical observations, roles, and dates below are fictional assumptions for calculation practice, not verified external evidence. Values are in thousands of dollars unless stated otherwise.
+
 **Date:** 2024-01-15
 **Decision-maker:** CTO + VP Product
 **Audience:** Executive team
@@ -37,6 +39,8 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
 
 **Audience:** Executive team (need bottom-line recommendation + risks)
 
+**Feasibility gate:** None of the modeled options meets all stated constraints: Buy and Hybrid exceed the $50k/year ongoing budget; Build exceeds the initial budget and base-case deadline. Buy is a conditional funding request, not an approved executable choice. If the cap is firm, stop at this gate and seek cheaper/scoped alternatives.
+
 ---
 
 ## 2. Estimation
@@ -44,8 +48,8 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
 ### Alternative 1: Build Custom
 
 **Costs:**
-- **Initial development**: $200k-$400k (most likely $300k)
-  - Base estimate: 6 engineer-months × $50k loaded cost = $300k
+- **Initial development**: Scenario range $250k-$500k (most likely $350k)
+  - Initial rough estimate: 6 engineer-months × $50k loaded cost = $300k; revised base scenario below is $350k
   - Range reflects scope uncertainty and potential technical challenges
   - Source: Similar internal projects averaged $280k ±$85k (30% std dev)
 
@@ -89,11 +93,11 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
   - Team training
   - Source: Vendor quote + reference customer feedback
 
-- **Annual subscription**: $100k-$140k per year (most likely $120k)
+- **Annual subscription**: Scenario range $100k-$150k per year (most likely $120k)
   - Base: $80k for 100M events/month
   - Users: $2k per user × 20 power users = $40k
-  - Growth buffer: Assume 20% event growth per year
-  - Source: Vendor pricing confirmed, escalates with usage
+  - Base model: Each scenario holds its annual price flat for three years; volume growth is not automatically a price escalator
+  - Source assumption: Illustrative quoted tier prices; test price escalation separately in sensitivity analysis
 
 - **Switching cost** (if we change vendors later): $50k-$75k
   - Data export and migration
@@ -135,9 +139,9 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
 ### Alternative 3: Hybrid
 
 **Costs:**
-- **Initial investment**: $100k-$150k (most likely $125k)
+- **Initial investment**: $125k-$150k (base case $125k)
   - SaaS implementation: $20k
-  - Custom integrations and proprietary metrics: $100k-$130k development
+  - Custom integrations and proprietary metrics: $105k base development; complexity case total rises to $150k
 
 - **Annual costs**: $80k-$100k per year (most likely $90k)
   - SaaS subscription (smaller tier): $60k-$70k
@@ -176,9 +180,9 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
 
 **Years 1-3 (Operational):**
 - Annual cost: $50k/year
-- PV of 3 years at 10%: $50k × 2.49 = $124k
+- PV of 3 years at 10%: $50k × 2.486852 ≈ $124.3k
 
-**Total Expected NPV (Build):** -$525k - $124k = **-$649k**
+**Total Expected NPV (Build):** -$525k - $124.3k = **-$649.3k**
 
 *Note: Costs are negative because this is an investment. Focus is on minimizing cost since benefits (analytics capability) are equivalent across alternatives.*
 
@@ -189,69 +193,63 @@ Should we build a custom analytics platform in-house or purchase a SaaS analytic
 - No opportunity cost (fast implementation)
 
 **Years 1-3 (Operational):**
-- Best case (40%): $100k/year × 2.49 = $249k
-- Base case (45%): $120k/year × 2.49 = $299k
-- Worst case (15%): $150k/year × 2.49 = $374k
+- Best case (40%): $100k/year × 2.486852 ≈ $248.7k
+- Base case (45%): $120k/year × 2.486852 ≈ $298.4k
+- Worst case (15%): $150k/year × 2.486852 ≈ $373.0k
 
 **Expected annual cost:** ($100k × 0.40) + ($120k × 0.45) + ($150k × 0.15) = $116.5k/year
-**PV of 3 years:** $116.5k × 2.49 = $290k
+**PV of 3 years:** $116.5k × 2.486852 ≈ $289.7k
 
-**Total Expected NPV (Buy):** -$20k - $290k = **-$310k**
+**Total Expected NPV (Buy):** -$20k - $289.7k = **-$309.7k**
 
-**Benefit adjustment for faster time-to-value:** +$75k (6-month head start)
-**Adjusted NPV (Buy):** -$310k + $75k = **-$235k**
+**No extra time-to-value credit:** The stated $75k is derived from avoided opportunity cost already charged to Build. Do not credit it again to Buy; any genuinely separate benefit would need its own evidence and timing.
 
 #### Alternative 3: Hybrid
 
 **Year 0 (Initial):**
-- Development + implementation: $125k
+- Expected development + implementation: .6×$125k +.4×$150k=$135k
 - Partial opportunity cost: $75k (half the custom build time)
 
 **Years 1-3 (Operational):**
-- Expected annual: $90k/year × 2.49 = $224k
+- Expected annual: .6×$90k +.4×$100k=$94k/year; PV=$94k×2.486852≈$233.8k
 
-**Total Expected NPV (Hybrid):** -$125k - $75k - $224k = **-$424k**
+**Total Expected NPV (Hybrid):** -$135k - $75k - $233.8k = **-$443.8k**
 
 ### Comparison Summary
 
 | Alternative | Expected 3-Year Cost | Risk Profile | Time to Value |
 |-------------|---------------------|--------------|---------------|
-| Build Custom | $649k              | **High** (30% worst case) | 8 months |
-| Buy SaaS     | $235k              | **Low** (predictable) | 2 months |
-| Hybrid       | $424k              | **Medium** | 5 months |
+| Build Custom | $649.3k              | **High** (30% worst case) | 8 months |
+| Buy SaaS     | $309.7k              | **Low** (predictable) | 2 months |
+| Hybrid       | $443.8k              | **Medium** | 5 months |
 
-**Cost difference:** Buy SaaS saves **$414k** vs. Build Custom over 3 years
+**Cost difference:** Buy SaaS saves **$339.6k** vs. Build Custom over 3 years
 
 ### Sensitivity Analysis
 
-**What if development cost for Build is 20% lower ($240k base instead of $300k)?**
-- Build NPV: -$577k (still $342k worse than Buy)
-- **Conclusion still holds**
+**What if all Build development scenarios are 20% lower?**
+- Weighted development drops from $375k to $300k; opportunity cost remains $150k.
+- Build NPV=−$300k−$150k−$124.3k=−$574.3k, still about $264.6k worse than Buy.
 
-**What if SaaS costs grow 40% per year instead of 20%?**
-- Year 3 SaaS cost: $230k (vs. $145k base case)
-- Buy NPV: -$325k (still $324k better than Build)
-- **Conclusion still holds**
+**What if annual SaaS prices grow rather than stay flat?**
+- Start with expected Year 1 price $116.5k; compound growth for Years 2 and 3 and discount each year.
+- At 20% annual growth: cost PV including implementation≈$367.5k.
+- At 40% annual growth: Year 3 price≈$228.3k; cost PV≈$432.3k, still below Build's $649.3k.
 
-**What if we need to switch SaaS vendors in Year 3?**
-- Additional switching cost: $65k
-- Buy NPV: -$300k (still $349k better than Build)
-- **Conclusion still holds**
+**What if we switch SaaS vendors in Year 3?**
+- Discount the $65k switching cost: $65k/1.1³≈$48.8k.
+- Buy cost PV≈$358.6k, about $290.8k below Build.
 
-**Break-even analysis:**
-At what annual SaaS cost does Build become cheaper?
-- Build 3-year cost: $649k
-- Buy 3-year cost: $20k + (X × 2.49) - $75k = $649k
-- Solve: X = $282k/year
-
-**Interpretation:** SaaS would need to cost $282k/year (2.4x current estimate) for Build to break even. Very unlikely.
+**Break-even analysis (flat annual SaaS price X):**
+- $20k+X×2.486852=$649.3k → X≈$253.1k/year.
+- This cost comparison does not override the separate $50k/year funding cap.
 
 ### Robustness Check
 
-**Conclusion is robust if:**
-- Development cost < $600k (currently $300k base, $500k worst case ✓)
-- SaaS annual cost < $280k (currently $120k base, $150k worst case ✓)
-- Time-to-value benefit > $0 (6-month head start valuable ✓)
+**Conditional cost preference for Buy holds, other assumptions fixed, if:**
+- Expected Build development stays above about $35.4k (modeled $375k), with its $150k opportunity cost and $50k/year operations unchanged.
+- Flat annual SaaS price stays below about $253.1k (modeled $116.5k expected).
+- Separate budget approval and requirements validation succeed before implementation.
 
 **Conclusion changes if:**
 - SaaS vendor goes out of business (low probability, large incumbents)
@@ -262,24 +260,24 @@ At what annual SaaS cost does Build become cheaper?
 
 ## 4. Recommendation
 
-### **Recommended option: Buy SaaS Solution**
+### **Conditional recommendation: Seek funding for Buy SaaS**
 
 **Reasoning:**
 
-Buy SaaS dominates Build Custom on three dimensions:
+Buy is preferred under the stated assumptions, subject to raising the ongoing budget and verifying requirements:
 
-1. **Lower expected cost**: $235k vs. $649k over 3 years (saves $414k)
-2. **Lower risk**: Predictable subscription vs. 30% chance of 2x cost overrun on build
+1. **Lower expected cost**: $309.7k vs. $649.3k over 3 years (saves $339.6k)
+2. **Lower risk**: Flat-price subscription scenarios vs. a 30% modeled chance of $500k Build development
 3. **Faster time-to-value**: 2 months vs. 8 months (6-month head start enables better decisions sooner)
 
-The cost advantage is substantial ($414k savings) and robust to reasonable assumption changes. Even if SaaS costs double or we need to switch vendors, Buy still saves $300k+.
+The cost advantage is substantial ($339.6k savings) and robust to reasonable assumption changes. At twice the modeled annual SaaS price, cost PV≈$599.4k, leaving only about $49.9k advantage over Build; the margin is smaller, not $300k+.
 
-The risk profile strongly favors Buy. Historical data shows 30% of similar build projects experience 2x cost overruns. SaaS has predictable costs with 99.9% uptime SLA.
+The risk profile strongly favors Buy. This synthetic model assigns 30% probability to $500k development; that is an assumption, not an independently verified historical base rate. SaaS has predictable costs with 99.9% uptime SLA.
 
-Time-to-value matters: getting analytics operational 6 months sooner means better product decisions sooner, worth approximately $75k in avoided opportunity cost.
+Time-to-value matters: getting analytics operational 6 months sooner means better product decisions sooner, represented qualitatively here; the overlapping $75k estimate is not added to the numerical comparison.
 
 **Key factors:**
-1. **Cost**: $414k lower expected cost over 3 years
+1. **Cost**: $339.6k lower expected cost over 3 years
 2. **Risk**: Predictable vs. high uncertainty (30% worst case for Build)
 3. **Speed**: 2 months vs. 8 months to operational
 4. **Strategic fit**: Analytics are important but not core competitive differentiator
@@ -297,7 +295,7 @@ Time-to-value matters: getting analytics operational 6 months sooner means bette
   - True custom needs can be addressed incrementally
 
 **Why not Hybrid?**
-Hybrid ($424k) is $189k more expensive than Buy with minimal additional benefit. The complexity of maintaining two systems outweighs the incremental flexibility.
+Hybrid ($443.8k) is $134.0k more expensive than Buy with minimal additional benefit. The complexity of maintaining two systems outweighs the incremental flexibility.
 
 ---
 
@@ -324,7 +322,7 @@ Hybrid ($424k) is $189k more expensive than Buy with minimal additional benefit.
 **Mitigation:**
 - Negotiate multi-year contract with price protection
 - Maintain data export capability (ensure vendor supports data portability)
-- Budget includes 20% annual growth buffer
+- Base calculation assumes flat scenario prices; 20% and 40% annual growth are separate sensitivities
 - Switching cost is manageable ($65k) if needed
 
 ### Risk 3: Usage growth exceeds estimates
@@ -337,7 +335,7 @@ Hybrid ($424k) is $189k more expensive than Buy with minimal additional benefit.
 - Monitor usage monthly against plan
 - Optimize event instrumentation to reduce unnecessary events
 - Renegotiate tier if growth is faster than expected
-- Even at 2x usage growth, still cheaper than Build
+- Recalculate tier pricing for actual volume; the price-growth sensitivities do not establish a universal usage-to-price conversion
 
 ### Risk 4: Security or compliance issues
 
@@ -355,7 +353,7 @@ Hybrid ($424k) is $189k more expensive than Buy with minimal additional benefit.
 
 ## 6. Next Steps
 
-**If approved:**
+**If the executive team explicitly approves an ongoing budget above $50k/year and the vendor meets requirements:**
 
 1. **Vendor evaluation** (2 weeks) - VP Product + Data Lead
    - Demo top 3 vendors (Amplitude, Mixpanel, Heap)
@@ -482,4 +480,4 @@ Hybrid ($424k) is $189k more expensive than Buy with minimal additional benefit.
 **Analysis completed:** January 15, 2024
 **Analyst:** [Name]
 **Reviewed by:** CTO
-**Status:** Ready for executive decision
+**Status:** Conditional funding request; no option authorized under all original budget/timeline constraints

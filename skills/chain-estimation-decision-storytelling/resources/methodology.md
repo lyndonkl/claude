@@ -110,7 +110,7 @@ Decision: Build (higher EV)
 
 ### Interpretation
 - **P50 (median)**: 50% chance of exceeding
-- **P10/P90**: 80% confidence interval
+- **P10/P90**: Central 80% modeled outcome interval; not a confidence interval for the estimated mean
 - **Probability of target**: P(NPV > $0), P(ROI > 20%)
 
 ### Tools
@@ -149,12 +149,13 @@ Flexibility has value. Option to defer, expand, contract, or abandon is worth mo
 - **Commit to full launch now**: $1M investment, 60% success → $3M, 40% fail → $0
   - EV = (3M × 0.6) + (0 × 0.4) - 1M = $800K
 
-- **Pilot first ($200K), then decide**:
-  - Good pilot (60%) → full launch → EV $1.8M (0.6 × 3M - 1M)
-  - Bad pilot (40%) → abandon → lose $200K
-  - EV = (1.8M × 0.6) + (-0.2M × 0.4) = $1.0M
+- **Pilot first ($200K), then decide (illustrative perfect signal)**:
+  - Assume the pilot perfectly reveals eventual success/failure, with good signal 60% and bad signal 40%; no delay cost. These are additional modeling assumptions, not consequences of running any pilot.
+  - Good signal → launch → conditional payoff $3M−$1M=$2M before pilot cost.
+  - Bad signal → abandon → future payoff $0 before pilot cost.
+  - Pay the pilot cost in every branch: EV=−$0.2M +.6×$2M +.4×$0=$1.0M.
 
-- **Real option value** = $1.0M - $800K = $200K (value of flexibility to learn first)
+- **Net improvement over immediate commitment**=$1.0M−$0.8M=$0.2M, after pilot cost. With an imperfect signal, use conditional success probabilities and re-optimize each follow-up decision; do not reuse these perfect-information numbers.
 
 ---
 
