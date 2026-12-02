@@ -19,7 +19,7 @@ description: Maps researched evidence onto Truby's twenty-two structural steps w
 ## Core Principles
 
 1. **Structure is discovered, not imposed**: The material decides which steps exist. You run a triage against evidence, not a fill-in-the-blanks template.
-2. **An empty slot is a finding**: "ABSENT — the record does not support this step" is a first-class, correct output. All twenty-two filled is the signature of fabrication.
+2. **An empty slot is a finding**: "ABSENT — the record does not support this step" is a first-class, correct output. All twenty-two filled calls for careful warrant review, not an invented absence; completeness alone neither proves nor disproves fabrication.
 3. **Narrative order is permitted; narrative causation is not**: You may reorder scenes for structure. You may never imply anyone knew something before the sources show they could have.
 4. **Endpoint-first, contemporaneity-gated**: Derive the starting weakness backward from the known outcome, then require a source dated *before* the outcome that says the weakness was real. Backward derivation without that gate is hindsight determinism.
 5. **Theme is enacted, never narrated**: The moral argument is carried by who wins and what they became to win. Explicit moral language is allowed in exactly three positions (see [resources/slot-warrants.md](resources/slot-warrants.md)).
@@ -92,7 +92,7 @@ Step 5.3: Choose one dominant movement shape and at most one secondary. If not l
 
 **Step 6: Moral spine, revelations, scene weave, stop**
 
-Step 6.1: Build the moral-argument spine, mapping each element to evidence and leaving unsupported elements visibly EMPTY. If the material is value-neutral (a benchmark result, a pricing mechanism, a taxonomy), return "no moral argument available; this is an explanatory piece" and run the steps in explanatory mode.
+Step 6.1: Build the moral-argument spine only where supported, mapping each element to evidence and leaving unsupported elements visibly EMPTY or NOT APPLICABLE. "No moral argument available" does not by itself change the frozen STORY form. If the non-moral mandatory story warrants still hold, retain that form without a moral thesis. If the evidence instead supports only an explanatory account, stop and return a re-triage request; do not continue this skill in an undeclared explanatory mode.
 
 Step 6.2: Extract every revelation onto its own line. Rate intensity 1-10 strictly by size of course change. Audit for monotonic climb and accelerating pace. Information that changes nothing is exposition; relabel it.
 
@@ -148,12 +148,12 @@ Validate using [resources/evaluators/rubric_narrative_arc_mapping.json](resource
 
 **Requirements:**
 
-1. **Absence is reportable**: The triage table must ship with the deliverable. At least one of the twenty-two steps reported ABSENT with a reason is the healthy signature; all twenty-two filled fails the output gate.
+1. **Absence is reportable**: The triage table must ship with the deliverable. Every PRESENT entry needs its warrant; every ABSENT or NOT APPLICABLE entry needs a reason. There is no absence quota. If all twenty-two are warranted, preserve them and record the review; never falsify an ABSENT entry to pass a gate.
 2. **Contemporaneity gate on every weakness**: A starting weakness with no pre-outcome citation is marked INFERRED and cannot occupy the climax or the thesis sentence.
 3. **Opponent warrant before promotion**: Opponent slots are warranted by `narrative-opposition-web`; an unwarranted opponent may not be marked PRESENT.
 4. **Agency audit on every abstraction**: Flag every intentional verb attached to a system. "The market realised," "the industry learned," "the protocol wanted." Rewrite each one to named actors, or cash it out into a collective mechanism (a vote, a standard, a price) in the same sentence.
 5. **Date check on every reorder**: Structural reordering that implies anyone knew something before they could have is a defect regardless of how well it reads. Evidence overrides structure. Keep a reorder log with one line per departure from chronology.
-6. **Explanatory mode is legitimate**: "No moral argument available" is a permitted and sometimes correct output. Forcing one on a benchmark, a pricing mechanism, or a taxonomy produces sanctimony and a manufactured villain.
+6. **No moral argument is legitimate**: Do not manufacture one for neutral material. A change to EXPLANATORY requires a logged re-triage and new frozen contract; this skill stops at that request and does not silently switch modes.
 7. **Justify from the material, not from film canon**: Do not cite Truby's stock examples (The Godfather, Casablanca, Tootsie) as justification for a structural choice. They import single-protagonist, decisive-battle, terminal-revelation assumptions that do not hold in most analytical domains.
 8. **Consider the agency reading**: For each major outcome, state the strongest skill-and-intent explanation you considered and why you did or did not adopt it. Over-attributing to luck and structure is also a bias.
 9. **Stop at the weave**: One tagged line per scene, 200 characters max. No paragraphs, no prose, no draft.

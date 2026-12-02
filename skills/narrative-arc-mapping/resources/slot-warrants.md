@@ -129,7 +129,7 @@ Everywhere else, structure carries it. Detection: search the draft for the theme
 
 **BALANCE CHECK:** count moral beats against event beats. Preachiness comes from too little plot to carry the argument. If moral beats outnumber events, cut moral beats or add events. Do not soften the language.
 
-**EXPLANATORY MODE.** Some material genuinely has no moral argument: a benchmark result, a pricing mechanism, a taxonomy, a measurement method. Forcing one manufactures a villain and produces sanctimony. "No moral argument available; this is an explanatory piece" is a legitimate output. In explanatory mode, run the seven mandatory steps with the moral spine marked NOT APPLICABLE and the thematic revelation replaced by a transferable mechanism.
+**NO MORAL ARGUMENT.** Mark unsupported moral-spine elements NOT APPLICABLE; do not invent a villain or moral lesson. If the frozen STORY contract and its non-moral mandatory warrants still hold, continue within that form. If the material supports only an explanatory account, return a re-triage request and stop. EXPLANATORY material routes through the new contract's arrangement workflow, not through seven story steps under an unchanged STORY declaration.
 
 **DOUBLE REVERSAL.** Where the opponent also has a need, give them a self-revelation too, and connect the two: each must learn something from the other. State the synthesis in the working notes only: "the best of what both learned is ____." A genuine double reversal produces a THIRD position neither party held at the start, stateable in one sentence and defensible on the evidence. If the synthesis is the midpoint of the two starting positions, no reversal occurred and you have written "both sides had a point," which is a refusal to argue. Sentimental redemption is the second failure: check for a post-battle behavioural change in the record before granting the opponent a revelation.
 
@@ -215,7 +215,7 @@ Run this before handing off. A single BAD in the first three rows is a stop.
 
 | GOOD | BAD |
 |---|---|
-| **At least one of the 22 steps is reported ABSENT with a reason** | **All 22 filled** |
+| **Every PRESENT step has evidence; every ABSENT/NOT APPLICABLE step has a reason; all-filled cases receive warrant review** | **Any slot invented or any absence fabricated to satisfy a quota** |
 | The designing principle excluded material; three excluded claims are named | Everything researched appears somewhere |
 | Every structural reorder survives a date check | Reordering for escalation that implies impossible foreknowledge |
 | The opponent's justification would be recognised by someone who holds that position | The opponent is whoever lost |

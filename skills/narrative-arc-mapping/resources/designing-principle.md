@@ -83,7 +83,7 @@ The second failure mode is picking a good principle and quietly abandoning it by
 
 ## The rival-arc matrix
 
-Generate at least **three structurally distinct** candidate arcs BEFORE selecting evidence, then rank by fewest inconsistencies rather than most consistencies. This is Heuer's Analysis of Competing Hypotheses retargeted from "what happened" to "what shape does this have."
+After the evidence inventory is assembled and frozen, generate at least **three structurally distinct** candidate arcs BEFORE selecting which inventoried items carry each slot, then rank by fewest inconsistencies rather than most consistencies. Use the same complete inventory for every candidate; do not select or discard source evidence to suit an arc. This is Heuer's Analysis of Competing Hypotheses retargeted from "what happened" to "what shape does this have."
 
 Force genre spread across these four:
 
@@ -108,7 +108,7 @@ Procedure:
 
 ## Genre disclosure and the suppression set
 
-Choosing tragedy over structure-decided is a choice made before the evidence is consulted, and it determines which facts become salient. The countermeasure converts the objection into a diagnostic.
+Choosing tragedy over structure-decided before consulting evidence biases which facts become salient. Run this diagnostic over the already-frozen inventory; it is not permission to choose genre before gathering evidence.
 
 1. Name the chosen genre in the working notes using the fixed vocabulary above (plus CHRONICLE: sequence without resolution).
 2. Write a 200-word summary of the material in the chosen genre.
