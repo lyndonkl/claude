@@ -33,12 +33,12 @@ Full decodes of common ML constructs, ready to deliver. Each follows the workflo
 4. **Weighted sum** (multiplying by V averages value vectors with the softmax weights).
 
 **Contributions:**
-1. Q, K, V projections give each token three roles: a *question* (Q), an *advertisement* (K), and a *deliverable* (V). The split is what makes attention work — using one vector for all three would force the network to ask, advertise, and deliver the same thing.
+1. Q, K, V projections give each token three roles: a *question* (Q), an *advertisement* (K), and a *deliverable* (V). Separate projections let matching and delivered content vary independently. Tying them reduces this flexibility but still permits cross-token attention.
 2. The dot product turns "alignment between question and advertisement" into a scalar score.
 3. The √d divisor keeps the variance of scores bounded as d grows, so softmax stays in its useful regime (not too saturated). Softmax then turns raw scores into mixing weights that sum to 1.
 4. The weighted sum collects each token's softmax-weighted view of all value vectors.
 
-**Why it works:** Self-attention is content-addressable retrieval implemented in pure linear algebra. Each token looks up the value vectors in proportion to how well its query matches each key. The whole transformer is just stacks of this lookup mixed with FFNs.
+**Why it works:** Self-attention is content-addressable retrieval implemented in pure linear algebra. Each token looks up the value vectors in proportion to how well its query matches each key. This describes the attention sublayer; the full transformer also uses feed-forward layers, normalization, residual paths and position information.
 
 ---
 

@@ -31,9 +31,9 @@ The signature deliverable is: **construct = primitive₁ + primitive₂ + primit
 > **Why it works:** Each token learns to *advertise* (K), *ask* (Q), and *deliver* (V). The dot product matches asks to advertisements; softmax turns raw matches into selection weights; the weighted sum is the selected content. The whole layer is content-addressable memory implemented in pure linear algebra.
 >
 > **Ablation:**
-> - Remove softmax → linear combination, no selectivity (just averaging everything).
+> - Remove softmax → unnormalized, possibly signed score-weighted mixing; weights can still differ across tokens.
 > - Remove √d → softmax saturates as d grows, gradients vanish.
-> - Tie Q = K → tokens can only ask questions about *themselves*; no cross-token information transfer.
+> - Tie Q = K → scores become a symmetric Gram matrix before masking/row softmax; cross-token mixing still occurs, but separate asymmetric query/key projections are lost.
 
 ## Workflow
 
@@ -73,7 +73,7 @@ A good Step 4 reads like: "Primitive A produces sub-effect 1. Primitive B turns 
 
 **Step 5: Run the ablation thought experiment**
 
-For each primitive, ask: "what would break if we removed this?" The answers are the highest-information part of the decoding — they tell the learner *why each piece is there*, which is much harder to forget than the formula.
+For each primitive, ask: "what would break if we removed this?" Distinguish algebraic consequences from empirical training effects; state assumptions and label untested effects as hypotheses. The answers are the highest-information part of the decoding — they tell the learner *why each piece is there*, which is much harder to forget than the formula.
 
 See [Ablation Thought Experiment](#ablation-thought-experiment) below for the structure. For ablation tables per construct, see [resources/ablations.md](resources/ablations.md).
 
@@ -105,7 +105,7 @@ Almost every ML construct is built from a small set of these:
 | **Loss (cross-entropy, MSE, contrastive, KL)** | Scalar measure of wrongness | Training objective |
 | **Gradient descent step** | Subtract scaled gradient from parameters | Every training loop |
 
-Whenever you decode a construct, the primitives list should come from this catalog. If you find yourself naming something that isn't here, either it's a more complex construct (decompose further) or it's a new primitive worth adding.
+Use this catalog as a starting point, not an exhaustive restriction. Whenever you decode a construct, identify the actual operations in its formula. If you find yourself naming something that isn't here, either it's a more complex construct (decompose further) or it's a new primitive worth adding.
 
 ## Decoding Patterns
 
@@ -141,9 +141,9 @@ This is the most pedagogically valuable part of the skill. It forces the user to
 
 | Remove | What happens | What insight it reveals |
 |---|---|---|
-| Softmax | Output becomes a linear combination — every token mixed equally with every other; no selectivity | Softmax is what makes attention *attention* (not averaging) |
+| Softmax | Output uses the raw score matrix; weights may differ and be negative, and rows need not sum to one | Softmax supplies nonnegative normalized weights; removing it does not force equal weights |
 | √d scaling | At high d, dot products become large, softmax saturates, gradients vanish | √d controls the variance of scores so softmax stays in its useful regime |
-| Separate Q vs K | Tokens can only attend based on self-similarity, not cross-similarity | Splitting Q and K is what allows asymmetric matching |
+| Separate Q vs K | The pre-softmax scores become symmetric pairwise inner products; off-diagonal cross-token scores remain | Separate Q and K allow asymmetric pre-softmax matching; row normalization can itself make weights asymmetric |
 | V (use K instead) | Model can only retrieve what tokens advertise about themselves; no separate "content" channel | V is the actual payload — separate from the matching key |
 | Multi-head | Single semantic relation per layer; loses ability to attend along multiple axes simultaneously | Heads are parallel attention computations on different subspaces |
 
@@ -166,7 +166,7 @@ Decompose into the catalog of primitives anyway. Truly novel ML constructs are r
 ## Guardrails
 
 - **Don't list primitives without saying what they do *in this construct*.** Generic descriptions ("softmax produces a probability distribution") are worth less than construct-specific ones ("softmax converts the row of dot product scores into mixing weights for the value vectors").
-- **Don't skip the ablation.** It's the part that builds *durable* understanding. The user who can answer "what would happen if you removed the softmax from attention?" understands attention; the user who can only recite the formula does not.
+- **Use ablation for a why-question; a quick what-question may stop after Steps 1–3.** It's the part that builds *durable* understanding. The user who can answer "what would happen if you removed the softmax from attention?" understands attention; the user who can only recite the formula does not.
 - **Don't bury the punchline.** Step 4 — "and that's why it does X" — should be loud and short. If the punchline is buried in paragraph 4, the reader missed it.
 - **Don't decode further than necessary.** Linear projection is a primitive. You don't need to decode it into "matrix multiply, which is itself a sum of weighted columns…" unless the user asks. Decompose to the level the user needs and stop.
 - **Don't conflate the construct with its claimed *purpose*.** Attention isn't "how transformers attend to relevant context" — that's its emergent behavior. The construct is softmax(QKᵀ/√d)V; the behavior emerges from training. Be precise about what the math forces vs. what learning produces.
