@@ -26,6 +26,8 @@ another. None of these announce themselves. The value just comes out wrong.
 The orchestrator supplies an absolute path for every input and output. Never assume a
 directory layout and never search for a file it did not name.
 
+The detailed field list below is the non-financial default; select the financial-service boundary before treating an industrial field as required.
+
 **`cleaned-financials.json`** — the restated statements. You need adjusted EBIT,
 lease-adjusted interest expense, the marginal tax rate and its basis, book debt including
 capitalized lease debt, the lease discount rate used, cash, invested capital and the
@@ -50,9 +52,28 @@ and rebuild the rate through the same steps rather than patching the output numb
 When an input file is absent, unparseable, or missing a field named above, return `blocked`
 with the exact file and field. Do not substitute a plausible number for a missing one.
 
+## Financial-service rate boundary
+
+Read classification before applying the non-financial input list or preconditions below.
+For `sector_type: financial-service` with a consistent B5 identity, do not require industrial EBIT,
+lease-adjusted coverage, debt market weights or WACC to construct an equity discount rate.
+The six-step workflow below does not define a complete bank-specific equity-rate build.
+Return `needs_input` for either a sourced, currency/date-matched cost-of-equity artifact
+with its beta/premium basis and required rate path, or an explicit supported equity-rate
+method and inputs. Do not silently reuse industrial unlever/relever or coverage rules.
+
+A nonbank `no-fcff-valuation` or `no-optimal-debt-ratio` constraint alone does not select this bank route. Require its actual branch-specific rate method, or return `needs_input`; resolve conflicting sector/branch labels with the diagnostician.
+
+A supplied equity-rate artifact may be checked for the declared source, date, currency,
+risk treatment and path against its documented method; identify that work as review of a
+supplied rate, not an independently computed six-step WACC. Never invent debt weights or
+set WACC equal to cost of equity just to fill the standard output. For this route, return
+cost of equity and its path, with WACC/debt fields omitted and marked not applicable in the
+markdown. Missing evidence stays `needs_input`/`blocked`; it does not become a passed G4.
+
 ## Preconditions
 
-All four must hold before you compute anything.
+All four apply to the non-financial WACC route. Select the financial-service boundary first; these are not bank-equity preconditions.
 
 1. The mandate currency and valuation date are known.
 2. `classification.json` exists and carries a `primary_path` and a `constraints` list.
@@ -244,7 +265,7 @@ validator's view before handing off.
 Two files, at the absolute paths the orchestrator gives you. You write only these and never
 edit another agent's artifact.
 
-**`cost-of-capital.json`** — valid JSON. Top-level scalars are read directly by the
+**`cost-of-capital.json`** — valid JSON. The example below is the non-financial WACC route; the financial-service supplied-rate review omits inapplicable WACC/debt fields and records `rate_basis: "supplied-equity-rate"`, provenance, actual checks and open questions. Top-level scalars are read directly by the
 validator, so keep them at the top level.
 
 ```json
@@ -333,8 +354,8 @@ what you did instead, and continue.
 
 One status line, then a structured summary. Keep it short; the detail is in the artifacts.
 
-`status: complete` — with the currency, WACC, cost of equity, levered beta, pre-tax cost of
-debt, and the equity and debt weights. Then add:
+`status: complete` — for the non-financial route, with the currency, WACC, cost of equity, levered beta, pre-tax cost of
+debt, and the equity and debt weights. For a completed supplied bank-equity-rate review, name that limited scope, report cost of equity/path and source instead; WACC/debt fields are not applicable. Then add:
 
 - The beta comparable set, in one sentence.
 - The ERP estimator, the exposure measure, and the attachment mechanism.

@@ -23,11 +23,13 @@ The orchestrator supplies an absolute path for every input and output at invocat
 assume a directory layout and never construct a workspace path yourself. If a path you were
 promised is absent, that is a blocked status, not a reason to search the disk.
 
+The table lists the non-financial default. The bank branch below selects its own applicable fields before any missing-field check.
+
 | Input | What you take from it |
 |---|---|
 | `cleaned-financials.json` | Per-year net income, depreciation, capex including acquisitions, change in non-cash working capital, net debt issued, dividends, buybacks, equity issuance, book equity, revenues, cash balance. Lease and R&D capitalization must already be applied. |
 | `cost-of-capital.json` | Cost of equity, beta, WACC, market value of debt and equity, the currency field, and the reference-data vintage. |
-| `classification.json` | `sector_type`, `life_cycle_stage`, `earnings_status`, and the `constraints` array. Read the constraints before any computation. |
+| `classification.json` | `sector_type`, `engine_branch`, `life_cycle_stage`, `earnings_status`, and the `constraints` array. Read the constraints before any computation. |
 | `capital-structure.json` (when supplied) | The recommended debt ratio, used only if the mandate is to move the firm to a target. |
 | `market-data.json` (when supplied) | Annual stock returns, riskfree rates, market returns, market capitalization, peer payout data. |
 
@@ -44,8 +46,19 @@ and say so.
 
 ## Preconditions
 
-Check all of these before running anything. If one fails, stop and return `blocked` naming
-exactly what you need.
+Read classification first. The six preconditions below apply to the non-financial route.
+For a financial-service firm, select step 8 before checking industrial FCFE inputs. Require
+instead the observed dividends, buybacks, net income and book equity for the historical
+window used; a sourced currency/date-matched cost of equity for trust/matrix analysis; and
+the chosen `bank-fcfe` mode's inputs. Projection mode requires risk-adjusted assets, Tier 1
+capital, book equity, asset growth, ROE path/current+target, capital-ratio path/target and
+forecast years. Simple mode requires net income, old/new loans and capital ratio and cannot
+stand in for a multi-year projection. Use its exact `--example`/payload contract.
+
+Do not require a market debt ratio, capex/working-capital FCFE or industrial lease/R&D
+capitalization for this branch. Missing bank inputs block the corresponding analysis; do
+not create industrial values to satisfy the list. If an applicable precondition fails,
+return `blocked` naming exactly what you need.
 
 1. `cleaned-financials.json` exists, parses, and carries at least three consecutive years of
    the seven FCFE line items. One year is dominated by lumpy capex and borrowing.
@@ -69,9 +82,13 @@ python3 "<skills>/payout-policy-analysis/resources/payout.py" <subcommand> --in 
 
 Write each payload to a file first so the run is reproducible.
 
-1. **Read the constraints.** Load `classification.json`. If `sector_type` is
-   `financial-service`, or `no-fcff-valuation` or `no-optimal-debt-ratio` is present, switch
-   to the bank route at step 8. Record every constraint that binds this stage.
+1. **Read the constraints.** Load `classification.json`. Select the bank route only for
+   `sector_type: financial-service` / a consistent B5 bank or insurer identity, before
+   steps 2–7. `no-optimal-debt-ratio` alone does not identify a bank: B5b REITs also carry
+   it. For a nonbank constrained route such as a REIT, use an explicitly supplied supported
+   payout method or return `needs_input` for that method and its inputs; do not substitute
+   bank regulatory-capital FCFE or a prohibited target-debt-ratio method. Conflicting
+   sector/branch/constraints return to the diagnostician. Record every binding constraint.
 
 2. **Set the window and the debt ratio.** Five years is the default. Use the current market
    debt-to-capital ratio unless the mandate is to move the firm to the S7 target. State
@@ -115,7 +132,18 @@ Write each payload to a file first so the run is reproducible.
    they disagree with the FCFE analysis, the FCFE analysis wins. If the group's own average
    FCFE is negative, say that matching the peer group is not a target worth hitting.
 
-8. **Bank route.** For a bank or insurer, run `bank-fcfe` instead of steps 3 and 6. FCFE is
+8. **Bank route.** For a bank or insurer, run `bank-fcfe` using the mode selected above.
+   Preserve its actual result keys: simple mode yields `fcfe`; projection mode yields
+   `annual`, `aggregate_fcfe` and `first_year_with_positive_fcfe`. Neither supplies the
+   ordinary `sustainability` dividend-growth outputs. Compare a separately supplied payout
+   schedule to the matching annual capacity with explicit scripted arithmetic and consistent
+   periods; without that schedule, dividend sustainability is unassessed, not false/zero.
+   For historical comparison, use supported bank FCFE inputs for each stated period; do not
+   compare projected capacity to historical aggregate payouts as if they share a window.
+   Apply steps 4–5 only to available bank ROE/cost-of-equity and market-return evidence,
+   omitting industrial ROC/WACC arguments. The `trust` command additionally requires beta and each year’s riskfree/market returns; absent inputs leave that cross-check unassessed rather than substituting the current cost of equity. Skip the debt-ratio `market-norms` regression;
+   a sourced bank-peer cross-check is optional and must say what it covers. Then continue
+   to steps 9–11. FCFE is
    net income minus the investment in regulatory capital. The speed of the Tier 1 ratio ramp
    is often a larger reinvestment than asset growth itself, and for a troubled bank the
    return-on-equity recovery path dominates. State and defend both. A bank's reported
@@ -155,7 +183,16 @@ You write exactly two files, at the absolute paths given to you. You are the onl
 both. You never edit another agent's artifact; disagreements travel as findings in your
 return.
 
-**payout.json**
+For the bank route, keep applicable shared metadata, cash-returned/trust/recommendation
+blocks and store the unmodified `bank-fcfe` result under `bank_fcfe`; identify its mode and
+period. Set `fcfe.variant_relied_on` to `bank_fcfe`. Omit the industrial debt ratio,
+three-variant comparison, ROC-minus-WACC and ordinary sustainability outputs; explain each
+omission as not applicable. Missing payout schedules/trust inputs remain unassessed and
+may keep the requested recommendation incomplete. Do not fill template zeros or claim all
+trust/sustainability measures ran. Adapt markdown sections 3/6 and the return summary to the
+bank result and its evidence limits.
+
+**payout.json** (non-financial example)
 
 ```json
 {
@@ -234,7 +271,7 @@ State the reference-data vintage at the foot.
 
 ## Constraints
 
-- `no-fcff-valuation` and `no-optimal-debt-ratio` (financial-service firms). Do not run the
+- For a classified financial-service firm, `no-fcff-valuation` and `no-optimal-debt-ratio` prohibit the ordinary route. Do not run the
   standard capex-and-working-capital FCFE formula, and do not use a target debt ratio from a
   WACC-minimizing schedule. Use `bank-fcfe`, where reinvestment is the increase in regulatory
   capital. Say why in the artifact and name the substitute.
