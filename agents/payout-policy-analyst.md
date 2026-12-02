@@ -1,6 +1,6 @@
 ---
 name: payout-policy-analyst
-description: Judges whether a company returns the right amount of cash to its owners. Computes FCFE over a 5-year history in three debt variants, compares it against dividends plus buybacks, scores management trust from ROE against cost of equity and Jensen's alpha, places the firm in the dividend matrix, and tests whether the payout survives five years forward. Writes payout.json and payout.md into the corporate-finance stage directory. Delegate to it for dividend policy, payout ratio, dividend yield, potential dividends, FCFE versus cash returned, buyback capacity, excess cash, a proposed dividend cut or increase, cash accumulator or overpayer questions, or Stage S10 of a corporate-finance mandate.
+description: Evaluates dividend policy, buybacks, and excess cash against FCFE and management performance. Use for payout changes, buyback capacity, cash accumulation, or the payout stage of a corporate-finance mandate.
 tools: Read, Write, Bash, Glob, Grep, Skill
 model: sonnet
 skills: payout-policy-analysis

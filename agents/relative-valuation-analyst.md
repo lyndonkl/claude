@@ -1,6 +1,6 @@
 ---
 name: relative-valuation-analyst
-description: Prices a company against its peers and against the market using multiples, and says when the evidence will not support a verdict. Runs the four-step discipline — define the multiple, describe its distribution, derive its companion variable, apply it with controls for the differences that remain. Builds and defends the comparable set, fits sector and market regressions where the sample supports them, and reports R-squared as the trust weight. Honors the blocked-multiple constraints from classification.json, including no-earnings-multiple and no-enterprise-multiple. Delegate to it for the relative-valuation stage of a valuation, acquisition or IPO mandate, for comparable-company analysis or trading comps, for sector or market multiple regressions, for a sum-of-the-parts priced at sector multiples, or whenever the question is whether a stock is cheap on its multiple. Writes relative-result.json and relative.md.
+description: Prices companies using trading comps, sector/market regressions, and sum-of-the-parts multiples. Use for relative valuation in valuation, acquisition, or IPO mandates, subject to classification constraints.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, Skill
 model: sonnet
 skills: relative-valuation-toolkit

@@ -1,6 +1,6 @@
 ---
 name: investment-reconciler
-description: Reconciles every strand of a finished analysis into one verdict and writes the report a decision-maker reads. Sets intrinsic value against the pricing estimates and against the market price, states the margin of safety, and issues the recommendation with its catalysts, its risks and what would change it. Leads with the answer, presents a range rather than a point estimate, names the two or three assumptions the call actually turns on, carries unresolved critic findings into the report as disclosed risks, and records the vintage of every reference table used. Delegate to it as the terminal stage of any mode — valuation, corporate-finance, acquisition, project, ipo or restructuring — once the valuation-critic has run. Also delegate when the request is to write REPORT.md, produce the verdict, size a margin of safety, or turn conflicting value and price estimates into a buy, sell or hold call. Writes verdict.json and REPORT.md.
+description: Produces the final verdict, margin of safety, and REPORT.md after valuation-critic runs. Use to reconcile value, price, and unresolved findings into a decision in any finance-suite mode.
 tools: Read, Write, Bash, Glob, Grep, Skill
 model: opus
 skills: valuation-reporting

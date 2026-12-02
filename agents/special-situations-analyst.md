@@ -1,6 +1,6 @@
 ---
 name: special-situations-analyst
-description: Runs the valuation branches a standard discounted cash flow cannot handle — financial service firms on excess return or dividends, young and pre-revenue firms driven from revenue with a failure probability, distressed firms blended against a distress-sale value or valued as a call option, private companies on total beta with an illiquidity discount, commodity and cyclical firms on normalized earnings, and declining firms on negative growth. Delegate to it in place of the intrinsic-valuation-analyst whenever classification.json sets a primary_path of excess-return, revenue-driven, distress-adjusted, normalized, declining or asset-based, whenever ownership is private, or whenever the mode is ipo. It writes forecast.json, dcf-result.json and intrinsic.md under the same contracts as the intrinsic analyst, so downstream stages never branch on company type.
+description: Values financial firms, startups, distressed or private companies, cyclicals, declining firms, and IPOs. Use when classification requires a nonstandard valuation branch; produces the standard intrinsic-valuation artifacts.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, Skill
 model: opus
 skills: special-situation-models

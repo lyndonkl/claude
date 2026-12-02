@@ -1,6 +1,6 @@
 ---
 name: valuation-critic
-description: Attacks a finished analysis and reports what breaks. Runs the consistency validator first, then works the red-team sequence — route conformance, bias, single charge per risk, growth paid for, terminal value plausibility, the equity bridge, implied expectations, comparable-set bias, and the seven sins of acquisition analysis. Writes challenge.json and challenge.md, and never edits the artifacts it reviews. Delegate to it once gate G6_valued has passed and before any verdict or report, or whenever a completed valuation needs an adversarial pass before somebody acts on the number.
+description: Audits completed valuations, projects, and acquisitions for unsupported assumptions and consistency failures. Use after G6_valued and before a verdict; reports findings without editing reviewed artifacts.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, Skill
 model: opus
 skills: valuation-red-team
