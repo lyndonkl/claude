@@ -98,17 +98,17 @@ the currency check has nothing to compare.
 
 ### Writing the classification artifact
 
-Nothing produces this. You write it after deciding what kind of company this is. It records
-the hard stops that the company's type imposes, so that a later run cannot quietly ignore
-them.
+`company-diagnostician`, using `company-classification-routing`, owns the full artifact.
+Read its output rather than rewriting it downstream. A standalone caller can provide the
+minimal constraint block below; it does not replace the full routing artifact or pass G2.
 
 ```json
 {
   "company": "Deutsche Bank",
   "buckets": ["financial-service"],
   "constraints": [
-    {"rule": "no-fcff-valuation", "because": "debt is raw material for a bank"},
-    {"rule": "require-failure-probability", "because": "crisis bank, equity can be wiped"}
+    {"rule": "no-fcff-valuation", "reason": "debt is raw material for a bank", "source_branch": "B5"},
+    {"rule": "require-failure-probability", "reason": "crisis bank, equity can be wiped", "source_branch": "B4"}
   ]
 }
 ```
@@ -119,11 +119,16 @@ enforced:
 | Rule | Fires when | Set it for |
 |---|---|---|
 | `no-fcff-valuation` | the DCF `method` contains `fcff` | banks, insurers, anything where debt is raw material |
-| `require-failure-probability` | `failure.probability` is absent or zero | young firms, distressed firms, high leverage, political risk |
+| `require-failure-probability` | a supplied DCF has no numeric `failure.probability` in `(0, 1]` | young firms, distressed firms, high leverage, political risk |
 | `no-earnings-multiple` | a relative valuation used PE, P/E or EV/EBIT | negative earnings, or a cycle trough |
 
-Any other rule name is recorded and counted but not enforced. That is deliberate: writing
-down a constraint the script cannot test is still better than not writing it down.
+With only `--classification`, the script checks the constraint-list shape and marks
+downstream checks `SKIP`; it cannot validate valuations that have not been produced. Once
+DCF or relative artifacts exist, pass them to run the corresponding rules. Missing method
+or multiple names also produce explicit `SKIP` results. Do not accept a final gate until
+its applicable checks have run. Unknown rule names are listed as manual-review skips; the
+critic must review them. The summary separates evaluated, pending and manual rules. This
+is not validation of every classification field or every route constraint.
 
 ## The severity model
 
@@ -409,8 +414,8 @@ world rather than against each other.
 | `artifact_input` ERROR | a supplied file cannot be read or is not a finite-number JSON object; correct it before rerunning |
 | A required check reports SKIP | its flag or a needed field was omitted; supply it before advancing the stage |
 | `currency` skipped although the DCF has a currency | `currency` absent from the drivers file, so it was never copied into the result |
-| `constraints` reports "no classification artifact" | nothing produces that file; write it yourself |
-| `no-fcff-valuation` never fires for a bank | the DCF artifact has no `method` field; add one after running `dcf.py value` |
+| `constraints` reports "no classification artifact" | pass the diagnostician’s classification artifact; a standalone partial check may intentionally omit it |
+| `no-fcff-valuation` is skipped | supply the DCF artifact and its `method` field; add the method after running `dcf.py value` |
 | `terminal_reinvestment` errors on an unedited DCF result | the artifact was hand-edited after the run; re-run the engine instead |
 | `growth_reconciliation` warns on every model you build | sales-to-capital set too high, so growth costs less capital than it should |
 | `beta_range` errors with a negative beta | an unlevering step ran with a debt-to-equity ratio taken as a percentage |

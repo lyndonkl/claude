@@ -113,7 +113,10 @@ artifact.
 python3 "$VALIDATION_SKILL_DIR/resources/validate.py" --classification classification.json --dcf dcf-result.json --relative relative-result.json
 ```
 
-It fails the run on three things. An FCFF method under `no-fcff-valuation`. A missing
-failure probability under `require-failure-probability`. A PE, P/E or EV/EBIT multiple
-under `no-earnings-multiple`. The remaining constraints are enforced by the critic, reading
-the reason text.
+It checks an FCFF method under `no-fcff-valuation`, an invalid or missing failure
+probability under `require-failure-probability`, and a PE, P/E or EV/EBIT multiple under
+`no-earnings-multiple`. Each rule runs only when its downstream artifact is supplied.
+At diagnosis time, run only `--classification`; this checks the constraint-list shape
+and reports those downstream checks as skipped. It does not certify the full route or
+replace the seven consistency rules above. Later gates must resolve applicable skips.
+Other rules appear as manual-review skips for the critic, who reads their reason text.

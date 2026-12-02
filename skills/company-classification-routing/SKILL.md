@@ -65,8 +65,11 @@ Two files, both written by `company-diagnostician` and by nobody else:
 Downstream agents read `classification.json` and never re-derive it. The critic checks
 every produced artifact against the compiled constraints, under rule V9, route
 conformance. `valuation-consistency-checks` enforces a subset mechanically. Pass the
-artifact to it with `--classification`. It then fails the run on an FCFF valuation of a
-bank, a missing failure probability, or an earnings multiple on negative earnings.
+artifact to it with `--classification` for an early constraint-list shape check; downstream
+checks are reported as skipped until their valuation artifacts exist. Later, supply
+`--dcf` and/or `--relative` to check an FCFF valuation of a bank, a missing failure
+probability in a produced DCF, or a forbidden earnings multiple. This does not validate
+the complete route; the diagnostician still checks the artifact consistency rules.
 
 ## The four questions
 

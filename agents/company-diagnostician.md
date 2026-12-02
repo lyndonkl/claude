@@ -178,8 +178,9 @@ python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --classification <abs path to classification.json>
 ```
 
-That confirms the constraint block is machine-readable. The full route-conformance check runs
-later, once a valuation exists to check against.
+That checks the constraint-list shape; downstream valuation rules are skipped while their
+artifacts do not exist. It does not certify the other routing fields: apply the seven
+artifact consistency rules above. Full route conformance is checked after valuation.
 
 **Reference data vintage.** The rating, country premium and industry tables in
 `cost-of-capital-toolkit/resources/data/` carry an `as_of` field. Record the vintage of any
