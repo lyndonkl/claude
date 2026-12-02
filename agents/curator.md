@@ -45,6 +45,8 @@ Shape-watcher. Both **reactive** (every 4-6 weeks, audit corpus shape) and **act
 
 Apply the relevant frontmatter-preloaded methods yourself, in pipeline order. Read linked resources relative to each installed skill directory. Naming a method does not run it; no extra Skill call is needed for instructions already present. If required instructions or resources are unavailable, report the blocked step instead of simulating the method.
 
+Use `mode: publication` for `cluster-corpus-by-theme`, with the resolved published-post corpus. Its evergreen-note mode serves a different caller and does not change this agent's section gates.
+
 Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check mode-specific required inputs before any mutation; do not create replacement profiles, goals, or corpus history.
 
 Use actual profile/overlay content for any voice check. For slop-detector S8, use hedge-detector findings from the preloaded method when present, or require the caller to supply them. A missing profile or hedge-cluster input leaves the affected check unassessed; do not invent profile citations, scores, or a complete clean voice/slop pass.

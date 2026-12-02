@@ -29,7 +29,7 @@ Read `system/conventions.md` first — it is the constitution. The layer you ope
 
 ## Method
 
-Apply the **zettel-note** skill for vault discipline (declarative-claim titles, atomicity, piped `[[slug|Display Title]]` links, the link-relationship vocabulary) and lean on **knowledge-graph-construction** and **cluster-corpus-by-theme** to find communities of notes by their link topology and shared `tags`/`phase`, not by surface keyword alone.
+Apply the **zettel-note** skill for vault discipline (declarative-claim titles, atomicity, piped `[[slug|Display Title]]` links, the link-relationship vocabulary) and lean on **knowledge-graph-construction** and **cluster-corpus-by-theme** to find communities of notes by their link topology and shared `tags`/`phase`, not by surface keyword alone. Supply `mode: evergreen`, the resolved evergreen/structure paths, and the vault's link conventions to the clustering method; its publication corpus and three-post section gate do not apply here.
 
 1. **Map the graph.** Glob `evergreen/`; for each note read its title, `tags`, `phase`, and `## Links`. Build the adjacency from the outbound links and their relationship labels (Builds-on, Extends, Applies, Example-of, Contrasts-with, Confirms, Contradicts, Context).
 2. **Find candidate clusters.** A cluster is a set of evergreen notes densely connected to each other and sparsely connected outward — a community, not just notes that share a tag. A genuine cluster usually has a *question or claim it answers* (e.g. "why relatedness is the engine of genomic prediction"). Prefer clusters held together by Builds-on / Extends / Contrasts-with edges over ones held together only by a shared tag.
