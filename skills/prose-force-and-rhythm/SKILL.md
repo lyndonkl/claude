@@ -43,7 +43,7 @@ Prose Force and Rhythm Progress:
 
 **Step 1: Configure the run and build the claim ledger**
 
-Step 1.1: Declare the register (analytical, explanatory, narrative), the audience, and the domain risk class. Domain risk class HIGH (medical, legal, financial, safety, scientific) turns the claim-strength invariant and List B protection into hard blocks; class LOW (newsletters, essays, internal notes) keeps them as warnings.
+Step 1.1: Declare the register (analytical, explanatory, narrative), the audience, and the domain risk class. Claim-strength preservation and load-bearing List B protection are hard constraints in every domain, including newsletters and internal notes. Risk class HIGH (medical, legal, financial, safety, scientific) versus LOW controls escalation handling, not permission to overclaim.
 
 Step 1.2: Write the tunable config. Copy the defaults from [resources/rhythm-diagnostics.md](resources/rhythm-diagnostics.md) and adjust for the register. Record in the config header: "thresholds are derived operational defaults, not published Hart figures."
 
@@ -67,7 +67,7 @@ See [resources/pass-playbook.md](resources/pass-playbook.md) for each pass's ful
 
 **Step 4: Passes 5-7 RHYTHM, HUMANITY, COLOR**
 
-Step 4.1: RHYTHM. Compute the sentence-length series. Fix low variance by splitting one long sentence and merging two short ones inside the same paragraph, never by inserting fragments. Merges are forbidden on any pair in the clarity split log. Check terminal emphasis: is the last word of each paragraph the most consequential one?
+Step 4.1: RHYTHM. Compute the sentence-length series. Investigate low variance; split or merge only when it improves the passage while preserving meaning, never to hit a numeric target or by inserting fragments. A reasoned no-change result is valid. Merges are forbidden on any pair in the clarity split log. Check terminal emphasis: is the last word of each paragraph the most consequential one?
 
 Step 4.2: HUMANITY. Named people, concrete nouns, agentless abstractions removed as sentence subjects. When the protagonist is a system, the fix is a named operator, a dated state, or a named constraint, never a personified system.
 
@@ -81,9 +81,9 @@ Step 5.2: MECHANICS. Grammar, usage, house style. This runs last of the nine and
 
 **Step 6: Pass 10 SLOP AUDIT, then the run report**
 
-Step 6.1: Invoke `slop-detector` for signature detection. It owns the signature list and the detection rules. Do not re-derive them here. That skill is still substacker-scoped: its flattened-uncertainty signature reads a `corpus/drafts/notes/` path, so skip that one signature when you run it as the general register pass.
+Step 6.1: Apply `slop-detector` for signature detection. It owns the ten signatures, applicability and status rules; do not use a competing local checklist. Supply the actual associated source notes and caller-provided `hedge-detector` findings when available. Missing inputs make S10/S8 unassessed, not clean; confirmed absence of source notes makes S10 not-applicable. Report partial coverage and do not claim a complete clean scan.
 
-Step 6.2: Apply this skill's constraint to the hedge-reduction step, which `slop-detector` does not carry. That step may reduce only rhetorical hedge stacks. It may never remove a hedge reflecting genuine evidential uncertainty, and it may never touch a List B word. "It seems like it might possibly be the case that latency rose" is three rhetorical hedges on one claim; reduce it. "The estimate may understate exposure under these assumptions" is two epistemic hedges, both load-bearing; leave both.
+Step 6.2: When revising a flagged hedge cluster, apply this skill's constraint: reduce only rhetorical hedge stacks. It may never remove a hedge reflecting genuine evidential uncertainty, and it may never touch a List B word. "It seems like it might possibly be the case that latency rose" is three rhetorical hedges on one claim; reduce it. "The estimate may understate exposure under these assumptions" is two epistemic hedges, both load-bearing; leave both.
 
 Step 6.3: Re-run MECHANICS on every line the slop pass changed, then produce the run report: claim ledger diff, escalation records, reporting gaps, cut percentage, rhythm diagnostics, and the config used.
 
@@ -93,7 +93,7 @@ Validate using [resources/evaluators/rubric_prose_force_and_rhythm.json](resourc
 
 | # | Pass | May edit | May NOT touch | Escalates to |
 |---|------|----------|---------------|--------------|
-| 1 | Structure | Paragraph order, section boundaries | Wording | Structural planner / human |
+| 1 | Structure | Diagnosis and proposed moves only | Applying structural changes or wording edits | Structural planner / human |
 | 2 | Force | Verbs, subjects, voice | Claim strength, hedges | Reporting (missing actor) |
 | 3 | Brevity | List A words, redundancy, sentence length | List B, propositions | Reporting (claim stated twice, evidence once) |
 | 4 | Clarity | Sentence splits, missing referents | Terminology precision | Ladder of abstraction / reporting |
@@ -104,7 +104,7 @@ Validate using [resources/evaluators/rubric_prose_force_and_rhythm.json](resourc
 | 9 | Mechanics | Grammar, usage, style | Everything above | None |
 | 10 | Slop audit | Machine-register signatures | Epistemic hedges, load-bearing claims | Reporting (specificity sweep) |
 
-An **escalation record** has four fields: the defect, the class it actually belongs to, why this pass cannot fix it, and the target layer. Escalations are successful outputs, not failures. A run that produces zero escalations on a thin-material draft is a run that papered over the thinness.
+An **escalation record** has four fields: the defect, the class it actually belongs to, why this pass cannot fix it, and the target layer. Escalations are successful outputs, not failures. Record checks and their results; zero escalations is valid when no out-of-class defect was found. Do not invent a gap or escalation to prove a pass ran.
 
 ## The Claim-Strength Invariant
 
@@ -145,10 +145,10 @@ Report these alongside the prose. Never optimize them directly.
 | Metric | Default | If it fails | Forbidden fix |
 |---|---|---|---|
 | Sentence-length mean | 15-20 words, general readership | Investigate, do not chop | Splitting sentences to hit the number |
-| Sentence-length SD | >= 7, or 60-70% of mean | Split one long, merge two short in the same paragraph | Inserting fragments or one-word sentences |
+| Sentence-length SD | >= 7, or 60-70% of mean | Inspect clause structure; change only for a concrete reading benefit | Inserting fragments or one-word sentences |
 | Short-sentence presence | one under 8 words per 150 | Find a claim worth landing short | "It didn't." "Nobody knew." |
 | Consecutive similar lengths | no 3 within +/-2 words | Vary clause structure | Padding a sentence |
-| Brevity cut | 10-20% | Under 5% means the pass did not run; over 30% means diff the propositions | Cutting hedges to hit the target |
+| Brevity cut | 10-20% diagnostic range | Explain low/no cut using examined candidates; over 30% prompts a proposition diff | Cutting hedges to hit the target |
 
 All numeric thresholds above are operational defaults derived for mechanization. Hart publishes no such figures, and both Wordcraft and Storycraft are lending-restricted, so they could not be verified against the primary text. Ship them as tunable config with that provenance stated.
 
@@ -157,7 +157,7 @@ All numeric thresholds above are operational defaults derived for mechanization.
 **Requirements:**
 
 1. **Separate invocations**: Each pass runs as its own step with its own output. If you find yourself editing verbs and commas in the same reading, you are not running this skill.
-2. **Ledger before edits**: No FORCE pass begins before the claim ledger exists. In HIGH risk class this is a hard block.
+2. **Ledger before edits**: No FORCE pass begins before the claim ledger exists, in every risk class. An unresolved strength or load-bearing qualifier violation blocks delivery of the edited draft.
 3. **Passive stays when the actor is unknown**: "The alert was silenced at 02:14" stays passive and produces a reporting gap. Writing "An on-call engineer silenced the alert" invents an actor.
 4. **Clarity split log is binding**: The rhythm pass may not merge any pair the clarity pass split.
 5. **Attribution honesty**: Cite Hart, Wordcraft, or Storycraft. Do not cite "the Oregon Method" as a codified canon; it is a retrospective label for the Oregonian coaching practice Hart ran, not a system he branded. Do not attribute the SCAM acronym to Hart; it comes from journalism pedagogy at Dynamics of Writing.
@@ -176,7 +176,7 @@ All numeric thresholds above are operational defaults derived for mechanization.
 ## Quick Reference
 
 **Key resources:**
-- **[resources/pass-playbook.md](resources/pass-playbook.md)**: Per-pass procedures for Passes 1-9, escalation targets, worked before/after examples across clinical, supply-chain, ML, incident, and market-history drafts. Its Pass 10 section predates the split; `slop-detector` now owns signature detection
+- **[resources/pass-playbook.md](resources/pass-playbook.md)**: Per-pass procedures for Passes 1-9, escalation targets, worked before/after examples across clinical, supply-chain, ML, incident, and market-history drafts. Pass 10 applies `slop-detector` as the single signature owner
 - **[resources/claim-strength-ledger.md](resources/claim-strength-ledger.md)**: S1-S5 ladder, ledger format, verb-swap danger table, silent strength moves, List A/B rationale
 - **[resources/rhythm-diagnostics.md](resources/rhythm-diagnostics.md)**: Burstiness, 2-3-1 end-stress, right-branching, terminal emphasis, pace modulation at complexity, number landing, transitions, tunable config block
 - **[resources/evaluators/rubric_prose_force_and_rhythm.json](resources/evaluators/rubric_prose_force_and_rhythm.json)**: quality scoring

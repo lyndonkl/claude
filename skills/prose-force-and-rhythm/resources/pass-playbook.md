@@ -8,17 +8,17 @@ Hart's diagnostic principle is what makes the order load-bearing: problems at an
 
 ## Pass 1: STRUCTURE
 
-**Class of edit:** paragraph placement, section boundaries, order of argument. Nothing smaller.
+**Class of review:** paragraph placement, section boundaries, order of argument. Diagnose and propose; structural changes belong to the structural planner or human.
 
 **Procedure:**
 1. Number every paragraph. For each, write the one claim it advances.
 2. Mark any paragraph whose claim duplicates an earlier one, or whose claim does not serve the piece's central assertion.
 3. Mark any section whose paragraphs could be shuffled without loss. That section has no internal logic.
-4. Move or cut. Do not rewrite sentences to make a misplaced paragraph fit.
+4. Record proposed moves/cuts as escalations. Do not apply them or rewrite sentences to make a misplaced paragraph fit. Follow the HIGH/LOW escalation handling in SKILL.md.
 
 **Escalates to:** the structural planner or the human. A draft whose problem is that it has three findings and one strained thesis cannot be fixed here.
 
-**Worked example (post-mortem):** a draft opens with three paragraphs of system background, then the outage timeline, then the root cause. The structure pass moves the timeline first and cuts background to the two facts the timeline needs. It does not touch a single verb. If the timeline turns out to have a four-hour hole, that is an escalation, not an edit.
+**Worked example (post-mortem):** a draft opens with three paragraphs of system background, then the outage timeline, then the root cause. The structure pass proposes moving the timeline first and reducing background to the two facts the timeline needs. It does not touch a single verb. If the timeline turns out to have a four-hour hole, that is an escalation, not an edit.
 
 ---
 
@@ -65,7 +65,7 @@ Once a market decides or a model believes, the prose asserts intent, and therefo
 3. Apply the scope exception: a List A word carrying scope gets replaced with the scope from the material, or kept plus a gap entry.
 4. For each sentence over 30 words, attempt a version at 20 or fewer that loses no proposition. Accept only if nothing is lost. List the propositions before and after when the sentence carries a claim.
 5. Redundancy sweep. Any claim stated twice keeps the instance closer to its evidence.
-6. Measure and report the cut. Under 5% means the pass did not run. Over 30% means something substantive probably went with it; diff the propositions.
+6. Measure and report the cut, including zero. Record candidates examined, edits accepted, and edits declined to preserve meaning. No minimum cut proves completion. A cut over 30% prompts a proposition diff; it does not itself prove a loss.
 
 **Escalates to:** reporting, when a claim appears three times and the evidence appears once.
 
@@ -102,7 +102,7 @@ A run dominated by type (a) fixes is healthy. A run dominated by type (b) fixes 
 
 **Procedure:**
 1. Compute the sentence-length series per paragraph and for the piece. Report mean and SD.
-2. Fix low variance by splitting one long sentence **and** merging two short ones inside the same paragraph. Never by shortening everything, which produces a staccato tic.
+2. Inspect low variance for a concrete reading problem. Split or merge only if meaning and clarity improve; no change is a valid result. Never shorten everything or edit merely to reach the diagnostic target.
 3. Merges are forbidden on any pair in the clarity split log. Rhythm must not undo clarity.
 4. Terminal emphasis: for each paragraph's last sentence, check that the last word is the most consequential one. Move prepositional tails, attributions, and dates off the end unless the date is the point.
 5. Paragraph openers: if more than a third open with the same construction, diversify one.
@@ -154,23 +154,14 @@ Grammar, usage, house style, numerals, citation format. Last of the nine. Never 
 
 ## Pass 10: SLOP AUDIT
 
-Run in this internal order. Steps interact, and order matters.
+Apply the current `slop-detector` instructions and its ten-signature workflow. Read its supporting instructions if required; do not substitute the former local thirteen-step checklist.
 
-1. **Lexical sweep.** Remove: delve, underscore, showcase, pivotal, intricate, meticulous, realm, tapestry, landscape (as metaphor), mosaic, ecosystem (as metaphor), beacon, cornerstone, bedrock, testament to, robust, seamless, vibrant, holistic, multifaceted, nuanced, transformative, groundbreaking, leverage, harness, streamline, facilitate, foster, navigate, illuminate, unlock, embrace. Domain exception: keep "robust" in a statistics paper where it is a technical term, keep "ecosystem" in ecology.
-2. **Signpost filler.** Delete: "It's important to note", "It's worth noting", "That said", "At its core", "Let's break this down", "In conclusion", "Ultimately", "In today's fast-paced world".
-3. **Negated contrast.** Find every "not just X, it's Y" / "isn't X, it's Y". Allow one per piece maximum. Rewrite the rest as direct affirmations.
-4. **Tricolon.** Find three parallel phrases of near-equal length. Break at least one; introduce asymmetry in length or structure.
-5. **Participial tail.** Find clauses ending "...marking a", "...underscoring the", "...highlighting the", "...reflecting a". They restate the main clause. Delete them.
-6. **Hedge stack.** Find sentences with two or more hedges. Reduce to one, or convert the uncertainty to a quantity. **Carve-out: this step may remove only rhetorical hedges. It may never remove a hedge reflecting genuine evidential uncertainty.** "It seems like it might possibly be the case that latency rose" has three rhetorical hedges and one claim; reduce it. "The estimate may understate exposure under these assumptions" has two epistemic hedges, both load-bearing; leave both.
-7. **List shape.** Bulleted lists whose items are full parallel-stem sentences: if the idea is not list-shaped, convert to paragraphs.
-8. **Specificity sweep.** Replace every general noun with a named one: a date, an organization, a figure, a person, a version number. If you cannot, you lack the reporting. Say so explicitly rather than gesturing. This step must not invent the specific it wants.
-9. **Burstiness.** Run the sentence-length variance check as a diagnostic. Fix by clause structure, never by inserting fragments.
-10. **Affect.** Does the register shift anywhere across the piece? Constant temperature is a tell.
-11. **Closure ritual.** Does any paragraph end on a pull-quote-shaped generalization? Cut it.
-12. **Formatting.** Gratuitous bold on list stems, emoji in headings, heading density disproportionate to length, unnecessary title case.
-13. **Re-check.** Did steps 1-8 change any load-bearing claim's meaning or confidence level? Revert that edit. Then re-run Pass 9 on every line the audit touched.
+1. Supply draft register, actual associated source notes, and caller-provided `hedge-detector` findings.
+2. Preserve each canonical status: clean, flagged, not-applicable or unassessed. Missing S8 findings or missing/inaccessible S10 notes leave those checks unassessed; a partial scan is not a complete clean result.
+3. Revise only supported findings within this pass's scope. Protect claim strength, source attribution and genuine epistemic qualifiers. Do not invent specificity, first-person experience or deliberate register shifts.
+4. Recheck every edited claim against its pre-edit ledger entry. Revert meaning/strength changes, then rerun Mechanics on the changed lines.
 
-**The anti-slop tic.** Do not overcorrect into a second uniformity: categorically banning em dashes, sprinkling fragments, mandating register shifts, or performing casualness to prove humanity. That produces a recognizable second-order artificiality. The cure for machine register is specificity and structural asymmetry.
+Report findings, coverage limitations, repairs and reverts. A low flag count alone proves neither completeness nor human authorship.
 
 ---
 
@@ -186,4 +177,4 @@ ESCALATION
   status:      open
 ```
 
-Escalations and reporting gaps are successful outputs. A run over thin material that produces none did not run the passes; it smoothed the prose over the holes.
+Escalations and reporting gaps are successful outputs. Record actual checks and findings. Zero escalations or reporting gaps is a legitimate result when supported; missing coverage must be reported separately.
