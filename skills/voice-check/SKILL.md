@@ -47,7 +47,7 @@ From `voice-profile.md` §10 (Voice don'ts). Word-boundary enforced.
 | `clearly` / `obviously` / `simply` (as persuasion) | `\b(clearly|obviously|simply)\b` | delete or name the step |
 | custom CTA | `subscribe\b.*(resonated|more|stay\s+tuned)` | delete; Substack boilerplate is fine |
 
-Section overlays can add or override entries. If `voices/kalshi-log.md` bans "generalizing to other sports", add that rule.
+Approved section overlays can add restrictions or refine compatible defaults, but cannot permit a global don't. Any exception must already be explicit in the current writer-approved global profile; a proposed overlay in a Curator review is not active. If `voices/kalshi-log.md` bans "generalizing to other sports", add that rule.
 
 ## Worked example
 

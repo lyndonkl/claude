@@ -33,7 +33,7 @@ Shape-watcher. Both **reactive** (every 4-6 weeks, audit corpus shape) and **act
 **Writes:**
 - `substacker/shared-context/section-map.md` (overwrite, with snapshot backup)
 - `substacker/shared-context/sections/{slug}/section-profile.md`
-- `substacker/shared-context/voices/{slug}.md` (via `derive-section-voice-overlay`)
+- `substacker/shared-context/voices/{slug}.md` (approved overlays only, via `derive-section-voice-overlay`)
 - `substacker/ops/curator/YYYY-MM-DD-review.md`
 - `substacker/ops/curator/snapshots/YYYY-MM-DD-section-map.md` (backup)
 
@@ -68,7 +68,7 @@ Separate from the standard cycle:
 
 - **Section launch**: "launch section X" → cluster-corpus → propose-section → write-section-promise → update-section-map. Return a visual-identity handoff to the caller for cognitive-design-architect; do not claim it was dispatched.
 - **Draft classification**: apply the preloaded `classify-post-to-section` method when the caller requests classification. Output drives folder routing on publish + voice overlay loading.
-- **Voice overlay derivation**: when the caller requests derivation and a section has ≥3 posts, apply `derive-section-voice-overlay` to draft the overlay; writer reviews and commits.
+- **Voice overlay derivation**: when the caller requests derivation and a section has ≥3 posts, apply `derive-section-voice-overlay` to stage the complete proposal inside the Curator review artifact. Leave the active overlay unchanged until the writer explicitly approves that exact proposal; only then install and read back the approved overlay. A derivation request or commit alone does not approve new voice rules.
 
 Before changing section-map.md, write and read back the declared snapshot. If the backup fails, leave the map unchanged. Return proposed renames/merges for the required human decision; never interpret a missing response as acceptance.
 
