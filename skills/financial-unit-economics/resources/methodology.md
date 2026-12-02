@@ -87,7 +87,9 @@ Breaking down CAC by channel reveals which channels are efficient vs. inefficien
 LTV = ARPU × Gross Margin % ÷ Monthly Churn Rate
 ```
 
-**When to use**: Early-stage SaaS, limited data, need quick estimate.
+**When to use**: A rough estimate when positive customer churn, monthly ARPU and margin
+are reasonably stable for the same cohort. With limited history, prefer a finite observed
+horizon and explicitly separate extrapolation; zero observed churn does not imply infinite LTV.
 
 **Example**:
 - ARPU = $50/month
@@ -111,12 +113,14 @@ LTV = ARPU × Gross Margin × Σ(Retention at month i)
 | 1 | 95% | $50 × 0.95 = $47.50 | $97.50 |
 | 2 | 88% | $50 × 0.88 = $44 | $141.50 |
 | 3 | 80% | $50 × 0.80 = $40 | $181.50 |
-| 6 | 60% | $50 × 0.60 = $30 | ~$280 |
-| 12 | 40% | $50 × 0.40 = $20 | ~$450 |
+| 6 | 60% | $50 × 0.60 = $30 | Not computable from the displayed months |
+| 12 | 40% | $50 × 0.40 = $20 | Not computable from the displayed months |
 
-LTV = $450 × 80% gross margin = **$360**
-
-Note: This is more conservative than simple LTV ($800) because early churn is higher than average.
+Observed gross profit through month 3 is $181.50 × 80% = **$145.20 per original
+customer**. The displayed month 6/month 12 checkpoints omit intervening months, so they do
+not determine a 12-month cumulative total. Retrieve all monthly observations or state a
+modeled interpolation separately; do not sum sparse checkpoints as if they were every month.
+This finite observed value is not a complete lifetime estimate.
 
 **Method 3: Predictive LTV (Machine Learning)**
 
@@ -159,14 +163,18 @@ LTV = GMV per user × Take Rate × Gross Margin % ÷ Churn Rate
 **Freemium**:
 
 ```
-Blended LTV = (Free-to-Paid Conversion % × Paid User LTV) - (Free User Costs × Avg Free User Lifetime)
+Blended LTV per acquired free user = (Conversion fraction × Paid User LTV) - expected lifetime free-service cost per acquired free user
 ```
 
 **Example**:
 - 100 free users, 5% convert to paid
 - Paid LTV = $1,000
 - Free user cost = $2/month (hosting), avg lifetime 6 months
-- Blended LTV = (0.05 × $1,000) - ($2 × 6) = $50 - $12 = $38 per free user
+- Blended LTV = (0.05 × $1,000) - ($2 × 6) = $50 - $12 = $38 per acquired free user
+- The cohort's expected contribution is 100 × $38 = $3,800. Compare $38 to acquisition
+  cost per free signup, or $3,800 to the cohort's total acquisition cost. Paid LTV includes
+  paid-service costs; the $12 is expected free-service cost across all original signups,
+  including their free periods before conversion, so neither service cost is counted twice.
 
 ### Improving LTV
 
@@ -238,10 +246,10 @@ Contribution Margin % = (Revenue - Variable Costs) ÷ Revenue
 5. **Negotiate fees**: Lower payment processing rates (volume discounts), reduce transaction costs.
 
 **Example** (E-commerce):
-- Current: Revenue $80, COGS $30, Margin 53%
-- Negotiate COGS to $25: Margin = ($80 - $32.40) / $80 = 59.5% (+6.5pp)
-- Increase price to $90: Margin = ($90 - $37.65) / $90 = 58% (+5pp)
-- Both: Margin = ($90 - $32.65) / $90 = 63.7% (+10.7pp)
+- Current: Revenue $80, COGS $30, Margin 53.25%
+- Negotiate COGS to $25: Margin = ($80 - $32.40) / $80 = 59.5% (+6.25pp)
+- Increase price to $90: 3% payment fees become $2.70; margin = ($90 - $37.70) / $90 = 58.1% (+4.9pp)
+- Both: Margin = ($90 - $32.70) / $90 = 63.7% (+10.4pp)
 
 ---
 
@@ -283,11 +291,10 @@ Contribution Margin % = (Revenue - Variable Costs) ÷ Revenue
 
 LTV = $50 × 80% × (1.0 + 0.92 + 0.84 + 0.78 + ... + 0.42 at M12)
 
-Approximate sum of retention % = ~9.5 months equivalent
-
-LTV = $50 × 80% × 9.5 = **$380**
-
-**More accurate**: Sum all observed months, extrapolate tail based on churn rate stabilization.
+Only months 0–3 are consecutive in this display: their retention sums to 3.54, giving
+$50 × 80% × 3.54 = **$141.60 per original customer through month 3**. The omitted months
+prevent a 12-month total from being computed from this table. Sum every observed month
+before reporting that horizon; any interpolation or projected tail is a separate assumption.
 
 ### Cohort Analysis by Channel
 
@@ -354,16 +361,25 @@ Compare retention and LTV across acquisition channels.
 **CAC Payback (SaaS-specific)**:
 
 ```
-CAC Payback (months) = S&M Spend ÷ (New ARR × Gross Margin %)
+CAC Payback (months) = 12 × Acquisition S&M Spend ÷ (New-customer ARR × Gross Margin %)
 ```
 
 **Example**:
 - Q1 S&M spend: $100k
-- New ARR added: $120k
+- New-customer ARR added by the matched acquisition cohort: $120k
 - Gross Margin: 80%
-- CAC Payback = $100k ÷ ($120k × 80%) = 1.04 quarters = ~3.1 months
+- Annual gross-profit run rate = $120k × 80% = $96k/year = $8k/month
+- CAC Payback = $100k ÷ $8k/month = **12.5 months** (1.0417 years, not quarters)
 
-**Sales Efficiency (Magic Number)**:
+ARR is annualized even when acquired during one quarter. Align acquisition spend and
+new-customer ARR to the same cohort/attribution window, documenting sales-cycle lag.
+Do not substitute total ARR or expansion ARR. A nonpositive denominator yields no finite
+simple payback; missing values remain unassessed. This run-rate approximation assumes
+stable revenue/margin; use observed cumulative cohort gross profit when retention changes.
+See [David Skok's metric definitions](https://www.forentrepreneurs.com/saas-metrics-2-definitions-2/)
+for period matching and the distinction between sales efficiency and months to recover CAC.
+
+**Sales Efficiency (ARR-based)**:
 
 ```
 Sales Efficiency = (New ARR in Quarter) ÷ (S&M Spend in Prior Quarter)
@@ -462,9 +478,9 @@ Test how changes to assumptions impact unit economics.
 - Gross margin (+/- 5-10%)
 
 **Example**:
-- Base case: LTV $1,000, CAC $250, Ratio 4:1
-- Churn increases 5% → 4%: LTV drops to $800, Ratio 3.2:1 (still acceptable)
-- Churn increases 5% → 6%: LTV drops to $667, Ratio 2.7:1 (marginal)
+- Base case: monthly ARPU $62.50, margin 80%, monthly churn 5%; LTV $1,000, CAC $250, ratio 4:1
+- Churn decreases 5% → 4%: LTV rises to $1,250, ratio 5:1
+- Churn increases 5% → 6%: LTV falls to $833.33, ratio 3.33:1
 - CAC increases 20% to $300: Ratio drops to 3.3:1 (still good)
 
 **Insight**: Unit economics are sensitive to churn. Small churn increases significantly hurt LTV.
@@ -493,8 +509,8 @@ Test how changes to assumptions impact unit economics.
 
 1. **CAC must be fully-loaded**: Include all S&M costs (salaries, tools, overhead). Break down by channel.
 2. **LTV requires cohort data**: Track retention by cohort, extrapolate conservatively. Don't rely on averages.
-3. **Contribution margin sets ceiling**: Need high margin (>60% SaaS, >40% ecommerce) for viable economics.
+3. **Contribution margin matters**: Interpret margin alongside acquisition costs, retention, fixed overhead and cash needs; the listed ranges are contextual benchmarks, not universal viability floors.
 4. **Both ratio and payback matter**: 5:1 ratio with 24-month payback < 3:1 with 6-month payback (cash efficiency).
-5. **Retention > Acquisition**: Small churn improvements have exponential LTV impact. Prioritize retention.
+5. **Retention and acquisition interact**: In the simple constant-churn model, LTV is inversely proportional to churn. Quantify improvements alongside acquisition cost and cash needs.
 6. **Channel-level analysis**: Blended metrics hide truth. Analyze CAC/LTV per channel, optimize spend accordingly.
 7. **Update quarterly**: Unit economics evolve with scale, market changes, competition. Re-calculate regularly.
