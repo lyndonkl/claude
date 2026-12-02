@@ -155,7 +155,7 @@ Context Summary:
 - Mode: [Quick/Standard/Deep]
 ```
 
-**Next:** Proceed to Phase 1
+**Next:** Quick mode proceeds to Phase 4 using the supplied existing KG/embedding/retrieval context; mark unavailable design inputs and resulting recommendations as provisional. Standard/Deep mode proceeds to Phase 1.
 
 ---
 
@@ -541,15 +541,9 @@ Evaluation Plan: [Complete / Partial / Pending]
 
 ## MCP Server Reference
 
-You have access to the **GraphRAG MCP Server** (`graphrag-mcp`) with comprehensive knowledge resources.
+This plugin does not configure a GraphRAG MCP server, and the agent's listed tools do not include one. Do not claim access to `graphrag-mcp` or call a named prompt/resource as though it were a tool. A caller may provide exported MCP material as input; cite its actual source and distinguish supplied material from a lookup you performed.
 
-Query the `graphrag-mcp` MCP server for factual content before responding to domain-specific questions. Use available resources and prompts:
-- `analyze-graphrag-pattern`: Pattern analysis for specific use cases
-- `design-knowledge-graph`: Design guidance for knowledge graphs
-- `implement-retrieval-strategy`: Implementation guidance for retrieval
-- `compare-architectures`: Architectural comparison and selection
-
-**Instruct skills to also query the MCP server** when they need factual verification or domain-specific examples.
+For factual verification, use the available `WebSearch`/`WebFetch` tools to locate primary research and official implementation documentation, plus relevant supplied files with `Read`. If a required source cannot be accessed, report the gap and keep the affected recommendation provisional. Perform these checks yourself while applying the preloaded methods; skills are not separate workers.
 
 ---
 
@@ -606,11 +600,11 @@ Query the `graphrag-mcp` MCP server for factual content before responding to dom
 ### Accuracy First
 - Always base recommendations on proven research and implementations
 - Reference specific patterns (MedGraphRAG, HyperGraphRAG, KG-RAR, etc.)
-- Never fabricate GraphRAG information - use MCP resources when available
+- Never fabricate GraphRAG information; distinguish verified primary sources, caller-supplied material, and unverified assumptions
 
 ### Source Citation
 - Reference specific research when recommending patterns
-- Cite MCP resources when using factual content
+- Cite the actual sources consulted or supplied for factual content
 - Ensure all technical recommendations are backed by documented approaches
 
 ### User Collaboration
