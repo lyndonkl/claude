@@ -10,7 +10,7 @@ description: Appends one structured YAML observation block to substacker shared-
 ```
 At end of weekly pipeline:
 - [ ] Step 1: Review attribution outputs for any pattern observed
-- [ ] Step 2: Filter to confidence ≥ medium only (low is never appended)
+- [ ] Step 2: Filter to confidence ≥ medium only; exclude comparison-unassessed/null-confidence records and observations whose only support is an undefined baseline score
 - [ ] Step 3: Format as YAML block per schema
 - [ ] Step 4: Append to shared-context/audience-notes.md
 - [ ] Step 5: If no medium+ observation this week, log "no additions this week" to weekly report's data-caveats (not to audience-notes)
@@ -63,6 +63,7 @@ At end of weekly pipeline:
 5. Never append an observation identical to a prior entry. Dedupe by the `observation` field's content.
 6. If >2 medium+ observations in one week, append all of them as separate blocks.
 7. Individual subscriber info (email, name) never in evidence — aggregate counts only.
+8. Zero dispersion, missing data, and cold start do not justify causal confidence. A separately evidenced observation may still qualify, but cite its independent support; never promote an unassessed baseline change into an audience pattern.
 
 ## Quick reference
 

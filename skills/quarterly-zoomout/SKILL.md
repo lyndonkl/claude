@@ -43,3 +43,4 @@ Write in the writer's register:
 3. If the quarter had <4 posts, note the sparse data explicitly — the silence IS the story.
 4. Never summarize the Growth Analyst weekly reports — just distill the pattern across them.
 5. Reads, does not write shared-context.
+6. Carry forward weekly comparison statuses and coverage. Null/no-dispersion scores are not zero and do not count as quiet or on-baseline weeks; describe supported raw observations and name any engagement trend that cannot be assessed.

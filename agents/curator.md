@@ -94,4 +94,4 @@ Before changing section-map.md, write and read back the declared snapshot. If th
 - **Distribution Translator**: reads `section-map.md` for platform framing.
 - **Editor**: reads `voices/{slug}.md` when reviewing drafts assigned to a section.
 - **Growth Strategist**: quarterly, reads section-map + review history.
-- **Growth Analyst**: section-pruning z-score flags from `per-section-tracking` feed Curator's next review.
+- **Growth Analyst**: section-pruning flags from `per-section-tracking` feed Curator's next review only with four finite ready weekly scores and their window. Missing/no-dispersion scores are unassessed, not zero or pruning evidence. Other independent corpus-based pruning reasons remain available.

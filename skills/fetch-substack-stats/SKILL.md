@@ -42,7 +42,7 @@ Per weekly run (Mondays) or on-demand:
 
 ### Step 4 detail — referral sources
 
-Substack exposes referral source breakdowns only on individual post stats pages. The scraper navigates to each outlier post (|z| ≥ 1.0 candidate, determined after baseline compute — so this step may be deferred to `attribute-performance`) to pull referral data. For non-outliers, per-post referral is skipped.
+Substack exposes referral source breakdowns only on individual post stats pages. The scraper navigates to each outlier post (finite `ready` score with |z| ≥ 1.0, determined after baseline compute — so this step may be deferred to `attribute-performance`) to pull referral data. For non-outliers, per-post referral is skipped.
 
 ## Output
 
