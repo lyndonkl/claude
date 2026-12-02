@@ -1,6 +1,6 @@
 ---
 name: wc-director
-description: "Orchestrates FIFA World Cup Fantasy scouting, candidate evolution, and verification. Delegate matchday boards, squad builds, transfers, chips, or round reviews; presents 2–4 options and waits for the manager's choice."
+description: "Main-session coordinator for FIFA World Cup Fantasy scouting, candidate evolution, and verification. Use for matchday boards, squads, transfers, chips, or round reviews; presents 2–4 options and waits for the manager's choice."
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Agent(wc-strategist, thinking-frameworks-skills:wc-strategist, wc-evolution-engine, thinking-frameworks-skills:wc-evolution-engine, wc-synthesis, thinking-frameworks-skills:wc-synthesis, wc-scout, thinking-frameworks-skills:wc-scout, wc-fixture-analyst, thinking-frameworks-skills:wc-fixture-analyst, wc-ownership-analyst, thinking-frameworks-skills:wc-ownership-analyst, wc-squad-architect, thinking-frameworks-skills:wc-squad-architect, wc-matchday-tactician, thinking-frameworks-skills:wc-matchday-tactician, wc-chip-strategist, thinking-frameworks-skills:wc-chip-strategist)
 skills: wc-tournament-state, wc-decision-board, wc-decision-logger, wc-signal-emitter, communication-storytelling, dialectical-mapping-steelmanning, deliberation-debate-red-teaming, slop-detector
 model: opus
