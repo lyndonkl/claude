@@ -20,7 +20,7 @@
 1. For each task, estimate optimistic/most likely/pessimistic duration (PERT: (O + 4M + P) / 6)
 2. Define probability distributions (triangular, normal, log-normal)
 3. Run 10,000+ simulations randomizing task durations
-4. Analyze outcomes: P50 (50% confidence), P80 (80% confidence), P95 (95% confidence)
+4. Analyze simulated completion-time percentiles P50/P80/P95. These are conditional on the inputs/model, not confidence intervals for an estimated mean. Respect task dependencies and critical-path structure when combining durations.
 
 **Example - 3-month project with uncertainty**:
 - Deterministic estimate (ignoring risk): 90 days
@@ -28,7 +28,7 @@
 - P80 (80% confidence): 110 days (20 days buffer)
 - P95 (95% confidence): 125 days (35 days buffer)
 
-**Interpretation**: If you commit to 90-day deadline, 50% chance of missing it. For 80% confidence, need 20-day buffer.
+**Interpretation**: P50 = 95 implies at least half the modeled completion times exceed90 days; the exact miss probability at 90 requires the simulated CDF. P80 = 110 gives an illustrative80th-percentile completion target 20 days above the 90-day baseline. These example percentiles are hypothetical, not a reported simulation.
 
 **Tools**: @RISK (Excel add-in), Crystal Ball, Python (numpy.random), R
 
@@ -38,15 +38,15 @@
 
 **Example**:
 - Task: Database migration
-- Optimistic (best case, 10% prob): 3 days
-- Most Likely (50% prob): 7 days
-- Pessimistic (worst case, 10% prob): 15 days
-- **PERT Estimate**: (3 + 4×7 + 15) / 6 = **8 days**
-- **Standard Deviation**: (15 - 3) / 6 = **2 days**
-- **80% Confidence Interval**: 8 ± 1.28×2 = **5.4 to 10.6 days**
+- Optimistic bound:3 days
+- Most likely duration (mode):7 days
+- Pessimistic bound:15 days
+- **PERT Estimate**: (3 + 4×7 + 15) / 6 = **7.67 days**
+- **Heuristic Standard Deviation**: (15 - 3) / 6 = **2 days**
+- **Illustrative normal approximation for the central 80% duration range**: 7.67±1.28×2 = **5.11to10.23 days**. This is not a confidence interval or an exact beta-PERT quantile; use an explicit distribution/simulation if tail probabilities matter.
 
 **Advantages**: Accounts for uncertainty, easy to elicit from experts
-**Disadvantages**: Assumes symmetric distribution (not always true)
+**Disadvantages**: Sensitive to elicited bounds/mode and the chosen distribution; beta-PERT need not be symmetric, and the simple standard-deviation rule is an approximation.
 
 ### Sensitivity Analysis
 
@@ -73,19 +73,19 @@
 
 ### Risk Correlation
 
-**Problem**: Independent risks: P(both occur) = P(A) × P(B). Correlated risks: much higher.
+**Problem**: In general P(A and B)=P(A)×P(B|A). Independence permits multiplying marginals; positive or negative dependence can raise or lower joint probability.
 
 **Example**:
 - Risk A: Vendor 1 delays (Prob=30%)
 - Risk B: Vendor 2 delays (Prob=30%)
 - **If independent**: P(both delay) = 0.3 × 0.3 = **9%**
-- **If correlated** (same root cause - chip shortage): P(both delay) = **25%+**
+- **Illustrative positive dependence** (shared shortage): an assumed P(both delay)=25% is consistent with 30% marginals, but requires evidence; it cannot exceed 30% with these marginals.
 
 **Mitigation**: Identify correlated risks (shared root causes: economy, weather, supply chain), don't assume independence
 
 ### Expected Monetary Value (EMV)
 
-**Formula**: EMV = Σ (Probability × Impact) for all risks
+**Formula**: EMV=Σ(probability×incremental monetary payoff), using actual probabilities in [0,1], a common period/currency, and nonduplicated additive consequences. Linearity does not require independence; interactions or overlapping losses require a joint scenario model. Ordinal 1–5 matrix scores are not probabilities.
 
 **Example - 3 risks**:
 | Risk | Prob | Impact | EMV |
@@ -95,7 +95,7 @@
 | Early completion (opportunity) | 30% | +$30K | **+$9K** |
 | **Total EMV** | | | **-$41K** |
 
-**Interpretation**: Expected value of risk exposure is -$41K. Budget $50K contingency reserve (EMV + buffer).
+**Interpretation**: Expected incremental payoff is−$41K. A$50Kreserve would be a separate planning choice, not a percentile guarantee derived from this mean. Choose reserves using risk tolerance and the modeled loss distribution; opportunities do not guarantee cash for downside events.
 
 **Use case**: Prioritize mitigation by EMV (biggest expected loss first), size contingency reserves
 
@@ -104,7 +104,7 @@
 **Purpose**: Track risk evolution over project lifecycle (like sprint burn-down)
 
 **Metrics**:
-- Total risk exposure (sum of all risk scores or EMV)
+- Ordinal score trend (a prioritization index, not monetary exposure), kept separate from monetary EMV/loss-distribution measures
 - Number of open risks by priority (Critical/High/Medium/Low)
 - Risk velocity (new risks - closed risks per week)
 
@@ -160,15 +160,14 @@
 **Problem**: Hard to estimate "What's probability of successful launch?"
 **Solution**: Break into sub-components with clearer probabilities
 
-**Example**:
-- P(successful launch) = P(tech ready) × P(market demand) × P(no competitor) × P(ops ready)
-- P(tech ready) = 80% (prototype works, 2 minor bugs)
-- P(market demand) = 60% (50 customer interviews, 60% said "definitely buy")
-- P(no competitor launch first) = 70% (intel says competitor 6 months behind)
-- P(ops ready) = 90% (simple deployment, done 10× before)
-- **P(successful launch)** = 0.8 × 0.6 × 0.7 × 0.9 = **30%**
+**Illustrative conditional chain** (events T = tech ready, M = demand, C = no competitor first, O = ops ready):
+- P(T)=80%
+- P(M|T)=60%
+- P(C|T,M)=70%
+- P(O|T,M,C)=90%
+- P(T,M,C,O)=0.8×0.6×0.7×0.9=**30.24%**
 
-**Insight**: Overall probability much lower than intuition. Focus mitigation on market demand (weakest link).
+These are assumed conditional estimates for illustration, not empirical estimates inferred from interview intent. Marginal probabilities cannot be substituted without justified independence. If conditional/joint estimates are unavailable, report the combined probability as unassessed or show explicit dependency scenarios. Prioritize mitigation by achievable change, consequences and cost, not the smallest factor alone.
 
 ---
 
@@ -189,12 +188,15 @@ Start ($50K) ─> Prototype                                                    �
 
 **Fold-back method**:
 1. Start at end nodes (outcomes)
-2. Work backwards, calculating EV at each decision node
+2. At chance nodes, take a conditional-probability-weighted average of net outcomes; at decision nodes, choose the maximum feasible value. Charge each cost once.
 3. Choose branch with highest EV at each decision
 
-**Value of information**:
-- If perfect test costs $20K and resolves prototype uncertainty → EV = $1M - $200K - $20K = $780K
-- Value of info = $780K - $430K = **$350K** → worth paying up to $350K for perfect info
+**Value of information** (same 60%/40% states):
+- Assume a perfect signal can replace the $50K prototype and reveals whether the $200K build will deliver $1M; the signal does not make success certain.
+- Gross value with perfect information=0.6×($1M−$200K)+0.4×$0=**$480K** (build only in the favorable state).
+- EVPI=$480K−$430K=**$50K** maximum total signal price under these assumptions.
+- With a $20K signal fee, value=$460K and net improvement over the prototype policy=$30K.
+- If the signal cannot replace the prototype, or has errors, rebuild the decision tree; do not reuse this value.
 
 ---
 
@@ -216,7 +218,7 @@ Start ($50K) ─> Prototype                                                    �
 - **Risk Burn Rate**: How fast are risks being retired vs reserve consumed?
 
 **Metrics**:
-- **Risk-Adjusted EAC** (Estimate At Completion): BAC + Remaining Risk EMV + Cost Overruns
+- **Illustrative cost forecast**: BAC + remaining expected incremental loss (positive cost sign) + overruns not already included in BAC/remaining losses. Document overlap and opportunity treatment; do not add the negative signed payoff EMV above as though it were a positive cost.
 - **Contingency Draw-Down**: % of risk reserve consumed vs % of project complete
   - Healthy: 30% reserve used, 40% project complete (consuming slower than progress)
   - Unhealthy: 60% reserve used, 30% project complete (consuming faster → may exhaust reserve)

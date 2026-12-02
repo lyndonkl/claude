@@ -13,23 +13,17 @@ description: Identifies, assesses, and prioritizes project risks using probabili
 
 **Risk Matrix (5×5 Probability×Impact):**
 
-```
-Impact →     1         2         3         4         5
-Prob ↓    Minimal   Minor   Moderate  Major   Severe
+| Probability \ Impact | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 5 | 5 (Low) | 10 (Medium) | 15 (High) | 20 (Critical) | 25 (Critical) |
+| 4 | 4 (Low) | 8 (Medium) | 12 (High) | 16 (High) | 20 (Critical) |
+| 3 | 3 (Low) | 6 (Medium) | 9 (Medium) | 12 (High) | 15 (High) |
+| 2 | 2 (Low) | 4 (Low) | 6 (Medium) | 8 (Medium) | 10 (Medium) |
+| 1 | 1 (Low) | 2 (Low) | 3 (Low) | 4 (Low) | 5 (Low) |
 
-5 High   │ Medium │ Medium │  High  │  High  │ Critical│
-         │   5    │   10   │   15   │   20   │   25    │
-4        │  Low   │ Medium │ Medium │  High  │  High   │
-         │   4    │    8   │   12   │   16   │   20    │
-3 Medium │  Low   │  Low   │ Medium │ Medium │  High   │
-         │   3    │    6   │    9   │   12   │   15    │
-2        │  Low   │  Low   │  Low   │ Medium │ Medium  │
-         │   2    │    4   │    6   │    8   │   10    │
-1 Low    │  Low   │  Low   │  Low   │  Low   │ Medium  │
-         │   1    │    2   │    3   │    4   │    5    │
-```
+**Risk Thresholds (default ordinal prioritization policy, not a probability or expected-loss measure):**
+Use the same thresholds in the matrix, examples, response plans, and summaries. If the project owner selects different thresholds, update all four together; do not change labels ad hoc.
 
-**Risk Thresholds:**
 - **Critical (≥20)**: Escalate to exec, immediate mitigation required
 - **High (12-19)**: Active management, weekly review, documented mitigation
 - **Medium (6-11)**: Monitor closely, monthly review, contingency plan
@@ -39,7 +33,7 @@ Prob ↓    Minimal   Minor   Moderate  Major   Severe
 
 | Risk ID | Risk | Prob | Impact | Score | Owner | Mitigation | Contingency |
 |---------|------|------|--------|-------|-------|------------|-------------|
-| R-001 | Third-party API deprecated mid-project | 3 | 4 | **12 (Medium)** | Eng Lead | Contact vendor for deprecation timeline | Build abstraction layer for quick swap |
+| R-001 | Third-party API deprecated mid-project | 3 | 4 | **12 (High)** | Eng Lead | Contact vendor for deprecation timeline | Build abstraction layer for quick swap |
 | R-002 | Key engineer leaves during critical phase | 2 | 5 | **10 (Medium)** | EM | Knowledge sharing, pair programming | Contract backup engineer |
 | R-003 | Data migration takes 3× longer than estimated | 4 | 4 | **16 (High)** | Data Lead | Pilot migration on 10% data first | Extend timeline, reduce scope |
 
@@ -62,7 +56,7 @@ Brainstorm what could go wrong using structured categories (technical, schedule,
 
 **Step 2: Assess probability and impact**
 
-Score each risk on probability (1-5: rare to almost certain) and impact (1-5: minimal to severe). Involve subject matter experts for accuracy. See [Risk Scoring Framework](#risk-scoring-framework) for definitions.
+Score each risk on probability (1-5: rare to almost certain) and impact (1-5: minimal to severe). If the project scope, time window, or evidence for a score is missing, record the estimate as unassessed and request the necessary context; do not manufacture a number to fill the matrix. Involve subject matter experts for accuracy. See [Risk Scoring Framework](#risk-scoring-framework) for definitions.
 
 **Step 3: Calculate risk scores and prioritize**
 
@@ -111,9 +105,9 @@ Review risk register weekly (active projects) or monthly (longer projects). Upda
 
 **Probability Scale (1-5):**
 - **5 - Almost Certain (>80%)**: Expected to occur, historical data confirms, no mitigation in place
-- **4 - Likely (60-80%)**: Probably will occur, similar projects had this issue, weak mitigation
-- **3 - Possible (40-60%)**: May or may not occur, depends on circumstances, some mitigation in place
-- **2 - Unlikely (20-40%)**: Probably won't occur, mitigation in place, low historical precedent
+- **4 - Likely (60-80%, inclusive)**: Probably will occur, similar projects had this issue, weak mitigation
+- **3 - Possible (40% to <60%)**: May or may not occur, depends on circumstances, some mitigation in place
+- **2 - Unlikely (20% to <40%)**: Probably won't occur, mitigation in place, low historical precedent
 - **1 - Rare (<20%)**: Very unlikely, strong mitigation, no historical precedent
 
 **Impact Scale (1-5) - adjust dimensions for project context:**
@@ -141,7 +135,7 @@ Review risk register weekly (active projects) or monthly (longer projects). Upda
 
 **Composite Impact** (when multiple dimensions affected):
 - Use **maximum** of any single dimension (pessimistic, conservative)
-- OR use **weighted average**: Schedule 40%, Budget 30%, Scope/Quality 30%
+- OR use a **weighted average** with documented weights and a stated rounding rule before applying the integer score matrix (for example, round impact upward). Do not alternate maximum and weighted rules between risks without an explicit policy.
 
 **Example Scoring:**
 
@@ -197,17 +191,17 @@ Risk: "Key engineer leaves mid-project"
 - **Quality check**: [resources/evaluators/rubric_project_risk_register.json](resources/evaluators/rubric_project_risk_register.json) - Evaluation criteria
 
 **Success criteria:**
-- ✓ Identified 15-30 risks across all categories (technical, schedule, resource, external, scope, org)
+- ✓ Identified a scope-appropriate set of specific risks across applicable categories (technical, schedule, resource, external, scope, org)
 - ✓ All High/Critical risks (score ≥12) have named owners, mitigation plans, and contingencies
-- ✓ Risk scores differentiated (not all scored 6-9; use full 1-25 range)
+- ✓ Risk scores follow evidence and the agreed scale; ties and narrow ranges are allowed
 - ✓ Mitigation and contingency plans are specific and actionable (not "monitor closely")
 - ✓ Triggers defined for when to activate contingencies (quantifiable thresholds)
 - ✓ Register updated regularly (weekly for active projects, monthly for longer projects)
-- ✓ Risk profile matches project phase (high uncertainty at start, decreasing over time)
+- ✓ Risk profile and changes are explained against evidence and project context; worsening risk is reported honestly
 
 **Common mistakes:**
-- ❌ Too few risks identified (<10) → incomplete risk picture, false confidence
-- ❌ All risks scored medium (6-9) → not differentiated, unclear prioritization
+- ❌ Missing applicable risk categories or unsupported scope assumptions → incomplete risk picture
+- ❌ All risks scored medium without evidence → check calibration; genuine ties are allowed
 - ❌ Vague risks ("things might not work") → not actionable
 - ❌ No risk owners assigned → diffused accountability, mitigation doesn't happen
 - ❌ Mitigation without contingency → no backup plan if mitigation fails
