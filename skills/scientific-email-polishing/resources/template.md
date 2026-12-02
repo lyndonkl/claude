@@ -1,6 +1,6 @@
 # Email Templates
 
-This resource provides templates and examples for scientific email communication.
+This resource provides templates and examples for scientific email communication. Fill statements only from supplied facts. Past-tense claims ("we have revised", "performed", "added", "attached", "Done") require confirmed completion; otherwise label the action proposed/pending. Page/line citations require the actual revised document. Unconfirmed approvals, disclosures, submission status, and attachments stay visible placeholders. Return drafts and unresolved items for caller review; these templates do not authorize sending or submission.
 
 ---
 
@@ -147,8 +147,8 @@ Authors: [Author list]
 Dear Dr. [Editor],
 
 Thank you for the opportunity to revise our manuscript. We appreciate the
-constructive feedback from the reviewers and have carefully addressed each
-comment. Below, we provide detailed point-by-point responses.
+constructive feedback from the reviewers. Below, we provide point-by-point
+responses. [State that all comments are addressed only after checking each one.]
 
 **Formatting guide:**
 - Reviewer comments are in **bold italic**
@@ -189,7 +189,7 @@ We appreciate this suggestion. [Response]
 
 ***1. [Minor comment]***
 
-Done. [Brief response if needed]
+[Confirmed change, or proposed change awaiting completion; do not write "Done" for pending work.]
 
 **Changes made:** Page X, line Y.
 
@@ -203,10 +203,12 @@ Done. [Brief response if needed]
 
 ## Summary of Changes
 
-- Added new analysis addressing Reviewer 1, Comment 3
-- Revised Discussion section to address Reviewer 2's concerns about interpretation
-- Corrected typographical errors noted by both reviewers
-- Updated Figure 2 for clarity
+- [Verified completed change + location + reviewer comment]
+- [Repeat for actual completed changes]
+
+## Pending Items (omit only when empty)
+
+- [Unperformed experiment/revision or missing confirmation + responsible author]
 
 We hope these revisions address the reviewers' concerns. We thank them again
 for their thoughtful feedback, which has substantially improved the manuscript.
