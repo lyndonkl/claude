@@ -50,8 +50,8 @@ For each of the 10 categories, both teams:
 ### Fallback (if Yahoo is unreachable)
 
 1. Ask the user to paste the matchup page text (the H2H matchup tab shows all 10 cats inline).
-2. If paste unavailable, degrade to **ratios only** (no volume) and flag `confidence: low` in the signal file. The ratio-cat projection dict will be unreliable — mark that in red-team findings.
-3. Never fabricate — if a denominator can't be obtained, emit the sim call with a widened stddev and flag it.
+2. If the source is unavailable, report the missing inputs; current ratios may be described as observations but are not sufficient for a final-ratio projection.
+3. Missing denominators or uncertainty models block the affected overall simulation. Do not replace absent evidence with an invented widened standard deviation.
 
 ### Data quality checks
 
@@ -140,75 +140,37 @@ projection_dict = {
 }
 ```
 
-**Important convention**: use **final projected value** (current_total + expected_remaining) for counting cats, and **final projected ratio** for ratio cats. Apply the same convention on both sides. The sim compares our draw to opp draw per cat, so as long as the convention matches for both teams, margins are correct.
+**Required convention**: final-period counts include actual totals plus expected remaining production; ratios use actual plus projected numerators/denominators. The existing lead must not disappear merely because both sides use a remaining-only convention. Carry period, as-of, units, sources and dispersion assumptions into the simulator.
 
 ### Counting cats (R, HR, RBI, SB, K, QS, SV)
 
 ```
-expected_remaining[cat] = Σ over roster of:
-    (per-player per-game rate for cat)
-  × (games remaining for player)
-  × (daily_quality[player, day] averaged across days)
-
-mean[cat]   = current_total[cat] + expected_remaining[cat]
-stddev[cat] = CV × expected_remaining[cat]
-              where CV ≈ 0.35 for most counting cats
-              SV uses CV ≈ 0.55 (high variance)
-              HR/SB use CV ≈ 0.50 (low-mean discrete)
+expected_remaining[cat] = sum(sourced_rate_per_opportunity * remaining_opportunities)
+mean[cat] = current_total[cat] + expected_remaining[cat]
+stddev[cat] = supported SD of remaining production
 ```
 
-**Per-player per-game rates**:
-- **R/RBI**: from season rate × park factor × lineup-position adjustment.
-- **HR**: from season HR/PA × expected PA × park HR factor.
-- **SB**: from `sb_opportunity` signal (upstream) × games.
-- **K**: Σ over scheduled SPs of (K/9 × projected IP for start).
-- **QS**: Σ over scheduled SPs of `qs_probability[pitcher, start]` (upstream signal, not team win prob).
-- **SV**: Σ over rostered closers of (team expected wins × ~0.45 save-situation rate × `save_role_certainty`).
+Use matching units (per PA × PA, per game × games, K per inning × innings). Do not multiply total projected PA by games again. QS uses the sum of per-start QS probabilities; SV needs a supported save-opportunity and conversion model. Percent-valued role certainty is not itself a number of saves and must be converted once when used in a documented probability model.
+
+Unknown variance is a missing input, not a tiny floor or a default CV. A deterministic completion has SD zero. A supported Poisson remaining-count model uses `offset=current_total`, `mean=offset+lambda`, and `stddev=sqrt(lambda)`; overdispersion needs another model. Provide the chosen distribution, parameters and evidence.
 
 ### Ratio cats (OBP, ERA, WHIP)
 
-The ratio is a weighted average:
+Compute the final ratio from the actual scoring numerator/denominator plus projected remaining contributions. Use the OBP scoring denominator, not automatically all plate appearances; convert baseball innings from integer outs. A weighted-rate mean is valid only when its weights match that denominator and the volume assumptions are explicit.
 
-```
-projected_remaining_ratio = weighted average of rostered players' rate stat, weighted by expected volume (PA or IP)
-
-mean[cat] = (current_ratio × current_volume
-           + projected_remaining_ratio × remaining_volume)
-          / (current_volume + remaining_volume)
-
-stddev[cat] ≈ σ_per_obs / sqrt(current_volume + remaining_volume)
-              where σ_per_obs is the per-observation SD:
-                OBP  ≈ 0.48   → weekly stddev typically 0.012–0.020
-                ERA  ≈ 3.50 × sqrt(9/IP) → weekly stddev typically 0.35–0.55
-                WHIP ≈ 1.10 × sqrt(1/IP) → weekly stddev typically 0.06–0.10
-```
-
-**Roster ratio projections**:
-- **OBP**: weighted-average OBP of expected-starting hitters (use OBP, not AVG).
-- **ERA**: weighted-average ERA of expected-starting pitchers, IP-weighted.
-- **WHIP**: weighted-average WHIP, IP-weighted.
-
-**Key property**: as remaining_volume grows (more games left), stddev shrinks. This is what lets the sim correctly reward a large volume edge — a team with 110 projected PAs has a tighter ratio distribution than a team with 55, and the sim sees that.
+Observed production is fixed. In a simple independent fixed-volume model, with n remaining observations and per-observation variance v, final ratio SD is `sqrt(n*v)/(observed_volume+n)`, with the appropriate unit scale. It becomes zero when no uncertainty remains. Random volume or dependent/heterogeneous players requires its own supported model, not this formula or an empirical constant copied without provenance. Missing denominators/variance block the affected probability.
 
 ### `daily_quality` signal (upstream input)
 
-Each rostered player has a per-day `daily_quality ∈ [0, 100]` from `mlb-player-analyzer`. It bundles matchup quality, lineup slot, park, weather, and role certainty into a single multiplier. Use it as:
-
-```
-effective_rate_for_day = season_rate × (daily_quality / 100)^α
-                          where α ≈ 1.0 for most cats
-                          (the exponent can be sub-linear for noisy cats like SV)
-```
-
-Average `daily_quality` across the remaining days per player to get the per-game rate used in counting-cat projections.
+`daily_quality ∈ [0,100]` is a ranking/quality score. It is not a proven production multiplier: neither the raw score nor `daily_quality/100` automatically calibrates R, HR, K or another category's expected count. Use sourced category-specific rates or an explicit calibrated mapping with units and evidence; if unavailable, report the projection gap. Retain the score for its documented ranking use.
 
 ### Minimum-threshold encoding
 
-If either team is on pace to finish below Yahoo's weekly IP or PA minimum:
+Read configured minimums and their exact penalties, including both-teams-fail behavior. A forecast mean below the minimum is not a certain forfeit.
 
-- The ratio cat auto-forfeits against that team.
-- Encode by setting **their** ratio-cat `mean` to a punitive value (e.g., 99.9 for ERA) and `stddev` near zero.
-- Additionally, add `+20 × below_min_threshold` to `cat_punt_score` for that cat on our side (applied after the sim — see below).
+- If the category outcome is already determined by the rules and observed/reachable volume, pass `category_outcome_overrides[cat] = win|tie|loss` with evidence.
+- If eligibility is uncertain, it must be scored within a supported joint volume/category model; otherwise the overall matchup probability is unassessed.
+- Never encode forfeits as fictitious values such as ERA 99.9 or tiny variances. Keep the risk flag separate from an outcome override.
 
 ---
 
@@ -227,15 +189,19 @@ inputs:
   n_simulations:           10000
   random_seed:             42             # reproducibility
   tie_rule:                <configured supported tie rule>
+  category_outcome_overrides: <only resolved outcomes with rule evidence>
+  projection_context:      <period/as-of, units, sources and uncertainty model>
 
 outputs:
   matchup_win_probability:   float in [0,1]
   per_cat_win_probability:   dict[cat, float]  # THIS is our cat_reachability source
-  expected_cats_won:         float
+  per_cat_tie_probability:   dict[cat, float]
+  per_cat_expected_points:   dict[cat, float]
+  expected_cats_won:         float  # legacy name: expected category points
   variance_estimate:         float
 ```
 
-Store the full output. Persist `matchup_win_probability`, `expected_cats_won`, and the sim `meta` block (mode + n_sims + seed) in the signal-file frontmatter. All four per-cat signals in the output table are derived from `per_cat_win_probability` + baseball state — see below.
+Preserve strict-win, tie and expected-point distinctions and the supplied scoring event. A blocked simulator result cannot become a numeric signal; binary downstream allocation blocks fractional scoring. Store the full output. Persist `matchup_win_probability`, `expected_cats_won`, and the sim `meta` block (mode + n_sims + seed) in the signal-file frontmatter. All four per-cat signals in the output table are derived from `per_cat_win_probability` + baseball state — see below.
 
 ---
 
@@ -250,7 +216,7 @@ Enum: `winning` / `tied` / `losing`. Based on current totals (not sim).
 - For ratio cats, *winning* means the direction that helps:
   - OBP: higher is winning.
   - ERA, WHIP: lower is winning.
-- **Frozen cats**: if opponent is mathematically locked below/above minimum-IP/PA threshold, treat as `winning` or `losing` with confidence 1.0. Encode into the projection dict (see above) so the sim also sees it; set pressure = 20 if locked-in win, 30 if locked-in loss.
+- **Resolved eligibility outcomes**: use the configured rule and explicit outcome override described above. Do not infer a guaranteed win/loss from a projected volume mean or fabricate rates. Keep observed position and future resolved outcome distinct.
 
 ### `cat_pressure`
 
@@ -314,6 +280,8 @@ cat_punt_score =
 ---
 
 ## Worked Example — OBP (ratio batting cat)
+
+These historical examples illustrate signal placement, not verified simulation outputs or calibrated dispersion. Operational calls must meet the final-period input contract above; do not copy their probability or variance figures into a live result.
 
 This is the most common ratio-cat trap. **AVG would be simpler; OBP requires tracking walks.**
 
@@ -456,7 +424,7 @@ Locked-in status applies aggressively. Projection-dict stddevs shrink dramatical
 
 ### Ratio cat with min-IP/PA risk
 
-Yahoo requires a minimum IP (typically 20) for the week. If opp is projected to finish at 15 IP, they auto-forfeit ERA and WHIP. Encode by setting opp ERA mean = 99.9 and stddev = 0.01 in the projection dict → sim returns `per_cat_win_probability = 1.0`. Also add `+20 × below_min_threshold` to `cat_punt_score` if we're the one at risk. Note prominently in red-team findings.
+Use the supplied minimum and penalty, not a typical IP value. A projected shortfall alone is uncertain; follow the minimum-threshold contract above. Pass an explicit rule-based override only for resolved outcomes, or require a joint eligibility model and report the gap if unavailable. Note the risk in red-team findings.
 
 ### Two-way eligibility (Ohtani case)
 
