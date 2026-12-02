@@ -326,45 +326,81 @@ def check_bridge(rep, dcf):
 
 
 def check_constraints(rep, classification, dcf, relative):
-    """Honour the hard stops the company's type imposes."""
-    if not classification:
+    """Check only rules whose downstream artifacts are available at this stage."""
+    if classification is None:
         rep.skip("constraints", "no classification artifact")
         return
-    constraints = classification.get("constraints") or []
-    names = {c.get("rule") if isinstance(c, dict) else c for c in constraints}
+    constraints = classification.get("constraints")
+    if not isinstance(constraints, list):
+        rep.add(ERROR, "constraints", "Classification constraints must be a list.")
+        return
+    names = set()
+    for item in constraints:
+        rule = item.get("rule") if isinstance(item, dict) else item
+        if not isinstance(rule, str) or not rule.strip():
+            rep.add(ERROR, "constraints", "Each constraint needs a nonempty rule name.")
+            return
+        names.add(rule)
     if not names:
         rep.add(INFO, "constraints", "No hard constraints were recorded.")
         return
 
-    method = (_get(dcf, "method") or _get(dcf, "model") or "").lower()
-    if "no-fcff-valuation" in names and "fcff" in method:
-        rep.add(ERROR, "constraints",
-                "Classification forbids an FCFF valuation for this company, but the DCF "
-                "used one. For a financial service firm debt is raw material rather than "
-                "financing, so there is no meaningful cost of capital to discount at; "
-                "value equity directly with dividends or an excess return model.")
+    supported = {"no-fcff-valuation", "require-failure-probability",
+                 "no-earnings-multiple"}
+    checked, pending = [], []
+    for rule in sorted(names & supported):
+        artifact = relative if rule == "no-earnings-multiple" else dcf
+        artifact_name = "relative valuation" if rule == "no-earnings-multiple" else "DCF"
+        if artifact is None:
+            pending.append(rule)
+            rep.skip("constraints:" + rule,
+                     "no %s artifact; check this rule when that stage is produced" % artifact_name)
+            continue
+        if rule == "no-fcff-valuation":
+            method = _get(dcf, "method") or _get(dcf, "model")
+            if not isinstance(method, str) or not method.strip():
+                pending.append(rule)
+                rep.skip("constraints:" + rule, "DCF method/model is missing")
+                continue
+            if "fcff" in method.lower():
+                rep.add(ERROR, "constraints",
+                        "Classification forbids an FCFF valuation for this company, but "
+                        "the DCF used one. Value equity directly with dividends or an "
+                        "excess return model for a financial service firm.")
+        elif rule == "require-failure-probability":
+            probability = _get(dcf, "failure", "probability")
+            if (isinstance(probability, bool)
+                    or not isinstance(probability, (int, float))
+                    or not 0 < probability <= 1):
+                rep.add(ERROR, "constraints",
+                        "Classification requires an explicit failure probability in "
+                        "(0, 1], but the supplied DCF has no valid probability. A "
+                        "going-concern DCF alone prices only the survival branch.")
+        else:
+            multiples = relative.get("multiples")
+            if not isinstance(multiples, list) or any(
+                    not isinstance(item, dict)
+                    or not isinstance(item.get("multiple"), str)
+                    or not item["multiple"].strip() for item in multiples):
+                pending.append(rule)
+                rep.skip("constraints:" + rule,
+                         "relative valuation needs a multiples list with named multiples")
+                continue
+            banned = [item["multiple"] for item in multiples if any(
+                tag in item["multiple"].upper() for tag in ("PE", "P/E", "EV/EBIT"))]
+            if banned:
+                rep.add(ERROR, "constraints",
+                        "Earnings multiples (%s) were used although classification "
+                        "forbids them." % ", ".join(banned))
+        checked.append(rule)
 
-    if "require-failure-probability" in names:
-        p = _get(dcf, "failure", "probability")
-        if not p:
-            rep.add(ERROR, "constraints",
-                    "Classification requires an explicit probability of failure, but the "
-                    "DCF carries none. A going-concern DCF alone prices only the branch "
-                    "where the company survives.")
-
-    if "no-earnings-multiple" in names and relative:
-        used = [m.get("multiple") for m in (relative.get("multiples") or [])
-                if isinstance(m, dict)]
-        banned = [m for m in used if m and any(
-            tag in str(m).upper() for tag in ("PE", "P/E", "EV/EBIT"))]
-        if banned:
-            rep.add(ERROR, "constraints",
-                    "Earnings multiples (%s) were used although earnings are negative or "
-                    "at a cycle trough, which makes them meaningless."
-                    % ", ".join(str(b) for b in banned))
-
-    rep.add(INFO, "constraints", "Checked %d recorded constraint(s)." % len(names),
-            sorted(str(n) for n in names))
+    manual = sorted(names - supported)
+    for rule in manual:
+        rep.skip("constraints:" + rule, "not implemented; requires critic review")
+    rep.add(INFO, "constraints",
+            "Recorded %d constraint(s): evaluated %d, pending inputs %d, manual review %d."
+            % (len(names), len(checked), len(pending), len(manual)),
+            {"evaluated": checked, "pending": pending, "manual": manual})
 
 
 def check_tax_rates(rep, dcf):

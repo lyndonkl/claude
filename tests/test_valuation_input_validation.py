@@ -88,3 +88,80 @@ class ValuationInputValidationTests(unittest.TestCase):
         result = self.run_gate("--dcf", "")
         self.assertEqual(result.returncode, 1)
         self.assertFalse(json.loads(result.stdout)["passed"])
+
+
+class ValuationStageConstraintTests(unittest.TestCase):
+    setUp = ValuationInputValidationTests.setUp
+    run_gate = ValuationInputValidationTests.run_gate
+    def classify(self, rules):
+        path = self.root / "classification.json"
+        path.write_text(json.dumps({"constraints": rules}))
+        return path
+
+    def valuation(self, payload):
+        path = self.root / "dcf.json"
+        path.write_text(json.dumps(payload))
+        return path
+
+    def test_classification_only_defers_downstream_constraints(self):
+        rules = ["require-failure-probability", "no-fcff-valuation", "no-earnings-multiple"]
+        result = self.run_gate("--classification", self.classify(rules))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        skipped = {item["check"] for item in report["skipped"]}
+        self.assertTrue({"constraints:" + rule for rule in rules} <= skipped)
+        summary = next(item for item in report["findings"] if item["check"] == "constraints")
+        self.assertEqual(summary["detail"]["evaluated"], [])
+        self.assertCountEqual(summary["detail"]["pending"], rules)
+
+    def test_produced_dcf_must_carry_valid_required_probability(self):
+        classification = self.classify(["require-failure-probability"])
+        for probability in (None, 0, -0.1, 1.1, True, "0.2"):
+            with self.subTest(probability=probability):
+                result = self.run_gate("--classification", classification,
+                                       "--dcf", self.valuation({"failure": {"probability": probability}}))
+                self.assertEqual(result.returncode, 1, result.stderr)
+        for probability in (0.2, 1):
+            with self.subTest(probability=probability):
+                result = self.run_gate("--classification", classification,
+                                       "--dcf", self.valuation({"failure": {"probability": probability}}))
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_unknown_rules_are_manual_review_not_claimed_as_evaluated(self):
+        result = self.run_gate("--classification", self.classify(["no-governance-discount"]))
+        report = json.loads(result.stdout)
+        summary = next(item for item in report["findings"] if item["check"] == "constraints")
+        self.assertEqual(summary["detail"]["evaluated"], [])
+        self.assertEqual(summary["detail"]["manual"], ["no-governance-discount"])
+        self.assertIn("constraints:no-governance-discount", {item["check"] for item in report["skipped"]})
+
+    def test_constraint_shape_failure_stays_structured(self):
+        for rules in (None, "require-failure-probability", [{"rule": []}], [False], [""]):
+            with self.subTest(rules=rules):
+                result = self.run_gate("--classification", self.classify(rules))
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertFalse(json.loads(result.stdout)["passed"])
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_missing_method_is_pending_and_forbidden_method_fails(self):
+        classification = self.classify(["no-fcff-valuation"])
+        result = self.run_gate("--classification", classification, "--dcf", self.valuation({}))
+        self.assertIn("constraints:no-fcff-valuation", {
+            item["check"] for item in json.loads(result.stdout)["skipped"]})
+        result = self.run_gate("--classification", classification,
+                               "--dcf", self.valuation({"method": "fcff"}))
+        self.assertEqual(result.returncode, 1)
+
+    def test_relative_rule_defers_missing_names_and_checks_named_multiples(self):
+        classification = self.classify(["no-earnings-multiple"])
+        relative = self.root / "relative.json"
+        for payload, expected_code, pending in (
+                ({}, 0, True),
+                ({"multiples": [{"multiple": "EV/Sales"}]}, 0, False),
+                ({"multiples": [{"multiple": "P/E"}]}, 1, False)):
+            with self.subTest(payload=payload):
+                relative.write_text(json.dumps(payload))
+                result = self.run_gate("--classification", classification, "--relative", relative)
+                self.assertEqual(result.returncode, expected_code, result.stderr)
+                skipped = {item["check"] for item in json.loads(result.stdout)["skipped"]}
+                self.assertEqual("constraints:no-earnings-multiple" in skipped, pending)
