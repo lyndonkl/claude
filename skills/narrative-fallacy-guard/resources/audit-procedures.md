@@ -59,13 +59,13 @@ Produce this table. It ships with the deliverable; it is not scratch.
 |---|---|---|---|---|---|---|
 | Inciting incident | ... | ... | ... | ... | ... | RETROSPECTIVE-ONLY / CONTEMPORANEOUS-PARTIAL / CONTEMPORANEOUS |
 
-Tag rule: if (b) is after (c), the slot is RETROSPECTIVE-ONLY. If (b) sits between the event and the outcome, it is CONTEMPORANEOUS-PARTIAL. If a source dated at or before the event names it as consequential, it is CONTEMPORANEOUS.
+Dates and absence claims describe the supplied/searched corpus, not every source that ever existed; record that scope. Tag rule: if (b) is after (c), the slot is RETROSPECTIVE-ONLY. If (b) sits between the event and the outcome, it is CONTEMPORANEOUS-PARTIAL. If a source dated at or before the event names it as consequential, it is CONTEMPORANEOUS.
 
 Substitution test, run on every RETROSPECTIVE-ONLY slot: name two other events in the same window that a narrator with a different ending would have picked. Record where you searched and the supported alternatives found, up to two. Fewer than two is an evidence limitation, not permission to invent an event or a claim that no search ran.
 
 Worked example, supply chain. The piece opens on a 2019 decision to single-source a component, because a 2022 shortage made that decision famous. Earliest source treating the 2019 decision as significant: a 2022 trade-press retrospective. That is after the outcome date. Tag RETROSPECTIVE-ONLY. Substitution test produces two rivals: the 2018 qualification of a second supplier that was then never ordered from, and the 2020 decision to cut safety stock by a third. A narrator whose story ended in a successful cost programme would have opened on either.
 
-Required output once tagged: either downgrade the verb, or add one body sentence. "Nothing in the 2019 record treats the single-source decision as a risk event; the first document that does is dated three months after the shortage began."
+Required output once tagged: either downgrade the verb, or add one body sentence. "No source in the supplied 2019 corpus treats the single-source decision as a risk event; the earliest document found that does is dated three months after the shortage began."
 
 The failure mode to avoid is contemporaneity fetish. Some genuinely causal events are invisible to everyone present: a slow demographic shift, accumulating technical debt, a definitional drift in a metric, a mutation. Mechanically demoting every RETROSPECTIVE-ONLY slot over-weights whatever happened to be loud at the time. That is salience bias wearing the costume of rigor. The tag is a disclosure requirement.
 
@@ -159,7 +159,7 @@ Every "X did A and won" claim implies a population. The pass forces a search for
 
 Worked example, ML writeup. Claim: "the win came from curriculum ordering of the training data." Graveyard search finds two contemporaneous groups that used the same ordering scheme and reported no gain, and one that reported a loss. Required text: "Two other groups applied the same ordering and reported no improvement; a third reported a small regression. Whatever the ordering contributed here, it is not sufficient on its own."
 
-Worked example, biography. The subject's habit of writing to strangers is credited with the career break. The graveyard is unobservable: nobody records the letters that were never answered. Required text: "the base rate for this is unknown, and the people whose letters went unanswered did not leave archives."
+Worked example, biography. The subject's habit of writing to strangers is credited with the career break. The supplied archive contains only the subject's successful correspondence; the search found no comparison sample of unanswered letters. Required text: "the base rate for this is unknown; the available archive does not provide a comparison sample of people whose letters went unanswered."
 
 Failure mode: false symmetry. Some events genuinely have no comparison class. An agent required to produce counterexamples will manufacture weak analogies and present them as base rates, which is a fresh distortion dressed as a correction. Result three must be a first-class, non-embarrassing output.
 

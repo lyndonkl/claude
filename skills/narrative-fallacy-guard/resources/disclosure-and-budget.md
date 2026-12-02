@@ -163,7 +163,7 @@ When the record cannot fill a structural slot, choose in this order.
 | Move | What it is | When |
 |---|---|---|
 | MOVE 1 (default) | Declare the absence in the body. "No source records what was decided in that room." "The record is silent on why the threshold was set at forty per cent." | Always the first option. A named absence is a legitimate beat and creates tension rather than destroying it. |
-| MOVE 2 | Downgrade and substitute. Fill with the best-documented adjacent event and reduce its weight in the same sentence: "the nearest thing to a turning point in the record is the March re-org, though nobody at the time treated it as one." | When an adjacent event exists and the slot genuinely carries structural load. |
+| MOVE 2 | Downgrade and substitute. Fill with the best-documented adjacent event and reduce its weight in the same sentence: "the nearest thing to a turning point in the record is the March re-org, though the supplied corpus contains no contemporaneous source treating it as one." | When an adjacent event exists and the slot genuinely carries structural load. |
 | MOVE 3 | Change the architecture. Re-run the shape selection over structures that do not need the missing slots. | When two or more major slots are empty. The material does not have this shape. |
 | ILLEGAL | Fill by inference and disclose only in back matter. | Never. |
 | ILLEGAL | Fill by invention of any kind, including "representative" detail and detail flagged as illustrative. | Never. |

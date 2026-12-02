@@ -55,7 +55,7 @@ See [resources/audit-procedures.md](resources/audit-procedures.md) for the ledge
 
 Step 2.1: List every structural slot the piece uses (inciting incident, each turning point, revelation, climax, resolution) and the event you have placed in each.
 
-Step 2.2: For each slot record four dates: the event date, the date of the EARLIEST source that treats the event as significant, the outcome date, and the date of the source you actually cited. If the earliest-significance date falls after the outcome date, tag the slot RETROSPECTIVE-ONLY.
+Step 2.2: For each slot record four dates: the event date, the date of the earliest source found in the supplied/searched corpus that treats the event as significant, the outcome date, and the date of the source you actually cited. If the earliest-significance date falls after the outcome date, tag the slot RETROSPECTIVE-ONLY.
 
 Step 2.3: For every RETROSPECTIVE-ONLY slot, run the substitution test: name two other events in the same window that a narrator with a different ending would have chosen instead. Record the search scope and the alternatives found, up to two. If fewer are supported, state that limit; do not invent events or treat a documented search as unperformed.
 
@@ -107,7 +107,7 @@ Every row ends in a label, a rewrite, or a disclosure. No row ends in a deletion
 
 | Check | Failure looks like | Required output on failure |
 |---|---|---|
-| Retrospective slot audit | Earliest significance date is after the outcome date | Body sentence: "nobody at the time treated this as a turning point", plus a downgraded verb |
+| Retrospective slot audit | Earliest significance date is after the outcome date | Body sentence: "the supplied corpus contains no contemporaneous source treating this as a turning point", plus a downgraded verb |
 | Substitution test | Alternatives asserted without a recorded search or sources | Run and record the search; report supported alternatives or the evidence limit |
 | Outcome-blind rewrite | Adjective has no dated pre-outcome source | Replace with action + information set + alternatives, written as vivid specifics |
 | Flip test | Sentence would not have been written that way under the opposite outcome | Rewrite so the evidence, not the ending, supplies the judgment |
