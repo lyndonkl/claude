@@ -18,12 +18,14 @@ USAGE
   validate.py --classification C.json --capital K.json --forecast F.json \
               --dcf D.json [--mandate M.json] [--relative R.json] [--json]
 
-Any subset of files may be given; checks whose inputs are absent are skipped and
-reported as such, so this is useful part-way through an analysis too.
+Any subset of files may be given; checks whose flags or required fields are absent
+are skipped and reported as such, so this is useful part-way through an analysis.
+An explicitly supplied unreadable or invalid artifact fails the run.
 """
 
 import argparse
 import json
+import math
 import sys
 
 ERROR, WARN, INFO = "ERROR", "WARN", "INFO"
@@ -40,16 +42,33 @@ ARITHMETIC_TOLERANCE = 1e-6
 GROWTH_RECONCILIATION_TOLERANCE = 0.02
 
 
+class ArtifactInputError(ValueError):
+    """An explicitly supplied artifact cannot be checked."""
+
+
+def _reject_nonfinite(value):
+    raise ValueError("non-finite JSON number: %s" % value)
+
+
+def _finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        _reject_nonfinite(value)
+    return number
+
+
 def load(path):
-    if not path:
-        return None
+    if path is None:
+        return None  # Omitted flags are intentional partial-analysis inputs.
     try:
-        with open(path) as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return None
-    except json.JSONDecodeError as e:
-        raise SystemExit("%s is not valid JSON: %s" % (path, e))
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f, parse_constant=_reject_nonfinite,
+                             parse_float=_finite_float)
+    except (OSError, UnicodeError, ValueError) as error:
+        raise ArtifactInputError(str(error)) from error
+    if not isinstance(data, dict):
+        raise ArtifactInputError("artifact must be a JSON object")
+    return data
 
 
 class Report:
@@ -364,14 +383,24 @@ def check_tax_rates(rep, dcf):
 # -------------------------------------------------------------------------------- main
 
 def run(paths):
-    mandate = load(paths.get("mandate"))
-    classification = load(paths.get("classification"))
-    capital = load(paths.get("capital"))
-    forecast = load(paths.get("forecast"))
-    dcf = load(paths.get("dcf"))
-    relative = load(paths.get("relative"))
-
     rep = Report()
+    artifacts = {}
+    for name in ("mandate", "classification", "capital", "forecast", "dcf", "relative"):
+        path = paths.get(name)
+        try:
+            artifacts[name] = load(path)
+        except ArtifactInputError as error:
+            rep.add(ERROR, "artifact_input",
+                    "Cannot validate %s artifact: %s" % (name, error),
+                    {"artifact": name, "path": str(path)})
+    # A broken supplied input must never be silently reinterpreted as an omitted
+    # artifact. Keep JSON diagnostics usable, without running checks on a partial set.
+    if rep.errors:
+        return rep
+    mandate, classification, capital, forecast, dcf, relative = (
+        artifacts[name] for name in
+        ("mandate", "classification", "capital", "forecast", "dcf", "relative"))
+
     check_currency(rep, mandate, capital, forecast, dcf)
     check_terminal_growth(rep, capital, dcf)
     check_terminal_reinvestment(rep, dcf)
@@ -397,7 +426,7 @@ def main():
 
     paths = {n: getattr(args, n) for n in
              ("mandate", "classification", "capital", "forecast", "dcf", "relative")}
-    if not any(paths.values()):
+    if all(path is None for path in paths.values()):
         raise SystemExit("Nothing to validate. Pass at least one artifact path; "
                          "run with --help to see the options.")
     rep = run(paths)

@@ -130,11 +130,15 @@ Run the validator yourself at `G5` and again at `G6`:
 python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --mandate 00-mandate/mandate.json --classification 02-diagnosis/classification.json \
   --capital 05-capital/cost-of-capital.json --forecast 06-intrinsic/forecast.json \
-  --dcf 06-intrinsic/dcf-result.json --quiet
+  --dcf 06-intrinsic/dcf-result.json --json
 ```
 
-A non-zero exit means the gate does not pass. Send the errors back to the agent that owns
-the artifact rather than fixing them yourself.
+Pass the applicable artifacts for the current stage; do not pass a future-stage output
+before its owner has produced it. An explicitly supplied unreadable or invalid artifact
+fails the run. A non-zero exit means the gate does not pass. Also inspect `skipped`: a
+required check left unrun keeps the gate incomplete, while an inapplicable check needs a
+recorded route-specific reason. Send errors and missing inputs to the owning agent rather
+than fixing artifacts yourself.
 
 ## Dispatch
 

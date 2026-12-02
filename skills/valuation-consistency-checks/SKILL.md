@@ -19,8 +19,8 @@ Treat it as a loop, not a report:
 run it  ->  fix what it flags  ->  run it again  ->  no errors left
 ```
 
-You are done when the run comes back with zero errors and every warning has a written
-defence. A warning you cannot defend is an error you have not admitted yet.
+You are done when the run comes back with zero errors, every check required for the
+current stage actually ran, and every warning has a written defence. A warning you cannot defend is an error you have not admitted yet.
 
 ## Installed script directory
 
@@ -48,9 +48,12 @@ code — warnings never fail the run.
 
 ## The artifacts it reads
 
-Pass any subset. Every check whose inputs are missing is skipped and printed as a `SKIP`
-line with the reason, so the gate is useful part-way through an analysis. Running with only
-a cost of capital artifact is a legitimate thing to do.
+Pass any subset by omitting flags for artifacts that are not applicable or not yet due.
+Checks lacking an omitted artifact or a required field are reported as `SKIP`, so a
+cost-of-capital-only check remains useful part-way through an analysis. An explicit path
+that cannot be read, invalid JSON, non-finite numbers, or a non-object artifact produces an
+`artifact_input` ERROR and exit 1, including in `--json` mode. Fix that input before any
+financial checks run; do not remove its flag merely to obtain a pass.
 
 | Flag | What it is | Where it comes from | Fields read |
 |---|---|---|---|
@@ -86,7 +89,7 @@ The output of `dcf.py value` is already the right shape, with one gap: it carrie
 `method` field. Add one so the constraint check can see which model was used.
 
 ```bash
-python3 ../dcf-valuation-engine/resources/dcf.py value --in drivers.json > dcf.json
+python3 "$SKILL_DIR/../dcf-valuation-engine/resources/dcf.py" value --in drivers.json > dcf.json
 # then add "method": "fcff" (or "fcfe", "ddm", "excess_return") to dcf.json
 ```
 
@@ -380,10 +383,11 @@ For a machine consumer, `--json` returns `findings`, `skipped`, `error_count` an
 defended warnings is a record that the checks ran, which is worth more later than the memory
 that they did.
 
-One trap. A path that does not exist is treated as an artifact that was not supplied. The
-run then skips every check that needed it and exits 0. A typo in a filename therefore looks
-exactly like a clean pass. In a pipeline, test that each file exists before calling the
-validator, and read the `SKIP` lines rather than only the exit code.
+`passed: true` means no ERROR was found in the supplied artifacts; it does not certify
+that every check needed by the stage ran. Inspect `skipped` as well as the exit code. A
+required check left unrun keeps the stage incomplete until its inputs are supplied. A
+check may be waived only when the route makes it inapplicable, with that reason recorded.
+Use `--json` or the normal output for gate decisions; `--quiet` hides SKIP details.
 
 ## What it does not check
 
@@ -402,7 +406,8 @@ world rather than against each other.
 
 | Symptom | Cause |
 |---|---|
-| Everything reports SKIP and the run exits 0 | wrong path; a missing file is read as a missing artifact |
+| `artifact_input` ERROR | a supplied file cannot be read or is not a finite-number JSON object; correct it before rerunning |
+| A required check reports SKIP | its flag or a needed field was omitted; supply it before advancing the stage |
 | `currency` skipped although the DCF has a currency | `currency` absent from the drivers file, so it was never copied into the result |
 | `constraints` reports "no classification artifact" | nothing produces that file; write it yourself |
 | `no-fcff-valuation` never fires for a bank | the DCF artifact has no `method` field; add one after running `dcf.py value` |
