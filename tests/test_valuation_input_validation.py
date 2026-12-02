@@ -252,3 +252,27 @@ class ValuationConsumedValueTests(unittest.TestCase):
                 report = self.check_payload('dcf', dcf, 0)
                 finding = next(f for f in report['findings'] if f['check'] == 'terminal_reinvestment')
                 self.assertEqual(finding['severity'], 'INFO')
+
+
+    def test_missing_tax_rows_are_skipped_without_hiding_observed_failures(self):
+        for rows, expected in (([{'year': 1}], 0),
+                               ([{'year': 1, 'tax_rate': None}], 0),
+                               ([{'tax_rate': .2}, {}], 0),
+                               ([{'tax_rate': 1.5}, {}], 1)):
+            with self.subTest(rows=rows):
+                report = self.check_payload('dcf', {'forecast': rows}, expected)
+                self.assertIn('tax_rate', {x['check'] for x in report['skipped']})
+                self.assertFalse(any(f['check'] == 'tax_rate' and f['severity'] == 'INFO'
+                                     for f in report['findings']))
+                if expected:
+                    self.assertTrue(any(f['check'] == 'tax_rate' and f['severity'] == 'ERROR'
+                                        for f in report['findings']))
+
+    def test_per_share_check_does_not_depend_on_operating_bridge_completeness(self):
+        self.check_payload('dcf', {'bridge': {'shares_outstanding': 0}, 'value_per_share': 10}, 1)
+        report = self.check_payload('dcf', {'bridge': {'shares_outstanding': 10}, 'value_per_share': 10}, 0)
+        self.assertIn('value_per_share', {x['check'] for x in report['skipped']})
+        report = self.check_payload('dcf', {'bridge': {'shares_outstanding': 10,
+            'equity_in_common_stock': 100}, 'value_per_share': 10}, 0)
+        self.assertTrue(any(f['check'] == 'value_per_share' and f['severity'] == 'INFO'
+                            for f in report['findings']))

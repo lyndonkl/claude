@@ -392,18 +392,29 @@ def check_bridge(rep, dcf):
     else:
         rep.add(INFO, "equity_bridge", "The equity bridge adds up.")
 
+
+
+def check_value_per_share(rep, dcf):
+    """Share-count sanity is independent of whether the operating bridge is complete."""
+    b = _get(dcf, "bridge")
+    if not isinstance(b, dict):
+        rep.skip("value_per_share", "no bridge block with share count and common equity")
+        return
     shares = b.get("shares_outstanding")
     vps = _get(dcf, "value_per_share")
-    common = b.get("equity_in_common_stock", equity)
+    common = b.get("equity_in_common_stock", b.get("equity_value"))
     if shares is not None and shares <= 0:
         rep.add(ERROR, "value_per_share", "Shares outstanding must be positive.")
-    elif shares is not None and vps is not None:
-        if abs(common / shares - vps) > ARITHMETIC_TOLERANCE * max(1.0, abs(vps)):
-            rep.add(ERROR, "value_per_share",
-                    "Value per share does not equal equity in common stock divided by "
-                    "shares outstanding.")
-        else:
-            rep.add(INFO, "value_per_share", "Value per share ties to the share count.")
+        return
+    if shares is None or vps is None or common is None:
+        rep.skip("value_per_share", "share count, common equity or value per share missing")
+        return
+    if abs(common / shares - vps) > ARITHMETIC_TOLERANCE * max(1.0, abs(vps)):
+        rep.add(ERROR, "value_per_share",
+                "Value per share does not equal equity in common stock divided by "
+                "shares outstanding.")
+    else:
+        rep.add(INFO, "value_per_share", "Value per share ties to the share count.")
 
 
 def check_constraints(rep, classification, dcf, relative):
@@ -486,18 +497,20 @@ def check_constraints(rep, classification, dcf, relative):
 
 def check_tax_rates(rep, dcf):
     rows = _get(dcf, "forecast") or []
-    bad = [r.get("year") for r in rows
-           if isinstance(r.get("tax_rate"), (int, float))
-           and not 0 <= r["tax_rate"] <= 1]
+    if not rows:
+        rep.skip("tax_rate", "no forecast rows to check")
+        return
+    missing = [r.get("year", index + 1) for index, r in enumerate(rows)
+               if r.get("tax_rate") is None]
+    bad = [r.get("year", index + 1) for index, r in enumerate(rows)
+           if r.get("tax_rate") is not None and not 0 <= r["tax_rate"] <= 1]
+    if missing:
+        rep.skip("tax_rate", "tax rate missing in forecast row(s) %s" % missing)
     if bad:
         rep.add(ERROR, "tax_rate", "Tax rate outside 0-100%% in year(s) %s." % bad)
-    elif rows:
+    elif not missing:
         rep.add(INFO, "tax_rate", "All forecast tax rates are between 0 and 100%.")
-    else:
-        rep.skip("tax_rate", "no forecast rows")
 
-
-# -------------------------------------------------------------------------------- main
 
 def run(paths):
     rep = Report()
@@ -531,6 +544,7 @@ def run(paths):
     check_beta(rep, capital)
     check_growth_reconciliation(rep, dcf)
     check_bridge(rep, dcf)
+    check_value_per_share(rep, dcf)
     check_tax_rates(rep, dcf)
     check_constraints(rep, classification, dcf, relative)
     return rep

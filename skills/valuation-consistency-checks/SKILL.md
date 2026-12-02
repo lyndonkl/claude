@@ -296,7 +296,7 @@ brand pricing power, or goodwill added as an asset when it is an accounting resi
 ### value_per_share — ERROR
 
 Checks that `bridge.equity_in_common_stock / bridge.shares_outstanding` equals
-`value_per_share`.
+`value_per_share`. Nonpositive supplied share counts fail even when other bridge fields are absent; missing required per-share values produce SKIP.
 
 **Fix:** if you subtracted employee option value in the bridge, divide by actual shares
 outstanding. Dividing by diluted shares as well counts the options twice. Value the options
@@ -304,7 +304,7 @@ properly with `option-valuation-toolkit` and pass the result in.
 
 ### tax_rate — ERROR
 
-Flags any forecast year whose `tax_rate` falls outside 0 to 1.
+Flags any forecast year whose `tax_rate` falls outside 0 to 1. Missing/null tax rates produce SKIP for those rows, while any observed out-of-range rate remains ERROR. INFO requires every supplied forecast row to have been checked.
 
 **Fix:** usually a percentage entered where a decimal belongs. A genuinely negative
 effective rate belongs in the loss carryforward, which `dcf-valuation-engine` handles
