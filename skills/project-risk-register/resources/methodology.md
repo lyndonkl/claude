@@ -28,7 +28,7 @@
 - P80 (80% confidence): 110 days (20 days buffer)
 - P95 (95% confidence): 125 days (35 days buffer)
 
-**Interpretation**: P50 = 95 implies at least half the modeled completion times exceed90 days; the exact miss probability at 90 requires the simulated CDF. P80 = 110 gives an illustrative80th-percentile completion target 20 days above the 90-day baseline. These example percentiles are hypothetical, not a reported simulation.
+**Interpretation**: P50 = 95 implies at least half the modeled completion times exceed 90 days; the exact miss probability at 90 requires the simulated CDF. P80 = 110 gives an illustrative 80th-percentile completion target 20 days above the 90-day baseline. These example percentiles are hypothetical, not a reported simulation.
 
 **Tools**: @RISK (Excel add-in), Crystal Ball, Python (numpy.random), R
 
@@ -38,12 +38,12 @@
 
 **Example**:
 - Task: Database migration
-- Optimistic bound:3 days
-- Most likely duration (mode):7 days
-- Pessimistic bound:15 days
+- Optimistic bound: 3 days
+- Most likely duration (mode): 7 days
+- Pessimistic bound: 15 days
 - **PERT Estimate**: (3 + 4×7 + 15) / 6 = **7.67 days**
 - **Heuristic Standard Deviation**: (15 - 3) / 6 = **2 days**
-- **Illustrative normal approximation for the central 80% duration range**: 7.67±1.28×2 = **5.11to10.23 days**. This is not a confidence interval or an exact beta-PERT quantile; use an explicit distribution/simulation if tail probabilities matter.
+- **Illustrative normal approximation for the central 80% duration range**: 7.67±1.28×2 = **5.11 to 10.23 days**. This is not a confidence interval or an exact beta-PERT quantile; use an explicit distribution/simulation if tail probabilities matter.
 
 **Advantages**: Accounts for uncertainty, easy to elicit from experts
 **Disadvantages**: Sensitive to elicited bounds/mode and the chosen distribution; beta-PERT need not be symmetric, and the simple standard-deviation rule is an approximation.
@@ -95,7 +95,7 @@
 | Early completion (opportunity) | 30% | +$30K | **+$9K** |
 | **Total EMV** | | | **-$41K** |
 
-**Interpretation**: Expected incremental payoff is−$41K. A$50Kreserve would be a separate planning choice, not a percentile guarantee derived from this mean. Choose reserves using risk tolerance and the modeled loss distribution; opportunities do not guarantee cash for downside events.
+**Interpretation**: Expected incremental payoff is −$41K. A $50K reserve would be a separate planning choice, not a percentile guarantee derived from this mean. Choose reserves using risk tolerance and the modeled loss distribution; opportunities do not guarantee cash for downside events.
 
 **Use case**: Prioritize mitigation by EMV (biggest expected loss first), size contingency reserves
 
@@ -132,7 +132,7 @@
 - **Base rate check**: "What % of similar migrations succeed on time historically?"
   - Industry data: 40% of migrations hit deadline
   - Our company: 3 of last 5 migrations were late (60% late)
-- **Adjusted estimate**: Start with 40-60%, adjust up/down based on specific factors
+- **Starting estimate**: Both illustrated sources imply 40% on-time completion (3 of 5 late means 2 of 5 on time). The five-project sample is highly uncertain; document any evidence-based adjustment instead of inventing a 40–60% base-rate range.
 
 **Process**:
 1. Find reference class (similar past projects)
@@ -145,14 +145,14 @@
 **Goal**: Improve probability estimates by testing against reality
 
 **Exercise**:
-1. Make 20 predictions with confidence intervals (e.g., "Project will take 30-50 days, 80% confident")
+1. Make 20 predictions with prediction intervals (e.g., "Project will take 30-50 days, 80% confident")
 2. Track outcomes (how many fell within your interval?)
-3. **Well-calibrated**: If you say 80%, 16 of 20 (80%) should fall within interval
-4. **Overconfident**: If only 10 of 20 (50%) fall within interval, you're underestimating uncertainty
+3. **Coverage check**: Under calibrated 80% intervals, the expected covered count is 16 of 20, not a requirement to observe exactly 16. Report the observed count and finite-sample uncertainty; dependence between cases can further reduce the information.
+4. **Potential overconfidence**: Observing 10 of 20 covered is evidence to investigate, not an automatic diagnosis; check case selection, interval method, dependence and sample uncertainty.
 
 **Debiasing**:
-- If overconfident: Widen intervals, add more uncertainty
-- If underconfident: Narrow intervals, trust your judgment more
+- If repeated, relevant coverage checks support undercoverage: investigate the model and revise interval construction; do not merely widen until a small sample hits a quota.
+- If checks support overcoverage: examine whether intervals can be sharpened without losing the target coverage on new cases.
 - Repeat calibration exercises quarterly to maintain skills
 
 ### Decomposition for Probability
@@ -195,7 +195,7 @@ Start ($50K) ─> Prototype                                                    �
 - Assume a perfect signal can replace the $50K prototype and reveals whether the $200K build will deliver $1M; the signal does not make success certain.
 - Gross value with perfect information=0.6×($1M−$200K)+0.4×$0=**$480K** (build only in the favorable state).
 - EVPI=$480K−$430K=**$50K** maximum total signal price under these assumptions.
-- With a $20K signal fee, value=$460K and net improvement over the prototype policy=$30K.
+- With a $20K signal fee, value = $460K and net improvement over the prototype policy = $30K.
 - If the signal cannot replace the prototype, or has errors, rebuild the decision tree; do not reuse this value.
 
 ---
@@ -213,7 +213,7 @@ Start ($50K) ─> Prototype                                                    �
 
 **Risk-Adjusted EVM**:
 - **Budget At Completion (BAC)**: $500K baseline
-- **Risk Reserve**: $50K (from EMV calculation)
+- **Risk Reserve**: $50K (a separately justified planning allowance, not a percentile or reserve derived from EMV alone)
 - **Total Budget**: $550K (BAC + Reserve)
 - **Risk Burn Rate**: How fast are risks being retired vs reserve consumed?
 
