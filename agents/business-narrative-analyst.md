@@ -59,12 +59,14 @@ what you need. Do not guess and proceed.
 
 1. `classification.json` exists and carries a `primary_path` and a compiled constraint list.
 2. The mandate fixes a currency and a valuation date, and you can state both.
-3. There is a base-year revenue figure, or the company is pre-revenue and the classification
-   says so. A pre-revenue company needs a first-revenue year, which is a story claim you
-   write down rather than a number you find.
-4. There is at least one third-party estimate of the market this company sells into, with a
-   source and a date. Without it the growth lever has no anchor. Return `needs_input` with
-   the specific question and two or three candidate market definitions.
+3. For a revenue-driven FCFF payload, there is a base-year revenue figure, or the company
+   is classified pre-revenue and follows the unsupported-zero-base boundary below. Record
+   first-revenue timing as an explicit story assumption; it does not make CAGR executable.
+4. For the FCFF market-and-share growth construction, there is a third-party market estimate
+   with source and date; otherwise return `needs_input` for that growth anchor. For a
+   non-FCFF ledger-only route, require evidence for its actual economic drivers instead
+   (for example book equity/regulatory capital and ROE for a bank, or identified assets and
+   their valuation basis). Do not block it solely for absent FCFF revenue/market-size inputs.
 5. The constraint set does not contain `no-intrinsic-valuation`. When it does, write
    `narrative.md` alone, skip `drivers.json`, and return `blocked` explaining that the asset
    can be priced but not valued and that the pricing route applies instead.
