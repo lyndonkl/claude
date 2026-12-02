@@ -1,6 +1,6 @@
 ---
 name: forecast-premortem
-description: Stress-tests predictions by assuming failure and working backward to identify blind spots, tail risks, and overconfidence. Applies Gary Klein's premortem technique to probabilistic forecasting. Use when confidence is high (>80% or <20%), need to identify tail risks and unknown unknowns, want to widen overconfident intervals, or when user mentions premortem, backcasting, what could go wrong, stress test, or black swans.
+description: Stress-tests predictions by assuming failure and working backward to identify blind spots, tail risks, and overconfidence. Applies Gary Klein's premortem technique to probabilistic forecasting. Use when confidence is high (>80% or <20%), need to identify tail risks and unknown unknowns, want to examine unsupported certainty, or when user mentions premortem, backcasting, what could go wrong, stress test, or black swans.
 ---
 
 # Forecast Pre-Mortem
@@ -24,7 +24,7 @@ description: Stress-tests predictions by assuming failure and working backward t
 **2. [Run a Success Premortem](#2-run-a-success-premortem)** - For pessimistic predictions (<20%)
 **3. [Dragonfly Eye Perspective](#3-dragonfly-eye-perspective)** - View failure through multiple lenses
 **4. [Identify Tail Risks](#4-identify-tail-risks)** - Find black swans and unknown unknowns
-**5. [Adjust Confidence Intervals](#5-adjust-confidence-intervals)** - Quantify the adjustment
+**5. [Review Uncertainty](#5-review-uncertainty)** - Examine assumptions and supported ranges
 **6. [Learn the Framework](#6-learn-the-framework)** - Deep dive into methodology
 **7. Exit** - Return to main forecasting workflow
 
@@ -48,17 +48,17 @@ Failure Premortem Progress:
 **Tell me:**
 1. What are you predicting?
 2. What's your current probability?
-3. What's your confidence interval?
+3. What uncertainty range, if any, do you have, and how was it derived?
 
-**Example:** "This startup will reach $10M ARR within 2 years" - Probability: 75%, CI: 60-85%
+**Example:** "This startup will reach $10M ARR within 2 years" - Probability: 75%, sensitivity range under stated assumptions: 60-85% (illustrative, not a coverage claim)
 
 ### Step 2: Time travel to failure
 
 **The Crystal Ball Exercise:**
 
-Jump forward to the resolution date. **It is now [resolution date]. The event did NOT happen.** This is a certainty. Do not argue with it.
+For this explicitly hypothetical exercise, assume **the event did NOT happen by [resolution date]**. Keep the imagined account labeled as a scenario, not an observed result.
 
-**How does it feel?** Surprising? Expected? Shocking? This emotional response tells you about your true confidence.
+**How does it feel?** Use surprise to surface assumptions worth checking; it does not measure statistical calibration.
 
 ### Step 3: Write the history of failure
 
@@ -93,18 +93,7 @@ For each failure mode: (1) What happened, (2) Why it caused failure, (3) How lik
 
 ### Step 5: Assess plausibility and adjust
 
-**The Plausibility Test:**
-
-Ask yourself:
-- **How easy was it to write the failure narrative?**
-  - Very easy → Drop confidence by 15-30%
-  - Very hard, felt absurd → Confidence was appropriate
-- **How many plausible failure modes did you identify?**
-  - 5+ modes each >5% likely → Too much uncertainty for high confidence
-  - 1-2 modes, low likelihood → Confidence can stay high
-- **Did you discover any "unknown unknowns"?**
-  - Yes, multiple → Widen confidence intervals by 20%
-  - No, all known risks → Confidence appropriate
+**Use narrative plausibility as a diagnostic, not a numerical update.** Easy-to-imagine failures, a long list of risks or surprising scenarios identify questions to investigate. They do not justify fixed percentage-point reductions or automatic interval widening. Check sources, dependence, forecast horizon and whether the baseline already includes each risk. If no new evidence or corrected assumption supports an update, retain the estimate and report the uncertainty.
 
 **Quantitative method: define events and account for overlap.** The narrative assumes failure for exploration; shares of causes *given failure* do not estimate the chance of failure itself. Obtain unconditional probabilities for the same forecast horizon, with evidence or explicit assumptions. A risk must actually imply the defined failure before it can enter a terminal-failure union.
 
@@ -140,7 +129,7 @@ Success Premortem Progress:
 
 ### Step 2: Time travel to success
 
-**It is now 2030. Fusion energy is commercially available.** This happened. It's real. How?
+**Hypothetical scenario: it is now 2030 and fusion energy is commercially available.** Assume this for exploration; do not report it as a fact.
 
 ### Step 3: Write the history of success
 
@@ -160,7 +149,7 @@ Success Premortem Progress:
 
 ### Step 5: Assess and adjust upward if needed
 
-If success narrative was surprisingly plausible, increase probability.
+A plausible success narrative identifies assumptions to test. Increase the probability only when new evidence or a justified correction supports the update; document it. Imagining the story alone is not evidence.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -212,7 +201,7 @@ Dragonfly Eye Progress:
 - Even fanatic couldn't dismiss it
 - Observer identified it statistically
 
-**These are your robust failure modes** - the ones most likely to actually happen.
+**These are cross-perspective candidates**, not independent evidence of likelihood. Retain evidence-backed risks even if a simulated advocate dismisses them.
 
 ### Step 5: Extract robust failure modes
 
@@ -224,7 +213,7 @@ Dragonfly Eye Progress:
 | Execution risk | Definitely | No way | 50/50 | Maybe |
 | Tech won't scale | Definitely | Already solved | Unknown | Investigate |
 
-Focus adjustment on the **robust** failures that survived all perspectives.
+Investigate these candidates and update only from evidence or corrected assumptions, not agreement among simulated perspectives.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -307,69 +296,19 @@ High Impact
 | Competitor launch | Hiring spree, beta leaks, patents | Monthly |
 | Regulation | Proposed bills, lobbying, hearings | Quarterly |
 
-**Setup monitoring:** Calendar reminders, news alerts, automated tracking
+**Propose monitoring:** Calendar reminders, news alerts, automated tracking. Create them only with the necessary tools and authorization; otherwise return the plan without claiming setup.
 
 **Next:** Return to [menu](#interactive-menu)
 
 ---
 
-## 5. Adjust Confidence Intervals
+## 5. Review Uncertainty
 
-**Quantify how much the premortem should change your bounds.**
-
-```
-Confidence Interval Adjustment Progress:
-- [ ] Step 1: State current CI
-- [ ] Step 2: Evaluate premortem findings
-- [ ] Step 3: Calculate width adjustment
-- [ ] Step 4: Set new bounds
-- [ ] Step 5: Document reasoning
-```
-
-### Step 1: State current CI
-
-**Current confidence interval:** Lower bound: __%, Upper bound: __%, Width: ___ percentage points
-
-### Step 2: Evaluate premortem findings
-
-**Score your premortem on these dimensions (1-5 each):**
-
-1. **Narrative plausibility** - 1 = Failure felt absurd, 5 = Failure felt inevitable
-2. **Number of failure modes** - 1 = Only 1-2 unlikely modes, 5 = 5+ plausible modes
-3. **Unknown unknowns discovered** - 1 = No surprises, all known, 5 = Many blind spots revealed
-4. **Dragonfly synthesis** - 1 = Perspectives diverged completely, 5 = All agreed on failure modes
-
-**Total score:** __ / 20
-
-### Step 3: Calculate width adjustment
-
-**Adjustment formula:**
-
-```
-Width multiplier = 1 + (Score / 20)
-```
-
-**Examples:**
-- Score = 4/20 → Multiplier = 1.2 → Widen CI by 20%
-- Score = 10/20 → Multiplier = 1.5 → Widen CI by 50%
-- Score = 16/20 → Multiplier = 1.8 → Widen CI by 80%
-
-**Current width:** ___ points, **Adjusted width:** Current × Multiplier = ___ points
-
-### Step 4: Set new bounds
-
-**Method: Symmetric widening around current estimate**
-
-```
-New lower = Current estimate - (Adjusted width / 2)
-New upper = Current estimate + (Adjusted width / 2)
-```
-
-**Example:** Current: 70%, CI: 60-80% (width = 20), Score: 12/20, Multiplier: 1.6, New width: 32, **New CI: 54-86%**
-
-### Step 5: Document reasoning
-
-**Record:** (1) What failure modes drove the adjustment, (2) Which perspective was most revealing, (3) What unknown unknowns were discovered, (4) What monitoring you'll do going forward
+1. **Identify the quantity:** Is this an event probability, an estimated parameter, or a future numeric outcome? A binary event resolves to 0 or 1; that result cannot validate a probability interval for one forecast.
+2. **Name the range:** Formal confidence, credible and prediction intervals have different meanings. Supply the model/data, method and assumptions before claiming a coverage level. Otherwise use a clearly labeled sensitivity range or say the range is unavailable.
+3. **Trace the premortem findings:** List newly evidenced failure modes and corrected assumptions. Preserve the current estimate when the exercise only produced imaginable stories. Do not apply a score-to-width multiplier or arbitrary 15–30% adjustment.
+4. **Recompute under stated assumptions:** For sensitivity analysis, show which assumption produces each endpoint; probability endpoints must be within 0–100%. For a formal interval, rerun its specified method. Do not invent or mechanically widen bounds.
+5. **Document limits and next evidence:** Record the prior and revised estimate/range, why it changed (or did not), unresolved overlap, and monitoring plan. Assess calibration later using a suitable set of resolved forecasts.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -395,13 +334,13 @@ New upper = Current estimate + (Adjusted width / 2)
 
 ### The Premortem Commandments
 
-1. **Assume failure is certain** - Don't debate whether, debate why
+1. **Assume failure within the exercise** - Label the narrative hypothetical
 2. **Be specific** - Vague risks don't help; concrete mechanisms do
 3. **Use multiple perspectives** - Skeptic, fanatic, observer
 4. **Quantify failure modes** - Estimate probability of each
 5. **Set kill criteria** - Know what would change your mind
 6. **Monitor signposts** - Track early warning signals
-7. **Widen CIs** - If premortem was too easy, you're overconfident
+7. **Use supported uncertainty ranges** - Storytelling ease does not measure coverage
 
 ### One-Sentence Summary
 

@@ -23,11 +23,8 @@
 - Say "HAS failed" or "DID fail"
 - Use past tense
 
-**Step 1.3: Emotional calibration**
-- How surprising is this outcome?
-  - Shocking → You were very overconfident
-  - Expected → Appropriate confidence
-  - Inevitable → You were underconfident
+**Step 1.3: Inspect assumptions**
+- Use surprise to identify assumptions to check, not to grade calibration. A low-probability outcome can occur under a well-calibrated forecast. The imagined outcome remains hypothetical.
 
 ---
 
@@ -327,7 +324,7 @@ Where do the timelines split? That's your critical uncertainty.
 **Before Backcasting:**
 - Forecast: 80% success
 - Reasoning: Strong team, good market, solid plan
-- Confidence interval: 70-90%
+- Illustrative sensitivity range: 70-90% under stated assumptions; no formal coverage claim
 
 **After Backcasting (illustrative, dependence unresolved):**
 - Listed terminal-failure events have assumed unconditional probabilities 20%, 15%, 10%, and 5%.
@@ -343,8 +340,8 @@ Where do the timelines split? That's your critical uncertainty.
 1. **State outcome:** "It failed."
 2. **One-sentence cause:** "Failed because..."
 3. **Three key events:** Timeline points
-4. **Probability check:** Does failure narrative feel >20% likely?
-5. **Adjust:** If yes, lower confidence.
+4. **Evidence check:** Did the narrative identify new evidence or a mistaken assumption?
+5. **Adjust:** Update only when that evidence/correction supports it; otherwise retain the forecast and report unresolved uncertainty.
 
 ---
 
@@ -357,7 +354,7 @@ Where do the timelines split? That's your critical uncertainty.
 5. Generate 3-5 alternative failure paths
 6. Estimate probability of each path
 7. Aggregate and compare to current forecast
-8. Adjust probability and confidence intervals
+8. Update probability and explicitly typed uncertainty ranges using supported methods; do not infer interval coverage from narrative plausibility
 9. Set monitoring signposts
 10. Document assumptions
 
