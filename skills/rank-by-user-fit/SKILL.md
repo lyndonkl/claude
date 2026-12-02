@@ -9,11 +9,11 @@ description: Scores and ranks substacker Trend Scout annotated candidates agains
 
 ```
 Per candidate pool:
-- [ ] Step 1: Score each on 5 dimensions (intuition_density_fit, goal_alignment, dedup_penalty, source_reliability, freshness)
+- [ ] Step 1: Carry forward actual upstream exclusions (FETCH_FAILED, announcement without a mechanism, or already-kept items excluded by the caller); score the remaining candidates on the 5 dimensions
 - [ ] Step 2: Weighted sum → rank
 - [ ] Step 3: Top items with score > threshold (default 30), max 10 → keep list
-- [ ] Step 4: Remaining → drop list; per-drop one-line reason using worst-scoring dimension
-- [ ] Step 5: Enforce minimum: ≥2-3 drops visible even in slow weeks (ranker transparency)
+- [ ] Step 4: Remaining actual candidates → drop list; state the real reason (upstream exclusion, score at or below threshold, or top-10 cap), not a fabricated weakness
+- [ ] Step 5: Return both lists and reconcile every supplied candidate exactly once. Zero drops is valid when all qualify; an empty candidate pool returns two empty lists.
 ```
 
 ## Scoring rubric
@@ -54,4 +54,5 @@ Candidate: "OpenAI announces GPT-5.5" release post.
 2. Never keep more than 10.
 3. Never drop all items from a single essential source two weeks in a row without surfacing "this source may be stale" for `update-watchlist`.
 4. Never drop an item solely for source weight 4 — good content from unknown sources matters.
-5. Always produce drops. Zero drops in a week with >5 candidates = ranker failure.
+5. Always return a drop list, which may be empty. Never invent candidates or reject qualifying items to fill a quota. If six candidates qualify and fit under the cap, return six keeps and zero drops; if twelve qualify, keep ten and identify the other two as cap exclusions.
+6. With no candidates, state "no candidates available" and carry source-fetch failures separately. An empty run is not evidence that no relevant content exists.

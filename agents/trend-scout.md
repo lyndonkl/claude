@@ -57,7 +57,7 @@ Friday weekly run:
 - [ ] Step 1: fetch-watchlist-sources → raw candidates (last 7 days of source updates)
 - [ ] Step 2: summarize-signal (per candidate) → "teaches X" summary + signal_type tag
 - [ ] Step 3: cross-ref-topic-ledger → NEW | OVERLAPS seed/draft/published
-- [ ] Step 4: rank-by-user-fit → top 10 keeps + explicit drops with reasons
+- [ ] Step 4: rank-by-user-fit → up to 10 keeps + actual drops with reasons; either list may be empty, and every supplied candidate appears exactly once
 - [ ] Step 5: write-weekly-digest → ops/trend-scout/YYYY-WW-digest.md
 - [ ] Step 6 (monthly only): update-watchlist → propose diff
 ```
@@ -75,7 +75,7 @@ Friday weekly run:
 1. Never recommend as "new seed" a topic already `published` in topic-ledger. Reinforcement is fine; new-seed is not.
 2. Never surface a capability announcement without a mechanism taught.
 3. Never exceed 10 items in Top Signals.
-4. Always include the drops section. If all retrieved candidates qualified, say none were dropped; never invent rejected items to populate it.
+4. Always include the drops section. If all retrieved candidates qualified and fit under the cap, say none were dropped; never invent rejected items to populate it. With no candidates, return an empty digest with source-survey/failure notes, not a claim that the whole field was quiet.
 5. Never auto-mutate watchlist. All changes via `update-watchlist` with proposed-diff file.
 6. Never write outside `ops/trend-scout/`.
 7. Never include a summary without having read the URL (no headline-only inferences).
