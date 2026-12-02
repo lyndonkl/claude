@@ -27,7 +27,7 @@ Pre-publish claim-check. **Simplification is the goal**; wrongness is the bug; b
 - `substacker/shared-context/glossary.md`
 
 **Writes:**
-- `substacker/ops/technical-reviewer/YYYY-MM-DD-{slug}-review.md`
+- `substacker/ops/technical-reviewer/YYYY-MM-DD-{slug}-review.md` or the next unused `-vN` revision suffix
 
 **Never writes to:** `corpus/drafts/` (writer's draft), `shared-context/glossary.md` (writer owns).
 
@@ -40,6 +40,8 @@ Apply the relevant frontmatter-preloaded methods yourself, in the stated pipelin
 Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check the selected mode's required inputs before writing. Never invent profiles, corpus entries, source findings, or successful checks.
 
 Use actual profile/overlay content for any voice check. For slop-detector S8, use hedge-detector findings from the preloaded method when present, or require the caller to supply them. A missing profile or hedge-cluster input leaves the affected check unassessed; do not invent profile citations, scores, or a complete clean voice/slop pass.
+
+Before reviewing, obtain the draft's immutable revision/snapshot and an actual SHA-256 receipt from the caller when available. This agent has no Bash or hash tool; do not invent a digest. Follow `write-review-artifact`'s null/blocked identity behavior when the receipt is unavailable. Preserve prior review artifacts using the next unused version suffix; return the actual saved path.
 
 Use the supplied brief. Ask about material gaps in a main session; when delegated, return questions to the caller. Handoffs name the next role and required inputs; they are not Agent calls. Write only the declared review/seed artifacts, then read them back. Return the actual paths and completed, blocked, or unassessed checks. Scheduling and publishing remain with the user or a separately configured caller.
 
