@@ -161,7 +161,6 @@ must read the updated contracts instead of reusing old artifacts unchanged.
 Local validation covers repository structure, relevant script/fixture behavior
 and independently checked instruction changes. It does not establish live Claude
 routing or end-to-end acceptance, and supporting-resource review is not exhaustive.
-No output styles or replacement readability feature are included.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
