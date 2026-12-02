@@ -165,3 +165,90 @@ class ValuationStageConstraintTests(unittest.TestCase):
                 self.assertEqual(result.returncode, expected_code, result.stderr)
                 skipped = {item["check"] for item in json.loads(result.stdout)["skipped"]}
                 self.assertEqual("constraints:no-earnings-multiple" in skipped, pending)
+
+
+class ValuationConsumedValueTests(unittest.TestCase):
+    setUp = ValuationInputValidationTests.setUp
+    run_gate = ValuationInputValidationTests.run_gate
+
+    def check_payload(self, flag, payload, expected_code):
+        path = self.root / (flag + '.json')
+        path.write_text(json.dumps(payload))
+        result = self.run_gate('--' + flag, path)
+        self.assertEqual(result.returncode, expected_code, result.stderr)
+        self.assertNotIn('Traceback', result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report['passed'], expected_code == 0)
+        return report
+
+    def test_explicit_zero_beta_is_checked_without_nested_fallback(self):
+        report = self.check_payload('capital', {'levered_beta': 0, 'beta': {'levered': 1}}, 1)
+        self.assertIn('beta_range', {f['check'] for f in report['findings']})
+        report = self.check_payload('capital', {'beta': {'levered': 0}}, 1)
+        self.assertNotIn('beta_range', {s['check'] for s in report['skipped']})
+
+    def test_weights_cannot_hide_invalid_components_behind_a_sum_of_one(self):
+        for weights in ({'equity': 1.2, 'debt': -.2}, {'equity': True},
+                        {'equity': 1, 'debt': 'unknown'}, {'equity': 1, 'debt': None}, {}):
+            with self.subTest(weights=weights):
+                self.check_payload('capital', {'weights': weights}, 1)
+        self.check_payload('capital', {'weights': {'equity': .8, 'debt': .2, 'preferred': 0}}, 0)
+
+    def test_consumed_nested_shapes_and_numbers_fail_as_json(self):
+        cases = [
+            ('capital', {'currency': ['USD']}),
+            ('capital', {'weights': []}),
+            ('capital', {'levered_beta': '1.0'}),
+            ('capital', {'beta': {'levered': False}}),
+            ('capital', {'cost_of_equity': {'riskfree_rate': '3%'}}),
+            ('capital', {'riskfree_rate': 10 ** 400}),
+            ('dcf', {'terminal': []}),
+            ('dcf', {'terminal': {'growth_rate': '.02'}}),
+            ('dcf', {'forecast': {}}),
+            ('dcf', {'forecast': [False]}),
+            ('dcf', {'forecast': [{'tax_rate': True}]}),
+            ('dcf', {'bridge': {'value_of_operating_assets': 100, 'equity_value': 100,
+                                'less_debt': None}}),
+            ('dcf', {'value_per_share': '10'}),
+        ]
+        for flag, payload in cases:
+            with self.subTest(flag=flag, payload=payload):
+                report = self.check_payload(flag, payload, 1)
+                self.assertTrue(all(f['check'] == 'artifact_shape' for f in report['findings']))
+                self.assertTrue(all(f['detail']['field'] for f in report['findings']))
+
+    def test_positive_terminal_growth_requires_positive_return(self):
+        for roc in (0, -.01):
+            with self.subTest(roc=roc):
+                report = self.check_payload('dcf', {'terminal': {
+                    'growth_rate': .02, 'return_on_capital': roc, 'reinvestment_rate': .2}}, 1)
+                self.assertIn('terminal_reinvestment', {f['check'] for f in report['findings']})
+
+    def test_terminal_no_disinvestment_convention_is_checked(self):
+        for growth in (0, -.005):
+            for rate, expected in ((0, 0), (.5, 1), (-.1, 1)):
+                with self.subTest(growth=growth, rate=rate):
+                    self.check_payload('dcf', {'terminal': {
+                        'growth_rate': growth, 'return_on_capital': .05,
+                        'reinvestment_rate': rate}}, expected)
+
+    def test_zero_share_count_is_an_error_not_a_silent_skip(self):
+        self.check_payload('dcf', {'bridge': {'value_of_operating_assets': 100,
+            'equity_value': 100, 'shares_outstanding': 0}, 'value_per_share': 10}, 1)
+
+    def test_engine_terminal_outputs_match_validator_convention(self):
+        engine = VALIDATOR.parents[2] / 'dcf-valuation-engine/resources/dcf.py'
+        example = subprocess.run([sys.executable, str(engine), 'value', '--example'],
+                                 capture_output=True, text=True, check=True)
+        payload = json.loads(example.stdout)
+        for growth in (.02, 0, -.005):
+            with self.subTest(growth=growth):
+                payload['terminal']['growth_rate'] = growth
+                path = self.root / 'drivers.json'
+                path.write_text(json.dumps(payload))
+                generated = subprocess.run([sys.executable, str(engine), 'value', '--in', str(path)],
+                                           capture_output=True, text=True, check=True)
+                dcf = json.loads(generated.stdout)
+                report = self.check_payload('dcf', dcf, 0)
+                finding = next(f for f in report['findings'] if f['check'] == 'terminal_reinvestment')
+                self.assertEqual(finding['severity'], 'INFO')
