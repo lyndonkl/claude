@@ -362,8 +362,8 @@ Every time you state a belief, add: "...and I could be wrong."
 - Soldier: Stick to position regardless
 
 **5. Confidence Intervals**
-- Scout: Wide CIs reflecting uncertainty
-- Soldier: Narrow CIs to sound confident
+- Scout: Explicit range type and evidence-supported method, or uncertainty reported as unquantified
+- Soldier: Chooses a wide or narrow range for rhetorical effect
 
 ---
 

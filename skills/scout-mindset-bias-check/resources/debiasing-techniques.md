@@ -8,7 +8,7 @@
 
 **The Four-Stage Framework:**
 1. **Recognition** - Identify which biases are present, assess severity and direction
-2. **Intervention** - Apply structured methods (not willpower), make bias mathematically impossible
+2. **Intervention** - Apply structured methods (not willpower), reduce specific sources of bias and test the result
 3. **Validation** - Check if intervention worked, compare pre/post probabilities
 4. **Institutionalization** - Build into routine process, create checklists, track effectiveness
 
@@ -20,7 +20,7 @@
 
 **Definition:** Locking in decision rules BEFORE seeing evidence, when you're still objective.
 
-**Why it works:** Removes motivated reasoning by making updates automatic and mechanical.
+**Why it helps:** Predeclared evidence standards reduce opportunities for selective updating. The numerical update still needs a model/basis and can be revised when assumptions fail. Examples below are illustrative assumptions, not empirically established update rules.
 
 ### Technique 1: Pre-Registered Update Rules
 
@@ -36,9 +36,9 @@
 
 **Prevents:** Cherry-picking polls, moving goalposts, asymmetric evidence standards
 
-### Technique 2: Prediction Intervals with Triggers
+### Technique 2: Scenario Thresholds with Triggers
 
-**Method:** Set probability ranges that trigger re-evaluation.
+**Method:** Set observable scenario thresholds that trigger re-evaluation. These are decision/update rules, not statistical prediction intervals.
 
 **Example - Startup Valuation:**
 ```
@@ -62,7 +62,7 @@ Lock this in before you know the actual valuation.
 - "If launch on time: P(success) = 50%"
 - "If launch early: P(success) = 45%"
 
-When scenario occurs, use pre-committed probability.
+When a scenario occurs, check that the precommitted model and conditioning still apply. Use the conditional estimate only while its assumptions hold; document justified revisions.
 
 **Prevents:** Status quo bias, under-updating when conditions change
 
@@ -113,19 +113,11 @@ Reasoning: [2-3 sentences]
 
 **Research finding:** Simple formulas outperform expert judgment. Formulas are consistent; humans are noisy.
 
-### Technique 7: Base Rate + Adjustment Formula
+### Technique 7: Evidence-Based Update from a Base Rate
 
-```
-Final Probability = Base Rate + (Adjustment × Confidence)
-```
+Record the sourced prior, new evidence, and update method. A label such as “great team” or a subjective confidence score does not supply a numerical likelihood ratio or a calibrated percentage-point adjustment. If using a statistical model, document its training/evaluation basis and dependence assumptions. If using explicit subjective assumptions, label them and show sensitivity; keep probabilities in [0,1]. With no justified quantitative update, retain the prior and report the gap.
 
-**Example - Startup Success:**
-- Base rate: 10% (seed startups reach $10M revenue)
-- Specific evidence: Great team (+20%), weak market fit (-10%), strong competition (-5%) = Net +5%
-- Confidence in evidence: 0.5
-- Calculation: 10% + (5% × 0.5) = 12.5%
-
-**Prevents:** Ignoring base rates, overweighting anecdotes, inconsistent weighting
+**Prevents:** Ignoring base rates and disguising impressionistic adjustments as calibrated probabilities.
 
 ### Technique 8: Bayesian Update Calculator
 
@@ -163,12 +155,12 @@ Final Probability = Base Rate + (Adjustment × Confidence)
 1. State your forecast: "70% probability Event X"
 2. Build STRONGEST case for opposite (don't strawman, steelman)
 3. Articulate so well that someone holding that view would agree
-4. Re-evaluate probability based on strength
+4. Check the opposing claims and update only from new evidence or corrected assumptions
 
 **Example - AGI Timeline:**
 - Your view: "70% chance AGI by 2030"
 - Steelman: "Every previous AI timeline wrong by decades, current systems lack common sense, scaling may hit limits, regulatory slowdowns, no clear path from LLMs to reasoning, hardware constraints, reference class: major tech breakthroughs take 20-40 years"
-- Re-evaluation: "Hmm, that's strong. Updating to 45%."
+- Re-evaluation: “These claims identify evidence to check. Retain 70% until a supported correction or new evidence justifies a specific update; do not infer 45% from rhetorical force.”
 
 ### Technique 11: Ideological Turing Test
 
@@ -200,7 +192,7 @@ Final Probability = Base Rate + (Adjustment × Confidence)
 **Premortem:** "It's 1 year from now, prediction was WRONG (too low). Why?"
 **Pre-parade:** "It's 1 year from now, prediction was WRONG (too high). Why?"
 
-**Method:** Assume wrong in each direction, generate 5-10 plausible reasons. If BOTH lists are plausible → confidence too high, widen range.
+**Method:** Label both scenarios hypothetical and generate 5–10 candidate reasons. Plausible lists identify assumptions to check; they neither establish overconfidence nor justify widening a range without evidence and a stated method.
 
 ---
 
@@ -219,19 +211,19 @@ Final Probability = Base Rate + (Adjustment × Confidence)
 | 70-80% | 15 | 60% (overconfident) |
 | 80-90% | 8 | 75% (overconfident) |
 
-**Fix:** Lower confidence levels by 15-20 points. Repeat monthly until calibrated.
+**Follow-up:** Report sample-size uncertainty and inspect systematic patterns. If fitting a calibration correction, evaluate it on held-out or later data; do not subtract a universal 15–20 points from every forecast.
 
 **Resources:** Calibrate.app, PredictionBook.com, Good Judgment Open
 
-### Technique 15: Confidence Interval Training
+### Technique 15: Numeric Uncertainty-Range Training
 
-**Exercise:** Answer questions with 80% confidence intervals (population of Australia, year Eiffel Tower completed, Earth-Moon distance, etc.)
+**Exercise:** Answer numeric questions with subjective 80% credible ranges under explicit assumptions (population of Australia, construction date, distance, etc.). These are not automatically frequentist confidence intervals.
 
-**Your 80% CIs should capture true answer 80% of time.**
+**Across suitable repeated questions, evaluate the claimed coverage using known answers; report sample size and uncertainty.**
 
 **Most people:** Capture only 40-50% (too narrow = overconfident)
 
-**Training:** Do 20 questions/week, track hit rate, widen intervals until you hit 80%
+**Training:** Track interval coverage and sharpness, revise the estimation method, and assess on fresh questions. Do not tune widths to a small training set and claim validated 80% coverage.
 
 ---
 
@@ -251,7 +243,7 @@ Question: [Precise, falsifiable]
 Resolution Date: [When we'll know]
 Base Rate: [Reference class frequency]
 My Probability: [X%]
-Confidence Interval: [Lower - Upper]
+Uncertainty Range: [Lower - Upper or unavailable; type, method, assumptions]
 
 REASONING:
 - Reference class: [Which, why]
@@ -359,7 +351,7 @@ What I learned: [Post-mortem]
 **Overconfidence:** → Calibration training (#14, #15), Premortem (#13)
 **Confirmation Bias:** → Consider-opposite (#10), Red teaming (#12), Steelman (#10)
 **Anchoring:** → Independent-then-combine (#20), Pre-commitment (#1), Ensemble (#9)
-**Base Rate Neglect:** → Base rate formula (#7), Reference class + adjustment (#7)
+**Base Rate Neglect:** → Evidence-based update (#7), Reference class + documented update (#7)
 **Availability Bias:** → Statistical lookup, Forecasting journal (#16)
 **Motivated Reasoning:** → Pre-commitment (#1, #2), Public predictions (#5), Tournaments (#4)
 **Scope Insensitivity:** → Algorithmic scaling (#7), Reference class by magnitude
@@ -394,7 +386,7 @@ What I learned: [Post-mortem]
 | Technique | Bias Addressed | Difficulty | Time |
 |-----------|----------------|------------|------|
 | Pre-registered updates (#1) | Motivated reasoning | Easy | 5 min |
-| Prediction intervals (#2) | Scope insensitivity | Easy | 5 min |
+| Scenario thresholds (#2) | Scope insensitivity | Easy | 5 min |
 | Conditional forecasting (#3) | Status quo bias | Medium | 10 min |
 | Tournaments (#4) | Overconfidence | Easy | Ongoing |
 | Public logging (#5) | Hindsight bias | Easy | 2 min |
