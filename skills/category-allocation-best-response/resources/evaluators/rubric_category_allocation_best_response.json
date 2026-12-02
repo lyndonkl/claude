@@ -20,21 +20,21 @@
     },
     {
       "name": "Threshold Satisfaction Check",
-      "1": "Step 4 threshold check (pushed + contested >= K) omitted, or miscounted, or failure case not flagged",
-      "3": "Threshold check performed, count correct, but failure case handling incomplete (e.g., presumptive-loss flag missing or variance-pivot not suggested)",
-      "5": "Threshold check performed with correct count of pushed + contested cats. If >= K, proceeds normally. If < K, applies borderline-upgrade logic (Step 5). If still < K after upgrade, flags the matchup as presumptively losing AND sets a variance-pivot flag pointing to variance-strategy-selector with the computed k_of_n_win_probability."
+      "1": "Step 4 coverage check omitted, locked cats excluded, buckets double-counted, or heuristic coverage confused with mathematical certainty",
+      "3": "Correct locked + pushed + contested count, but missing handling of a coverage shortfall or confusion between coverage and computed win probability",
+      "5": "Disjoint locked + pushed + contested categories count toward K. Six locked cats satisfy K=6 without upgrades. A shortfall triggers evaluated borderline-upgrade consideration, not a declaration of impossibility. Remaining gaps are reported and variance-pivot is assessed from the computed probability over all categories."
     },
     {
       "name": "Rationale Quality",
       "1": "Rationale missing, or is a list of cats without allocation logic, or contradicts the structured output (leverage_weights, classifications)",
-      "3": "Rationale present, 2-4 sentences, names at least one conceded cat and one contested cat, consistent with structured output",
-      "5": "Rationale is 2-4 sentences of plain-English allocation logic: names conceded cats with reason, names contested cats with the highest-leverage resource move, notes any borderline upgrade with specific resource cost, and flags variance-pivot if k_of_n_win_probability < 0.40. No numeric leverage weights quoted in prose (they live in leverage_weights). No specific player recommendations (downstream skills handle those)."
+      "3": "Rationale present, 2-4 sentences, names conceded and contested cats when present, states empty buckets without inventing members, consistent with structured output",
+      "5": "Rationale is 2-4 sentences of plain-English allocation logic: names conceded and contested cats when present, states empty buckets without invention, explains the highest-leverage resource move, notes any assessed borderline upgrade with resource cost, and flags variance-pivot if k_of_n_win_probability < 0.40. No numeric leverage weights quoted in prose. No specific player recommendations (downstream skills handle those)."
     },
     {
       "name": "Borderline-Upgrade Logic",
       "1": "Upgrade logic omitted when threshold check fails, or upgrades conceded cats outside the [0.20, 0.25) band, or upgrades without specifying resource cost",
-      "3": "Upgrade logic applied when threshold fails, candidate is in the upgrade band, reclassification to contested performed, but resource cost not specified or upgrade applied despite threshold already met",
-      "5": "Upgrade logic only runs when Step 4 threshold check fails. Candidates are strictly in [0.20, 0.25) band, sorted by per_cat_win_probability descending. Reclassified to contested with leverage 1.5. Resource cost specified concretely (e.g., '1 roster slot + $15 FAAB on a power bat'). If upgrades still don't meet threshold, escalates to variance-pivot rather than upgrading sub-0.20 cats."
+      "3": "Upgrade consideration triggered only by a coverage shortfall, but updated simulator probabilities or resource cost are missing; no unassessed move is treated as completed",
+      "5": "Upgrade logic only runs when Step 4 fails. Candidates are in [0.20, 0.25), ordered by probability descending, with affordable resource costs. Reclassification uses updated upstream probabilities rather than invented improvements. If evidence is missing, original buckets remain. Remaining coverage gaps are reported; variance response uses the computed probability."
     },
     {
       "name": "Generalization to Non-10-Cat Leagues",
@@ -44,15 +44,15 @@
     },
     {
       "name": "Output Completeness",
-      "1": "One or more required outputs missing (pushed_cats, conceded_cats, contested_cats, leverage_weights, k_of_n_win_probability, rationale)",
-      "3": "All six outputs present but one is malformed (e.g., leverage_weights missing an entry for one cat, or contested_cats not ordered)",
-      "5": "All six outputs present and well-formed. pushed_cats ordered by per_cat_win_probability descending. contested_cats ordered by per_cat_win_probability descending (most losing first to highlight flip candidates). conceded_cats ordered by per_cat_win_probability descending (closest-to-upgradable first). leverage_weights has exactly one entry per input cat. k_of_n_win_probability is a float in [0,1]. rationale is 2-4 sentences."
+      "1": "One or more required outputs missing (locked_cats, pushed_cats, conceded_cats, contested_cats, leverage_weights, k_of_n_win_probability, rationale)",
+      "3": "All seven outputs present but one is malformed (e.g., leverage_weights missing a category or bucket lists overlapping)",
+      "5": "All seven outputs present and well-formed. The four disjoint bucket lists cover every input category exactly once and are ordered by win probability descending. Leverage weights contain exactly one entry per input category. k_of_n_win_probability is a float in [0,1]. Rationale is 2-4 sentences and agrees with the structured output."
     },
     {
       "name": "Upstream-Signal Integration",
       "1": "per_cat_win_probability invented from raw capacity vs projection without calling matchup-win-probability-sim, or passed through without the upstream seed / source documented",
       "3": "per_cat_win_probability sourced from matchup-win-probability-sim, but no cross-validation against upstream matchup_win_probability is performed, or divergence check missing",
-      "5": "per_cat_win_probability explicitly sourced from matchup-win-probability-sim with the upstream random_seed recorded. k_of_n_win_probability cross-validated against upstream matchup_win_probability (tolerance 0.03 for PB approximation error). Divergences larger than 0.03 investigated and explained. Skill never invents per-cat probabilities from point estimates."
+      "5": "Per-category probabilities come from the upstream simulator with its seed and scenario recorded. Compare the Poisson-binomial result with the upstream result for the same scenario. Investigate differences over 0.03, including correlation assumptions; never invent probabilities or force agreement with a correlated simulation."
     },
     {
       "name": "Citations",
@@ -154,19 +154,25 @@
       "failure": "Over-upgrading borderline cats",
       "symptom": "Multiple conceded cats upgraded to contested when the threshold check already passed, or cats below 0.20 upgraded",
       "detection": "Check that Step 5 upgrade logic was triggered only when Step 4 failed. Check that no upgrades hit cats with per_cat_win_probability < 0.20.",
-      "fix": "Upgrade logic is conditional. If pushed + contested >= K at Step 4, skip Step 5 entirely. If Step 5 runs, pick candidates strictly from the [0.20, 0.25) band, take as few as needed to satisfy threshold."
+      "fix": "If locked + pushed + contested >= K, skip Step 5. Otherwise consider affordable candidates in [0.20, 0.25), obtain updated upstream probabilities, and reclassify only where evidence supports it. Never invent probabilities to satisfy coverage."
     },
     {
       "failure": "Rationale contradicts structured output",
       "symptom": "Rationale says 'push SV hard this week' but leverage_weights has SV at 0.0, or rationale lists HR as pushed but structured output has HR in contested",
-      "detection": "Cross-check rationale named cats against pushed_cats / conceded_cats / contested_cats arrays and leverage_weights.",
+      "detection": "Cross-check named cats against all four bucket arrays, including locked_cats, and leverage_weights.",
       "fix": "Write rationale AFTER the structured output is finalized. Rationale is a summary of the structured output, not an independent narrative."
     },
     {
       "failure": "Poisson-binomial computed incorrectly",
       "symptom": "k_of_n_win_probability > 1.0, or < 0.0, or implausibly far from upstream matchup_win_probability",
-      "detection": "Range-check the output. Cross-validate against upstream's matchup_win_probability (tolerance 0.03).",
+      "detection": "Range-check the output. Compare to the upstream result for the same scenario; investigate differences over 0.03, including any difference in correlation assumptions.",
       "fix": "Verify the PB recurrence: P_0(0)=1, P_i(k) = P_{i-1}(k)*(1-p_i) + P_{i-1}(k-1)*p_i. Sum from k=K to N at the end. Common bug: off-by-one in the sum bounds (using k>K instead of k>=K)."
+    },
+    {
+      "failure": "Locked categories omitted from coverage",
+      "symptom": "Six locked categories and four conceded categories fail a K=6 check or trigger needless upgrades",
+      "detection": "Count the disjoint locked + pushed + contested lists; compare their union with all non-conceded input categories. Check probabilities .25, .70 and .85 at their stated boundaries.",
+      "fix": "Include locked_cats once in the coverage count. Retain every category probability in the Poisson-binomial calculation; locked does not mean certain."
     }
   ]
 }

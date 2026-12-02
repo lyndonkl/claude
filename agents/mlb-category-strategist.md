@@ -154,34 +154,32 @@ Optionally, if the matchup is heavy on specific parks or weather risks, also inv
 
 **This phase is the analytical core of the agent.** It replaces the old ad-hoc ranking with a principled allocation that reads the opponent archetype as input.
 
-**Action:** Apply the `category-allocation-best-response` skill as the primary analytical engine — it reads our cat state, the opponent archetype profile, and the 6-of-10 win threshold, and returns the push / maintain / hard-punt allocation plus `leverage[cat]` weights for downstream agents.
+**Action:** Apply the `category-allocation-best-response` skill to the supplied league's categories and win threshold. It returns four category buckets, per-category leverage weights, and an independent-category estimate of the matchup win probability.
 
-Provide the skill with:
-- The 10-row cat-state table from Phase 1 (including `cat_pressure`, `cat_reachability`, `cat_punt_score`).
-- `matchup_win_probability` from Phase 1.
-- The projection delta per cat from Phase 2.
-- The opponent archetype, best-response hints, and per-cat strength/weakness map from Phase 0's opponent profile.
-- The league-config `cat_win_threshold = 6`.
+Provide the skill with the current scenario's required inputs:
+- `our_per_cat_capacity` and `opp_per_cat_projection` for the same matchup window.
+- The upstream simulator's unrounded `per_cat_win_probability`, `matchup_win_probability`, seed, and assumptions from Phase 1; do not reconstruct probabilities from `cat_reachability` or labels.
+- The supplied league config's `cat_win_threshold` and `inverse_cats`.
+- `resources_available` from the actual roster, remaining acquisition/streaming allowances, and budget.
 
-The skill applies the game-theoretic rules from `context/frameworks/game-theory-principles.md`:
-- Principle #1: if `cat_reachability < 25`, the cat is a dominated effort — goes into `hard_punt_cats`.
-- Principle #5: `leverage[cat] = 0` if punted; `= 1.5` if contested (`0.3 < per_cat_win_prob < 0.7`); `= 1.0` otherwise.
-- Principle #7: if the opponent archetype pre-commits them to dominating a specific cat (e.g., `punt_sv` archetype dominates ERA/WHIP via elite closers), treat that cat as contested-but-losing and push the other pitching cats harder.
+If an input is missing or the scoring format is incompatible, return the affected allocation as blocked. Opponent profiles and projection deltas can inform proposed scenarios, but cannot substitute for the required probabilities.
 
-The skill returns:
-- `push_set` — 6–7 cats where we invest roster resources aggressively.
-- `maintain_set` — 1–2 cats we hold passively.
-- `hard_punt_cats` — 2–3 cats we concede explicitly (`cat_reachability < 25`).
-- `leverage[cat]` — per-cat scalar for downstream lineup/waiver/streaming agents.
-- `matchup_win_probability` — carried through from Phase 1 (the overall number, not per-cat).
-- Rationale citing which principles drove which decision.
+Consume the canonical outputs, then derive these local labels for the signal and downstream agents:
+- `push_set = pushed_cats + contested_cats` — categories receiving elevated leverage, with no forced count.
+- `maintain_set = locked_cats` — defensible categories receiving ordinary attention, not guaranteed wins.
+- `hard_punt_cats = conceded_cats` — categories receiving zero leverage, with no forced count.
+- `leverage[cat] = leverage_weights[cat]` — copy all returned weights (0.0, 1.0, 1.2, or 1.5); do not apply a different cutoff.
+- Preserve `k_of_n_win_probability`, its evaluated scenario and independence assumption, alongside the upstream `matchup_win_probability`. Explain a material difference; do not silently relabel an independent estimate as the correlated upstream result.
+- Preserve the allocation rationale and any unassessed proposed upgrades.
 
 **Sanity checks (in-agent, after the skill returns):**
-- At least 6 cats must be in `push_set ∪ maintain_set` with favorable projection. If not, the matchup is a likely loss regardless of strategy — flag to the coach and set `matchup_win_probability` as the authoritative signal rather than adjusting allocations up to force 6.
-- No more than 3 cats should be in `hard_punt_cats`. If more, the rosters are mismatched on talent and the agent should note this in the red team.
-- Spillover: if punting SB, are we also punting R (since steals drive runs)? Flag cross-cat dependencies in the rationale.
+- The four canonical buckets must be disjoint and cover every configured category exactly once. Local aliases must preserve that partition.
+- Compare `len(locked_cats) + len(pushed_cats) + len(contested_cats)` with the configured threshold. Six locked categories satisfy a threshold of six without manufacturing a pushed category or upgrading a weak one.
+- A coverage shortfall is a heuristic warning, not proof of a loss. Report the actual computed probability and any missing evidence to the coach; do not force an arbitrary number of push, maintain, or punt categories.
+- An opponent archetype may motivate a new scenario, but cannot override source-backed bucket probabilities. Re-evaluate a proposed move through the upstream simulator before changing the allocation.
+- Flag cross-category dependencies in the rationale, such as a proposed steal-focused roster change also affecting runs.
 
-**Bridge to Phase 4:** Carry forward the best-response allocation (push/maintain/hard-punt sets, leverage weights, matchup_win_probability) into both variants. The variants do not re-invent the allocation — they stress-test it.
+**Bridge to Phase 4:** Carry the canonical buckets, local push/maintain/hard-punt aliases, leverage weights, evaluated scenario and probabilities into the variant analysis. The variants stress-test the allocation; they do not silently re-invent it.
 
 ---
 
@@ -280,7 +278,7 @@ Invoke the appropriate skill for each phase. If a skill is unavailable, note the
 
 **Rule 6: Degrade gracefully.** If a web search fails or a skill is unavailable, note what could not be verified, mark `confidence: low`, and surface the gap to the coach. Do not silently substitute estimates for missing data.
 
-**Rule 7: Flag when the matchup is a likely loss.** If Phase 3 sanity checks find that fewer than 6 cats are realistically winnable, this is a talent gap the category plan cannot fix. Flag to the coach so the morning brief frames the week as a development week (stash, stream for ratios, preserve FAAB) rather than a push week.
+**Rule 7: Flag an underdog matchup from the probability, not the bucket count.** If the evaluated matchup probability is below 0.40, flag the scenario and assumptions to the coach for variance-aware planning and resource conservation. Report a coverage shortfall separately; it is not proof of a talent gap or an unwinnable week. Missing probability evidence leaves that judgment unassessed.
 
 ---
 

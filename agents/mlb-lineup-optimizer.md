@@ -177,10 +177,13 @@ Invoke `mlb-category-state-analyzer`. The skill will read the current H2H matchu
 
 Apply the `category-allocation-best-response` skill to compute `leverage_weights[cat]` given our cat state and this week's opponent profile — I will consume these as HARD CONSTRAINTS per game-theory principle #1 (dominated-strategy elimination) and principle #5 (matchup-contingent construction).
 
-Invoke `category-allocation-best-response`. Provide the skill with the Phase 3.1 cat state, the opponent's archetype and best-response hints from the profile file, and the league-config `cat_win_threshold = 6`. The skill returns:
-- `leverage[cat]` — 0 if cat is in our hard-punt set (dominated this week); 1.5 if contested (`0.3 < win_prob < 0.7`); 1.0 otherwise.
-- `hard_punt_cats` — an explicit list of cats where we spend zero roster resources this week.
-- `must_push_cats` — cats where leverage is maximal.
+Apply the method with the current scenario's `our_per_cat_capacity`, `opp_per_cat_projection`, and unrounded `per_cat_win_probability` from the upstream simulation, plus `resources_available`, `inverse_cats`, and the supplied league config's `cat_win_threshold`. If any required input is absent or the league format is incompatible, report the blocked allocation rather than deriving probabilities from bucket labels.
+
+Consume its canonical outputs without reclassifying them:
+- `leverage[cat] = leverage_weights[cat]`: conceded 0.0, locked 1.0, pushed 1.2, contested 1.5. Preserve the returned values.
+- `hard_punt_cats = conceded_cats` — the local alias for the zero-resource categories.
+- `must_push_cats = contested_cats` — the local alias for categories with maximal leverage.
+- Retain `locked_cats` and `pushed_cats` as distinct groups. Locked categories count toward allocation coverage; they are neither missing categories nor guaranteed wins.
 
 **How to use the output (primary driver, not a tiebreaker):**
 - If SV is in `hard_punt_cats`, no pure-SV reliever starts. The RP/P slot goes to a hitter eligible there or stays empty in favor of a contested-cat contribution elsewhere.

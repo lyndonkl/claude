@@ -1,6 +1,6 @@
 ---
 name: category-allocation-best-response
-description: Computes the best-response allocation of roster resources across categories in a Head-to-Head Categories matchup. Given our per-category capacity, the opponent's projected output, per-category win probabilities (from matchup-win-probability-sim), and a K-of-N winning threshold, classifies categories into pushed / contested / conceded buckets, emits per-category leverage weights for downstream lineup and streaming decisions, computes the resulting K-of-N win probability, and writes a plain-English rationale. Domain-neutral — portable to any fantasy sport with H2H Cats scoring (MLB 10-cat, NBA 9-cat, NHL 10-cat). Use when you need push/punt decisions, dominated-strategy elimination, leverage weights per cat, or best-response allocation; or when the user mentions "category allocation", "push or punt", "K of N cats", "dominated strategy elimination", "best response allocation", "Blotto fantasy", "leverage weights per cat", or "which cats to push".
+description: Computes the best-response allocation of roster resources across categories in a Head-to-Head Categories matchup. Given our per-category capacity, the opponent's projected output, per-category win probabilities (from matchup-win-probability-sim), and a K-of-N winning threshold, classifies categories into locked / pushed / contested / conceded buckets, emits per-category leverage weights for downstream lineup and streaming decisions, computes the resulting K-of-N win probability, and writes a plain-English rationale. Domain-neutral — portable to any fantasy sport with H2H Cats scoring (MLB 10-cat, NBA 9-cat, NHL 10-cat). Use when you need push/punt decisions, dominated-strategy elimination, leverage weights per cat, or best-response allocation; or when the user mentions "category allocation", "push or punt", "K of N cats", "dominated strategy elimination", "best response allocation", "Blotto fantasy", "leverage weights per cat", or "which cats to push".
 ---
 # Category Allocation Best-Response
 
@@ -35,21 +35,22 @@ description: Computes the best-response allocation of roster resources across ca
 - SV (0.08): `conceded` — dominated strategy. Opponent has 5 projected SV to our 2; no marginal roster slot flips this. Leverage = 0.
 - HR (0.35): `contested` — borderline-losing but within reach. Leverage = 1.5.
 - RBI (0.47): `contested` — coin-flip. Leverage = 1.5.
-- R (0.64), OBP (0.64), K (0.64), ERA (0.65), WHIP (0.68), QS (0.69): `pushed` (lock-in needs attention, 0.25–0.85). Leverage = 1.2. (0.70 is the boundary — one of these would sit on the `contested` side at 1.5 if very close to the line.)
+- R (0.64), OBP (0.64), K (0.64), ERA (0.65), WHIP (0.68), QS (0.69): `contested` (all in `[0.25, 0.70)`). Leverage = 1.5.
 - SB (0.72): `pushed`. Leverage = 1.2.
 
 No cat exceeds 0.85 on this week; no cats are `locked`.
 
 **Outputs**:
 
-- `pushed_cats`: `[SB, QS, WHIP, ERA, K, R, OBP]` (7 cats at 0.64–0.72, ordered by win prob descending)
+- `locked_cats`: `[]`
+- `pushed_cats`: `[SB]`
 - `conceded_cats`: `[SV]`
-- `contested_cats`: `[HR, RBI]`
-- `leverage_weights`: `{R: 1.2, HR: 1.5, RBI: 1.5, SB: 1.2, OBP: 1.2, K: 1.2, ERA: 1.2, WHIP: 1.2, QS: 1.2, SV: 0.0}`
-- `k_of_n_win_probability`: **0.605** (Poisson-binomial over the 10 per-cat probabilities with threshold 6)
-- `rationale`: *"SV is a dominated strategy (8% flip probability) — do not spend a reliever slot. The 7 pushed cats cover the 6-cat threshold on median, so lock them in and invest marginal resources into HR and RBI (contested, 1.5x leverage) where one extra power bat can flip the matchup."*
+- `contested_cats`: `[QS, WHIP, ERA, R, OBP, K, RBI, HR]`
+- `leverage_weights`: `{R: 1.5, HR: 1.5, RBI: 1.5, SB: 1.2, OBP: 1.5, K: 1.5, ERA: 1.5, WHIP: 1.5, QS: 1.5, SV: 0.0}`
+- `k_of_n_win_probability`: **0.525** (Poisson-binomial over the 10 per-cat probabilities with threshold 6)
+- `rationale`: *"SV is conceded at an 8% win probability, so avoid spending a pure-save reliever slot. One pushed category and eight contested categories give nine defensible categories against the six-category target; this passes the allocation check, not a guarantee of winning. Compare marginal moves across the contested categories, including a power bat that could improve HR and RBI. The independent-category estimate gives a 52.5% matchup win probability."*
 
-Interpretation: if we simply defend the 7 pushed cats we hit threshold in expectation. The contested cats (HR, RBI) are where the highest-leverage moves live — every marginal HR or RBI unit maps almost 1-for-1 to matchup win probability.
+Interpretation: the bucket count checks whether the allocation has enough non-conceded categories to target. The Poisson-binomial calculation, using every category's supplied probability, estimates how likely we are to win at least six.
 
 ## Workflow
 
@@ -60,7 +61,7 @@ Category Allocation Best-Response Progress:
 - [ ] Step 1: Validate inputs and confirm upstream signals
 - [ ] Step 2: Classify each cat by per_cat_win_probability
 - [ ] Step 3: Assign leverage_weights
-- [ ] Step 4: Check threshold satisfaction (pushed + contested >= K?)
+- [ ] Step 4: Check allocation coverage (locked + pushed + contested >= K?)
 - [ ] Step 5: Apply borderline-upgrade logic if threshold not met
 - [ ] Step 6: Compute k_of_n_win_probability via Poisson-binomial
 - [ ] Step 7: Write rationale and emit outputs
@@ -82,9 +83,9 @@ Category Allocation Best-Response Progress:
 Apply the four-tier classification in [Quick Reference](#quick-reference). The thresholds are deliberate — see [resources/methodology.md](resources/methodology.md#why-these-thresholds) for the Blotto-derived rationale.
 
 - [ ] `< 0.25` → `conceded_cats` (dominated strategy — any roster slot here is strictly worse than redeploying)
-- [ ] `0.25–0.70` → `contested_cats` (highest marginal value of one more unit)
-- [ ] `0.70–0.85` → `pushed_cats` (needs attention but should hold)
-- [ ] `> 0.85` → `locked` (do not waste marginal resources — returns are near-zero)
+- [ ] `[0.25, 0.70)` → `contested_cats` (highest marginal value of one more unit)
+- [ ] `[0.70, 0.85]` → `pushed_cats` (needs attention but should hold)
+- [ ] `> 0.85` → `locked_cats` (do not waste marginal resources — returns are near-zero)
 - [ ] Inverse cats (ERA, WHIP, TO, GAA, etc.) use `per_cat_win_probability` directly — the inverse handling has already been applied upstream by `matchup-win-probability-sim`. Do not re-invert.
 
 **Step 3: Assign leverage_weights**
@@ -98,12 +99,13 @@ Leverage weights propagate to `mlb-lineup-optimizer`, `mlb-streaming-strategist`
 
 **Step 4: Threshold satisfaction check**
 
-Verify `len(pushed_cats) + len(contested_cats) >= cat_win_threshold`. If not, we are mathematically unable to reach the win threshold even if we go 100% on our defensible cats; the matchup is presumptively losing and we must either upgrade a borderline-conceded cat or pivot to variance-seeking play. See principle #6 in `frameworks/game-theory-principles.md`.
+Count each category once: `defensible_count = len(locked_cats) + len(pushed_cats) + len(contested_cats)`. Compare that count with `cat_win_threshold`. Locked categories remain part of the allocation even though they need less marginal investment. This is a heuristic coverage check, not a win-probability or impossibility test: locked categories can lose, and conceded categories can win. Step 6 uses all supplied probabilities to estimate the outcome.
 
-- [ ] Count `pushed_cats + contested_cats` (these are the cats where we have nonzero flip probability)
+- [ ] Check the four bucket lists are disjoint and together cover every input category
+- [ ] Count `locked_cats + pushed_cats + contested_cats` exactly once
 - [ ] If count `>= cat_win_threshold`: threshold satisfied, proceed to Step 6
 - [ ] If count `< cat_win_threshold`: apply Step 5 borderline-upgrade logic
-- [ ] If still insufficient after Step 5: flag the matchup for `variance-strategy-selector` as a high-variance play candidate
+- [ ] If still insufficient after Step 5: report the allocation shortfall; use Step 6's computed probability to assess a variance-pivot candidate, not the bucket count alone
 
 **Step 5: Borderline-upgrade logic (conditional)**
 
@@ -111,9 +113,10 @@ If Step 4 fails, look for `conceded_cats` with `per_cat_win_probability` in the 
 
 - [ ] Sort `conceded_cats` by `per_cat_win_probability` descending
 - [ ] Pick the top candidate(s) with `per_cat_win_probability >= 0.20`
-- [ ] Reclassify to `contested` and set `leverage = 1.5`
+- [ ] Evaluate the proposed move with the upstream simulator; only reclassify to `contested` with `leverage = 1.5` if its returned probability reaches `[0.25, 0.70)`
+- [ ] If updated projections/probabilities are unavailable, leave the original buckets unchanged and report the proposed upgrade as unassessed
 - [ ] Document the upgrade in the rationale with the specific resource cost (e.g., "upgrading HR from conceded: spend 1 roster slot + $15 FAAB on a power bat")
-- [ ] Re-run Step 4 — if still short, this matchup is presumptively losing; set a flag and defer to the variance-strategy-selector skill
+- [ ] Re-run classification and Step 4 with the returned probabilities for all affected categories; if still short, report the coverage gap and continue to Step 6
 
 **Step 6: Compute k_of_n_win_probability via Poisson-binomial**
 
@@ -125,17 +128,17 @@ P_i(k) = P_{i-1}(k) * (1 - p_i) + P_{i-1}(k-1) * p_i   for i = 1..N, k = 0..N
 k_of_n_win_probability = sum over k >= threshold of P_N(k)
 ```
 
-- [ ] Use the post-upgrade `per_cat_win_probability` vector (Step 5 may have modified one entry)
+- [ ] Use the upstream `per_cat_win_probability` vector for the evaluated scenario, including locked and conceded categories; a proposed move alone does not change a probability
 - [ ] Return the overall `k_of_n_win_probability`
-- [ ] If the value diverges from the `matchup_win_probability` returned by `matchup-win-probability-sim` by more than 0.03, investigate — the two should match within PB approximation error
+- [ ] Compare to the upstream result for the same scenario and assumptions. If the difference exceeds 0.03, investigate the threshold, changed inputs, and correlation assumptions; do not alter probabilities to force agreement
 
 **Step 7: Write rationale and emit outputs**
 
 Rationale is a 2–4 sentence plain-English summary of the allocation logic. Name the conceded cats and why, name the contested cats and the highest-leverage resource move, call out any borderline upgrades, and state the computed `k_of_n_win_probability`. See [resources/template.md](resources/template.md#rationale-template) for worked examples.
 
-- [ ] All outputs present: `pushed_cats`, `conceded_cats`, `contested_cats`, `leverage_weights`, `k_of_n_win_probability`, `rationale`
+- [ ] All outputs present: `locked_cats`, `pushed_cats`, `conceded_cats`, `contested_cats`, `leverage_weights`, `k_of_n_win_probability`, `rationale`
 - [ ] `leverage_weights` has one entry per cat (not one per push/concede/contest bucket)
-- [ ] Rationale names at least one conceded cat and one contested cat explicitly
+- [ ] Rationale names conceded and contested categories when present; explicitly state when a bucket is empty rather than inventing a category
 - [ ] Validate using [resources/evaluators/rubric_category_allocation_best_response.json](resources/evaluators/rubric_category_allocation_best_response.json). Minimum standard: average score 3.5 or above.
 
 ## Common Patterns
@@ -173,7 +176,7 @@ Rationale is a 2–4 sentence plain-English summary of the allocation logic. Nam
 
 2. **Leverage weight 0.0 is a hard constraint, not a preference**. When `mlb-lineup-optimizer` reads `leverage[SV] = 0.0`, it will refuse to start a pure-SV reliever even if the reliever has a high `daily_quality`. This is correct behavior (principle #1 in `frameworks/game-theory-principles.md`) — do not soften the zero to 0.1 or 0.2 to "keep options open". Zero means zero.
 
-3. **Contested-cat leverage stays 1.5 even if we are favored in the cat**. The 1.5 multiplier captures the marginal value of one extra unit — which is high whenever the cat is close. A cat at `per_cat_win_probability = 0.68` still has room for marginal gains to flip it to a near-certain win; leverage remains 1.5 (it is a `pushed` cat at 1.2, and moves to 1.5 if it drops into the contested band below 0.70).
+3. **Contested-cat leverage stays 1.5 even if we are favored in the cat**. The 1.5 multiplier captures the marginal value of one extra unit — which is high whenever the cat is close. A cat at `per_cat_win_probability = 0.68` is contested and receives leverage 1.5. At exactly 0.70 it enters the pushed band and receives 1.2.
 
 4. **Threshold and count must match the league format**. `cat_win_threshold = 6` for 10-cat MLB (strict majority). `5` for 9-cat NBA. `6` for 10-cat NHL. Passing the wrong threshold produces a silently wrong classification. Always confirm the league's tie-break rules — some leagues award ties for half-wins.
 
@@ -234,6 +237,7 @@ k_of_n_win_probability = sum_{k=K}^{N} P_N(k)
 
 **Outputs produced**:
 
+- `locked_cats`: `list[cat]` — probabilities above 0.85; included in coverage, not guaranteed wins
 - `pushed_cats`: `list[cat]` — ordered by `per_cat_win_probability` descending
 - `conceded_cats`: `list[cat]` — dominated; leverage 0.0
 - `contested_cats`: `list[cat]` — highest marginal leverage
