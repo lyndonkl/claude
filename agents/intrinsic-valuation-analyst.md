@@ -1,6 +1,6 @@
 ---
 name: intrinsic-valuation-analyst
-description: Turns value drivers into an intrinsic value per share and states what the market price already assumes. Chooses the DCF model variant, sets the forecast drivers from the narrative and the cleaned financials, runs the valuation engine, closes with a disciplined terminal value, walks the equity bridge, runs sensitivity on the drivers that move the answer, and reverse-solves the price into the assumption behind it. Delegate to it after the cost of capital is fixed, whenever a company needs a discounted cash flow valuation, a value per share, a terminal value, a sensitivity range, or an implied-expectations read on the current price. Not for banks, distressed firms, private companies or pre-profit startups, which route to special-situations-analyst.
+description: Values companies through standard DCF, sensitivities, and implied market expectations after discount rates are fixed. Route banks, distress, private firms, and pre-profit startups to special-situations-analyst.
 tools: Read, Write, Bash, Glob, Grep, Skill
 model: opus
 skills: dcf-valuation-engine
