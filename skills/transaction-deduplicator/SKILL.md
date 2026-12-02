@@ -1,6 +1,6 @@
 ---
 name: transaction-deduplicator
-description: Detects and removes duplicate transactions across overlapping bank, credit-card, and brokerage statement imports using a stable composite key (account_id, date ±1d, amount_cents, description_normalized). Emits a list of new transactions to commit, a list of suppressed duplicates with their reasons, and a list of suspicious near-duplicates that need human review. Use when ingesting financial statements that may overlap prior drops, merging multiple export sources for the same account, or when user mentions duplicate transactions, deduping a transaction file, or reconciling overlapping statements.
+description: Detects and removes duplicate transactions across overlapping bank, credit-card, and brokerage statement imports using signed transaction identity, source coverage and one-to-one occurrence matching; date-tolerant or fuzzy candidates require review. Emits a list of new transactions to commit, a list of suppressed duplicates with their reasons, and a list of suspicious near-duplicates that need human review. Use when ingesting financial statements that may overlap prior drops, merging multiple export sources for the same account, or when user mentions duplicate transactions, deduping a transaction file, or reconciling overlapping statements.
 ---
 
 # Transaction Deduplicator
@@ -16,7 +16,7 @@ description: Detects and removes duplicate transactions across overlapping bank,
 
 ## Overview
 
-Statement drops often overlap. A January statement covers December 15 → January 14; the December statement covers November 15 → December 14; the same December 15 transaction appears in both. This skill identifies those duplicates without losing legitimate same-day same-amount same-merchant repeat charges (e.g., two coffees in one day).
+Statement drops often overlap. A monthly statement covers December15–January14 and a supplied export covers January1–January31; transactions dated January1–14 may appear in both. This skill identifies those duplicates without losing legitimate same-day same-amount same-merchant repeat charges (e.g., two coffees in one day).
 
 ## Input contract
 
@@ -24,115 +24,98 @@ The caller provides:
 
 - `incoming` — array of newly extracted transactions: `{date, post_date, account_id, amount_cents, description_raw, source}`.
 - `existing` — array of transactions already in the store with the same fields plus `id`.
+- `source_context` — source IDs and evidence of their account/date coverage, date convention (`transaction` versus `posted`), extraction completeness, and stable institution transaction IDs or source-file hash + row locator where available. Do not invent IDs or declare source overlap from similar rows alone.
+
+Require valid dates, signed integer cents and account identity. Missing identity/coverage needed for a candidate match goes to `review`, not automatic suppression. Process one identified incoming source batch at a time; do not concatenate overlapping source exports and treat all their rows as distinct same-source occurrences. The caller may process subsequent source batches against the store after earlier accepted additions.
 
 ## The dedupe key
 
-A duplicate is identified by the tuple:
+The candidate index is:
 
 ```
-(account_id, abs(amount_cents), description_normalized, |date_a - date_b| <= 1 day)
+(account_id, signed_amount_cents, description_normalized)
 ```
 
-- `description_normalized` uses the same normalization as the categorizer (uppercase, strip vendor codes, strip geo, collapse spaces, drop dates).
-- The 1-day window absorbs `date` vs `post_date` mismatches between two sources.
-- `abs(amount_cents)` allows a refund matched against the original purchase to NOT be considered a duplicate (different sign). The composite key uses signed amount.
-
-Use **signed** `amount_cents`. Refunds (opposite sign) are never duplicates of purchases.
+Normalization (uppercase, strip vendor codes/geo/dates, collapse spaces) is for **candidate discovery**, not proof of identity. Refunds with the opposite sign never match purchases. A suppressed duplicate needs either a consistent stable institution transaction ID, the same source-file hash + row locator, or the occurrence-matching proof below. Conflicting amount/account/date data for a claimed stable ID requires review.
 
 ## Workflow
 
 ```
 Dedupe Progress:
-- [ ] Step 1: Index existing transactions by (account_id, signed_amount, normalized_desc)
-- [ ] Step 2: For each incoming, look up the index
-- [ ] Step 3: Filter index hits by date proximity (≤ 1 day)
-- [ ] Step 4: If no hit, mark as new
-- [ ] Step 5: If exactly one hit, mark as duplicate of that id
-- [ ] Step 6: If multiple hits, run the multi-instance same-day rule
-- [ ] Step 7: Surface near-duplicates (different amount or desc) for review
+- [ ] Step1: Validate identities, signs, dates and source context
+- [ ] Step2: Match stable transaction/source-row identities where supplied
+- [ ] Step3: Build remaining candidate groups by signed key and comparable dates
+- [ ] Step4: Pair occurrences one-to-one only with exact-row and coverage evidence
+- [ ] Step5: Send ambiguous/fuzzy candidates to review; preserve unmatched new rows
+- [ ] Step6: Validate a complete partition and return lineage/counts
 ```
 
-### Step 1 — Index
+### Steps1–2 — Strong identities
 
-Build `existing_by_key[(account_id, amount_cents, description_normalized)] = [tx, …]`.
+Check institution IDs within the same account, or an identical source hash + row locator. Suppress a consistent repeated occurrence and link the existing ID. Distinct stable institution IDs are distinct transactions even if dates/amounts/descriptions coincide. Do not merge them by the fallback key. A repeated stable ID within the incoming file is a source/extraction anomaly for review unless an identical source-row repeat is demonstrable; it is not evidence of two genuine charges.
 
-### Step 2 — Lookup
+### Step3 — Dates and candidates
 
-For each incoming transaction, compute its key tuple and look up the bucket.
+Use comparable transaction dates when both sources supply them, or comparable posted dates when both do. Preserve both dates and document the comparison used; never take `min(date, post_date)`, which silently changes their meaning. If only different date conventions are available, a difference of at most1day can identify a **review candidate**, not an automatic duplicate. Unknown date conventions require review for plausible overlaps.
 
-### Step 3 — Date proximity filter
+### Step4 — One-to-one occurrence matching
 
-For each candidate in the bucket, keep only those with `|incoming.date − candidate.date| ≤ 1 day`. Use `min(date, post_date)` on each side if `post_date` exists.
+For fallback suppression, require the same account, signed amount, exact raw description apart from harmless whitespace/case, and exact comparable date. Also require source evidence that both imports fully cover that date/account and represent overlapping copies of that ledger. A normalized-merchant match or date proximity alone is insufficient.
 
-### Step 4 — No hit
+Apply multiplicity handling to **every** eligible group, including `N=1`, where N is the number of unmatched existing occurrences and M the incoming count. Pair at most `min(N,M)` occurrences one-to-one in a stable order (existing ID, incoming source-row order). Each existing occurrence can suppress at most one incoming occurrence; each incoming belongs to one output bucket. If M>N, only the first N proven overlapping occurrences are suppressed; the remaining M−N are new. Thus one existing coffee charge plus two identical incoming coffee charges yields one duplicate and one new charge, not two suppressed rows.
 
-Mark `decision: "new"`. The bookkeeper will append it to `transactions.json`.
+If incomplete coverage, incompatible source identity or multiple possible cross-date pairings prevent that proof, put the affected candidates in `review` with the uncertainty. Do not guess which existing transaction to consume. Within a single source, identical-looking rows without identical source-row identity remain separate occurrences.
 
-### Step 5 — Exactly one hit
+### Step5 — Near-duplicate review
 
-Mark `decision: "duplicate"` and link `duplicate_of: <existing_id>`. Do not import.
+After exact pairing, use fuzzy scores only to prioritize unresolved same-account, same-sign candidates within1day. Never suppress automatically because a similarity score exceeds a threshold.
 
-### Step 6 — Multiple hits (legitimate same-day repeats)
+- Amount similarity:1.0 if equal,0.9 if within100cents or2%,0.5 if within500cents or10%, otherwise0.0. For relative differences use `abs(a-b)/max(abs(a),abs(b))`; handle both zero as equal.
+- Description: Jaccard similarity of normalized token sets; empty token sets provide no identity evidence.
+- Date:1.0 on the same comparable date,0.7 within1day.
+- `near_dup_score = .4*amount + .4*description + .2*date`.
 
-When the existing store already has N transactions with the identical key on the same day, and the incoming batch contains M transactions with the same key on that day:
+Scores≥.7 go to review, including .95–1.0. A 100cent amount discrepancy can score .96 with identical description/date and is still a review, never proof of a duplicate. Lower scores without another identity conflict are new. Never compare opposite signs or different accounts as duplicates.
 
-- If `M ≤ N` → all incoming considered duplicates of existing ones (1:1 pairing in date order).
-- If `M > N` → the first N incoming are duplicates; the remaining `M − N` are new transactions (legitimate same-day repeat charges, e.g., two coffees, gas-station pre-auth + final).
+A pending/final pair or changed merchant string may suggest a correction, but the method does not delete either record or establish finality solely from a populated `post_date`. Return both raw records and a suggested action. Any replacement of committed data requires the caller's approved correction workflow and retained lineage.
 
-This rule preserves real repeat charges while still suppressing overlap-import duplicates.
+### Step6 — Return validation
 
-### Step 7 — Near-duplicate review
-
-A *near-duplicate* shares everything except amount or description and is within 1 day. These commonly arise when:
-- A pending charge ($45.00) finalizes at a slightly different amount ($45.83) — keep the final, drop the pending.
-- The merchant string changes mid-cycle ("AMAZON.COM*ABC123" → "AMZN Mktp US").
-
-Emit these to `review[]` with both records side-by-side and a suggested action: `keep_incoming_drop_existing | keep_existing_drop_incoming | keep_both | merge`.
-
-## Near-duplicate handling
-
-Compute a similarity score on near-misses:
-- Amount delta: 1.0 if equal, 0.9 if within $1 or 2%, 0.5 if within $5 or 10%, else 0.0.
-- Description Jaccard on token sets: 0.0–1.0.
-- Date proximity: 1.0 same day, 0.7 within 1 day, 0.4 within 3 days.
-
-`near_dup_score = 0.4*amount + 0.4*description + 0.2*date`.
-
-Surface for review when `0.7 ≤ near_dup_score < 0.95`. Above `0.95` is treated as duplicate; below `0.7` is treated as independent.
+Every incoming index occurs exactly once in `new`, `duplicates`, or `review`; counts must sum to `incoming_total`. Duplicate lineage names the specific existing occurrence and identity/coverage evidence. Re-running against unchanged inputs returns the same partition without modifying `existing`.
 
 ## Output contract
 
 ```json
 {
   "new": [
-    { "id": "tx_20260115_017", "decision": "new" }
+    { "incoming_index": 0, "decision": "new" }
   ],
   "duplicates": [
     {
-      "incoming_index": 4,
+      "incoming_index": 1,
       "decision": "duplicate",
       "duplicate_of": "tx_20251220_003",
-      "reason": "exact key match within 1 day window"
+      "reason": "exact signed row/date; complete overlapping source coverage; paired one-to-one"
     }
   ],
   "review": [
     {
-      "incoming_index": 12,
+      "incoming_index": 2,
       "matched_existing_id": "tx_20260108_005",
-      "near_dup_score": 0.86,
+      "near_dup_score": 0.96,
       "diff": {
         "amount_cents": [-4500, -4583],
-        "description_raw": ["AMAZON PENDING", "AMZN MKTP US*AB12CD"]
+        "description_raw": ["AMAZON", "AMAZON"]
       },
-      "suggested_action": "keep_incoming_drop_existing",
-      "rationale": "incoming is the finalized charge (post_date set, definite merchant code)"
+      "suggested_action": "keep_both",
+      "rationale": "same merchant/date but different signed amounts; retain existing and hold incoming for identity review"
     }
   ],
   "summary": {
-    "incoming_total": 142,
-    "new_count": 96,
-    "duplicate_count": 44,
-    "review_count": 2
+    "incoming_total": 3,
+    "new_count": 1,
+    "duplicate_count": 1,
+    "review_count": 1
   }
 }
 ```
@@ -140,7 +123,7 @@ Surface for review when `0.7 ≤ near_dup_score < 0.95`. Above `0.95` is treated
 ## Guardrails
 
 - **Sign matters.** Never collapse a refund and a purchase by absolute value. Use signed amount in the key.
-- **One-day window only.** Wider windows produce false positives across pay cycles.
+- **Date tolerance is review-only.** Automatic fallback pairing requires exact comparable dates and coverage proof; fuzzy candidate discovery stops at1day.
 - **Same-account only.** Never dedupe across accounts. A $50 transfer out of checking and a $50 deposit into savings are two records, not one duplicate.
 - **Preserve raw description in review.** Show both `description_raw` strings to the human; do not show the normalized form.
 - **Idempotency.** Running the dedupe on the same input twice produces the same output. The skill never mutates `existing`.
