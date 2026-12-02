@@ -2,6 +2,11 @@
 name: mlb-category-state-analyzer
 description: Computes the weekly category state for a Yahoo H2H Categories matchup across all 10 scoring categories (R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV). Pulls current totals from Yahoo, builds rest-of-week per-cat projections from roster + schedule, then DELEGATES matchup/per-cat win-probability math to `matchup-win-probability-sim`. Consumes the sim's `per_cat_win_probability` and `matchup_win_probability` to derive cat_position, cat_pressure, cat_reachability, and cat_punt_score, and emits a "push 6, punt N" plan that drives waiver, streaming, and lineup decisions. Use when user asks about "category state", "where am I winning", "should I punt", "matchup score", "cat pressure", weekly category planning, or which cats to push vs. concede.
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Category State Analyzer
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Computes the weekly category state for a Yahoo H2H Categories match
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: Week 3, K L's Boomers (Team 5) vs. Los Doyers. Wednesday AM (mid-week). 4 scoring days remain.
 
@@ -100,7 +107,7 @@ MLB Category State Analysis Progress:
 
 **Step 1: Pull current matchup scores**
 
-Web-fetch the Yahoo matchup page: `https://baseball.fantasysports.yahoo.com/b1/23756/5/matchup?week=N`. Extract current totals for both teams in each of the 10 cats. For ratio cats (OBP, ERA, WHIP), also capture the denominator (PAs for OBP, IP for ERA/WHIP). This is **required** — you cannot build a ratio-cat projection without the volume underlying the ratio.
+Read a fresh matching league-state handoff or use the permitted authenticated connection/caller export for the Yahoo matchup page: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/matchup?week=N`. Extract current totals for both teams in each of the 10 cats. For ratio cats (OBP, ERA, WHIP), also capture the denominator (PAs for OBP, IP for ERA/WHIP). This is **required** — you cannot build a ratio-cat projection without the volume underlying the ratio.
 
 - [ ] 5 batting cats: R, HR, RBI, SB, OBP (+ at-bats / plate-appearances)
 - [ ] 5 pitching cats: K, ERA, WHIP, QS, SV (+ innings pitched)
@@ -294,7 +301,7 @@ sim_meta:
   random_seed: 42
 synthesis_confidence: 0.0-1.0
 source_urls:
-  - https://baseball.fantasysports.yahoo.com/b1/23756/5/matchup?week=N
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/matchup?week=N
 ---
 ```
 

@@ -15,7 +15,9 @@ This document specifies the exact rules the `mlb-signal-emitter` skill applies t
 
 ## Required Frontmatter Fields
 
-Every signal file MUST carry the following YAML frontmatter keys. Missing any of these is an immediate validation failure.
+Apply the [factual snapshot compatibility gate](../../mlb-league-state-reader/resources/runtime-inputs.md#factual-snapshot-compatibility) first. The rules below are the score-signal contract. `league-state` and `opponent_profile_summary` instead require an explicit supplied schema for factual fields, provenance, naming, and any actual synthesis. Unsupported or absent schema returns `needs_schema` with an inline payload, without persistence. Never add types to the external framework automatically.
+
+Every score signal MUST carry the following YAML frontmatter keys. Missing any of these is an immediate validation failure.
 
 | Field | Type | Constraint |
 |---|---|---|
@@ -44,7 +46,7 @@ The following are required only when the signal is a synthesized (final) signal:
 
 ## Range Check Rules
 
-Every numeric signal in the body must fall inside its declared range. The skill parses the body (markdown) for `signal_name: value` entries or `| signal_name | value |` table cells and checks each against the table below. Values outside the declared range are a hard failure -- the skill does NOT clamp.
+Every declared numeric score in the body must fall inside its declared range. Snapshot facts such as roster counts, balances, dates, and profile measurements use their supplied schema, not a blanket 0–100 score check. The skill parses the body (markdown) for `signal_name: value` entries or `| signal_name | value |` table cells and checks each against the table below. Values outside the declared range are a hard failure -- the skill does NOT clamp.
 
 ### Unipolar signals (0-100)
 
@@ -186,7 +188,7 @@ The `date` in frontmatter MUST match the date in the filename. A file called `20
 
 ## Source URL Rules
 
-Per CLAUDE.md rule 1 ("Web-search everything"), every signal must carry grounding URLs.
+For score signals, grounding URLs are required by the original contract. The supplied framework may explicitly support dated export/paste records; if it does not, return `needs_schema` rather than inventing URLs. Apply the shared snapshot compatibility gate before these default URL rules.
 
 1. `source_urls` is a required list.
 2. The list must have at least one entry.
@@ -253,7 +255,16 @@ When any check fails, the skill performs these steps in order:
 
 ```
 function emit_signal(frontmatter, body, overwrite=false):
-    # --- Phase 1: frontmatter presence + types ---
+    # Snapshot branch validates the supplied exact type, fields, provenance, and naming.
+    # Do not interpret an unsynthesized factual snapshot as a variant dump.
+    if frontmatter.type in ["league-state", "opponent_profile_summary"]:
+        return validate_snapshot_schema_then_persist_or_return_inline(frontmatter, body, overwrite)
+    if is_declared_calendar_payload(frontmatter, body):
+        return validate_explicit_calendar_schema_or_needs_schema(frontmatter, body, overwrite)
+    if uses_non_web_provenance(frontmatter):
+        return validate_explicit_source_schema_or_needs_schema(frontmatter, body, overwrite)
+
+    # --- Phase 1: score frontmatter presence + types ---
     for field in [type, date, emitted_by, confidence, source_urls]:
         if field missing from frontmatter:
             return fail("missing_required_field", field=field)

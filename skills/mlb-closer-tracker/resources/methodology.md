@@ -27,7 +27,7 @@ Every run queries three external sources plus Yahoo. Each source has a specific 
 | Primary | RotoBaller Closer Depth Charts | https://www.rotoballer.com/mlb-saves-closers-depth-charts/226767 | 30-team baseline; role labels |
 | Secondary | Closer Monkey | https://closermonkey.com | Breaking role changes (often leads by 24-48h) |
 | Secondary | Athlon Closer Confidential | Search: `athlon sports closer confidential 2026` | Early-season letter grades per team |
-| Context | Yahoo position depth chart | https://baseball.fantasysports.yahoo.com/b1/23756/position_depth_chart?pos=CL | League availability |
+| Context | Yahoo position depth chart | https://baseball.fantasysports.yahoo.com/b1/{league_id}/position_depth_chart?pos=CL | League availability |
 | Context | Baseball Savant | https://baseballsavant.mlb.com | Velocity trend for closers on thin ice |
 | Context | Team beat writers via MLB.com / Athletic | Search per team | Manager quotes |
 

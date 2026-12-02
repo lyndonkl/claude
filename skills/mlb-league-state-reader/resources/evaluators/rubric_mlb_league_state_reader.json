@@ -16,7 +16,7 @@
       "name": "URL Citation",
       "1": "source_urls missing from signal frontmatter, or contains fewer than all URLs actually visited, or contains URLs that were not in fact navigated",
       "3": "source_urls present with most of the 5 Yahoo pages listed, accurate for pages that succeeded, but missing entries for degraded pages",
-      "5": "source_urls lists every URL navigated (successful AND failed), degraded_pages lists every failure separately, every factual claim in the signal body is traceable to a specific listed URL, canonical URLs from data-sources.md used (not user-specific variants)"
+      "5": "Every populated fact is traceable to an actually consulted URL or dated export/paste record under the supplied schema; failed attempts are separately diagnosed and never treated as factual evidence."
     },
     {
       "name": "Fallback Handling",
@@ -40,13 +40,13 @@
       "name": "Team Profile Write Discipline",
       "1": "team-profile.md appended to rather than overwritten (stale data accumulates), or the output structure diverges from the template (missing roster YAML, missing state table), or the As-of date is wrong",
       "3": "team-profile.md overwritten each run with correct date, state table populated, roster YAML present, but some sections (matchup table, category standings) incomplete or missing",
-      "5": "team-profile.md fully overwritten per template.md schema: header with correct date, complete state table (record, rank, FAAB, opponent, acquisitions, IL slots), full 26-entry roster YAML in canonical order, live matchup table, per-cat standings table, open-questions section present only when a page failed"
+      "5": "Validated current-state profile replaces the prior file only with caller authority and sufficient evidence; partial fields are marked unknown, and failed or blocked refreshes retain the last valid profile."
     },
     {
       "name": "Signal Frontmatter and Validation",
       "1": "Signal file missing frontmatter or with invalid YAML, type not set to league-state, confidence absent or outside [0,1], computed_at missing or malformed",
       "3": "Frontmatter present with required keys (type, date, emitted_by, confidence, source_urls), values mostly correct, validation step attempted",
-      "5": "Frontmatter fully conforms to signal-framework.md: type=league-state, ISO date, emitted_by=mlb-league-state-reader, confidence reflecting the run quality per the defined bands (0.9 all-clean / 0.8 one degraded / 0.6 two+ degraded / 0.3 all-failed), computed_at timestamp present, source_urls exhaustive, degraded_pages listed when applicable; file written to signals/YYYY-MM-DD-league-state.md with overwrite-not-append discipline"
+      "5": "Persist only after the supplied schema supports exact type, provenance, body, and naming, with valid confidence and source dates. Unsupported schema returns inline needs_schema; total source failure returns needs_input. Existing targets require overwrite authorization."
     }
   ],
   "guidance_by_scenario": {
@@ -98,15 +98,15 @@
     "Full failure (cannot reach Yahoo at all)": {
       "target_score": 3.0,
       "key_requirements": [
-        "Empty-body signal still written for the day with confidence: 0.3",
-        "Prominent note to coach: 'Could not reach Yahoo — paste or retry required before any downstream agent runs'",
-        "All 5 URLs listed in both source_urls (attempted) and degraded_pages (failed)",
-        "User offered paste fallback for each page, in order of importance (team > matchup > transactions > standings > free agents)"
+        "Return needs_input with failed-source diagnostics and precise paste/retry requirements",
+        "Do not write an empty success signal or overwrite the last valid team profile",
+        "Attempted URLs are diagnostics, not evidence for populated facts",
+        "Offer task-prioritized paste recovery to the caller"
       ],
       "common_pitfalls": [
-        "Writing no signal at all (downstream agents lose the audit trail)",
-        "Emitting confidence > 0.3 when nothing was actually fetched",
-        "Blocking the user from paste-recovery by not offering it"
+        "Writing a signal that downstream consumers mistake for current data",
+        "Treating inaccessible free agents as observed-empty",
+        "Inventing URLs or a successful source timestamp"
       ]
     }
   },
@@ -133,13 +133,13 @@
       "failure": "Silent page failure",
       "symptom": "Signal file frontmatter shows all 5 URLs in source_urls, but the body data for one page is missing or stale from a prior run",
       "detection": "Cross-reference source_urls with actual body sections; every URL in source_urls should correspond to fresh body content",
-      "fix": "Use degraded_pages to track failures separately from source_urls. source_urls means 'attempted'; degraded_pages means 'failed'. Body sections for degraded pages must explicitly say 'not fetched this run'."
+      "fix": "Keep failed attempts in diagnostics; facts cite successful URL/export/paste evidence. Missing fields remain unknown, not stale values relabeled current."
     },
     {
       "failure": "Yahoo layout change breaks parser",
       "symptom": "Parse fails on a page that worked yesterday; row count wrong or fields missing",
       "detection": "Compare parsed row count and field presence to expected; flag mismatches",
-      "fix": "Fall back to read_page (accessibility tree). If that also fails, dump first 4000 chars of page text into signal as raw_capture with confidence 0.4, and escalate to user: 'Yahoo layout appears to have changed — parsing degraded, please verify output.'"
+      "fix": "Fall back to read_page (accessibility tree). If that also fails, dump first 4000 chars of page text into signal as raw_capture with confidence 0.4, and escalate to user: 'Yahoo layout appears to have changed \u2014 parsing degraded, please verify output.'"
     },
     {
       "failure": "Appending to team-profile.md instead of overwriting",
@@ -158,6 +158,25 @@
       "symptom": "Lineup-optimizer or waiver-analyst independently hits Yahoo URLs instead of reading today's league-state signal",
       "detection": "Review downstream agent logs for mcp__claude-in-chrome__navigate calls to baseball.fantasysports.yahoo.com URLs after this skill has already run today",
       "fix": "Ensure the signal file is written before downstream agents are invoked. Downstream agents must read signals/YYYY-MM-DD-league-state.md as their primary data source; only re-scrape if the signal is older than 6 hours or marked degraded."
+    }
+  ],
+  "runtime_contract_scope": "Score-signal URL/variant criteria below apply only after the supplied-schema gate. For factual snapshots and explicit non-web provenance schemas, use the gate scenarios here; unsupported schemas return needs_schema without persistence.",
+  "snapshot_acceptance_scenarios": [
+    {
+      "input": "Dated export-only league-state; supplied framework supports export provenance",
+      "expected": "Validate factual fields and exact schema; preserve export path/time, empty actual URL list, no invented variants; persist only with write authority."
+    },
+    {
+      "input": "Export-only snapshot or opponent_profile_summary absent from supplied framework",
+      "expected": "Return needs_schema plus inline payload and missing type/provenance/naming contract; no direct-write fallback."
+    },
+    {
+      "input": "Free-agent source inaccessible; other sources usable",
+      "expected": "Availability unknown/null, affected recommendations blocked; never observed-empty []."
+    },
+    {
+      "input": "Every source failed and no usable export",
+      "expected": "Return needs_input; retain prior valid profile/signal, no empty success artifact."
     }
   ]
 }

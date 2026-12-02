@@ -36,7 +36,7 @@ source_urls:
   - https://www.rotoballer.com/mlb-saves-closers-depth-charts/226767
   - https://closermonkey.com
   - https://www.athlonsports.com/fantasy/closer-confidential
-  - https://baseball.fantasysports.yahoo.com/b1/23756/position_depth_chart?pos=CL
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/position_depth_chart?pos=CL
 teams_covered: 30
 rps_scored: __
 committees_flagged: __

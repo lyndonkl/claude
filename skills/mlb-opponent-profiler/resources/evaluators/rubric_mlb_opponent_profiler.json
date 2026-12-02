@@ -18,7 +18,7 @@
       "name": "Yahoo Scrape Coverage",
       "1": "Only one or two of the required four Yahoo URLs visited; key data missing (no FAAB remaining, no transactions, no draft picks); or scrapes all hit the team page twice redundantly.",
       "3": "All four URLs scraped for each target team (teams index, team page, draftresults, transactions); some redundant scrapes or missing cache usage for immutable data (drafts re-scraped weekly).",
-      "5": "All four URLs scraped per team following methodology.md exactly; league teams index scraped once per run and cached across 11 teams; draftresults cached at season level and reused; transactions cached weekly with delta extraction; each scrape URL recorded in the profile's source_urls; re-auth triggers pause rather than partial write."
+      "5": "All four URLs scraped per team following methodology.md exactly; league teams index scraped once per run and cached across the configured opponents; draftresults cached at season level and reused; transactions cached weekly with delta extraction; each scrape URL recorded in the profile's source_urls; re-auth triggers pause rather than partial write."
     },
     {
       "name": "Classifier Delegation Purity",
@@ -48,7 +48,7 @@
       "name": "Signal File Emission",
       "1": "Weekly signal file not emitted, or emitted for single-team refreshes (noisy), or signal file does not follow signal-framework.md schema (missing required frontmatter: type, date, emitted_by, confidence, source_urls).",
       "3": "Weekly signal emitted at signals/wkNN-opponent-profiles.md after all_opponents: true runs; frontmatter includes required fields; body covers archetype shifts; some sections terse (confidence-changes, reactivity-triggers).",
-      "5": "Weekly signal emitted only in all_opponents: true mode (suppressed for single-team refreshes); frontmatter fully populated with dedupe-unioned source_urls across all 11 teams; body covers all four sections (archetype shifts > 0.05, confidence changes > 0.10, reactivity triggers, scrape health); explicit action-items for each of the 5 downstream consumer agents; validates through mlb-signal-emitter before write."
+      "5": "Weekly signal emitted only in all_opponents: true mode (suppressed for single-team refreshes); frontmatter fully populated with dedupe-unioned source_urls across all configured opponents; body covers all four sections (archetype shifts > 0.05, confidence changes > 0.10, reactivity triggers, scrape health); explicit action-items for each of the 5 downstream consumer agents; validates through mlb-signal-emitter before write."
     },
     {
       "name": "Graceful Scrape Failure",
@@ -60,18 +60,18 @@
       "name": "Citations",
       "1": "No source_urls in frontmatter, no linkage to opponent-profile-schema.md, no attribution for the 10-archetype taxonomy, best_response strings are inventions not tied to game-theory-principles.md.",
       "3": "source_urls list the Yahoo URLs visited, taxonomy attributed to game-theory-principles.md #7, schema attributed to opponent-profile-schema.md; best_response strings pull from taxonomy but attribution is implicit.",
-      "5": "Every profile's source_urls list the exact Yahoo URLs consulted this refresh; taxonomy in template.md cites game-theory-principles.md #7 for the 6-archetype core plus the 4-archetype extension rationale; per-archetype best_response strings are directly pulled from the taxonomy (never invented by this skill); weekly signal source_urls are the deduplicated union across all 11 teams; methodology.md cites data-sources.md for the Yahoo URL patterns; output frontmatter includes archetype_posterior for auditability; downstream-consumer contract explicitly lists the 5 agents and which sections they read per opponent-profile-schema.md."
+      "5": "Every profile's source_urls list the exact Yahoo URLs consulted this refresh; taxonomy in template.md cites game-theory-principles.md #7 for the 6-archetype core plus the 4-archetype extension rationale; per-archetype best_response strings are directly pulled from the taxonomy (never invented by this skill); weekly signal source_urls are the deduplicated union across all configured opponents; methodology.md cites data-sources.md for the Yahoo URL patterns; output frontmatter includes archetype_posterior for auditability; downstream-consumer contract explicitly lists the 5 agents and which sections they read per opponent-profile-schema.md."
     }
   ],
   "guidance_by_mode": {
     "Weekly Monday All-Opponents Refresh": {
       "target_avg_score": 4.0,
       "key_requirements": [
-        "All 11 opposing teams refreshed (user's team excluded)",
+        "All configured opposing teams refreshed (user's team excluded)",
         "Weekly summary signal emitted at signals/wkNN-opponent-profiles.md",
         "Sequential update: every team's prior is last week's posterior",
         "observation_weight scales correctly with week number",
-        "Manual notes preserved byte-for-byte in all 11 profiles"
+        "Manual notes preserved byte-for-byte in all configured opponent profiles"
       ],
       "common_pitfalls": [
         "Re-scraping draft results every week (wasted bandwidth; use cache)",

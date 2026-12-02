@@ -14,51 +14,51 @@ Six sections:
 
 ## Yahoo Scrape Flow
 
-League ID is fixed at **23756** for the entire season. Team IDs 1-12 are stable. The user's team_id is NOT in the 11 profiled opponents.
+Resolve league/season and the user's team ID from the supplied config, and the opponent IDs from the verified team catalog. Exclude the user's ID; do not assume consecutive IDs or a fixed opponent count.
 
-All scrapes require an authenticated Chrome session via the `claude-in-chrome` MCP tools (`mcp__claude-in-chrome__navigate`, `mcp__claude-in-chrome__get_page_text`, `mcp__claude-in-chrome__read_page`). Yahoo has no public API for this league.
+Use the available, permitted authenticated connection or caller-supplied exports/pastes under the [runtime input contract](../../mlb-league-state-reader/resources/runtime-inputs.md). Do not claim private access from public web tools.
 
 ### URL 1: League teams index
 
 ```
-https://baseball.fantasysports.yahoo.com/b1/23756/teams
+https://baseball.fantasysports.yahoo.com/b1/{league_id}/teams
 ```
 
 Parse:
 - Team rows: `team_name`, `team_id`, `manager_alias`, current record (W-L-T), current rank
 - Last-login timestamp per manager (shown as "Active Nm ago" or "Active Nh ago" or a date)
 
-Scrape this **once** per refresh run (serves all 11 teams). Cache in memory across the 11-team iteration.
+Scrape this **once** per refresh run (serves all selected opponents). Cache in memory across the selected-team iteration.
 
 ### URL 2: Individual team page
 
 ```
-https://baseball.fantasysports.yahoo.com/b1/23756/{team_id}
+https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
 ```
 
 Parse:
 - Full active roster: positions C, 1B, 2B, SS, 3B, OF, Util, SP (multiple), RP (multiple), BN
 - Per player: name, position eligibility, MLB team, injury status, starting/benched today
 - `faab_remaining` ($ remaining from original $100)
-- `waiver_priority` (#1-12 in reverse-standings order)
+- `waiver_priority` (from the configured league rules and current standings)
 
-Fetch once per target team. Repeat for each of the 11.
+Fetch once per target team. Repeat for each selected opponent.
 
 ### URL 3: Draft results (per team)
 
 ```
-https://baseball.fantasysports.yahoo.com/b1/23756/{team_id}/draftresults
+https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/draftresults
 ```
 
 Parse:
 - Per draft pick: round number, overall pick, player name, player position, player cat-profile (derive via lookup: speed vs power vs ratio vs closer)
 
-Fetched **once per team per season** (draft is immutable). Cache aggressively. If cached file exists at `context/opponents/_cache/team_{team_id}_draft.json`, skip this scrape.
+Fetched **once per team per season** (draft is immutable). Cache aggressively. If cached file exists at `context/opponents/_cache/league_{league_id}_{season}_team_{team_id}_draft.json`, skip this scrape.
 
 ### URL 4: Transactions (filtered per team)
 
 ```
-https://baseball.fantasysports.yahoo.com/b1/23756/transactions?tid={team_id}
+https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions?tid={team_id}
 ```
 
 Parse for the current season-to-date:
@@ -72,7 +72,7 @@ Fetched **weekly** per team. Delta against the previous week's cached transactio
 ### Cache strategy
 
 - Draft results cached once (immutable)
-- Transactions cached weekly at `context/opponents/_cache/team_{team_id}_txns_wk{NN}.json`
+- Transactions cached weekly at `context/opponents/_cache/league_{league_id}_{season}_team_{team_id}_txns_wk{NN}.json`
 - Team index and team page are re-fetched every refresh (roster churn is fast)
 
 ---
