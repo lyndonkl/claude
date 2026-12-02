@@ -61,8 +61,8 @@ manifest alone is not a complete operational fixture.
 The coach owns shared logs and synthesized signals. Its single-variant workers
 receive absolute `input_paths`, distinct `output_path`, matching `as_of`, and
 one explicit perspective under the [existing contract](../agents/mlb-lineup-optimizer.md#single-variant-contract).
-Path mappings do not authorize extra writes. [Method execution](mlb-method-execution.md)
-explains simulation and skill dependencies. No agent submits Yahoo transactions.
+Path mappings do not authorize extra writes. Each [worker definition](../agents/)
+specifies its simulation and skill dependencies. No agent submits Yahoo transactions.
 
 ## Manual onboarding acceptance
 

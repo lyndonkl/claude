@@ -63,7 +63,6 @@ is intentionally insufficient for a real tournament analysis.
 - Supply verified synthetic stage artifacts: workers use their assigned paths,
   and the Director still stops for the manager's actual selection.
 
-See [execution checks](world-cup-method-execution.md) and the
-[main-session launch guide](orchestrator-launches.md). These manual scenarios
+See the [main-session launch guide](orchestrator-launches.md). These manual scenarios
 await model access. Offline checks do not establish current sports-rule accuracy
 or end-to-end agent execution.
