@@ -24,8 +24,10 @@ Compose weekly report:
 week: YYYY-WW
 reported_on: YYYY-MM-DD
 coverage: YYYY-MM-DD to YYYY-MM-DD
-publication: the-thinkers-notebook
-csv_source: inbox/substack-stats/substack-stats-YYYY-MM-DD.csv
+publication: {caller-supplied publication id}
+data_source: chrome-scrape | csv-export
+source_ref: {actual dashboard URL or export path}
+csv_source: {actual export path or null for dashboard-only data}
 subscribers_start: N
 subscribers_end: N
 delta_subscribers: N
@@ -91,3 +93,4 @@ Truncation priority (drop first if over 800):
 4. Data caveats section is always present.
 5. Voice-check pass before writing.
 6. Frontmatter fields required: week, subscribers_start, subscribers_end, open/click rate + baselines, baseline_comparisons, one_number_to_watch, confidence. Preserve nulls rather than forcing template numbers. Report-level confidence cannot override a metric's null comparison confidence.
+7. Copy publication identity, source mode/reference and observed coverage from the actual input. Never label another publication's data as the maintainer's, invent an export path for a scrape, or relabel current totals as historical weekly snapshots.
