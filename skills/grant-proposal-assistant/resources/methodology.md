@@ -4,6 +4,10 @@ This resource supports the Grant Proposal Assistant skill with detailed evaluati
 
 ---
 
+## Resolve Requirements First
+
+Read the actual funding notice and sponsor instructions effective for the due date. Record required sections, limits, eligibility/effort, budget, form version, and review framework with source/date. The mechanism summaries below are orientation examples, not compliance authority; use the specific notice when it differs. If current sources are unavailable, report compliance as unresolved while continuing the supported content review.
+
 ## Grant Mechanisms
 
 ### NIH Research Grants
@@ -32,14 +36,15 @@ This resource supports the Grant Proposal Assistant skill with detailed evaluati
 **K-Series (Career Development)**
 - Training and career development
 - Research + Career Development sections
-- 75% protected time required
+- Protected effort and exceptions depend on the specific K mechanism and notice
+- For standard individual K applications, candidate information/goals and research strategy share the applicable combined page limit; do not add a separate career allowance
 - Best for: Early-stage investigators
 
 ### NSF Research Grants
 
 - Project Description: 15 pages
 - Broader Impacts required (separate section)
-- Intellectual Merit + Broader Impacts scored equally
+- Address both Intellectual Merit and Broader Impacts under the applicable review instructions; do not invent equal numerical weights
 - Duration: Typically 3 years
 
 ---
@@ -80,12 +85,14 @@ Read the proposal and mark where each element appears:
 
 ### Common Audit Findings
 
-| Issue | Frequency | Fix |
-|-------|-----------|-----|
-| Vague hypothesis | 40% | Rewrite with specific, testable prediction |
-| Implicit gap | 35% | Add explicit "However, X remains..." statement |
-| Generic innovation | 50% | Replace with specific "first to..." claims |
-| Missing pitfalls | 30% | Add pitfall paragraph for each aim |
+These are illustrative diagnostic patterns, not measured prevalence.
+
+| Issue | Fix |
+|-------|-----|
+| Vague hypothesis | Rewrite with specific, testable prediction |
+| Implicit gap | Add explicit "However, X remains..." statement |
+| Generic innovation | Replace with specific "first to..." claims |
+| Missing pitfalls | Add pitfall paragraph for each aim |
 
 ---
 
@@ -170,8 +177,8 @@ Read the proposal and mark where each element appears:
 - Mark weaknesses
 
 **Scoring pass:**
-- Assign criterion scores (Significance, Innovation, Approach, etc.)
-- Determine Overall Impact
+- Use the notice's actual framework. Covered NIH RPGs use the simplified three-factor framework: score Importance of the Research and Rigor and Feasibility; assess Expertise and Resources for sufficiency. Other mechanisms may differ.
+- Label simulated review judgments as estimates, distinguish them from the 1–5 craft rubric, and do not infer funding from a score.
 
 ### Common Reviewer Criticisms
 

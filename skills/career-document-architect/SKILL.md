@@ -49,7 +49,7 @@ Career Document Progress:
 
 **Step 1: Identify Type and Audience**
 
-Determine document type (research/teaching/diversity statement, CV, biosketch). Identify audience (search committee, review panel). Note any specific requirements (page limits, format specifications). See [resources/methodology.md](resources/methodology.md#audience-analysis) for audience considerations.
+Determine document type (research/teaching/diversity statement, CV, biosketch). Identify audience (search committee, review panel). Obtain the actual opportunity notice, due date, and applicable format instructions (page/character limits, required sections, form version). Record their source and effective date. If unavailable, draft content with unresolved constraints explicitly marked; do not claim submission compliance. See [resources/methodology.md](resources/methodology.md#audience-analysis) for audience considerations.
 
 **Step 2: Gather Raw Materials**
 
@@ -227,30 +227,9 @@ PROFESSIONAL MEMBERSHIPS
 
 ### NIH Biosketch
 
-**Length:** 5 pages maximum
+Resolve the applicable NIH instructions for the submission date before drafting. The current workflow uses the **Biographical Sketch Common Form and NIH Biographical Sketch Supplement**, generated through SciENcv; the old five-page A–D outline is not a default for current submissions. The combined output has no hard page limit, but its fields have specific content and character constraints.
 
-**Sections:**
-```
-A. PERSONAL STATEMENT (0.5 page)
-- Why you're well-suited for this project
-- Relevant experience and expertise
-- Key accomplishments that qualify you
-- Up to 4 publications supporting this statement
-
-B. POSITIONS, SCIENTIFIC APPOINTMENTS, AND HONORS
-
-C. CONTRIBUTIONS TO SCIENCE (up to 5 contributions, 0.5 page each)
-- Contribution 1:
-  - Description of contribution (1 paragraph)
-  - Your specific role
-  - Impact on field
-  - Up to 4 publications supporting this contribution
-- [Repeat for each contribution]
-
-D. RESEARCH SUPPORT
-- Current (with role, title, dates, description)
-- Completed (last 3 years)
-```
+Use the [official biosketch instructions](https://grants.nih.gov/grants-process/write-application/forms-directory/biosketch) and [page-limit table](https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/page-limits), including applicable notices. Prepare supported narrative and product details for the required fields; use the current form to determine placement, counts, and limits. Keep Current and Pending (Other) Support in its separate required form. Do not present a Markdown draft as a certified SciENcv export or make personnel certifications for the applicant.
 
 ## Writing Strategies
 
@@ -312,7 +291,7 @@ For each future direction:
 | Research Statement | 2-5 pages |
 | Teaching Statement | 1-2 pages |
 | Diversity Statement | 1-2 pages |
-| NIH Biosketch | 5 pages max |
+| NIH Biosketch | Applicable Common Form/Supplement field limits; verify current instructions |
 
 **Time estimates:**
 - Research statement (from scratch): 2-4 weeks
@@ -329,5 +308,6 @@ For each future direction:
 - Specific accomplishments to highlight
 
 **Outputs produced:**
-- Polished career document
+- Polished career document or field-ready content draft
 - Commentary on structure and positioning
+- Applicable requirements and source/date; unresolved compliance checks or required applicant certifications
