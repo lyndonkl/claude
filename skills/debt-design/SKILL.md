@@ -18,6 +18,10 @@ That makes design a value question, not a paperwork question. Better matching lo
 default risk at any given debt level, which raises debt capacity, which raises the optimal
 debt ratio and firm value.
 
+## Installed scripts
+
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
 ## What you produce
 
 A `debt_design` block inside `capital-structure.json`, plus its prose section in
@@ -46,7 +50,7 @@ A coefficient reported without its t-statistic is not usable evidence.
 Every number in that block comes from one engine:
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py <subcommand> --in payload.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" <subcommand> --in payload.json
 ```
 
 | Subcommand | Takes | Gives |
@@ -148,7 +152,7 @@ Include the terminal value. It usually dominates. Omitting it is the single most
 error here, and it can halve the answer.
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py duration --in project.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" duration --in project.json
 ```
 
 ```json
@@ -202,7 +206,7 @@ are wrong by a factor of a hundred.
 Run them one at a time:
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py regress --in macro.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" regress --in macro.json
 ```
 
 ```json
@@ -278,7 +282,7 @@ Hand the four results back, whether they came from the firm's own history or fro
 value-weighted sector coefficients:
 
 ```bash
-python3 <skills>/debt-design/resources/macrosensitivity.py debt-profile --in slopes.json
+python3 "$SKILLS_ROOT/debt-design/resources/macrosensitivity.py" debt-profile --in slopes.json
 ```
 
 ```json
