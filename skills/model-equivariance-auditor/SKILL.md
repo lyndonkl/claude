@@ -27,11 +27,11 @@ Collect: the implemented model, the intended symmetry group, whether each output
 
 **Step 2: Run numerical equivariance tests**
 
-Execute end-to-end equivariance tests using [Test Implementation](#test-implementation). For invariance: verify ||f(T(x)) - f(x)|| < ε. For equivariance: verify ||f(T(x)) - T'(f(x))|| < ε. Use multiple random inputs and transformations. Record error statistics. See [Error Interpretation](#error-interpretation) for thresholds. For ready-to-use test code, see [Test Code Templates](./resources/test-templates.md).
+Execute end-to-end equivariance tests using [Test Implementation](#test-implementation). For invariance compare f(T(x)) with f(x); for equivariance compare f(T(x)) with T'(f(x)), using the combined absolute/relative criterion below. Use multiple random inputs and transformations. Record error statistics. See [Error Interpretation](#error-interpretation) for thresholds. For ready-to-use test code, see [Test Code Templates](./resources/test-templates.md).
 
 **Step 3: Test individual layers**
 
-If end-to-end test fails, isolate the problem by testing layers individually. For each layer: freeze other layers, test equivariance of that layer alone. This identifies which layer breaks equivariance. Use [Layer-wise Testing](#layer-wise-testing) protocol. Check nonlinearities, normalizations, and custom operations especially carefully.
+If end-to-end test fails, isolate the problem by testing layers individually. For each selected layer, supply its local activations and input/output representations, then test it in isolation. This identifies which layer breaks equivariance. Use [Layer-wise Testing](#layer-wise-testing) protocol. Check nonlinearities, normalizations, and custom operations especially carefully.
 
 **Step 4: Check gradient equivariance**
 
@@ -43,210 +43,86 @@ If tests fail, use [Common Failure Modes](#common-failure-modes) to diagnose. Ch
 
 **Step 6: Document audit results**
 
-Create audit report using [Output Template](#output-template). Include: pass/fail for each test, error magnitudes, identified issues, and recommendations. Distinguish between: exact equivariance (numerical precision), approximate equivariance (acceptable error), and broken equivariance (needs fixing). For detailed audit methodology, see [Methodology Details](./resources/methodology.md). Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_audit.json).
+Create audit report using [Output Template](#output-template). Include each test's status, completed count, error magnitudes, identified issues and recommendations. Distinguish errors consistent with numerical precision, accepted approximation and violations of the stated tolerance. A finite numerical audit does not prove exact equivariance. For detailed audit methodology, see [Methodology Details](./resources/methodology.md). Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_audit.json).
 
 ## Test Implementation
 
-### End-to-End Equivariance Test
+Use the complete [runnable PyTorch template](resources/test-templates.md), including its
+SO(3) positive controls. Supply input and transformation samplers explicitly; there is no
+universal `sample_random_transform`. For equivariance, pair the same input and group
+element on both sides of `f(Tx) ≈ T′f(x)`. For invariance, the output action is identity.
 
-```python
-import torch
-
-def test_model_equivariance(model, x, input_transform, output_transform,
-                            n_tests=100, tol=1e-5):
-    """
-    Test if model is equivariant: f(T(x)) ≈ T'(f(x))
-
-    Args:
-        model: The neural network to test
-        x: Sample input tensor
-        input_transform: Function that transforms input
-        output_transform: Function that transforms output
-        n_tests: Number of random transformations to test
-        tol: Error tolerance
-
-    Returns:
-        dict with test results
-    """
-    model.eval()
-    errors = []
-
-    with torch.no_grad():
-        for _ in range(n_tests):
-            # Generate random transformation
-            T = sample_random_transform()
-
-            # Method 1: Transform input, then apply model
-            x_transformed = input_transform(x, T)
-            y1 = model(x_transformed)
-
-            # Method 2: Apply model, then transform output
-            y = model(x)
-            y2 = output_transform(y, T)
-
-            # Compute error
-            error = torch.norm(y1 - y2).item()
-            relative_error = error / (torch.norm(y2).item() + 1e-8)
-            errors.append({
-                'absolute': error,
-                'relative': relative_error
-            })
-
-    return {
-        'mean_absolute': np.mean([e['absolute'] for e in errors]),
-        'max_absolute': np.max([e['absolute'] for e in errors]),
-        'mean_relative': np.mean([e['relative'] for e in errors]),
-        'max_relative': np.max([e['relative'] for e in errors]),
-        'pass': all(e['relative'] < tol for e in errors)
-    }
-```
-
-### Invariance Test (Simpler Case)
-
-```python
-def test_model_invariance(model, x, transform, n_tests=100, tol=1e-5):
-    """Test if model output is invariant to transformations."""
-    model.eval()
-    errors = []
-
-    with torch.no_grad():
-        y_original = model(x)
-
-        for _ in range(n_tests):
-            T = sample_random_transform()
-            x_transformed = transform(x, T)
-            y_transformed = model(x_transformed)
-
-            error = torch.norm(y_transformed - y_original).item()
-            errors.append(error)
-
-    return {
-        'mean_error': np.mean(errors),
-        'max_error': np.max(errors),
-        'pass': max(errors) < tol
-    }
-```
+Before executing, confirm that code/checkpoint, representative inputs, group actions,
+applicable loss and local representations are available. If only an architecture description
+is supplied, return `NOT_RUN` with the missing requirements; do not produce numerical
+results. Prepare model and inputs on compatible dtype/device and record reproducibility
+settings. Run on a disposable copy if custom operations may mutate state.
 
 ## Layer-wise Testing
 
-### Protocol
+Test selected layers with **local input activations and local representation actions**.
+Capture representative activations from the preceding layers or generate fixtures from the
+layer's documented input contract. Do not feed every module the raw network input, and do
+not assume hidden features transform like coordinates. Use the explicit `audit_layers`
+case interface in the template; missing fixtures are `NOT_RUN`, exceptions are `ERROR`.
 
-```python
-def test_layer_equivariance(layer, x, input_transform, output_transform):
-    """Test a single layer for equivariance."""
-    layer.eval()
-
-    with torch.no_grad():
-        T = sample_random_transform()
-
-        # Transform then layer
-        y1 = layer(input_transform(x, T))
-
-        # Layer then transform
-        y2 = output_transform(layer(x), T)
-
-        error = torch.norm(y1 - y2).item()
-
-    return {
-        'layer': layer.__class__.__name__,
-        'error': error,
-        'pass': error < tolerance
-    }
-
-def audit_all_layers(model, x, transforms):
-    """Test each layer individually."""
-    results = []
-
-    for name, layer in model.named_modules():
-        if is_testable_layer(layer):
-            result = test_layer_equivariance(layer, x, *transforms)
-            result['name'] = name
-            results.append(result)
-
-    return results
-```
-
-### What to Test Per Layer
+A layer's output may have different dimensions or irreducible representations from its
+input. For shared modules, distinguish invocation sites. Report which layers were tested
+and which were not. A forward-prefix comparison identifies where a discrepancy appears;
+it is not proof that the last layer itself is the cause.
 
 | Layer Type | What to Check |
 |------------|---------------|
-| Convolution | Kernel equivariance |
-| Nonlinearity | Should preserve equivariance |
-| Normalization | Often breaks equivariance |
-| Pooling | Correct aggregation |
-| Linear | Weight sharing patterns |
-| Attention | Permutation equivariance |
+| Convolution | Kernel, discretization and boundary behavior under the stated group |
+| Nonlinearity | Compatibility with scalar/vector/tensor representation |
+| Normalization | Statistics, axes and affine terms preserve that representation |
+| Pooling | Correct aggregation and intended output action |
+| Linear | Weight sharing or intertwining constraints |
+| Attention | Permutation action, masks and position encodings |
 
 ## Gradient Testing
 
-### Why Test Gradients?
+Use `audit_gradients` from the same template for a differentiable **invariant scalar
+objective**, comparing gradients at the same `x` and `T(x)`. State and check the loss
+invariance assumption; transform supervised targets when required. For `T(x) = A x + b`,
+the gradient action is `A^{-T}`, so only orthogonal actions reuse the linear input action;
+translations never add an offset to gradients. Other actions need a justified Jacobian
+adapter. Missing loss/action definitions make the test `NOT_RUN`.
 
-Forward pass can be equivariant while backward pass is not. This causes:
-- Training instability
-- Model "unlearning" equivariance
-- Inconsistent optimization
-
-### Gradient Equivariance Test
-
-```python
-def test_gradient_equivariance(model, x, loss_fn, transform, tol=1e-4):
-    """Test if gradients respect equivariance."""
-    model.train()
-
-    # Gradients at original input
-    x1 = x.clone().requires_grad_(True)
-    y1 = model(x1)
-    loss1 = loss_fn(y1)
-    loss1.backward()
-    grad1 = x1.grad.clone()
-
-    # Gradients at transformed input
-    model.zero_grad()
-    T = sample_random_transform()
-    x2 = transform(x.clone(), T).requires_grad_(True)
-    y2 = model(x2)
-    loss2 = loss_fn(y2)
-    loss2.backward()
-    grad2 = x2.grad.clone()
-
-    # Transform grad1 and compare to grad2
-    grad1_transformed = transform_gradient(grad1, T)
-    error = torch.norm(grad2 - grad1_transformed).item()
-
-    return {'error': error, 'pass': error < tol}
-```
+The helper runs in evaluation mode with autograd enabled, restores mode
+flags, and does not accumulate parameter gradients. This tests input-gradient consistency
+for the specified objective; it does not certify all backward implementations or training
+behavior. Test custom backward code and stochastic training separately.
 
 ## Error Interpretation
 
-### Error Thresholds
+### Tolerances and verdicts
 
-| Error Level | Interpretation | Action |
-|-------------|----------------|--------|
-| < 1e-6 | Perfect (float32 precision) | Pass |
-| 1e-6 to 1e-4 | Excellent (acceptable) | Pass |
-| 1e-4 to 1e-2 | Approximate equivariance | Investigate |
-| > 1e-2 | Broken equivariance | Fix required |
+Choose and record `atol` and `rtol` for the actual dtype, device, representation,
+interpolation, output scale and known-good reference. A fixed error band cannot certify
+all models. The template uses `abs(actual - expected) <= atol + rtol * abs(expected)`
+elementwise, so near-zero reference outputs can pass an appropriate absolute tolerance.
+It separately reports norm errors; relative norm error is undefined for a zero reference.
 
-### Relative vs Absolute Error
-
-- **Absolute error**: Raw difference magnitude
-- **Relative error**: Normalized by output magnitude
-
-Use relative error when output magnitudes vary. Use absolute when comparing to numerical precision.
+Use `PASS` for completed tests within tolerance, `FAIL` for measured violations, `ERROR`
+for execution/contract failures, and `NOT_RUN` for missing evidence. Never report zero
+error for untested layers. Overall verdict is `NEEDS_ATTENTION` if any required test is
+unavailable; a measured failure remains `FAIL`. Report exact tested counts and omissions.
+Finite samples support a bounded empirical claim, not a proof of exact equivariance.
 
 ## Common Failure Modes
 
 ### 1. Non-Equivariant Nonlinearity
 
 **Symptom**: Error increases after nonlinearity layers
-**Cause**: Using ReLU, sigmoid on equivariant features
-**Fix**: Use gated nonlinearities, norm-based, or restrict to invariant features
+**Cause**: A coordinatewise nonlinearity does not commute with the specified representation (for example, ReLU on rotating vector coordinates).
+**Fix**: Use compatible gated/norm-based nonlinearities or scalar channels; coordinatewise ReLU can still be valid for permutation actions.
 
 ### 2. Batch Normalization Breaking Equivariance
 
 **Symptom**: Error varies with batch composition
 **Cause**: BN computes different stats for different orientations
-**Fix**: Use LayerNorm, GroupNorm, or equivariant batch norm
+**Fix**: Use normalization justified for the actual representations; generic LayerNorm or GroupNorm is not automatically rotation-equivariant. For e3nn features, consider its irrep-aware batch norm.
 
 ### 3. Incorrect Output Transformation
 
@@ -270,7 +146,7 @@ Use relative error when output magnitudes vary. Use absolute when comparing to n
 
 **Symptom**: Error higher near edges
 **Cause**: Padding doesn't respect symmetry
-**Fix**: Use circular padding or handle boundaries explicitly
+**Fix**: Match boundary handling to the intended group and domain; circular padding is appropriate for periodic translations, not a general rotation fix.
 
 ## Output Template
 
@@ -286,25 +162,28 @@ END-TO-END TESTS:
 -----------------
 Test samples: [N]
 Transformations tested: [M]
+Checkpoint, versions, seed, dtype/device: [details]
+Absolute/relative tolerances and rationale: [details]
+Required tests not run and reason: [list]
 
 Invariance/Equivariance Error:
 - Mean absolute: [value]
 - Max absolute: [value]
 - Mean relative: [value]
 - Max relative: [value]
-- RESULT: [PASS/FAIL]
+- RESULT: [PASS/FAIL/ERROR/NOT_RUN]
 
 LAYER-WISE ANALYSIS:
 --------------------
 [For each layer]
 - Layer: [name]
 - Error: [value]
-- Result: [PASS/FAIL]
+- Result: [PASS/FAIL/ERROR/NOT_RUN]
 
 GRADIENT TEST:
 --------------
 - Gradient equivariance error: [value]
-- RESULT: [PASS/FAIL]
+- RESULT: [PASS/FAIL/ERROR/NOT_RUN]
 
 IDENTIFIED ISSUES:
 ------------------

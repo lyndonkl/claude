@@ -1,468 +1,275 @@
-# Equivariance Test Code Templates
+# Equivariance test code templates
 
-Ready-to-use test code for auditing model equivariance.
+The complete code block below is runnable with Python and PyTorch; save it as
+`equivariance_audit.py` in the consumer project and run `python equivariance_audit.py`.
+It includes a passing SO(3) example. It is a template for real floating-point,
+single-tensor inputs and outputs, not an installed CLI or a universal model adapter.
+For tuples, graphs, masks, discrete features or multiple outputs, supply a tested wrapper
+that preserves every relevant representation; do not silently drop components.
 
-## Complete Test Suite Template
+## Contents
+
+- [Before running](#before-running)
+- [Runnable helpers and SO(3) example](#runnable-helpers-and-so3-example)
+- [Local layer fixtures](#local-layer-fixtures)
+- [Gradient contract](#gradient-contract)
+- [Integration](#integration)
+
+## Before running
+
+- Supply `sample_input()`, `sample_transform(x)`, `transform_input(x, T)` and
+  `transform_output(y, T)`. The same group element must drive both sides.
+- Put the **model and floating-point inputs** on matching dtype/device before auditing.
+  Use a disposable model copy for conversion; never cast only the inputs to float64.
+  Keep discrete indices at their required dtype. The helpers do not convert model weights.
+- Seed PyTorch and any other RNG your callbacks use. Record seeds, library versions,
+  checkpoint, input domain, group action, dtype/device, counts and tolerances.
+- Callbacks must not mutate model state. Eval-mode flags are restored and gradient tests
+  use `autograd.grad`, which does not accumulate parameter `.grad`; custom stateful
+  operations still need a disposable copy. Training-mode stochastic behavior requires a
+  separate test with explicitly coupled random draws and state handling.
+- Each comparison requires finite, same-shaped outputs and uses the elementwise criterion
+  `abs(actual - expected) <= atol + rtol * abs(expected)`. Norm-based absolute and relative
+  errors are diagnostics; relative norm error is `null` when the reference norm is zero.
+  Agree tolerances against a known-good implementation and the intended numerical scale.
+- `ERROR` means execution/contract failure, not proof the model violates its symmetry.
+  `NOT_RUN` means missing evidence. Neither counts as passing. The result retains completed
+  and requested test counts. A measured failure remains `FAIL` even if a later attempt
+  errors; the error field and incomplete count remain visible. Invalid counts/tolerances
+  raise before a run can begin.
+
+## Runnable helpers and SO(3) example
 
 ```python
-"""
-Equivariance Audit Test Suite
-
-Usage:
-    pytest test_equivariance.py -v
-
-Or run directly:
-    python test_equivariance.py
-"""
-
+"""Tensor-in/tensor-out audit helpers. Run this file for a deterministic example."""
+from contextlib import contextmanager
+import math
+from statistics import mean
 import torch
-import numpy as np
-from typing import Callable, Dict, List, Optional, Tuple
-from dataclasses import dataclass
-from scipy.spatial.transform import Rotation
 
 
-@dataclass
-class AuditConfig:
-    """Configuration for equivariance audit."""
-    n_samples: int = 100
-    n_transforms: int = 50
-    relative_threshold: float = 1e-4
-    absolute_threshold: float = 1e-5
-    use_float64: bool = True
-    device: str = 'cpu'
+@contextmanager
+def evaluation_mode(model):
+    # Preserve mixed training flags; do not change device, dtype, or parameter grads.
+    flags = [(module, module.training) for module in model.modules()]
+    try:
+        model.eval()
+        yield
+    finally:
+        for module, training in flags:
+            module.training = training
 
 
-@dataclass
-class AuditResult:
-    """Results from an equivariance test."""
-    test_name: str
-    passed: bool
-    mean_absolute_error: float
-    max_absolute_error: float
-    mean_relative_error: float
-    max_relative_error: float
-    n_tests: int
-    details: Optional[Dict] = None
+def _validate(n_samples, n_transforms, atol, rtol):
+    for value in (n_samples, n_transforms):
+        if type(value) is not int or value <= 0:
+            raise ValueError("sample and transform counts must be positive integers")
+    for value in (atol, rtol):
+        if isinstance(value, bool) or not math.isfinite(value) or value < 0:
+            raise ValueError("tolerances must be finite and nonnegative")
 
 
-class EquivarianceAuditor:
+def _compare(actual, expected, atol, rtol):
+    if not isinstance(actual, torch.Tensor) or not isinstance(expected, torch.Tensor):
+        raise TypeError("provide tensor outputs or a representation-aware adapter")
+    if actual.shape != expected.shape or actual.numel() == 0:
+        raise ValueError("outputs must have the same nonempty shape")
+    if actual.dtype != expected.dtype or actual.device != expected.device:
+        raise ValueError("outputs must have matching dtype and device")
+    if not actual.is_floating_point() or not expected.is_floating_point():
+        raise TypeError("this template requires real floating-point tensors")
+    if not torch.isfinite(actual).all() or not torch.isfinite(expected).all():
+        raise ValueError("nonfinite output cannot be audited")
+    difference = (actual.detach().double() - expected.detach().double()).norm().item()
+    scale = expected.detach().double().norm().item()
+    # Relative error is undefined at zero reference norm; it is not a fake zero.
+    relative = difference / scale if scale > 0 else None
+    return {"absolute": difference, "relative": relative,
+            "passed": bool(torch.allclose(actual, expected, atol=atol, rtol=rtol))}
+
+
+def _result(records, requested, error=None):
+    relative = [r["relative"] for r in records if r["relative"] is not None]
+    absolute = [r["absolute"] for r in records]
+    status = ("FAIL" if any(not r["passed"] for r in records) else
+              "ERROR" if error else "NOT_RUN" if not records else "PASS")
+    return {"status": status, "passed": status == "PASS", "n_tests": len(records),
+            "requested_tests": requested, "error": error,
+            "mean_absolute_error": mean(absolute) if absolute else None,
+            "max_absolute_error": max(absolute) if absolute else None,
+            "mean_relative_error": mean(relative) if relative else None,
+            "max_relative_error": max(relative) if relative else None,
+            "relative_undefined_count": len(records) - len(relative)}
+
+
+def audit_equivariance(model, sample_input, sample_transform, transform_input,
+                       transform_output, *, n_samples=10, n_transforms=10,
+                       atol=1e-6, rtol=1e-5):
+    """Callbacks: sample_input()->x, sample_transform(x)->T, action(tensor,T).
+
+    Prepare model, input and transformation dtype/device consistently before calling.
+    Each transformed pair uses the same sample and the same group element.
     """
-    Comprehensive equivariance auditor for neural networks.
+    _validate(n_samples, n_transforms, atol, rtol)
+    records = []
+    requested = n_samples * n_transforms
+    try:
+        with evaluation_mode(model), torch.no_grad():
+            for _ in range(n_samples):
+                x = sample_input().detach().clone()
+                for _ in range(n_transforms):
+                    transform = sample_transform(x)
+                    original = model(x.clone())
+                    actual = model(transform_input(x.clone(), transform))
+                    expected = transform_output(original, transform)
+                    records.append(_compare(actual, expected, atol, rtol))
+    except Exception as exc:
+        return _result(records, requested, f"{type(exc).__name__}: {exc}")
+    return _result(records, requested)
+
+
+def audit_invariance(model, sample_input, sample_transform, transform_input, **kwargs):
+    return audit_equivariance(model, sample_input, sample_transform, transform_input,
+                              lambda output, transform: output, **kwargs)
+
+
+def audit_layers(cases, **kwargs):
+    """Each named case supplies its local activation sampler and representation actions.
+
+    Missing fixtures are NOT_RUN; exceptions are ERROR, never successful zero tests.
+    No traversal assumes the raw network input is valid for every submodule.
     """
-
-    def __init__(self, config: Optional[AuditConfig] = None):
-        self.config = config or AuditConfig()
-        self.results: List[AuditResult] = []
-
-    def audit_invariance(
-        self,
-        model: torch.nn.Module,
-        sample_input: Callable,
-        transform_input: Callable,
-        name: str = "invariance"
-    ) -> AuditResult:
-        """
-        Test if model output is invariant to input transformations.
-
-        Args:
-            model: The model to test
-            sample_input: Function that returns a random input
-            transform_input: Function (x, T) -> transformed x
-            name: Name for this test
-
-        Returns:
-            AuditResult with test outcomes
-        """
-        model.eval()
-        dtype = torch.float64 if self.config.use_float64 else torch.float32
-        device = self.config.device
-
-        absolute_errors = []
-        relative_errors = []
-
-        with torch.no_grad():
-            for _ in range(self.config.n_samples):
-                x = sample_input().to(device=device, dtype=dtype)
-                y_original = model(x)
-
-                for _ in range(self.config.n_transforms):
-                    x_t = transform_input(x)
-                    y_t = model(x_t)
-
-                    abs_err = torch.norm(y_t - y_original).item()
-                    rel_err = abs_err / (torch.norm(y_original).item() + 1e-10)
-
-                    absolute_errors.append(abs_err)
-                    relative_errors.append(rel_err)
-
-        result = AuditResult(
-            test_name=name,
-            passed=(
-                max(relative_errors) < self.config.relative_threshold and
-                max(absolute_errors) < self.config.absolute_threshold
-            ),
-            mean_absolute_error=float(np.mean(absolute_errors)),
-            max_absolute_error=float(np.max(absolute_errors)),
-            mean_relative_error=float(np.mean(relative_errors)),
-            max_relative_error=float(np.max(relative_errors)),
-            n_tests=len(absolute_errors),
-        )
-
-        self.results.append(result)
-        return result
-
-    def audit_equivariance(
-        self,
-        model: torch.nn.Module,
-        sample_input: Callable,
-        transform_input: Callable,
-        transform_output: Callable,
-        name: str = "equivariance"
-    ) -> AuditResult:
-        """
-        Test if model is equivariant: f(T(x)) = T'(f(x)).
-
-        Args:
-            model: The model to test
-            sample_input: Function that returns (input, transform_params)
-            transform_input: Function (x, T) -> transformed input
-            transform_output: Function (y, T) -> transformed output
-            name: Name for this test
-        """
-        model.eval()
-        dtype = torch.float64 if self.config.use_float64 else torch.float32
-        device = self.config.device
-
-        absolute_errors = []
-        relative_errors = []
-
-        with torch.no_grad():
-            for _ in range(self.config.n_samples):
-                x = sample_input().to(device=device, dtype=dtype)
-
-                for _ in range(self.config.n_transforms):
-                    T = self._sample_transform()
-
-                    # f(T(x))
-                    x_t = transform_input(x, T)
-                    y1 = model(x_t)
-
-                    # T'(f(x))
-                    y = model(x)
-                    y2 = transform_output(y, T)
-
-                    abs_err = torch.norm(y1 - y2).item()
-                    rel_err = abs_err / (torch.norm(y2).item() + 1e-10)
-
-                    absolute_errors.append(abs_err)
-                    relative_errors.append(rel_err)
-
-        result = AuditResult(
-            test_name=name,
-            passed=(
-                max(relative_errors) < self.config.relative_threshold and
-                max(absolute_errors) < self.config.absolute_threshold
-            ),
-            mean_absolute_error=float(np.mean(absolute_errors)),
-            max_absolute_error=float(np.max(absolute_errors)),
-            mean_relative_error=float(np.mean(relative_errors)),
-            max_relative_error=float(np.max(relative_errors)),
-            n_tests=len(absolute_errors),
-        )
-
-        self.results.append(result)
-        return result
-
-    def audit_layers(
-        self,
-        model: torch.nn.Module,
-        sample_input: Callable,
-        transform_input: Callable,
-        transform_output: Callable,
-    ) -> List[AuditResult]:
-        """Test equivariance of each layer individually."""
-        results = []
-
-        # Get all named modules
-        for name, layer in model.named_modules():
-            if self._is_testable_layer(layer):
-                result = self._test_single_layer(
-                    layer, sample_input, transform_input, transform_output, name
-                )
-                results.append(result)
-                self.results.append(result)
-
-        return results
-
-    def audit_gradients(
-        self,
-        model: torch.nn.Module,
-        sample_input: Callable,
-        transform_input: Callable,
-        transform_gradient: Callable,
-        loss_fn: Callable,
-        name: str = "gradient_equivariance"
-    ) -> AuditResult:
-        """Test if gradients respect equivariance."""
-        model.train()
-        dtype = torch.float64 if self.config.use_float64 else torch.float32
-
-        errors = []
-
-        for _ in range(self.config.n_samples):
-            for _ in range(self.config.n_transforms):
-                T = self._sample_transform()
-
-                # Gradient at x
-                x1 = sample_input().to(dtype=dtype).requires_grad_(True)
-                y1 = model(x1)
-                loss1 = loss_fn(y1)
-                loss1.backward()
-                grad1 = x1.grad.clone()
-
-                # Gradient at T(x)
-                model.zero_grad()
-                x2 = transform_input(
-                    sample_input().to(dtype=dtype), T
-                ).requires_grad_(True)
-                y2 = model(x2)
-                loss2 = loss_fn(y2)
-                loss2.backward()
-                grad2 = x2.grad.clone()
-
-                # Compare T(grad1) with grad2
-                grad1_t = transform_gradient(grad1, T)
-                error = torch.norm(grad2 - grad1_t).item()
-                errors.append(error)
-
-        model.eval()
-
-        result = AuditResult(
-            test_name=name,
-            passed=max(errors) < self.config.relative_threshold,
-            mean_absolute_error=float(np.mean(errors)),
-            max_absolute_error=float(np.max(errors)),
-            mean_relative_error=float(np.mean(errors)),  # Same for gradients
-            max_relative_error=float(np.max(errors)),
-            n_tests=len(errors),
-        )
-
-        self.results.append(result)
-        return result
-
-    def generate_report(self) -> str:
-        """Generate a formatted audit report."""
-        lines = [
-            "=" * 60,
-            "EQUIVARIANCE AUDIT REPORT",
-            "=" * 60,
-            "",
-            f"Configuration:",
-            f"  Samples: {self.config.n_samples}",
-            f"  Transforms per sample: {self.config.n_transforms}",
-            f"  Relative threshold: {self.config.relative_threshold}",
-            f"  Float64: {self.config.use_float64}",
-            "",
-            "-" * 60,
-            "RESULTS:",
-            "-" * 60,
-        ]
-
-        for result in self.results:
-            status = "PASS" if result.passed else "FAIL"
-            lines.extend([
-                f"\n{result.test_name}: [{status}]",
-                f"  Mean absolute error: {result.mean_absolute_error:.2e}",
-                f"  Max absolute error:  {result.max_absolute_error:.2e}",
-                f"  Mean relative error: {result.mean_relative_error:.2e}",
-                f"  Max relative error:  {result.max_relative_error:.2e}",
-                f"  Tests run: {result.n_tests}",
-            ])
-
-        lines.extend([
-            "",
-            "-" * 60,
-            f"OVERALL: {'PASS' if all(r.passed for r in self.results) else 'FAIL'}",
-            "=" * 60,
-        ])
-
-        return "\n".join(lines)
-
-    def _sample_transform(self):
-        """Override this for specific group."""
-        raise NotImplementedError("Subclass must implement _sample_transform")
-
-    def _is_testable_layer(self, layer):
-        """Determine if a layer should be tested individually."""
-        # Skip containers and trivial layers
-        skip_types = (
-            torch.nn.Sequential,
-            torch.nn.ModuleList,
-            torch.nn.Identity,
-        )
-        return not isinstance(layer, skip_types)
-
-    def _test_single_layer(self, layer, sample_input, transform_input,
-                           transform_output, name):
-        """Test a single layer."""
-        # Simplified single-layer test
-        errors = []
-        layer.eval()
-
-        with torch.no_grad():
-            for _ in range(min(20, self.config.n_samples)):
-                x = sample_input()
-                T = self._sample_transform()
-
-                try:
-                    y1 = layer(transform_input(x, T))
-                    y2 = transform_output(layer(x), T)
-                    error = torch.norm(y1 - y2).item()
-                    errors.append(error)
-                except Exception as e:
-                    # Layer might not be compatible with this input
-                    pass
-
-        if not errors:
-            return AuditResult(
-                test_name=f"layer:{name}",
-                passed=True,
-                mean_absolute_error=0,
-                max_absolute_error=0,
-                mean_relative_error=0,
-                max_relative_error=0,
-                n_tests=0,
-                details={"note": "Could not test layer"}
-            )
-
-        return AuditResult(
-            test_name=f"layer:{name}",
-            passed=max(errors) < self.config.relative_threshold,
-            mean_absolute_error=float(np.mean(errors)),
-            max_absolute_error=float(np.max(errors)),
-            mean_relative_error=float(np.mean(errors)),
-            max_relative_error=float(np.max(errors)),
-            n_tests=len(errors),
-        )
+    results = {}
+    for case in cases:
+        name = case["name"]
+        if name in results:
+            raise ValueError(f"duplicate layer case: {name}")
+        required = ("model", "sample_input", "sample_transform", "transform_input",
+                    "transform_output")
+        missing = [key for key in required if key not in case]
+        if missing:
+            result = _result([], None)
+            result["reason"] = "Missing local fixture: " + ", ".join(missing)
+        else:
+            result = audit_equivariance(**{key: case[key] for key in required}, **kwargs)
+        results[name] = result
+    return results
 
 
-class SO3Auditor(EquivarianceAuditor):
-    """Auditor specialized for SO(3) symmetry."""
+def audit_gradients(model, sample_input, sample_transform, transform_input,
+                    transform_gradient, loss_fn, *, n_samples=10, n_transforms=10,
+                    atol=1e-6, rtol=1e-5):
+    """Audit input gradients of a differentiable invariant scalar objective.
 
-    def _sample_transform(self) -> torch.Tensor:
-        """Sample random SO(3) rotation matrix."""
-        R = Rotation.random().as_matrix()
-        return torch.tensor(R, dtype=torch.float64)
-
-
-class SE3Auditor(EquivarianceAuditor):
-    """Auditor specialized for SE(3) symmetry."""
-
-    def __init__(self, config=None, translation_scale=10.0):
-        super().__init__(config)
-        self.translation_scale = translation_scale
-
-    def _sample_transform(self) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Sample random SE(3) transform (rotation, translation)."""
-        R = torch.tensor(Rotation.random().as_matrix(), dtype=torch.float64)
-        t = torch.randn(3, dtype=torch.float64) * self.translation_scale
-        return R, t
-
-
-class PermutationAuditor(EquivarianceAuditor):
-    """Auditor specialized for permutation symmetry."""
-
-    def __init__(self, config=None, n_elements=None):
-        super().__init__(config)
-        self.n_elements = n_elements
-
-    def _sample_transform(self) -> torch.Tensor:
-        """Sample random permutation."""
-        return torch.randperm(self.n_elements)
+    For x' = A x + b, the expected gradient action is A^{-T}, not the affine
+    input action. Orthogonal A uses A itself; translations do not shift gradients.
+    This is not a general parameter-gradient or training-mode certification.
+    """
+    _validate(n_samples, n_transforms, atol, rtol)
+    records = []
+    requested = n_samples * n_transforms
+    try:
+        with evaluation_mode(model), torch.enable_grad():
+            for _ in range(n_samples):
+                x = sample_input().detach().clone()
+                for _ in range(n_transforms):
+                    transform = sample_transform(x)
+                    x1 = x.detach().clone().requires_grad_(True)
+                    x2 = transform_input(x.detach().clone(), transform).detach().requires_grad_(True)
+                    loss1, loss2 = loss_fn(model(x1)), loss_fn(model(x2))
+                    if loss1.ndim != 0 or loss2.ndim != 0:
+                        raise ValueError("loss_fn must return a scalar tensor")
+                    if not _compare(loss2, loss1, atol, rtol)["passed"]:
+                        raise ValueError("objective is not invariant on this pair; gradient test inapplicable")
+                    grad1, = torch.autograd.grad(loss1, x1)
+                    grad2, = torch.autograd.grad(loss2, x2)
+                    records.append(_compare(grad2, transform_gradient(grad1, transform), atol, rtol))
+    except Exception as exc:
+        return _result(records, requested, f"{type(exc).__name__}: {exc}")
+    return _result(records, requested)
 
 
-# Example usage
+def overall_status(results):
+    # Call with every planned test, including explicit NOT_RUN records.
+    results = list(results)
+    if any(r["status"] == "FAIL" for r in results):
+        return "FAIL"
+    if not results or any(r["status"] != "PASS" for r in results):
+        return "NEEDS_ATTENTION"
+    return "PASS"
+
+
+def sample_so3(x):
+    # A normalized isotropic Gaussian quaternion samples Haar-uniform SO(3).
+    q = torch.randn(4, dtype=x.dtype, device=x.device)
+    while q.norm() == 0:
+        q = torch.randn(4, dtype=x.dtype, device=x.device)
+    w, a, b, c = q / q.norm()
+    return torch.stack((
+        1-2*(b*b+c*c), 2*(a*b-c*w), 2*(a*c+b*w),
+        2*(a*b+c*w), 1-2*(a*a+c*c), 2*(b*c-a*w),
+        2*(a*c-b*w), 2*(b*c+a*w), 1-2*(a*a+b*b))).reshape(3, 3)
+
+
+def rotate(x, rotation):
+    return x @ rotation.T
+
+
 if __name__ == "__main__":
-    # Create a simple test model
-    class DummyInvariantModel(torch.nn.Module):
+    torch.manual_seed(7)
+
+    class SquaredNorm(torch.nn.Module):
         def forward(self, x):
-            return x.sum(dim=-1, keepdim=True)
+            return x.square().sum(dim=-1)
 
-    model = DummyInvariantModel()
-
-    # Create auditor
-    auditor = SO3Auditor(AuditConfig(n_samples=10, n_transforms=10))
-
-    # Define transforms
-    def sample_input():
-        return torch.randn(1, 10, 3)
-
-    def transform_input(x, R):
-        return torch.einsum('ij,...j->...i', R, x)
-
-    # Run audit
-    result = auditor.audit_invariance(
-        model, sample_input,
-        lambda x: transform_input(x, auditor._sample_transform())
-    )
-
-    print(auditor.generate_report())
+    sample = lambda: torch.randn(2, 5, 3, dtype=torch.float64)
+    invariant = audit_invariance(SquaredNorm(), sample, sample_so3, rotate)
+    equivariant = audit_equivariance(torch.nn.Identity(), sample, sample_so3, rotate, rotate)
+    gradients = audit_gradients(SquaredNorm(), sample, sample_so3, rotate, rotate,
+                                lambda output: output.sum())
+    print({"invariance": invariant, "equivariance": equivariant, "gradients": gradients})
+    assert overall_status([invariant, equivariant, gradients]) == "PASS"
 ```
 
-## Quick Test Functions
+## Local layer fixtures
 
-For rapid testing during development:
+Pass an explicit case for each selected layer to `audit_layers`: `name`, `model` (the
+layer or a wrapper), `sample_input`, `sample_transform`, `transform_input`, and
+`transform_output`. The input sampler supplies **that layer's input activations**, captured
+from representative upstream passes or generated from its documented feature shape.
+The two actions describe its local input/output representations, not necessarily the
+network's original action. A layer that changes width needs different input/output actions.
+Reuse the exact group element, including for repeated calls to a shared module.
 
-```python
-def quick_invariance_check(model, x, transform_fn, n=10):
-    """Quick check for invariance. Returns max error."""
-    model.eval()
-    with torch.no_grad():
-        y = model(x)
-        errors = []
-        for _ in range(n):
-            y_t = model(transform_fn(x))
-            errors.append(torch.norm(y_t - y).item())
-    return max(errors)
+Do not pass raw network input to every module. Record selected and omitted layers and
+why each omitted layer is untested. An empty case list is no evidence; pass the complete
+planned result list to `overall_status` so an omitted required test cannot disappear.
+For e3nn models, its representation-aware `equivariance_error`/`assert_equivariant` helpers
+may be preferable to a custom wrapper.
 
+## Gradient contract
 
-def quick_equivariance_check(model, x, in_transform, out_transform, n=10):
-    """Quick check for equivariance. Returns max error."""
-    model.eval()
-    with torch.no_grad():
-        errors = []
-        for _ in range(n):
-            T = sample_transform()
-            y1 = model(in_transform(x, T))
-            y2 = out_transform(model(x), T)
-            errors.append(torch.norm(y1 - y2).item())
-    return max(errors)
-```
+The gradient helper tests input gradients of the **same input pair** under a differentiable
+invariant scalar objective: `L(f(Tx)) = L(f(x))`. For supervised losses, transform targets
+consistently in a caller adapter. An arbitrary coordinate sum of vector outputs usually
+is not invariant and cannot support this test. The helper checks the scalar losses before
+comparing gradients; the caller must also justify invariance over the intended domain.
 
-## pytest Integration
+For an invertible affine action `x' = A x + b`, input gradients transform by `A^{-T}`.
+Rotations and permutations are orthogonal, so their linear action also applies to gradients.
+Translations do not translate a gradient vector. General nonlinear actions need the
+appropriate inverse-transpose Jacobian and a separate validated adapter. This test does not
+certify every parameter gradient, nondifferentiable point, or stochastic training path.
+Use autograd's gradient checks separately when testing a custom backward implementation.
 
-```python
-import pytest
+## Integration
 
-class TestModelEquivariance:
-    @pytest.fixture
-    def model(self):
-        return YourModel()
+Import the saved helpers into the consumer's test module and assert `result["status"] ==
+"PASS"` for each required test. Use known invariant/equivariant positive controls and a
+known violating negative control. Assert `overall_status([]) == "NEEDS_ATTENTION"` and
+that failed layer execution never passes. The runnable example is a fixture demonstration,
+not a model-specific audit; replace its samplers/actions with the actual specification.
 
-    @pytest.fixture
-    def auditor(self):
-        return SO3Auditor(AuditConfig(n_samples=50, n_transforms=20))
-
-    def test_invariance(self, model, auditor):
-        result = auditor.audit_invariance(model, ...)
-        assert result.passed, f"Invariance failed: {result.max_relative_error}"
-
-    def test_equivariance(self, model, auditor):
-        result = auditor.audit_equivariance(model, ...)
-        assert result.passed, f"Equivariance failed: {result.max_relative_error}"
-
-    def test_gradient_equivariance(self, model, auditor):
-        result = auditor.audit_gradients(model, ...)
-        assert result.passed, f"Gradient equivariance failed"
-```
+Primary references: [PyTorch allclose](https://docs.pytorch.org/docs/stable/generated/torch.allclose.html),
+[PyTorch autograd.grad](https://docs.pytorch.org/docs/stable/generated/torch.autograd.grad.html),
+[e3nn testing helpers](https://docs.e3nn.org/en/stable/api/util/test.html).

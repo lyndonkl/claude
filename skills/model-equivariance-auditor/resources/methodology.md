@@ -55,7 +55,7 @@ Before running tests, verify:
 #### Transformation Sampling
 
 For continuous groups, sample transformations uniformly:
-- SO(3): Use quaternion rejection sampling or axis-angle
+- SO(3): Use a verified Haar-uniform sampler, such as a normalized isotropic Gaussian quaternion; uniform axis and angle alone are not Haar-uniform
 - SE(3): Combine rotation sampling with bounded translations
 - SO(2): Uniform angle sampling
 
@@ -68,7 +68,7 @@ For discrete groups, test all elements if |G| < 50, otherwise sample.
 ```
 1. Set model to eval mode
 2. Disable dropout, stochastic layers
-3. Use float64 for precision-critical tests
+3. Prepare both model and floating-point inputs in float64 for precision-critical tests; preserve index dtypes
 4. Fix random seeds for reproducibility
 5. Run tests on CPU first (more deterministic)
 6. Repeat on GPU to check device-specific issues
@@ -79,9 +79,9 @@ For discrete groups, test all elements if |G| < 50, otherwise sample.
 | Metric | Formula | Purpose |
 |--------|---------|---------|
 | Absolute error | \|\|f(Tx) - T'f(x)\|\| | Raw equivariance violation |
-| Relative error | error / \|\|T'f(x)\|\| | Scale-independent measure |
+| Relative error | error / \|\|T'f(x)\|\| when the norm is positive; otherwise null | Scale diagnostic |
 | Max error | max over all tests | Worst-case violation |
-| Error variance | std of errors | Consistency check |
+| Error standard deviation | std of errors | Consistency check |
 
 ### Phase 4: Failure Analysis
 
@@ -110,7 +110,7 @@ Error > threshold?
 
 2. **Normalization statistics vary by transform**
    - Symptom: BatchNorm causes varying errors
-   - Solution: Use LayerNorm or equivariant BatchNorm
+   - Solution: Use representation-compatible normalization; generic LayerNorm is not a universal fix
 
 3. **Incorrect representation matching**
    - Symptom: Error at layer boundaries
@@ -122,7 +122,7 @@ Error > threshold?
 
 5. **Boundary/padding effects**
    - Symptom: Higher error at edges
-   - Solution: Use circular padding or careful handling
+   - Solution: Match boundaries to the group/domain; circular padding only fits periodic domains
 
 ### Phase 5: Documentation
 
@@ -159,7 +159,7 @@ Error > threshold?
    - Suggested improvements
    - Follow-up tests needed
 
-7. Certification
+7. Empirical conclusion and limits
    - Overall verdict
    - Conditions/caveats
 ```
@@ -175,21 +175,19 @@ For production models:
 
 ## Threshold Selection
 
-### Recommended Thresholds
+### Tolerance selection and scope
 
-| Context | Relative Error Threshold |
-|---------|-------------------------|
-| Research/prototype | 1e-3 |
-| Production (non-critical) | 1e-4 |
-| Production (critical) | 1e-5 |
-| Safety-critical | 1e-6 |
+Use the [test template](test-templates.md) for a combined absolute/relative criterion.
+Measure a known-good baseline at the intended dtype/device and choose tolerances from
+numerical error, output scale and application requirements. Document the rationale;
+a smaller arbitrary threshold is not a safety certification. Include identity, boundary,
+near-zero and domain-representative cases as well as random transforms.
 
-### Calibrating Thresholds
-
-1. Run tests on known-good reference implementation
-2. Measure baseline numerical error
-3. Set threshold at 10x baseline
-4. Document reasoning
+A local layer test needs that layer's activations and input/output actions. An input-gradient
+test needs an invariant scalar loss and the correct inverse-transpose gradient action.
+Missing contracts or execution errors are `NOT_RUN`/`ERROR`, never a zero-error pass.
+Report all required tests and limitations, including untested GPU/training modes.
+The quality rubric evaluates report completeness; it cannot override a failed or missing test.
 
 ## Integration with Development
 

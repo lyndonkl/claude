@@ -30,102 +30,26 @@ Step-by-step guide for diagnosing and fixing equivariance bugs.
 - **Test failure**: Equivariance error > threshold
 - **Generalization gap**: Model fails on transformed test data
 
-### Quick Diagnostic Test
+### Quick diagnostic test
 
-```python
-def diagnose_equivariance(model, x, transform, threshold=1e-3):
-    """Quick diagnostic for equivariance issues."""
-    model.eval()
+Run `audit_equivariance` from [test-templates.md](test-templates.md), providing the same
+sampled group element to the input and output actions. Use `audit_invariance` only when
+outputs should remain unchanged. Comparing `f(Tx)` directly to `f(x)` incorrectly fails a
+valid vector-equivariant model.
 
-    y_orig = model(x)
-    y_trans = model(transform(x))
+## Step 2: Localize the problem
 
-    error = torch.norm(y_trans - y_orig).item()
+Use explicit layer cases with the layer's local input activations, local input action and
+local output action. Capture activations in evaluation mode with forward hooks when needed;
+remove hooks in a `finally` block. Distinguish repeated invocations of shared modules and
+adapt structured outputs explicitly. Missing/invalid fixtures must not count as passes.
 
-    print(f"Equivariance error: {error:.2e}")
-    print(f"Threshold: {threshold:.2e}")
-    print(f"Status: {'PASS' if error < threshold else 'FAIL'}")
-
-    return error
-```
-
-## Step 2: Localize the Problem
-
-### Layer-by-Layer Testing
-
-```python
-def find_breaking_layer(model, x, transform):
-    """Identify which layer breaks equivariance."""
-
-    # Hook to capture intermediate outputs
-    intermediates = {}
-
-    def hook(name):
-        def fn(module, input, output):
-            intermediates[name] = output.clone()
-        return fn
-
-    # Register hooks
-    handles = []
-    for name, layer in model.named_modules():
-        handles.append(layer.register_forward_hook(hook(name)))
-
-    # Forward pass on original input
-    model.eval()
-    with torch.no_grad():
-        model(x)
-    orig_intermediates = dict(intermediates)
-    intermediates.clear()
-
-    # Forward pass on transformed input
-    with torch.no_grad():
-        model(transform(x))
-    trans_intermediates = dict(intermediates)
-
-    # Clean up hooks
-    for h in handles:
-        h.remove()
-
-    # Compare intermediates
-    print("Layer-by-layer equivariance errors:")
-    print("-" * 50)
-
-    for name in orig_intermediates:
-        orig = orig_intermediates[name]
-        trans = trans_intermediates[name]
-
-        # Note: you may need to transform orig for equivariant comparison
-        error = torch.norm(trans - orig).item()
-        status = "OK" if error < 1e-3 else "SUSPECT"
-
-        print(f"{name}: {error:.2e} [{status}]")
-
-    return orig_intermediates, trans_intermediates
-```
-
-### Binary Search for Large Models
-
-```python
-def binary_search_breaking_point(model, x, transform, layers):
-    """Binary search to find first breaking layer."""
-
-    def test_up_to(n):
-        """Test first n layers only."""
-        partial_model = torch.nn.Sequential(*layers[:n])
-        # Run equivariance test on partial model
-        ...
-
-    low, high = 0, len(layers)
-
-    while low < high:
-        mid = (low + high) // 2
-        if test_up_to(mid) < threshold:
-            low = mid + 1
-        else:
-            high = mid
-
-    return low  # First breaking layer index
-```
+For prefix comparisons, transform each original intermediate with its own representation
+action before comparing it to the corresponding transformed-run intermediate. Prefix
+failures may propagate from upstream; isolate the local layer before blaming it.
+Do not assume failures are monotonic with depth or binary-search arbitrary networks:
+a later invariant projection can erase an upstream discrepancy. Sequential prefix wrappers
+also omit skip connections and control flow unless deliberately implemented.
 
 ## Step 3: Common Failure Patterns
 
@@ -161,18 +85,10 @@ vectors = vector_features  # l=1 irreps unchanged
 **Why it breaks**: BN computes statistics that aren't equivariant
 
 **Fix options**:
-```python
-# Option 1: Layer Normalization
-h = F.layer_norm(h, h.shape[-1:])
-
-# Option 2: Instance Normalization
-h = F.instance_norm(h)
-
-# Option 3: Equivariant Batch Norm (normalize per irrep)
-# In e3nn:
-from e3nn.nn import BatchNorm
-bn = BatchNorm(irreps)
-```
+Use statistics and affine terms compatible with the actual representation. Generic
+LayerNorm, InstanceNorm or GroupNorm across vector coordinates need not commute with
+rotations. For orthonormal e3nn irreps, its norm-based `e3nn.nn.BatchNorm(irreps)` is one
+representation-aware choice; validate the configured module on its real features.
 
 ### Pattern 3: Padding Issues
 
@@ -185,8 +101,8 @@ bn = BatchNorm(irreps)
 # Option 1: Circular padding (for periodic data)
 h = F.pad(h, padding, mode='circular')
 
-# Option 2: Replicate padding
-h = F.pad(h, padding, mode='replicate')
+# Other boundary conditions require a domain/group-specific argument and tests.
+# Replicate padding is not a general rotation-equivariance repair.
 
 # Option 3: Larger valid region
 # Crop outputs to avoid boundary effects
@@ -253,64 +169,22 @@ R = orthogonalize(R)  # Gram-Schmidt or SVD
 ```
 
 **Debug technique**:
-```python
-# Test the layer in isolation
-def test_layer_isolation(layer, x, transform_in, transform_out):
-    layer.eval()
-
-    with torch.no_grad():
-        # Transform then layer
-        y1 = layer(transform_in(x))
-
-        # Layer then transform
-        y2 = transform_out(layer(x))
-
-        error = torch.norm(y1 - y2)
-
-        # Print intermediate values for inspection
-        print(f"Input shape: {x.shape}")
-        print(f"Output shape: {y1.shape}")
-        print(f"Error: {error:.2e}")
-
-        # Check specific values
-        print(f"y1 sample: {y1[0, :5]}")
-        print(f"y2 sample: {y2[0, :5]}")
-
-    return error
-```
+Run the template's local-layer test with its actual input fixture and distinct input/output
+actions. Inspect shapes, representations and the exact failing group element. Preserve the
+fixture so the failure can be reproduced.
 
 ## Step 4: Verification After Fix
 
-### Regression Test
-
-```python
-def verify_fix(model_old, model_new, x, transform, n_tests=100):
-    """Verify that fix improves equivariance."""
-
-    errors_old = []
-    errors_new = []
-
-    for _ in range(n_tests):
-        T = sample_transform()
-
-        # Old model
-        y1_old = model_old(transform(x, T))
-        y2_old = transform(model_old(x), T)
-        errors_old.append(torch.norm(y1_old - y2_old).item())
-
-        # New model
-        y1_new = model_new(transform(x, T))
-        y2_new = transform(model_new(x), T)
-        errors_new.append(torch.norm(y1_new - y2_new).item())
-
-    print(f"Old model - max error: {max(errors_old):.2e}")
-    print(f"New model - max error: {max(errors_new):.2e}")
-    print(f"Improvement: {max(errors_old) / max(errors_new):.1f}x")
-```
+Run old and corrected models against the **same recorded input/transform fixtures** and
+tolerances using the complete test template. Confirm the known failure is detected in the
+old model and passes in the new one; keep a separate negative control. Do not divide by
+zero to report an improvement factor when the corrected error is zero. Re-run affected
+end-to-end, local-layer and applicable gradient checks, retaining all `ERROR` and `NOT_RUN`
+results in the report.
 
 ## Debugging Checklist
 
-Before declaring the model equivariant:
+Before reporting the tested scope as passing (list any omissions as NOT_RUN):
 
 ```
 □ End-to-end test passes
@@ -330,12 +204,12 @@ Before declaring the model equivariant:
 | Linear | No | Need weight sharing |
 | Conv2d | Translation only | Rotation breaks it |
 | G-Conv | Yes (for group G) | Implementation bugs |
-| ReLU | No | Use on invariants only |
-| BatchNorm | No | Use LayerNorm |
-| LayerNorm | Yes | Check normalization dim |
+| ReLU | Representation-dependent | Coordinatewise ReLU commutes with permutations, not general vector rotations |
+| BatchNorm | Representation-dependent | Statistics and affine parameters must respect the action |
+| LayerNorm | Representation-dependent | Generic coordinate centering/scaling can break rotation equivariance |
 | Dropout | Yes | Same mask for transforms |
 | MaxPool | No (usually) | Depends on symmetry |
-| MeanPool | Yes (for global) | OK for invariance |
+| MeanPool | Aggregation-dependent | Removes a permutation axis; remaining vector features still rotate |
 | Attention | Permutation | Position encoding matters |
 | TensorProduct | Yes | Check irrep matching |
 
