@@ -203,6 +203,8 @@ Score −100 to +100 based on how the trade changes roster flexibility. See [res
 
 At or after playoff_planning_start, evaluate the supplied playoff_weeks. Before the gate, record playoff_impact as not applicable (null), not a computed neutral score. Missing gate/windows block that component; do not substitute historical dates. Read the `mlb-playoff-scheduler` signal file for `playoff_games` and `playoff_matchup_quality` per player.
 
+Before arithmetic, require finite non-null scheduler counts/quality for every included player, the same sourced baseline definition and playoff windows, and compatible opportunity units on both sides. Do not sum hitter games with pitcher starts/relief opportunities or replace missing inputs with 0/50. Missing inputs or mixed units without a supplied compatible method leave playoff_impact null/unassessed with a reason; skip its weights and verdict thresholds. Independent supported category/value analysis may continue with that limitation, without an automatic HOLD/TRADE from the unavailable playoff component.
+
 ```
 playoff_impact = Sum(playoff_games × matchup_quality of IN)
                − Sum(playoff_games × matchup_quality of OUT)

@@ -23,33 +23,33 @@
     },
     {
       "name": "Opponent Quality Sourcing",
-      "1": "Opponent wOBA / ERA figures are uncited or fabricated. Only one metric type used across hitters and pitchers (e.g., ERA for both when wOBA split should apply to pitchers).",
-      "3": "Staff wOBA-allowed used for hitters, lineup wOBA split by handedness used for pitchers. Each opponent's figures sourced from FanGraphs or Baseball Savant with URLs captured.",
-      "5": "All opponent figures from FanGraphs with URL per metric. Both xwOBA and wOBA captured when available (xwOBA preferred). ERA fallback explicitly labeled as such if used. Handedness split applied correctly for every pitcher row."
+      "1": "Opponent values or league baselines are fabricated, incompatible, or replaced silently by a different metric.",
+      "3": "Staff actual wOBA allowed for hitters and lineup actual wOBA vs the throwing hand for pitchers are sourced along with matching league aggregate baselines.",
+      "5": "Every metric and baseline records provider, season, cutoff, split and source; coverage includes every scheduled opponent game. Missing or incompatible required inputs leave quality and holding_value null with a reason. No xwOBA/ERA/OPS substitution."
     },
     {
       "name": "Normalization Correctness",
-      "1": "Formulas do not anchor at 50 = neutral. Clamps missing -- values go below 0 or above 100. Volume-weighted averages computed as simple averages of weekly averages.",
-      "3": "The 50-anchored formula applied, clamps present, averages are volume-weighted across all games in the window (not week-level means).",
-      "5": "The 50-anchored formula applied with the correct league-median wOBA constants (staff ~0.320, lineup vs RHP ~0.315, vs LHP ~0.310). Clamps applied on final value, not intermediate. Volume-weighting correct: sum over games of metric divided by total games. All arithmetic verifiable from the table."
+      "1": "Quality does not equal50 at its sourced baseline, hitter direction is reversed, clamping is absent, or missing opponents are silently dropped/imputed.",
+      "3": "Game-weighted hitter quality is clamp(50 + (opponent staff wOBA allowed - matching baseline) x 500,0,100); pitcher quality reverses the subtraction using the matching hand-specific lineup baseline.",
+      "5": "All arithmetic is reproducible, including complete game weighting, baseline equality, correct monotonic direction, clamping and display-only rounding. Slope500 is labeled a ranking heuristic without a predictive-calibration claim; no historic baseline constant is treated as current."
     },
     {
       "name": "Holding Value Blend",
       "1": "Holding value formula wrong or arbitrary. Weights not disclosed. No rationale for weighting.",
       "3": "`holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality` applied, with volume_score = (playoff_games / window_calendar_days) x 100. Final value clamped to [0, 100].",
-      "5": "Correct blend applied with explicit formula and weight justification in the signal body. Alternative weight profiles noted (punt-ERA, OBP-chase) if the user's category strategy is known. Thresholds for `Strong hold` / `Neutral` / `Trade candidate` explicitly stated (70 / 40)."
+      "5": "Blend uses unrounded quality and min(100, opportunity_count / window_calendar_days x 100), then rounds for display. Null inputs propagate. Opportunities and roles are explicit, comparisons stay within compatible roles/windows, and weights/thresholds are labeled heuristics."
     },
     {
       "name": "Per-Player Mapping Completeness",
       "1": "Per-player mapping missing entirely, or covers only a subset of the user's roster. Pitchers not handled separately.",
       "3": "Every roster player has a row. Pitchers receive the handedness-appropriate quality score. Starter vs reliever volume interpretation noted.",
-      "5": "Every roster player mapped with team, position, role, and all three signals. Starters have projected-starts volume rather than team game count. Closers scaled by usage rate. Grouping (Strong hold / Neutral / Trade candidate) provided for the user-facing brief. Each player's row traceable to the team row that produced it."
+      "5": "Every roster player has a row with role, opportunity units and provenance. Starters use projected starts and relievers their documented opportunity estimate. Missing quality or volume leaves holding_value null; unsupported cross-role comparison is not presented as a trade verdict."
     },
     {
       "name": "Citation and Confidence Discipline",
       "1": "`source_urls` empty or sparse. Confidence declared without justification. No red-team findings.",
       "3": "`source_urls` lists the primary schedule and wOBA sources. `synthesis_confidence` declared with a plausible value. At least one red-team finding capturing the main risk (e.g., TBD makeup game).",
-      "5": "Every opponent wOBA and every schedule row traceable to a cited URL. `synthesis_confidence` declared and consistent with data quality (e.g., 0.9 when both MLB.com and FanGraphs agree, 0.6 when only one source resolves, 0.3 when opponent wOBA is missing). Red-team findings enumerate: TBD makeups, rotation flux for impact opponents, rain-postponement risk at outdoor parks, and any data-fetch failures."
+      "5": "Opponent metrics, matching baselines and schedule rows have dated provenance. Missing required evidence blocks affected scores regardless of confidence; partial results identify coverage and nulls. Schema-supported persistence is verified or the payload is returned inline."
     }
   ],
   "common_failure_modes": [
@@ -68,7 +68,7 @@
     {
       "failure": "Ignoring handedness for pitchers",
       "symptom": "A LHP and a RHP on the same team have the same `playoff_matchup_quality`.",
-      "detection": "Compare two pitchers on one team with opposite hands. Their quality scores should differ because the opposing lineup wOBA splits by hand.",
+      "detection": "Verify each row uses the correct split and matching baseline; equal resulting scores may be legitimate when the inputs produce them.",
       "fix": "Pull opposing lineup wOBA vs RHP and vs LHP separately. Apply the split matching each pitcher's hand."
     },
     {
@@ -87,7 +87,7 @@
       "failure": "Fabricated opponent wOBA",
       "symptom": "Opponent wOBA figures without a corresponding URL in `source_urls`.",
       "detection": "Every opponent wOBA should have a traceable source. Audit: pick 3 opponent figures at random and verify each on FanGraphs.",
-      "fix": "If a figure cannot be sourced, mark that team's row `null` and drop confidence to 0.3 with a red-team finding."
+      "fix": "Set affected quality and holding_value null with needs_input and source coverage; do not turn missing data into a low-confidence numeric score."
     },
     {
       "failure": "Stale schedule (missed makeup games)",
@@ -96,10 +96,10 @@
       "fix": "Re-run every Sunday. Trust the latest MLB.com schedule. Update the signal file and note the change in the decision log."
     },
     {
-      "failure": "Over-reliance on ERA",
-      "symptom": "All opponent quality uses ERA instead of wOBA.",
-      "detection": "Frontmatter or methodology notes ERA throughout. Primary methodology specifies wOBA.",
-      "fix": "Use wOBA as primary. ERA is a fallback only when wOBA is unreachable, and must be flagged in red-team findings when used."
+      "failure": "Substituting an incompatible metric or baseline",
+      "symptom": "ERA/xwOBA/OPS enters the wOBA formula, a prior-season baseline is used silently, or a fixed example constant supplies missing current data.",
+      "detection": "Compare every metric definition, split, season and cutoff against its baseline.",
+      "fix": "Return missing/incompatible inputs for the affected row; retain verified counts but keep quality and holding_value null."
     }
   ],
   "scoring_notes": {
@@ -108,7 +108,8 @@
     "fail_conditions": [
       "Average score below 3.5",
       "Any criterion scoring 1 (regardless of average)",
-      "Pre-activation computation that bypasses the stub"
+      "Pre-activation computation that bypasses the stub",
+      "Reversed hitter direction, fabricated baseline, or numeric quality/holding_value despite missing required inputs"
     ]
   }
 }

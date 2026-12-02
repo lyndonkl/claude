@@ -65,7 +65,7 @@ The opponent-quality input differs for hitters vs pitchers:
 
 **Source**:
 - FanGraphs team pitching leaderboard: `https://www.fangraphs.com/leaders.aspx?pos=all&stats=pit&lg=all&team=0&type=8`
-- Filter: configured season, team totals, metric = wOBA (or xwOBA if available).
+- Filter: configured season, team totals, metric = actual wOBA allowed (not xwOBA).
 - Alternative: Baseball Savant team pitching page.
 
 **Rule**: Use staff-level, not the expected starter's individual wOBA-allowed. The staff figure is more stable and captures the bullpen innings a hitter accumulates against.
@@ -80,56 +80,47 @@ The opponent-quality input differs for hitters vs pitchers:
 - FanGraphs team batting splits: `https://www.fangraphs.com/leaders.aspx?pos=all&stats=bat&lg=all&team=0&type=8` -> Splits tab -> vs LHP / vs RHP.
 - Alternative: Baseball-Reference team splits page.
 
-**Alternative metric**: ERA (as specified in the skill spec). ERA is a noisier proxy than wOBA-allowed but is widely reported. The primary formula uses wOBA; ERA is a fallback if wOBA is not readily available. For the ERA fallback:
+### Comparable baselines and metric direction
 
-```
-For hitters:
-  playoff_matchup_quality = 50 + (avg_opp_staff_ERA - 4.00) x 15
-  (clamped [0, 100]; league-avg ERA ~ 4.00 -> 50; higher opp ERA = softer = higher score)
+[FanGraphs' wOBA definition](https://library.fangraphs.com/offense/woba/) describes offensive production, with higher values better for the batting side and league averages varying by season. Consequently, higher **opposing staff wOBA allowed** is softer for our hitter; higher **opposing lineup wOBA** is tougher for our pitcher. This direction is an interpretation of the metric, not evidence validating this skill's score scale.
 
-For pitchers: inverse, against opp lineup OPS or wRC+ if ERA is not applicable.
-```
-
-**Primary**: wOBA-based formula (see [normalization-rules](#normalization-rules)).
+Source the league aggregate staff wOBA allowed and league aggregate lineup wOBA vs each required throwing hand from the same provider, season-to-date cutoff, and metric/split definition as the opponent figures. Record value, source, season, cutoff, and split. Use a published aggregate or a reproducible aggregation with the statistic's correct denominator; do not call an unweighted mean of team values the league aggregate. Do not replace actual wOBA with xwOBA, ERA, OPS, or wRC+ in this formula. An alternate metric would require a separately defined, comparable method; this skill returns missing inputs instead.
 
 ---
 
 ## Normalization Rules
 
-All three signals use 0-100. `playoff_games` is a nonnegative count over the supplied windows. `playoff_matchup_quality` and `holding_value` are 0-100 with 50 = neutral.
+`playoff_games` is an opportunity count. Quality and holding_value are bounded scores, not probabilities; only quality has a 50-at-baseline anchor.
 
-### `playoff_matchup_quality` (wOBA formula)
+### `playoff_matchup_quality` (wOBA heuristic)
+
+Require finite, nonnegative sourced metrics, compatible finite league baselines, positive game and window-calendar-day counts, and a value for every scheduled opponent game. Compute the game-weighted averages using all scheduled games (doubleheaders twice); never drop missing games from the denominator.
 
 ```
 For hitters on team T:
-  avg_opp_staff_wOBA = sum over games g of (opp_staff_wOBA_allowed_g) / playoff_games_T
-  playoff_matchup_quality = 100 - (avg_opp_staff_wOBA - 0.300) x 1000
-  clamp to [0, 100]
+  avg_opp_staff_wOBA = sum(opp_staff_wOBA_allowed for each game) / team_games
+  quality = 50 + (avg_opp_staff_wOBA - league_staff_wOBA_allowed) x 500
 
 For pitchers on team T with handedness H:
-  avg_opp_lineup_wOBA = sum over games g of (opp_lineup_wOBA_vs_H_g) / playoff_games_T
-  playoff_matchup_quality = 100 - (avg_opp_lineup_wOBA - 0.300) x 1000
-  clamp to [0, 100]
+  avg_opp_lineup_wOBA = sum(opp_lineup_wOBA_vs_H for each game) / team_games
+  quality = 50 + (league_lineup_wOBA_vs_H - avg_opp_lineup_wOBA) x 500
+
+playoff_matchup_quality = clamp(quality, 0, 100)
 ```
 
-**Anchor logic**:
-- League-average staff wOBA-allowed ~ 0.320 -> score = 100 - 20 = 80. Why is average 80, not 50? Because the formula measures "softness relative to ace-level pitching (~0.290)"; a league-average staff IS softer than an ace.
-- To re-anchor so 50 = league average, use: `playoff_matchup_quality = 50 + (0.320 - avg_opp_staff_wOBA) x 500`.
+Use this one formula throughout. Equality with the matching league baseline produces exactly 50. Higher opposing staff wOBA allowed raises hitter quality; higher opposing lineup wOBA lowers pitcher quality. Do not re-anchor against the median of the selected opponents. Retain precision until display rounding.
 
-**Chosen anchor**: Use the **50-at-league-average** formulation throughout the skill. Updated formulas:
+The slope 500 is a heuristic scale inherited by this method: a 0.010 wOBA difference means 5 score points before clamping. Neither the slope nor the holding-value weights/thresholds have established predictive calibration here. Source documentation establishes the metric's meaning, not this heuristic's performance. The game-weighted team schedule view is also a proxy for a pitcher's eventual opponent mix; disclose that limitation.
 
-```
-For hitters:
-  playoff_matchup_quality = 50 + (0.320 - avg_opp_staff_wOBA) x 500
-  clamp to [0, 100]
+Synthetic boundary illustration (baseline 0.320 only for this illustration):
 
-For pitchers (hand H):
-  playoff_matchup_quality = 50 + (lg_avg_lineup_wOBA_vs_H - avg_opp_lineup_wOBA_vs_H) x 500
-  clamp to [0, 100]
-  (lg_avg_lineup_wOBA_vs_RHP ~ 0.315; lg_avg_lineup_wOBA_vs_LHP ~ 0.310)
-```
+| Opponent metric | Hitter quality (staff allowed) | Pitcher quality (lineup) |
+|---|---|---|
+| 0.300 | 40 | 60 |
+| 0.320 | 50 | 50 |
+| 0.340 | 60 | 40 |
 
-This anchor puts 50 at league-median. Higher = softer opposition. Lower = tougher opposition.
+A missing baseline, incompatible split/cutoff, nonfinite value, zero scheduled games, or any missing opponent metric produces `playoff_matchup_quality: null` and `holding_value: null` with the exact reason. Keep verified game counts separately; zero games is observed zero opportunity, not neutral quality. Exclude unresolved rows from ranking and trade arithmetic. See [degraded-data behavior](#degraded-data-behavior).
 
 ### `playoff_games`
 
@@ -165,7 +156,7 @@ holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality
 | Chasing OBP (hitters) | 0.40 | 0.60 | Quality of opposing pitching matters more for walk-heavy stats |
 | Desperate category push | 0.30 | 0.70 | Short-term focus on soft matchups in a tight category |
 
-The default 0.60/0.40 is what this skill emits. The trade-analyzer and playoff-planner can recompute with alternative weights if they have category-strategy context.
+The default 0.60/ 0.40 is what this skill emits. Alternative blends must be labeled separately. These are ranking heuristics, not validated forecasts. Preserve opportunity units: hitting games, projected starts, and relief opportunities are not interchangeable. Compare only compatible roles/windows; the shared calendar-day denominator does not establish cross-role comparability. Missing quality or volume leaves holding_value null.
 
 **Clamp rationale**: The formula cannot exceed 100 or go below 0 under valid inputs, but floating-point arithmetic or an edge-case wOBA (e.g., 0.450 opposing lineup) can push the quality term out of bounds. Always clamp at the end.
 
@@ -180,10 +171,10 @@ The default 0.60/0.40 is what this skill emits. The trade-analyzer and playoff-p
 **Step 3**: Compute `playoff_matchup_quality` as in [normalization-rules](#normalization-rules), using the hand-specific opposing wOBA.
 
 **Example**:
-- Blake Snell (LAD, LHP) faces [SF, COL, SD, CHC, SF, MIL] during playoff weeks.
+- Synthetic illustration, not a sourced player forecast: Blake Snell (LAD, LHP) faces [SF, COL, SD, CHC, SF, MIL] during playoff weeks.
 - Opposing lineup wOBA vs LHP for each: [0.305, 0.340, 0.310, 0.315, 0.305, 0.320].
 - Volume-weighted average (equal weights, one game each for this illustration): 0.3158.
-- `playoff_matchup_quality` (LHP) = 50 + (0.310 - 0.3158) x 500 = 50 - 2.9 = **47** (slightly tougher than league average).
+- With an explicitly illustrative matching league LHP baseline 0.310, `playoff_matchup_quality` = 50 + (0.310 - (1.895 / 6)) x 500 = **47.08** (slightly tougher than that baseline). In a real run, source the baseline; 0.310 is not a default.
 
 **Switch pitchers**: For a rare switch-handedness pitcher or one with extreme reverse splits, note it in `red_team_findings` and use the hand that matches their actual deployment.
 
@@ -198,7 +189,7 @@ The default 0.60/0.40 is what this skill emits. The trade-analyzer and playoff-p
 
 **Doubleheader rule**: Two games on the same calendar day count as 2 games toward `playoff_games`. Many scraped schedule sources collapse doubleheaders into a single entry -- cross-check by comparing MLB.com to FanGraphs.
 
-**Quality caveat**: The second game of a doubleheader is often a bullpen game (position-player starts rarely). For the *opposing* team, this means facing a weaker pitching staff in that game -- which boosts `playoff_matchup_quality` for that game. The formula captures this automatically if the opp_staff_wOBA reflects recent usage, but for a confirmed bullpen-game doubleheader, note it explicitly.
+**Quality caveat**: A confirmed bullpen game can change the actual opponent mix. Record that uncertainty; this season-to-date staff heuristic does not automatically model it or justify an extra numeric bonus. Do not invent a changed wOBA for that game.
 
 **Makeup game rule**: If a game is postponed earlier in the season and the makeup falls inside the playoff window, it counts. Check MLB.com for "makeup" tags on the daily schedule. Flag any still-TBD makeup dates as red-team findings.
 
@@ -208,14 +199,13 @@ The default 0.60/0.40 is what this skill emits. The trade-analyzer and playoff-p
 
 ## Degraded-Data Behavior
 
-If web search cannot verify a schedule or opponent wOBA:
+If a schedule, opponent metric, or matching league baseline is missing/incompatible:
 
-1. **Reduce confidence**: `synthesis_confidence: 0.3` if any material fact is unverified.
-2. **Flag red team**: Add a finding listing the missing data and its likely magnitude of impact.
-3. **Do not emit a full signal**: If more than 20% of opponent wOBAs are missing for a team, emit that team's row with `playoff_matchup_quality: null` and note "insufficient opponent data."
-4. **Fallback to ERA**: If wOBA is unreachable but ERA is available, use the ERA fallback formula (see [opponent-quality-scoring](#opponent-quality-scoring)). Flag the fallback in `red_team_findings`.
+1. Return the exact missing fields and affected rows as `needs_input`, with source coverage and dates. Lower confidence in usable partial results and record the limitation.
+2. Preserve verified counts; an unverified schedule count remains null, not zero. If any metric required for a row is unavailable, set its quality and dependent holding_value to null. Do not drop missing opponents, impute a neutral 50, or substitute ERA/OPS/xwOBA.
+3. Exclude null rows from rankings, arithmetic, and trade recommendations that require them. Caller may use independent complete evidence with the limitation stated.
+4. Persist partial/null fields only when the caller's supplied schema explicitly supports them; otherwise return the payload inline with `needs_schema`, without claiming a saved signal. Never invent provenance to satisfy validation.
 
-**Never fabricate**. A null signal is preferable to a made-up number. Downstream agents treat null as blocking; they treat a fabricated number as truth.
 
 ---
 

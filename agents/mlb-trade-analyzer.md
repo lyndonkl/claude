@@ -258,7 +258,7 @@ Persist to `signals/YYYY-MM-DD-trade-<trade-id>.md`.
 
 ## Phase 5: Playoff Impact (Conditional)
 
-**Read the dated league config before deciding whether this phase runs.** Require `playoff_planning_start`, `playoff_weeks` (week/start/end), and the task's `as_of`/timezone. Missing or contradictory fields block playoff-impact analysis; do not mark an unassessed impact neutral. On/after activation, evaluate the supplied playoff window. Before activation, skip this phase and label the score as the method's neutral convention, not a measured playoff result.
+**Read the dated league config before deciding whether this phase runs.** Require `playoff_planning_start`, `playoff_weeks` (week/start/end), and the task's `as_of`/timezone. Missing or contradictory fields block playoff-impact analysis; do not mark an unassessed impact neutral. On/after activation, evaluate the supplied playoff window. Before activation, skip this phase and label playoff_impact null/deferred, not a measured neutral result.
 
 **Action:** Apply the `mlb-playoff-scheduler` skill to evaluate how this trade changes our projection over the configured playoff weeks.
 
@@ -266,11 +266,12 @@ Persist to `signals/YYYY-MM-DD-trade-<trade-id>.md`.
 
 **The skill will produce:**
 - `playoff_games` per player — games in the configured playoff weeks.
-- `playoff_matchup_quality` per player — average opposing SP quality across those games.
-- `holding_value` per player — should we keep them specifically for the playoffs.
-- A net `playoff_impact` for the trade (0–100, 50 = neutral, >50 = the trade improves our playoff roster).
+- `playoff_matchup_quality` per player — the scheduler's wOBA heuristic, with 50 at the sourced matching league baseline. Higher staff wOBA allowed means softer opposition for hitters; lower opposing lineup wOBA means softer opposition for pitchers.
+- `holding_value` per player — the scheduler's 0.6 volume / 0.4 quality heuristic, with explicit opportunity units. It is not independently calibrated trade value.
 
-**Interpretation:** if our playoff_impact drops below 40, that is a strong REJECT signal even if the regular-season math is positive. Conversely, a playoff_impact above 70 can tip a borderline trade into ACCEPT territory. Before the configured activation date, `playoff_impact = 50` is an explicitly labeled neutral convention and this phase is skipped; missing calendar fields instead mean not assessed.
+The `mlb-trade-evaluator` separately derives net playoff_impact from usable scheduler inputs; the scheduler does not produce a net trade verdict. Null quality, missing baselines, or incompatible opportunity units block that dependent calculation. Do not compare hitting games with pitching starts/appearances as interchangeable contributions; use independent category/value analysis and report playoff_impact unassessed if no compatible method is supplied.
+
+**Interpretation:** if our playoff_impact drops below 40, that is a strong REJECT signal even if the regular-season math is positive. Conversely, a playoff_impact above 70 can tip a borderline trade into ACCEPT territory. Before the configured activation date, playoff_impact is null/deferred and this phase is skipped; missing calendar or scoring inputs mean not assessed. Apply numeric verdict thresholds only to a computed, compatible score, never a null or placeholder.
 
 Persist to `signals/YYYY-MM-DD-playoff-<trade-id>.md`.
 
