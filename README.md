@@ -774,6 +774,8 @@ Fork, branch, and submit a PR. For skill changes:
 
 Use Claude's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) for progressive disclosure and evaluation guidance. A rubric score complements scenario checks; it does not establish that the workflow has been tested.
 
+For behavior changes, use synthetic inputs in a scratch workspace. Check a successful task, a missing required input or denied tool, and an unrelated request. Inspect actual skill/resource reads, delegation results, and saved artifacts; record the Claude version, installation mode, trace, and any unrun checks. Local Python and CLI validation do not establish live model behavior.
+
 Run the repository checks with Python 3.12 and Git (no Claude account required):
 
 ```bash
