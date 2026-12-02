@@ -18,7 +18,7 @@ Before using this method, read the [shared MLB runtime input contract](../mlb-le
 
 ## Example
 
-Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs. The illustrative probabilities below are not verified execution results or valid substitutes for a fresh run. The input/scoring gates in Steps 3–4 govern operational calls.
 
 **Scenario**: Week 3, K L's Boomers (Team 5) vs. Los Doyers. Wednesday AM (mid-week). 4 scoring days remain.
 
@@ -128,11 +128,11 @@ Use MLB.com schedules + probable pitcher grids. See [resources/methodology.md](r
 
 **Step 3: Build per-cat projection dicts**
 
-For each team, build a dict `{cat: {mean, stddev}}` where `mean` is the projected **final** (or remaining, consistently used across both teams — pick one convention) and `stddev` reflects uncertainty given remaining volume.
+For each team, build a dict `{cat: {mean, stddev}}` where `mean` is the projected **final-period** value and `stddev` reflects remaining uncertainty in that final value. Remaining-only comparisons discard observed leads and are not interchangeable with final projections.
 
-- [ ] **Counting cats** (R, HR, RBI, SB, K, QS, SV): `mean = current_total + Σ(per-player per-game rate × games remaining × daily_quality)`. `stddev ≈ 0.35 × expected_remaining` as a default CV.
-- [ ] **Ratio cats** (OBP, ERA, WHIP): `mean = (current_ratio × current_volume + projected_remaining_ratio × remaining_volume) / total_volume`. `stddev ≈ σ_per_obs / sqrt(total_volume)` — shrinks as total IP/PA grows.
-- [ ] Both dicts have identical keys and the exact league `cat_list`.
+- [ ] **Counting cats** (R, HR, RBI, SB, K, QS, SV): `mean = current_total + expected_remaining`, using sourced rates and matching remaining opportunities. `daily_quality` is a 0–100 ranking score, not a calibrated production multiplier; do not multiply rates by it or by an arbitrary normalization. Require supported dispersion, preserving zero only for deterministic outcomes. For a supported Poisson model pass `offset=current_total`, remaining intensity and consistent variance.
+- [ ] **Ratio cats** (OBP, ERA, WHIP): combine observed and projected numerators/denominators using the actual scoring definition. Model uncertainty of the final ratio with observed production fixed; a remaining-only standard deviation is not the final-ratio standard deviation. Unknown numerator, denominator or dispersion blocks the affected simulation.
+- [ ] Both dicts cover every unresolved category in the league `cat_list`, with no unknown keys; categories with evidence-backed resolved outcome overrides need no fabricated projection rows.
 - [ ] Use OBP (not AVG) and `qs_probability` (not W) from upstream `mlb-player-analyzer` signals — see Guardrails.
 
 See [resources/methodology.md](resources/methodology.md#building-per-cat-projection-dicts).
@@ -152,18 +152,24 @@ inputs to matchup-win-probability-sim:
   n_simulations:      10000
   random_seed:        42
   tie_rule:           <configured tie rule>
+  category_outcome_overrides: <resolved rule-based outcomes, if any>
+  projection_context: <period, as-of, sources, units, dispersion model>
 
 outputs consumed:
   matchup_win_probability  (float in [0,1])
   per_cat_win_probability  (dict[cat, float])
-  expected_cats_won        (float)
+  per_cat_tie_probability  (dict[cat, float])
+  per_cat_expected_points  (dict[cat, float])
+  expected_cats_won        (float; legacy name for expected category points)
   variance_estimate        (float)
 ```
 
-- [ ] All 10 cats present in both projection dicts
+- [ ] Every configured category has both projections or an evidence-backed resolved outcome override
 - [ ] Inverse-category directions match the supplied rules
 - [ ] Threshold and tie rule match the supplied scoring contract
 - [ ] Seed passed for reproducibility
+- [ ] Strict-win probabilities remain distinct from tie probabilities and expected points; retain scoring metadata for downstream consumers. Binary allocation methods must reject fractional scoring rather than reinterpret it.
+- [ ] Missing/unsupported inputs or a blocked simulator result stop numeric probability emission; no invented rates, tiny variance floors or fake successful runs.
 - [ ] Sim output fields captured and stored for Step 5
 
 **Step 5: Derive per-cat signals from sim output + state**
@@ -220,12 +226,12 @@ Validate output using [resources/evaluators/rubric_mlb_category_state_analyzer.j
 - The +30 volatility bonus in `cat_punt_score` (applied here, not in the sim) pushes SV to punt when sim reachability agrees.
 
 **Pattern 5: Ratio-cat "freeze"**
-- Late in the week, if opp is far below the IP/PA minimum (e.g., has 9 IP on Friday with no more starts), their ratio cats are locked at whatever they have.
-- Encode by setting opp ratio-cat stddev near zero and their mean at a punitive-or-forfeited value. The sim then returns `per_cat_win_probability ≈ 1.0` for those cats.
+- Read the exact minimum-volume and both-teams-fail rules. A projected shortfall is not proof of a final forfeit.
+- For a mathematically resolved outcome, pass an evidence-backed `category_outcome_overrides` value. Uncertain eligibility needs joint volume/scoring simulation or an unassessed overall probability; never encode it as a fake punitive rate.
 
 ## Guardrails
 
-1. **Never compute OBP/ERA/WHIP from rates alone — always include volume (PA/IP).** A .400 OBP in 10 PAs is not better than .342 in 82 PAs. The projection-dict mean/stddev for ratio cats must come from the weighted-average formula; the sim takes those as truth.
+1. **Never compute OBP/ERA/WHIP from rates alone — always include volume (PA/IP).** A .400 OBP in 10 PAs is not better than .342 in 82 PAs. The projection-dict mean/stddev require the supported final-ratio model and actual scoring denominator; a rate by itself is insufficient for a future projection.
 
 2. **QS is the #1 category, not Wins.** This league uses Quality Starts (6+ IP, ≤3 ER). A 5-inning outing scores zero. When projecting remaining QS, multiply each SP start by its QS probability (from `mlb-player-analyzer`'s `qs_probability` signal) — don't just count scheduled starts.
 
@@ -237,7 +243,7 @@ Validate output using [resources/evaluators/rubric_mlb_category_state_analyzer.j
 
 6. **Locked-in cats get pressure adjustments, not zero.** A locked-in win still has `cat_pressure ≈ 40` (it's banked). A locked-in loss still has `cat_pressure ≈ 20` (stop investing). Don't set them to zero — downstream agents use non-zero values to decide bench vs. drop.
 
-7. **Ratio cats need the minimum-IP/PA rule.** Read the supplied minimum-IP/PA rules and their actual penalty; missing rules block that projection. If either roster is tracking below the minimum late in the week, the ratio cat may auto-loss. Encode this in the projection dict (stddev → 0, mean → punitive) before calling the sim, AND add +20 `below_min_threshold` to `cat_punt_score`.
+7. **Ratio cats need the minimum-IP/PA rule.** Read the supplied minimum-IP/PA rules and their actual penalty; missing rules block that projection. If either roster is tracking below the minimum late in the week, the ratio cat may auto-loss. Pass a resolved outcome override only when rule and final eligibility determine it; otherwise require a joint model or block. Never invent a punitive rate. Keep any separately reported `below_min_threshold` risk flag distinct from a resolved outcome.
 
 8. **Never re-derive upstream signals.** `qs_probability`, `sb_opportunity`, `obp_contribution`, `save_role_certainty` come from `mlb-player-analyzer`. Read them from the signal directory; do not recompute.
 
