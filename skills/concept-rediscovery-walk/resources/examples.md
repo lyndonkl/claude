@@ -140,7 +140,7 @@ This is three single-concept walks fused at the end.
 
 **Learner:** Just Vⱼ?
 
-**Coach:** Test that: scores (1, 0, 0) give weights about (0.576, 0.212, 0.212), so the other values still contribute. Alignment alone is not enough. Only a sufficiently large score gap relative to the other keys makes the output approximately Vⱼ; finite unmasked scores do not produce exact hard selection.
+**Coach:** Test that: scores (1, 0, 0) give weights about (0.576, 0.212, 0.212), so the other values still contribute. Alignment alone is not enough. For fixed finite value vectors, the output approaches Vⱼ as its score gap grows relative to the other keys; finite unmasked scores do not produce exact hard selection.
 
 ---
 

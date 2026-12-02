@@ -56,7 +56,7 @@ QKᵀ is the matrix of all pairwise question-meets-advertisement scores — how 
 
 **Bridge.** softmax(QKᵀ)V *is* "for each token, ask its question, get a soft match score against every other token's advertisement, then take a weighted average of their content." Q, K, V have those three roles because the math forces them to: Q meets K via dot product (the question matches the advertisement), softmax sharpens into selection weights, V is what gets selected and averaged.
 
-**Verify.** If the unmasked scaled scores are (1, 0, 0), softmax gives approximately (0.576, 0.212, 0.212): alignment alone does not isolate a value. With (10, 0, 0), the first weight is about 0.99991 and output is close to V₁. Finite scores give a mixture; its concentration depends on score gaps, scaling and the number of keys.
+**Verify.** If the unmasked scaled scores are (1, 0, 0), softmax gives approximately (0.576, 0.212, 0.212): alignment alone does not isolate a value. With (10, 0, 0), the first weight is about 0.99991 ; output approaches V₁ as other weights vanish for fixed finite values. Weight concentration alone does not bound output error when other values are arbitrarily large. Finite scores give a mixture; its concentration depends on score gaps, scaling and the number of keys.
 
 ### Geometry-first learner
 
