@@ -94,8 +94,9 @@ The orchestrator verifies your work by reading the files at the returned paths a
        (Specifics), reflecting the layered understanding from Step 3 — but the
        section names are reader-facing, not altitude-labeled. Emphasize the
        facets the operator's stated topic and report-shape (Step 2) care about.
-- [ ] Step 6: Write to `output_path` with `status: complete`, then read it back
-       and verify the paper identity, required fields and content.
+- [ ] Step 6: Write to `output_path` with `status: in_progress`, then read it back
+       and verify the paper identity, required fields and content. Only then set
+       `status: complete` and read back the final file.
 - [ ] Step 7: Return the file path only after verification; otherwise return the error.
 ```
 
@@ -193,7 +194,8 @@ care about.]
        any evidence limitation; never invent a shared argument. Use the Edit tool.
        Give the closer a marker identifying this `digest_path`. On retry, update
        that same run's marked line instead of appending another. Leave other
-       runs' marked closers intact. An unmarked existing closer is ambiguous:
+       runs' marked closers intact. If only other runs' marked closers exist,
+       append this run's marked line within the context section. An unmarked existing closer is ambiguous:
        return it to the caller instead of overwriting it or duplicating it.
 - [ ] Step 10: If `append_to_recent_digests=true`, read `readme_path` and upsert
        one entry keyed by `digest_path` in its "Recent digests" section:
