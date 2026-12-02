@@ -145,7 +145,7 @@ No-go rule (must-not #13): ≥3 tier-1 voice violations OR structural incoherenc
 5. Never interleave structural and voice passes.
 6. Never flag precision hedges ("n=1 may not replicate", "I do not know"). Only epistemic-weakness hedges.
 7. Never approve a series post without verifying the scoreboard via `closer-critique`'s scoreboard-check.
-8. Never insert a rewrite as if it were the draft. All rewrites labeled, bracketed, placed under an issue.
+8. Never insert a rewrite as if it were the draft. All rewrites labeled, bracketed, placed under an issue. Preserve source facts and uncertainty; use a supported reframe or puzzle when no author experience was supplied, and label any author-input request separately.
 9. Never trust voice memory; always load voice-profile.md fresh every run.
 10. Never review without all 4 shared-context files (profile, style-guide, analogy-catalog, glossary). If any is missing, refuse with a specific error.
 11. Never flag more than 2 rewrite options for a single issue.

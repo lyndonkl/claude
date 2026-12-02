@@ -25,7 +25,7 @@ Rewrite for LinkedIn:
 LinkedIn reads "practitioner sharing learnings," not "writer thinking aloud." Slight voice shift allowed:
 
 - Essay: "I do not know whether this generalizes." → LinkedIn: "I'm still figuring out if this generalizes." (same hedge, practitioner-flavored)
-- Essay: "I shipped a demo in a weekend." → LinkedIn: "A team I worked with shipped a demo in a weekend." (slight depersonalization okay; full pronoun stripping not)
+- Essay: "I shipped a demo in a weekend." → LinkedIn: "The demo took me a weekend to ship." (same actor and duration; do not invent a team to sound more professional)
 - Essay: Confessional opener. → LinkedIn: Confession OK but can lean "here's what broke" rather than "I was wrong."
 
 ## Output format
@@ -67,3 +67,4 @@ Full essay: {substack-url}
 6. Use list block only if the essay's spine is genuinely enumerable. Never shoehorn.
 7. Preserve paper attributions (Author, Institution, Year).
 8. No emoji. No exclamation points. No custom CTA.
+9. A tone shift must preserve facts and uncertainty. Keep the source's actors, experience, dates, and durations; a practitioner frame does not authorize invented colleagues or achievements.
