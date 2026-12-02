@@ -7,7 +7,7 @@ description: Methodology for building a properly structured Claude Code skill (S
 
 Builds a Claude Code skill (the `SKILL.md` file plus any resource files and the evaluation rubric) from a structured set of extracted components and a synthesis verdict. The penultimate step in the skill-creator workflow.
 
-The skill is invoked by the calling agent (typically the `skill-creator` agent) once `synthesis-application` has produced a GO or GO_WITH_GAPS verdict on the extracted components. NO_GO sends the agent back upstream.
+The skill is invoked by the calling agent (typically the `skill-creator` agent) once `synthesis-application` has produced a GO or GO_WITH_GAPS verdict on the extracted components. NO_GO sends the agent back upstream unless the operator explicitly authorized construction despite that verdict. Carry that decision and its scope as a separate override; the original verdict stays NO_GO.
 
 ## Workflow
 
@@ -24,7 +24,8 @@ The skill is invoked by the calling agent (typically the `skill-creator` agent) 
 ## Inputs
 
 - `extracted_components`: structured terms / propositions / arguments / solutions from `component-extraction`
-- `synthesis_output`: the GO / GO_WITH_GAPS verdict from `synthesis-application` plus its gap-fill recommendations
+- `synthesis_output`: the unchanged GO / GO_WITH_GAPS / NO_GO verdict from `synthesis-application` plus its gap-fill recommendations
+- `gate_decision`: for GO_WITH_GAPS, the caller’s recorded operator decision to carry the gaps forward; for NO_GO, an explicit operator override with the permitted scope and acknowledged gaps. Missing authorization returns the blocked gate to the caller; do not infer it.
 - `target_dir`: where the skill should be written (typically `skills/{skill-name}/`)
 - `purpose_context`: e.g., `skill_extraction_from_methodology` (the standard case)
 
@@ -111,7 +112,7 @@ Structure: {file list}
 - Recommended next-pass focus: {1-2 specific improvements}
 
 ### Gaps from upstream synthesis-application
-{If the synthesis verdict was GO_WITH_GAPS, restate the gap list and how the construction addressed each (filled / deferred / surfaced as a TODO in the SKILL).}
+{For GO_WITH_GAPS or an explicitly overridden NO_GO, retain the original verdict, gap list, operator decision and permitted scope. State how each gap was addressed (filled with sourced evidence / deferred / surfaced as a TODO). An override permits construction; it does not establish completeness or a passing evaluation.}
 ```
 
 ## Anchoring against authoring best practices
@@ -143,7 +144,7 @@ The "extracted components" come from an existing skill that's grown too large or
 
 ## Guardrails
 
-1. **Don't construct without a GO verdict.** If `synthesis-application` returned NO_GO, return upstream — building a skill from incomplete components is wasted work.
+1. **Respect the recorded synthesis gate.** GO proceeds. GO_WITH_GAPS requires the operator’s recorded decision to carry the gaps. NO_GO returns upstream unless an explicit operator override permits construction; remain within that scope and preserve the failed verdict and unresolved gaps. Construction must not manufacture missing source evidence.
 2. **Keep the SKILL.md body under 500 lines.** Move detail into focused resources; this target is not a blanket limit on every supporting file.
 3. **Keep the rubric task-specific.** This workflow produces a rubric, but its scores supplement actual validation and do not certify behavior.
 4. **Don't over-engineer.** A 3-step methodology is Level 1 — don't build it as Level 3 because resources feel "more professional."

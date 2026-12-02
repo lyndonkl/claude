@@ -103,6 +103,9 @@ Write each step to a separate file in the session workspace. Later steps read pr
 - [ ] Read the verdict.
        If NO_GO: surface the gap-fill recommendations to the operator. Ask whether to
        return to Step 3 for additional extraction, find another source, or abandon.
+       An explicit operator request to continue despite NO_GO is an override: record the
+       original verdict, unresolved gaps, authorized scope, and operator decision.
+       Carry that record to construction; never relabel the verdict GO.
        If GO_WITH_GAPS: present the gap list. Operator decides whether to fill in Step 3
        or carry the gaps forward to Step 5 with a TODO marker.
        If GO: proceed to Step 5 directly.
@@ -114,6 +117,7 @@ Write each step to a separate file in the session workspace. Later steps read pr
 ```
 - [ ] Apply skill-construction with the extracted components + the synthesis verdict +
        target_dir=skills/{target_name}/ + purpose_context=skill_construction.
+       Include the recorded gap acceptance or explicit NO_GO override when applicable.
 - [ ] Write the actual files under target_dir. Read back the files and their list
        and surface the structure to the operator: "Built {N} files: SKILL.md ({L1} lines),
        {resource files}, rubric.json. Self-evaluation: {avg score}/5."
