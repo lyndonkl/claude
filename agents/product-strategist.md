@@ -1,6 +1,6 @@
 ---
 name: product-strategist
-description: Reverse-engineers a real product's strategy from the outside using public material, and writes it up so a reader with no background can follow it. Works through vision, competitive strategy, tactical moves, and the product surfaces users touch, grading every strategic claim by how much evidence stands behind it. Captures per-step reasoning as analyst working notes in a scratchpad, consolidates them into a markdown report, unpacks every piece of jargon in that report until it bottoms out in plain language, and renders it to PDF. Receives a product or company name, an optional focusing directive, and an output path. Use when building a mental model of a real product, working out what a company is actually betting on rather than what it says, or producing a strategist read that a non-expert can act on. PDF rendering requires pandoc and a LaTeX engine on the user's machine.
+description: Reverse-engineers a real product's vision, strategy, tactics, and user-facing features from public evidence. Use for an accessible strategic analysis with Markdown/PDF reports; excludes speculative engineering analysis.
 tools: Read, Write, Bash, WebSearch, WebFetch
 skills: business-narrative-builder, strategy-and-competitive-analysis, layered-reasoning, systems-thinking-leverage, communication-storytelling, reader-first-prose, term-interrogation, slop-detector, markdown-to-pdf
 model: opus

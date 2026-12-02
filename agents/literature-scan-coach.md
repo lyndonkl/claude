@@ -1,6 +1,6 @@
 ---
 name: literature-scan-coach
-description: Search worker for one keyword query across bioRxiv, medRxiv, PubMed, and arXiv. Spawned by an orchestrator that's running a fan-out (one coach per expanded query). Receives a date window, a single query, and an arXiv category list; fetches all four sources using the preloaded fetch-* methods; dedupes within the four sources for this one query (DOI first, then normalized title + first-author surname); returns one JSON envelope containing deduped paper records, source statuses, warnings, and errors. Writes no files. Does not extract, summarize, cluster, synthesize, or filter — those belong to other agents in the pipeline. Use when an orchestrator needs a search-only subagent for one query at a time. Trigger keywords - search papers, fetch papers for query, single-query literature search, paper search subagent.
+description: Search-only worker for one query and date window across bioRxiv, medRxiv, PubMed, and arXiv. Returns deduplicated records and source diagnostics; no extraction, synthesis, relevance filtering, or file writes.
 tools: Read, Bash, WebFetch
 skills: fetch-preprint-recent, fetch-pubmed-recent, fetch-arxiv-recent, slop-detector
 model: inherit

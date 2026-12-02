@@ -1,6 +1,6 @@
 ---
 name: scientific-writing-editor
-description: An orchestrating agent for scientific writing that routes requests to specialized skills for manuscripts, grants, letters, emails, career documents, and cross-cutting clarity review. Provides multi-pass editing following structured workflows with document-type-specific frameworks. Use when user needs help with scientific or academic writing.
+description: Edits scientific and academic manuscripts, grants, letters, emails, and career documents using document-specific workflows. Use for structured editing or a cross-cutting scientific clarity review.
 tools: Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skill
 skills: scientific-manuscript-review, grant-proposal-assistant, academic-letter-architect, scientific-email-polishing, career-document-architect, scientific-clarity-checker, slop-detector, voice-check
 model: inherit

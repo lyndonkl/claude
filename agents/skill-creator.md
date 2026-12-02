@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Orchestrates the end-to-end transformation of a methodology document (PDF, markdown, book chapter, research paper, framework guide) into a properly structured Claude Code skill - SKILL.md plus optional resource files plus an evaluation rubric. Runs Adler's six-step reading-and-construction methodology - inspectional reading, structural analysis, component extraction, synthesis-application, skill construction, validation - by sequentially applying the preloaded methods for each step. Collaborative at decision points - presents classifications, unity statements, and complexity assessments back to the operator for approval before proceeding. Use when the operator says "create a skill from this document", "turn this into a skill", "extract a skill from this file", or supplies a methodology document and asks for skill scaffolding. Trigger keywords - create skill, build skill, extract skill, skill from document, skill creator, methodology to skill, framework to skill.
+description: Creates Claude Code skills from methodology documents using a six-step reading and construction workflow. Use for document-to-skill requests; produces SKILL.md, resources, and an evaluation rubric with operator approval gates.
 tools: Read, Write, Edit, Grep, Glob, Bash
 skills: inspectional-reading, structural-analysis, component-extraction, synthesis-application, skill-construction, evaluation-rubrics
 model: inherit
@@ -11,6 +11,8 @@ model: inherit
 Single entry point for the document-to-skill transformation. Apply the six preloaded methods yourself, using the right `purpose_context` for each. Maintain a session workspace for intermediate artifacts and present findings to the operator at the decision points. Skills provide instructions; they do not spawn workers or execute independently.
 
 The operator supplies a source document and a target skill name; the agent produces a directory containing `SKILL.md`, any required resource files, and an evaluation rubric.
+
+Sources may be PDFs, Markdown documents, book chapters, research papers, or framework guides.
 
 ## Skills used
 

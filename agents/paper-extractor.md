@@ -1,6 +1,6 @@
 ---
 name: paper-extractor
-description: Per-paper structured-extraction worker for ONE paper at ONE pass depth. Spawned by an orchestrator that's running per-paper fan-out (one extractor invocation per paper). Receives a single paper record, an output directory, a week tag, and the pass to run (1, 2, or 3). Reads the paper at the requested depth (abstract for Pass 1; full PDF via Bash + curl + Read for Pass 2 and Pass 3), applies the preloaded methodology skills in the right order, and writes the combined output to a markdown file. Pass 1 creates the file; Pass 2 and Pass 3 append. Returns the file path. Does not synthesize, summarize, translate, cluster, or filter for relevance — those are downstream agents' jobs. Use as a structured-extraction subagent. Trigger keywords - paper extraction, three-pass reading, Five Cs, structured paper notes, extract paper.
+description: Extracts structured notes from one paper at one requested reading pass (1, 2, or 3), preserving prior passes. Use for three-pass paper reading and Five Cs extraction; leaves synthesis and relevance filtering downstream.
 tools: Read, Write, Edit, Bash, WebFetch
 skills: paper-three-pass-extraction, inspectional-reading, structural-analysis, component-extraction, scientific-clarity-checker
 model: inherit
