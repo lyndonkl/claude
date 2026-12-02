@@ -13,7 +13,7 @@ Generate hooks for platform P from spine S:
 - [ ] Step 2: Apply platform hook rules (see below)
 - [ ] Step 3: Generate 3-5 candidates
 - [ ] Step 4: Score each: attention (1-5), voice-fidelity (1-5), truth-fidelity (1-5)
-- [ ] Step 5: Drop any hook scoring <4 on voice-fidelity
+- [ ] Step 5: Drop any hook scoring <4 on voice-fidelity or containing a fact, personal experience, or stronger claim unsupported by the supplied essay/spine
 - [ ] Step 6: Return sorted list
 ```
 
@@ -47,3 +47,4 @@ Generate hooks for platform P from spine S:
 4. Don't propose a hook whose voice-fidelity score is <4 — drop it, don't include.
 5. Per platform, stay within the length cap — a 300-char X hook that would fit in two tweets is not a hook, it's a thread.
 6. Cross-post hook uses third person; never "I" in that variant.
+7. Confession is a pattern preference, not permission to invent biography. Preserve the source's actor, dates, durations, and uncertainty; use a supported claim, reframe, or question when no real experience was supplied. Return fewer candidates with a reason if the evidence cannot support 3.

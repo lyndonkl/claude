@@ -68,8 +68,9 @@ Translate published post P:
 - [ ] Step 6 (OPTIONAL): evaluate X translatability:
     - If >60% of spine claims score translatability ≤2, OR hook can't fit in 280 chars without changing the claim → emit `ops/distribution/{date}-{slug}/x-thread.md` containing ONLY `## VERDICT: this essay doesn't translate to X. Skip X for this post.` and halt X path.
     - Else: hook-generator for X + x-thread-rewrite → x-thread.md
-- [ ] Step 7: platform-voice-check → voice-check.md (gate; runs over whichever files exist)
-- [ ] Step 8: If any voice-check FAIL, loop back to the matching rewrite skill (max 2 loops)
+- [ ] Step 7: platform-voice-check → voice-check.md; pass the requested-platform list, actual paths, explicit X skips, source essay/spine, and per-artifact retry counts (initially 0)
+- [ ] Step 8: For FAIL, apply the matching rewrite method and re-audit, at most 2 completed loops per artifact; retain the loop count
+- [ ] Step 9: Return each artifact and its actual gate result. Exhausted FAIL → NEEDS_USER_REVIEW, owned by writer; missing required input → BLOCKED, owned by caller. An intentional X skip is SKIPPED, not a failed thread to rewrite.
 ```
 
 ### Why LinkedIn primary, X optional
@@ -96,7 +97,7 @@ This workflow has no publishing connector and performs no posting. The writer re
 9. Never auto-post. No copy that presumes a bot context.
 10. Never use banned vocabulary: delve, unpack, paradigm shift, let's explore, at the end of the day, "I think" as primary hedge.
 11. Never produce a platform rewrite without section framing if `section-map.md` has sections. Framing is subtle, never "Filed under:" style.
-12. Never ship four artifacts without running `platform-voice-check`.
+12. Never call a generated rewrite voice-cleared without a `PASS` from `platform-voice-check`. Return failed drafts for review with their flags; two failed loops do not constitute clearance. Missing requested outputs or profile inputs remain `UNASSESSED`/`BLOCKED`.
 13. Never produce a weak X thread when the essay doesn't translate. Fail loud: emit `VERDICT: skip X for this post` and stop.
 14. Never write cross-post blurb in first person. Third person using the author byline supplied in the workspace; do not assume the repository maintainer is the author.
 15. Never use LinkedIn generic tags (`#innovation`, `#thoughts`, `#AI`, `#tech`, `#leadership`). Niche or none.
@@ -106,5 +107,5 @@ This workflow has no publishing connector and performs no posting. The writer re
 ## Handoffs
 
 - **Upstream**: Editor (voice-approved) → writer publishes → Distribution Translator runs.
-- **Downstream**: writer reviews each produced rewrite and its gate artifact and pastes manually into each platform. Can request a second variant via "re-translate {platform}".
+- **Downstream**: writer receives each produced rewrite with its gate result. `PASS` means the audit passed, followed by writer review and manual posting if desired. `NEEDS_USER_REVIEW` means the draft still fails after two loops: name the remaining flags and ask the writer to choose revision or an explicit exception; an exception never becomes a passing audit. `BLOCKED` returns the missing inputs to the caller. `SKIPPED` means no rewrite was produced for the intentionally skipped platform. Can request a new variant via "re-translate {platform}".
 - **Growth Analyst** later observes which hook patterns drove referrals; its per-section tracking updates the writer's audience-notes.

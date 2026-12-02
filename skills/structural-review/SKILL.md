@@ -30,7 +30,7 @@ Structural review of draft D:
 Writer's signature shape (from voice-profile signature moves + opening/closing patterns):
 
 ```
-1. Confession / concrete admission (opener)
+1. Evidence-backed opener (confession / concrete admission when supplied; reframe / puzzle also valid)
 2. Reframe / thesis
 3. Exposition (mechanism, data, arithmetic)
 4. Pivot (usually a one-sentence paragraph)
@@ -42,7 +42,7 @@ Not every essay hits every beat — short reflective posts skip steps 3 and 5. S
 
 **Flag if**:
 - Hook is news-based or generic-opener (see `opener-critique`).
-- Step 3 (mechanism) appears before step 1 (confession). "In this post we'll explore" structure = tier-1.
+- Step 3 (mechanism) appears before the opening question or claim gives it a purpose. A supported reframe or puzzle satisfies step 1; do not require a confession when no personal experience was supplied.
 - Step 5 is missing in a full essay (not a series-log). Writer's voice has lived texture; its absence is a signal.
 - Step 6 is absent entirely (no close). Tier-1.
 - Buried topic sentence: the paragraph's point is in sentence 3 or later. Flag as tier-2.
@@ -59,8 +59,8 @@ Not every essay hits every beat — short reflective posts skip steps 3 and 5. S
 - Para 6 (37 w): "To summarize, both have merit."
 
 **Flags (structural)**:
-1. (Tier-1) Hook is generic ("In today's AI landscape…"). Expected: confession. Rewrites: (a) "I spent four months moving a RAG pipeline to a fine-tune. I was wrong about which would win." (b) "I had never shipped a fine-tune until last quarter."
-2. (Tier-1) Mechanism before confession. Structural ordering violates the writer's shape. Rewrite: restructure so confession precedes exposition.
+1. (Tier-1) Hook is generic ("In today's AI landscape…"). Suggested reframe: "RAG or fine-tuning: which should a team choose for its domain knowledge?" No personal history was supplied, so do not invent a confession.
+2. (Tier-2) The definitions arrive before the draft explains what would decide the choice. Suggest: state the decision question before exposition, using only the draft's claims.
 3. (Tier-1) No pivot paragraph. Suggest: insert one-sentence paragraph at ~paragraph 3.5 marking the turn.
 4. (Tier-1) Argument runs through a bulleted list (para 4). Rewrite: convert to 3 short paragraphs, one mechanism each.
 5. (Tier-2) Closer is "To summarize" — prompt residue + no bolded maxim. Rewrite: replace with a mechanism close (e.g., "**You're choosing where your domain knowledge lives — in weights, or in retrieval.**").
@@ -73,6 +73,7 @@ Not every essay hits every beat — short reflective posts skip steps 3 and 5. S
 4. Do not rewrite the draft. Rewrites are ≤2 sentences each, bracketed.
 5. Series posts (frontmatter `series: {slug}`) get a special-case: step 5 often IS the scoreboard+trade narration, not an extended applied case. Don't flag absence.
 6. If the draft is a how-to / methodology post (H2 headers throughout, numbered steps), the expected shape is different (intro → sections → wrap). Detect and adapt.
+7. Suggested rewrites preserve facts and uncertainty. Never invent lived experience, actors, or timelines to supply a missing structural beat; name the gap or use a source-backed alternative.
 
 ## Quick reference
 
