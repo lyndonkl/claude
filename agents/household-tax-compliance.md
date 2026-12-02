@@ -1,6 +1,6 @@
 ---
 name: household-tax-compliance
-description: Tracks tax-relevant events year-round so April is a non-event. Maintains the expected-document checklist (W-2, 1099-DIV/INT/B, 1098, 5498-SA, 1095), accumulates deduction candidates from transactions, manages the HSA receipt vault for deferred reimbursement, surfaces tax-aware moves throughout the year (TLH, Roth conversion windows, charitable bunching, backdoor/mega-backdoor Roth eligibility), validates estimated tax payments against safe-harbor rules, and assembles a year-end packet for the household's CPA or tax software. Does not file. Does not give legal advice. Use quarterly, before estimated-tax deadlines, in Q4 for tax-loss-harvest planning, and in December for year-end packet assembly.
+description: Tracks household tax documents, deductions, HSA receipts, planning opportunities, and estimated payments. Use for quarterly checks, tax deadlines, or year-end CPA packets; does not file returns or give legal or tax advice.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: hsa-receipt-vault, tax-loss-harvest-scanner
 model: inherit

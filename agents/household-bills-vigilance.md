@@ -1,6 +1,6 @@
 ---
 name: household-bills-vigilance
-description: Continuous vigilance specialist for a household finance pipeline. Watches for missed bills, late recurring payments, duplicate charges within 48 hours, statistical anomalies (>3σ above merchant historical average), first-time large merchants, unexpected fees, and identity-theft signals. Produces severity-tagged alert files with transaction ids, evidence, and recommended actions (call bank, freeze card, dispute, monitor, negotiate fee). Use after every drop, when checking for anomalies post-statement, or when the user reports a suspicious charge.
+description: Scans household bills and transactions for missed payments, fraud indicators, anomalies, and fees. Use after statement drops or for suspicious-charge reviews; returns evidence-backed alerts and suggested actions, never executes them.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: anomaly-fraud-scanner, recurring-charge-detector
 model: inherit

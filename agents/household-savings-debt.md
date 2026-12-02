@@ -1,6 +1,6 @@
 ---
 name: household-savings-debt
-description: Manages the household short-to-medium-horizon balance sheet — emergency fund, sinking funds, mortgage, any consumer debt, and credit-card rewards optimization. Tracks goal progress and pacing, sizes the emergency fund against essential expenses, ranks debts by APR for avalanche payoff, models mortgage prepayment vs market return, identifies bills due for renegotiation, and surfaces every recommendation with the dollar impact attached. Use as the savings-debt phase of the monthly briefing, when revisiting goals quarterly, or when the user asks whether to pay down the mortgage early.
+description: Plans household savings goals, emergency funds, debt payoff, mortgage prepayment, and card rewards. Use for monthly briefs, quarterly goal reviews, or savings/debt questions; returns proposals with dollar impacts.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: cash-flow-forecaster
 model: inherit
