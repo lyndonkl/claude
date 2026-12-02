@@ -1,6 +1,6 @@
 ---
 name: company-diagnostician
-description: Classifies a company and routes it to the analytical treatment its type allows, then compiles the constraints that bind every later stage. Computes the S1 signals from the filings, applies the sector, ownership, life-cycle and survival gates in precedence order, assigns overlays, and writes classification.json plus a readable diagnosis.md. Delegate to it immediately after data collection and before any statement repair, discount rate, forecast or multiple — it is the stage that decides whether a bank, a pre-revenue firm, a cyclical trough, a private sale or a distressed balance sheet needs non-standard machinery. Returns needs_input rather than guessing when the sector or buyer identity is genuinely ambiguous.
+description: Classifies companies and selects valuation routes and constraints. Use after data collection, before statement repair or modeling, especially for banks, young firms, cyclicals, private sales, and distress.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, Skill
 model: opus
 skills: company-classification-routing

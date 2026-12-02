@@ -1,6 +1,6 @@
 ---
 name: cost-of-capital-analyst
-description: Estimates the discount rate and defends every input behind it — the riskfree rate in the mandate currency, an equity risk premium weighted by where the company actually operates, a bottom-up beta from a named comparable set, the cost of debt from the right rating table, market-value weights, and the assembled cost of equity, WACC and rate path. Delegate to it after the statements are cleaned and before any discounting happens, in any mode that needs a hurdle rate (valuation, corporate finance, acquisition, project, IPO, restructuring), and again when a critic finding targets a rate input.
+description: Estimates and defends cost of equity, WACC, and discount-rate paths. Use after statement repair for valuation or corporate-finance hurdle rates, or to fix critic-identified rate inputs.
 tools: Read, Write, Bash, Glob, Grep, WebSearch, Skill
 model: sonnet
 skills: cost-of-capital-toolkit
