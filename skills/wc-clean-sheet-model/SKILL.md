@@ -26,10 +26,10 @@ The Director assigns the producing worker and exact output paths. In the initial
 - [ ] 1. Read inputs: team, opponent, fixture; the `fixture` signal (team xGA, opp xG, difficulty, p_advance) and supplied personnel facts; θ/k and composition only in stack mode
 - [ ] 2. Build expected_GA = blend(team defensive xGA-against-this-opponent, opponent attacking xG) × game-state and home/neutral adjustments
 - [ ] 3. p_cs = Poisson P(opponent scores 0 | expected_GA) = exp(−expected_GA), refined by defensive-quality and low-block/game-state tilt
-- [ ] 4. Per-player defensive EV: λ_cs(pos)·p_cs + clean-sheet-conditional save/defact terms − λ_concede(pos)·E[concede-bracket penalty]
-- [ ] 5. Stack: model the joint via a shared team-defence latent; compute P(whole stack clean) and the marginal-vs-joint gap → stack_corr_bonus
-- [ ] 6. Apply θ sign: amplify stack_corr_bonus when gain, discount when protect; flag Clean Sheet Shield fit if a full 3+1 stack vs a weak attack
-- [ ] 7. Emit the `clean-sheet` signal: p_cs, stack_corr_bonus, expected_ga, conceding downside, confidence
+- [ ] 4. STACK MODE ONLY — Per-player defensive EV: λ_cs(pos)·p_cs + clean-sheet-conditional save/defact terms − λ_concede(pos)·E[concede-bracket penalty]
+- [ ] 5. STACK MODE ONLY — model the joint via a shared team-defence latent; compute P(whole stack clean) and the marginal-vs-joint gap → stack_corr_bonus
+- [ ] 6. STACK MODE ONLY — Apply θ sign: amplify stack_corr_bonus when gain, discount when protect; flag Clean Sheet Shield fit if a full 3+1 stack vs a weak attack
+- [ ] 7. Emit the assigned `clean-sheet` signal: team mode returns p_cs, expected_ga, conceding distribution/downside and confidence; stack mode additionally returns assessed player/stack/θ fields. Team mode skips Steps4–6, computes only the team conceding bracket in Method4, and does not require player p60 or composition.
 ```
 
 ---
@@ -196,8 +196,8 @@ For stack-mode outputs the decomposition is mandatory: `wc-fitness-eval` reads c
 
 - **A clean sheet is a minority outcome.** Do not let `p_cs` drift above ~0.60 without a confirmed mismatch (`mismatch_list`); above 0.65 is a flag to re-examine `expected_GA`. Big favourites still concede.
 - **Never sum a stack as independent draws.** That is the exact error BB2 and this skill exist to prevent. A same-team GK + k defenders share **one** clean-sheet Bernoulli — report `p_stack_clean`, not `p_cs^(k+1)`.
-- **The bonus is two-sided.** Always emit `shared_floor` alongside `ceiling_correlated_haul`. A correlation that lifts the ceiling lifts the floor's depth equally — hiding the downside would mislead a protecting manager into a single fragile bet.
+- **The stack bonus is two-sided.** In stack mode, always emit `shared_floor` alongside `ceiling_correlated_haul`; neither is assessed in team mode. A correlation that lifts the ceiling lifts the floor's depth equally — hiding the downside would mislead a protecting manager into a single fragile bet.
 - **Respect the θ sign.** In stack mode, if `θ` is not supplied, return the missing input to the caller — do not silently default to neutral on a stack-heavy candidate; the sign flip is the whole point of the term for fitness.
-- **Gate on minutes.** Multiply CS-return EV by `p60` from the `scout` signal; a defender subbed at the hour is not a clean-sheet bank. A rotation-risk member also drags `ρ`-adjusted `p_stack_clean`.
-- **Consume, don't re-derive.** Team xGA, opponent xG, fixture difficulty and `p_advance` come from the `fixture` signal; injuries/minutes from the `scout` signal. Re-deriving them violates `signal-framework.md` and risks contradicting an upstream agent.
+- **Gate player/stack returns on minutes.** In stack mode, use member `p60` from the supplied personnel intermediate or completed scout signal. Do not require p60 for team p_cs/expected_ga; team mode performs no player or stack calculation. Preserve any player minutes uncertainty for the later EV/stack producer.
+- **Consume, don't re-derive.** Team xGA, opponent xG, fixture difficulty and `p_advance` come from the `fixture` signal; personnel facts from the supplied personnel intermediate or completed scout signal, with member minutes required only for player/stack calculations. Do not require a completed scout/EV signal to produce the initial team signal. Re-deriving them violates `signal-framework.md` and risks contradicting an upstream agent.
 - **Confidence discipline.** World Cup samples are tiny and the 2026 scoring values are provisional (`scoring-rules.md confirmed: false`). If `expected_GA` rests on unconfirmed xGA/xG or the clean-sheet point value is unverified, cap `confidence ≤ 0.35` and set `recheck_near_lock: true` until the back line and keeper are confirmed.
