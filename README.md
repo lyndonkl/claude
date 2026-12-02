@@ -2,7 +2,7 @@
 
 ![Skills](https://img.shields.io/badge/skills-270-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A production-ready library of **270 skills** and **85 orchestrating agents** for Claude Code.
+A library of **270 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
 
 It covers thinking frameworks, research, writing, design, and data/ML. It covers game theory and household personal finance. Larger teams handle specific domains: a 15-agent corporate finance and valuation suite, a 10-agent FIFA World Cup fantasy backroom, a 9-agent team for growing a Substack publication, and a 9-agent studio for learning ML-driven crop genetics. Also included: five reusable primitives for gated, verifiable research pipelines, and a 3-agent narrative team that turns researched evidence into long-form nonfiction.
 
@@ -21,7 +21,7 @@ For the tested Claude Code baseline, update commands, and migration from the ear
 
 ## I want to…
 
-Pick the fastest entry point for what you're trying to do. Most users start with an **agent** (which orchestrates many skills); power users invoke **skills** directly. The catalog uses short names; see [Using skills and agents](#using-skills-and-agents) for the names to use with each installation method.
+Pick the fastest entry point for what you're trying to do. Start with an **agent** for a complete workflow or specialist task, or invoke **skills** directly for individual methods. The catalog uses short names; see [Using skills and agents](#using-skills-and-agents) for the names to use with each installation method.
 
 | I want to… | Start here |
 |---|---|
@@ -75,9 +75,11 @@ flowchart LR
 
 ---
 
-## Orchestrating Agents
+<a id="orchestrating-agents"></a>
 
-Agents detect your need and route to the right skills. Each agent's page documents the skills it orchestrates and the workflow it runs.
+## Agents
+
+Agents include main-session orchestrators and specialist workers. Each agent's page defines its purpose, methods, and workflow; use the documented launch mode when delegation requires a main-session coordinator.
 
 | Agent | Domain |
 |---|---|
@@ -117,7 +119,7 @@ Agents detect your need and route to the right skills. Each agent's page documen
 | [**mlb-streaming-strategist**](agents/mlb-streaming-strategist.md) | Weekly pitching plan, two-start SPs, spot starts |
 | [**mlb-trade-analyzer**](agents/mlb-trade-analyzer.md) | On-demand trade offer evaluation with always-counter ladder |
 | [**mlb-category-strategist**](agents/mlb-category-strategist.md) | Weekly push/punt plan across the 10 H2H categories |
-| [**mlb-playoff-planner**](agents/mlb-playoff-planner.md) | July-onward positioning for weeks 21–23 playoff window |
+| [**mlb-playoff-planner**](agents/mlb-playoff-planner.md) | Playoff positioning using the supplied season calendar, playoff weeks, and trade deadline |
 | [**wc-director**](agents/wc-director.md) | FIFA World Cup Fantasy main-thread orchestrator — runs the evolutionary generation loop, presents decision boards, the manager decides |
 | [**wc-strategist**](agents/wc-strategist.md) | Population member — one archetype genotype per parallel spawn, builds a complete candidate squad/plan |
 | [**wc-evolution-engine**](agents/wc-evolution-engine.md) | Fitness, variance-clique selection, building-block crossover + repair, mutation, diversity guard |

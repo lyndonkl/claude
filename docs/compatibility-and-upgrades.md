@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.2` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `2.0.3` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -73,7 +73,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.2`, then start a fresh Claude session. Refreshing
+Check the reported version is `2.0.3`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -93,6 +93,12 @@ workspace guide before running specialized agents, and the
 [dependency setup](runtime-dependencies.md) before executing scripts. The release
 does not establish live model acceptance; missing runtime capabilities still
 produce explicit blocked steps.
+
+Version 2.0.3 aligns review evidence and writing completion gates, fixes biostat
+approval sequencing, derives household and MLB inputs from supplied configuration,
+and handles locked-category counts and zero-dispersion baselines. The inventory
+remains 85 agents and 270 skills. These are instruction and example corrections;
+they do not establish exhaustive authoring review or live model acceptance.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
