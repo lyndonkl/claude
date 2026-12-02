@@ -249,7 +249,7 @@ python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" value --in drivers.
 
 Then run `valuation-consistency-checks` before reading the answer. It re-runs the
 impossible screens mechanically on the finished model, checks that the terminal
-reinvestment rate equals `g / ROC`, and flags a terminal return on capital above the
+reinvestment follows the bundled rule (`g / ROC` for positive growth; zero for nonpositive growth, with no terminal capital release), and flags a terminal return on capital above the
 terminal cost of capital. Fix the offending input, not the output, and re-run.
 
 Two diagnostics decide whether the story survived contact with the arithmetic:

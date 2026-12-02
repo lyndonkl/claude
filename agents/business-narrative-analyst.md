@@ -207,7 +207,7 @@ negative early cash flow is the correct output here, not an error.
 **8. Set the terminal block deliberately.** The defaults are: growth at or below the riskfree
 rate, cost of capital at a mature company's level, and return on capital equal to the terminal
 cost of capital, meaning no excess returns. The reinvestment rate is computed by the engine as
-growth divided by return on capital, and is never set by hand. Terminal return on capital is
+growth divided by return on capital for positive growth; at zero or negative growth the bundled engine uses zero terminal reinvestment (no capital release). It is never set by hand. Terminal return on capital is
 the override most often left on by accident. Raising it above the terminal cost of capital
 claims a barrier to entry that survives in perpetuity. Name that barrier in the prose, or set
 the two equal.

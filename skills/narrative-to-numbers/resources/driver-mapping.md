@@ -227,7 +227,7 @@ Each default is overridable. Each override is a claim that has to appear in the 
 | Terminal growth | the riskfree rate in the valuation currency | nothing — it is a ceiling, and going lower is often right |
 | Terminal cost of capital | a mature company's rate, riskfree plus about 4.5% | an argument that this firm stays riskier or safer than mature peers |
 | Terminal return on capital | equal to the terminal cost of capital, so no excess returns | a named barrier to entry that survives in perpetuity |
-| Terminal reinvestment rate | computed as `g / ROC` | never override; the engine computes it |
+| Terminal reinvestment rate | `g / ROC` when g > 0; zero when g ≤ 0 (bundled no-capital-release convention) | never override the result; a capital-release model needs an explicit supported alternative |
 | Failure probability in the terminal phase | zero | a firm that could still fail after ten years is not in a stable phase |
 | Tax rate | migrated to the marginal rate, no loss carryforward left | a durable structural tax advantage |
 

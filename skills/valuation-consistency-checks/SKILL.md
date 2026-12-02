@@ -195,7 +195,7 @@ schedule pushed the rate down too far.
 Checks the bundled engine convention: for positive growth, `terminal.reinvestment_rate` equals `terminal.growth_rate / terminal.return_on_capital` and ROC must be positive. For zero or negative growth the engine floors reinvestment at zero (no terminal capital release). This is a model convention, not a universal identity for declining firms.
 
 Growth has to be bought. In the stable phase there is no efficiency growth left to harvest,
-so reinvestment is the only remaining source of growth, and the identity binds exactly. The
+so positive growth in this model requires matching reinvestment. The nonpositive-growth branch uses the floor described above. The
 classic sleight of hand is to assume capital spending merely offsets depreciation, assume
 no working capital need, and then apply positive real growth anyway. Zero net reinvestment
 is consistent only with roughly zero real growth.
