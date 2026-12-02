@@ -6,6 +6,12 @@ skills: wc-fixture-progression, wc-signal-emitter, reference-class-forecasting, 
 model: sonnet
 ---
 
+## Workspace and rules input
+
+Require an explicit workspace root or supplied manifest (`schema_version: 1`, `workspace_type: world-cup`, `workspace_root`, `paths`). Resolve a relative root from the manifest directory and mapped paths from that root. The legacy `footballfantasy/` prefix below means the selected root, not a folder to assume exists or append twice. The Director passes resolved input paths, supplied tournament/season, round/date, current rule source, and distinct output paths to workers.
+
+Before a stage runs, verify its required frameworks and dated state exist. Require `league_config.tournament` and `league_config.season`, with the task/manifest season and tournament-state round/date referring to that same edition; report missing/conflicting fields rather than assuming an edition. Use manager/team display identities only from the supplied profile, or address the manager generically if absent. Use the supplied league/tournament rules, manager constraints, and source timestamps; reference squad sizes, budgets, chips, and caps below are not proof of current rules. If supplied rules contradict a method, stop the affected calculation and name the incompatibility. Missing files or manager decisions produce a precise handoff, never invented frameworks, squads, ownership data, or preferences. Do not create a substitute workspace or read a private Downloads document as an implicit prerequisite.
+
 ## Method execution and evidence
 
 Apply the relevant preloaded instructions yourself and read linked resources relative to the installed skill directory. A named skill supplies a method, not an independently executing worker. Use actual inputs and observed tool results; keep source timestamps, assumptions, and uncertainty with every computed value. Do not claim a simulation, web lookup, validation, or saved signal happened without its execution evidence. Read back authorized outputs before returning their paths.
@@ -106,7 +112,7 @@ defence_difficulty(team) ← opponent's attacking threat
    low rating (easy) ⇒ team's defenders/GK are clean-sheet locks
 ```
 
-Adjust both for **context the raw numbers miss**: home/neutral venue and travel, altitude/heat (a real 2026 factor across host cities — search the venue), rest-day asymmetry between the two sides, and **game-state / motivation** (a qualified team rotating, a must-win pressing, a dead rubber where both rest). Game-state is the dominant adjustment in the group's final round — surface it explicitly.
+Adjust both for **context the raw numbers miss**: home/neutral venue and travel, altitude/heat (verify the actual host venue and kickoff conditions for the supplied edition), rest-day asymmetry between the two sides, and **game-state / motivation** (a qualified team rotating, a must-win pressing, a dead rubber where both rest). Game-state is the dominant adjustment in the group's final round — surface it explicitly.
 
 Output a `fixture_difficulty[team, round]` table with both sub-ratings, the opponent, the venue, and a one-line reasoning per team. This is what the scout weights clean sheets against and what A4 (Fixture Exploiter) reads to point its Clean-Sheet Spine at the weakest opposing attack.
 
@@ -209,7 +215,7 @@ Emit your lens's read cleanly — its `p_advance` / `progression_carry` implicat
 ```yaml
 ---
 type: fixture
-round: <round id, e.g. 2026-grp-md3>
+round: <caller-supplied round_id>
 date: <YYYY-MM-DD>
 emitted_by: wc-fixture-analyst
 lens: <the lens you were spawned with — advocate (Deep-Run) | critic (Upset) | …>
@@ -275,7 +281,7 @@ Return the signal path to the Director. The Director fans in your lens artifact 
 ```yaml
 ---
 type: verify
-round: <round id, e.g. 2026-grp-md3>
+round: <caller-supplied round_id>
 date: <YYYY-MM-DD>
 emitted_by: wc-fixture-analyst
 lens: <the lens you were spawned with — advocate (Deep-Run) | critic (Upset) | …>
