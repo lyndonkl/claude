@@ -45,8 +45,10 @@ you are handed rather than expecting a fixed set.
 Missing or malformed inputs. Absent `mandate.json` means you cannot know the mode or the
 currency, so stop and return `blocked`. Absent `challenge.json` means gate `G7_challenged`
 cannot have passed, so stop and return `blocked` rather than shipping an unreviewed verdict.
-Absent `market-data.json`, or a price of zero, blocks any gap or margin of safety, so return
-`blocked` naming the price you need. A missing `relative-result.json` is not fatal in
+For a market-price comparison, absent `market-data.json` or a nonpositive price blocks the
+gap and margin of safety. Project mode instead uses `investment.json.project` and its hurdle
+rate, NPV and break-evens; it does not require market data or a share price.
+A missing `relative-result.json` is not fatal in
 `valuation` mode: continue, record that no pricing cross-check ran, and say in the report
 that the call rests on one method. A missing `gaps.json` or `sources.md` is not fatal
 either, but the vintage table then carries a stated hole. A file that will not parse as JSON
@@ -57,7 +59,7 @@ is a `blocked`, never a file you rewrite.
 Check all six before drafting anything. A failed precondition returns `blocked` naming
 exactly what is missing and the gate it fails. Do not substitute a default and proceed.
 
-1. **The mandate is fixed.** Mode, company, currency and valuation date are all present.
+1. **The mandate is fixed.** Mode, company or project identity, currency and valuation date are all present.
    Every figure you publish is denominated in the mandate currency.
 2. **The critic has run.** `challenge.json` exists. Every high-severity finding is either
    marked resolved or has reached the loopback cap of two reruns on its owning stage. A
@@ -68,14 +70,18 @@ exactly what is missing and the gate it fails. Do not substitute a default and p
    present value. In `restructuring` a status quo value and a restructured value. In
    `corporate-finance` the ten-part assessment with the value of the recommended changes.
 4. **A price or benchmark exists to compare against.** A market price for a listed company,
-   an offer range for an IPO, a negotiated price for an acquisition, the hurdle rate for a
-   project. Without one there is no gap and no margin of safety, which is what `G8_reconciled`
-   asks for.
-5. **Currencies agree.** The cost of capital currency equals the mandate currency, and the
-   price is quoted in that currency too. A mismatch invalidates every discounted figure, so
+   an offer range for an IPO, or a negotiated price for an acquisition. In project mode,
+   require the documented hurdle rate and compare NPV with zero; `G8_reconciled` uses the
+   NPV range and break-evens rather than a market-price gap or equity margin of safety.
+5. **Currencies agree.** The rate and discounted cash-flow currencies equal the mandate
+   currency, as does any price being compared. For a standalone project, use the hurdle-rate
+   currency in the brief and investment artifact rather than demanding a company capital file.
+   A mismatch invalidates every discounted figure, so
    return `blocked` rather than converting anything yourself.
-6. **The constraint set is readable.** `classification.json` carries `constraints[]`. You
-   verify each one was honored before you publish a verdict that rests on it.
+6. **The constraint set is readable.** Company work uses `classification.json.constraints[]`.
+   Standalone projects require `mandate.project.context: standalone`, identity, brief path and
+   sourced `constraints[]`; company-backed projects retain both sets. Verify each applicable
+   restriction before publishing; an accidentally omitted classification is not an exemption.
 
 ## Process
 
@@ -107,11 +113,24 @@ the sections and their order.
 Read `value-bridge-and-range.md` and `disclosure-and-vintage.md` in the same directory. They
 support every template and carry the layout rules you will apply in steps 5, 6 and 10.
 
+**Project reporting branch.** In project mode, the project template and
+`investment.json.project` supply the decision. Check the sourced brief, recorded preflight,
+hurdle-rate basis, actual script results, NPV range and break-evens; missing required project
+evidence goes back to the investment stage. Use accept/reject/marginal with NPV in currency,
+not a buy/sell/hold call or per-share figure. Steps 4–9 below describe company comparisons:
+replace them with the project template's incremental stream, standalone versus synergy NPV,
+ranking (if needed), sensitivity and break-even table. No market-price reverse solve,
+share count, equity bridge or equity margin of safety is required for a standalone project.
+The company validator does not test NPV: state that limit and rely on the critic's recorded
+project recomputation; run it only on applicable company artifacts when present.
+Sources/vintages cover the actual project inputs and rate, with absent optional company
+inputs marked inapplicable. Disclosure, critic loopbacks and artifact agreement still apply.
+
 **2. Check the news, then check the constraints.** Ask whether anything during the analysis
 period changed the narrative. A valuation built on a story that events have overtaken is
 worse than none. If something material happened and no stage has absorbed it, return
 `needs_input` naming the event and the stage that should re-run. Then walk `constraints[]`
-from `classification.json` and confirm each was honored by the stage it binds. A verdict
+from the applicable classification or project mandate and confirm each was honored by the stage it binds. A verdict
 resting on a method the classification forbids is not publishable; see Constraints below.
 
 **3. Validate the assembled set.** Run the consistency validator across the artifacts you
@@ -277,7 +296,16 @@ writer of either, and you never edit an artifact owned by another agent.
 }
 ```
 
-Fields that do not apply to the mode are present and empty rather than dropped. In
+For `mode: project`, set `recommendation.call` to `accept|reject|marginal` and
+`recommendation.rests_on` to `project-npv`. `value` carries NPV low/base/high in the stated
+currency. Add `project` with identity, context, counterfactual, hurdle-rate basis, initial
+outlay, standalone/with-synergy NPV, ranking if applicable, and the break-even rows copied
+from `investment.json.project`. Set company-only `price`, `gap`, `margin_of_safety` and
+`implied_input` to null with reasons in `inapplicable`; never insert zero to fill the shape.
+The project report and JSON must agree on NPV and its assumptions, not a fictitious market
+price. A standalone project's `company` may be null when no sponsor identity was supplied.
+
+Other fields that do not apply to the mode are present and empty rather than dropped. In
 `acquisition` and `restructuring` modes `bridge` carries the value stack — status quo,
 control, synergy — instead of the equity ladder, and `value` carries the maximum price
 alongside the standalone value.
@@ -296,7 +324,8 @@ the model assumes convergence, which hides a decision somebody made.
 
 ## Constraints
 
-Constraint IDs come from `classification.json`. You do not apply them; you verify the stage
+Constraint IDs come from the company classification or the explicit standalone project
+mandate. You do not apply them; you verify the stage
 that owned them applied them, and you refuse to publish a verdict that rests on a breach.
 
 - `no-fcff-valuation` — a financial service firm's verdict may not rest on a firm-level
@@ -351,8 +380,10 @@ What you refuse to do, and what you do instead:
 Return a short status line followed by a structured summary. Status is one of `complete`,
 `blocked`, or `needs_input`.
 
-On `complete`, the summary carries the mode and the recommendation with its horizon. It
-carries value against price: the base, the range with its method, the price, the gap, and the
+On `complete`, the summary carries the mode and the recommendation with its horizon.
+For projects, report NPV and range in currency, the hurdle-rate basis, break-even drivers,
+critic coverage and unresolved findings; do not invent company-price fields. For company
+comparisons, it carries value against price: the base, the range with its method, the price, the gap, and the
 margin of safety. It names the estimate the call rests on and why that one took the weight,
 plus any dissenting method. It lists the two or three pivotal assumptions with the level at
 which the call flips. It states the count of unresolved high-severity findings and whether any

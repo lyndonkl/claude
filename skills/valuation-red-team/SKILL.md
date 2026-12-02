@@ -5,7 +5,7 @@ description: Attacks a finished valuation the way a skeptical reviewer would —
 
 # Valuation red team
 
-This is the adversarial pass. Someone has produced a value per share. Your job is to find
+This is the adversarial pass. Someone has produced a company value or a project NPV. Your job is to find
 the places where that number is not supported by the work behind it, and to say so in a
 form the owning agent can act on.
 
@@ -30,17 +30,27 @@ Set `SKILLS_ROOT` to the absolute installed directory containing the required sk
 
 ## Before you start
 
-You need the artifacts the analysis produced. At minimum: `classification.json`,
-`cost-of-capital.json`, `forecast.json`, `dcf-result.json`, and the prose files that carry
-the argument. In `acquisition`, `restructuring` and `ipo` modes you also need the stage
-artifacts for those paths.
+You need the artifacts the chosen route actually produced. For a standard company DCF,
+these include `classification.json`, `cost-of-capital.json`, `forecast.json`,
+`dcf-result.json` and the prose argument. Other company routes need their own model outputs;
+do not demand a standard DCF shape from a different engine. In `acquisition`,
+`restructuring` and `ipo` modes also require the stage artifacts for those paths.
 
-If gate `G6_valued` has not passed there is no equity value to attack. Return a `blocked`
+For `mode: project`, require the mandate, sourced project brief, completed
+`investment.json.project` and its prose companion. A declared standalone project uses
+`mandate.project` (identity, `context: standalone`, brief path and sourced constraint list)
+in place of company classification. Its brief must supply a documented hurdle rate with
+currency, claimholder, business/geography fit, derivation, source and date. Company-backed
+projects still require the company classification and rate inputs they actually used.
+Missing or inconsistent project evidence is blocked; a company market price, share count
+and DCF are not required just to review NPV.
+
+If gate `G6_valued` has not passed there is no completed mode-specific result to attack. Return a `blocked`
 status naming the artifact you are missing. Do not review a half-built model and grade it
 as if it were finished.
 
-Read `classification.json` first. The route decides which attacks apply and which are
-irrelevant. Running the growth-reinvestment attack on a bank valued by excess return
+Read the company classification, or the explicit standalone project mandate, first.
+The route decides which attacks apply and which are irrelevant. Running the growth-reinvestment attack on a bank valued by excess return
 wastes both your time and the analyst's.
 
 ## Step 0 — run the mechanical gate before you read anything
@@ -69,6 +79,23 @@ Pass only artifacts applicable to the route; an unreadable or invalid supplied f
 an ERROR. Inspect `skipped` as well as the exit code. Supply inputs for every required check
 that did not run, or record why a check is inapplicable; never omit a required artifact to
 turn an input error into a pass.
+
+## Project review before the company attack sequence
+
+Reproduce the investment analyst's recorded `project.py` payloads/results in scratch
+storage. Check the counterfactual, perspective, year-0/end-of-year timing, currency-matched
+hurdle-rate basis, incremental adjustments, side costs/benefits, terminal treatment, NPV,
+IRR reliability and sensitivity/break-evens. Trace assumptions to the brief and sources;
+check option values only where independently supported and never count their upside twice.
+The company validator has no `investment.json` input: its skipped DCF checks are not a
+project pass. Run it only for applicable company artifacts and record that limited scope.
+
+Use A1 for the project mandate constraints, plus company constraints when applicable.
+A2/A3/A10/A11 become the project's chronology, risk/benefit double counts, assumption
+traceability and NPV range. Apply A4/A5 only to the project's actual reinvestment or
+perpetuity claims. Do not invent an equity bridge, market-price reverse solve, peer set or
+acquisition merely to execute A6–A9. Mark inapplicable attacks with reasons and report
+project findings through the same six-key schema below.
 
 ## The attack sequence
 
@@ -279,7 +306,7 @@ whether it is probable.
 
 ### A8 · Comparable-set and pricing-route bias
 
-**What to check.** A relative valuation runs in every mode, and it is the easiest place to
+**What to check.** When a relative valuation belongs to the route, it is an easy place to
 reverse-engineer a conclusion. A peer set assembled after the target price can justify
 almost any number.
 

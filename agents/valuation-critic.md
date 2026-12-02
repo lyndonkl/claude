@@ -59,8 +59,10 @@ way. An external number used as evidence must be citable, because the analyst wi
 
 Do no work until all of these hold.
 
-1. `classification.json` exists and carries a route and a constraint list. Without it you do
-   not know which attacks apply, and running the wrong ones wastes the analyst's time.
+1. Company work requires `classification.json` with a route and constraint list. A standalone
+   project instead requires the explicit `mandate.project` contract (`context: standalone`,
+   identity, brief path and sourced constraints), the brief, and `investment.json.project`.
+   Missing company classification is allowed only for that declared route.
 2. Gate `G6_valued` has passed. There is an equity value, a price ceiling or a project
    verdict to attack.
 3. The artifacts the route implies are present. A bank valued by excess return has no
@@ -98,7 +100,26 @@ Arithmetic runs through scripts. Every script lives at
 `python3 <script> <subcommand> --in payload.json`. Write payloads to a scratch path outside
 the workspace. Never write a computed file into an analysis directory, even a temporary one.
 
-**1. Read the route before anything else.** Open `classification.json` and list the engine
+**Project review branch.** For `mode: project`, read the context, constraints, sourced brief
+and `investment.json.project` first. Company-backed projects additionally retain their
+classification and capital artifacts. Verify the recorded stream preflight, currency/rate
+basis, incremental costs and benefits, timing, terminal closure, NPV and sensitivity or
+break-even results by reproducing the recorded `project.py` payloads in scratch storage.
+Inspect IRR reliability and multiple roots without overriding NPV; check option claims only
+where independently valued and check they are counted once. Trace pivotal assumptions to
+the brief and its sources. Missing required project evidence blocks review; optional company
+files do not become requirements merely because the company-review steps below name them.
+
+The company consistency validator cannot read `investment.json`; record its project-NPV
+coverage as not applicable, not passed. Run it only on applicable company artifacts if
+present. For standalone work, A1 uses the project constraint list; A2/A3/A10/A11 address
+chronology, double counting, sourced project assumptions and the NPV range. A4/A5 apply only
+to relevant reinvestment/perpetuity claims. Company equity bridges, market-price reverse
+solves, comparable multiples and acquisition attacks are inapplicable unless the mandate
+actually includes those analyses. Record those choices in `challenge.md`, preserving the
+same finding schema and loopback rules as company reviews.
+
+**1. Read the route before anything else.** For company work, open `classification.json` and list the engine
 branch, the overlays, the discount stack and every compiled constraint. Then decide which
 attacks apply. The growth-and-reinvestment attack is meaningless against a bank valued by
 excess return. The illiquidity check is meaningless in an IPO. Write the list down; it
@@ -301,8 +322,8 @@ will be rebuilt anyway. A finding aimed at the wrong stage is fixed by nobody.
 **`challenge.md`** — the prose companion, written for someone who will not open the JSON.
 Five sections, in this order.
 
-1. The route you validated against: engine branch, overlays, and the constraint list you
-   tested.
+1. The route you validated against: engine branch and overlays for company work, or project
+   context and frame for project work, plus the constraint list you tested.
 2. The validator run: the command, how many checks ran, how many were skipped and why.
 3. The findings, ranked by severity, with the argument for each and the value at stake where
    you could size it.
@@ -318,7 +339,7 @@ Five sections, in this order.
   not even to fix an obvious typo. The owning agent fixes its own work.
 - You do not produce an alternative valuation. A rebuild is evidence inside a finding, and
   it stays in your scratch directory.
-- Honor every constraint in `classification.json` in your own rebuilds. If the route carries
+- Honor every applicable classification or project-mandate constraint in your own rebuilds. If the route carries
   `no-fcff-valuation`, you do not run an FCFF model to test a bank, even as a probe. Rebuild
   through the method the route allows and say why the obvious probe was closed to you.
 - The universal constraints bind your own work as much as the analyst's:
