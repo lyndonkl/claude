@@ -32,12 +32,12 @@ Overwrite `yahoo-mlb/context/team-profile.md` with the following structure. This
 | Field | Value |
 |---|---|
 | Record | W-L-T |
-| Rank | N of 12 |
+| Rank | N of configured league_size |
 | Level rating | (from Yahoo, if shown) |
 | Current opponent | (opponent team name) |
 | FAAB remaining | $NN |
 | Acquisitions used | N |
-| IL slots used | N of 3 |
+| IL slots used | N of configured IL capacity |
 
 ## Roster snapshot
 
@@ -70,7 +70,7 @@ roster:
 | SV | N | N | ... |
 | **Scoreline** | **W-L-T** | | |
 
-## Category standings (league-wide rank out of 12)
+## Category standings (league-wide rank out of configured league_size)
 
 | Cat | Our rank |
 |---|---|
@@ -213,7 +213,7 @@ Two tables are extracted from `...?lhst=stand`:
 
 Only record our rank and record in `team-profile.md`; full table only needs to appear in the signal file.
 
-**Per-category ranks (our team's rank in each of the 10 cats, out of 12):**
+**Per-category ranks (our team's rank in each of the 10 cats, out of configured league_size):**
 
 | Cat | Our rank | League leader value | Our value |
 |---|---|---|---|
@@ -246,7 +246,7 @@ Pulled from `/transactions`. Filter to rows with a bid amount (waiver claim wins
 | Player dropped | Name (or "—" if a drop to IL without add) |
 | Winning bid | `$N` |
 
-Remaining = $100 − sum of winning bids. See [resources/methodology.md](methodology.md#faab-remaining-computation) for edge cases (failed bids, trade-related adjustments, commish overrides).
+Remaining = configured initial budget + credits − debits − winning bids. See [resources/methodology.md](methodology.md#faab-remaining-computation) for edge cases (failed bids, trade-related adjustments, commish overrides).
 
 ---
 

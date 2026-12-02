@@ -28,7 +28,7 @@ This skill is a **baseball-specific orchestrator**. It does NOT compute auction 
 | 3 | `auction-winners-curse-haircut` | Return `adjusted_valuation` (Bayesian haircut for common-value) |
 | 4 | this skill | Estimate `N` from opponent profiles |
 | 5 | `auction-first-price-shading` | Return `shaded_bid` ((N-1)/N + distribution + risk adjustment) |
-| 6 | this skill | Apply baseball guardrails (April 40%, speculation 20%, $1 floor, role-cert floor) |
+| 6 | this skill | Apply configured conservation, speculation, legal-bid, and role-certainty limits |
 | 7 | this skill | Emit `faab_rec_bid`, `faab_max_bid`, rationale naming both delegations |
 
 **Invariant**: this skill never computes `(N-1)/N` or a common-value haircut directly. Any change to those primitives is made in the sibling skills.
@@ -64,10 +64,10 @@ FAAB Sizing Progress:
 ```
 
 **Step 1: Collect inputs** (ask caller if missing):
-- `acquisition_value` ($, 1-100 scale) -- from `mlb-player-analyzer`
+- `acquisition_value` (dollars in this league's actual budget units; a 0-100 score is not dollars) -- from `mlb-player-analyzer`
 - `positional_need_fit` (0-100) -- from `mlb-waiver-analyst`
 - `role_certainty` (0-100) -- from `mlb-player-analyzer`
-- FAAB remaining, week number, situation label
+- Configured initial and remaining FAAB, dated week, situation label, legal bid increment/minimum/zero-bid policy, `faab_conservation_until`, and the supplied season-pace policy
 
 **Step 2: Compute `base_value`** (baseball-specific layering):
 
@@ -81,7 +81,7 @@ base_value = acquisition_value
 
 Urgency: 1.4 (closer loses job / prospect called up); 1.2 (new opportunity); 1.0 (steady); 0.8 (wave); 0.7 (speculation).
 
-Pace base: 0.6 (Apr wk 1-4), 1.0 (May-Jun), 1.2 (Jul-Aug), 1.4/0.5 (Sept contending/eliminated). Then multiply by `league_inflation_ratio` from `tracker/faab-log.md` (see [methodology.md](resources/methodology.md#league-inflation-calibration)). Min 5 valid rows; else skip calibration and flag `low_calibration_data`.
+Read the base pace multiplier from the supplied season-pace policy for this run date/phase; the historical month/week table is illustrative. Missing policy returns `needs_input`. Then multiply by `league_inflation_ratio` from `tracker/faab-log.md` (see [methodology.md](resources/methodology.md#league-inflation-calibration)). Min 5 valid rows; else skip calibration and flag `low_calibration_data`.
 
 **Step 3: Classify `value_type`**:
 - `common_value`: headline prospect, named closer, star off IL (same info for all teams)
@@ -90,7 +90,7 @@ Pace base: 0.6 (Apr wk 1-4), 1.0 (May-Jun), 1.2 (Jul-Aug), 1.4/0.5 (Sept contend
 
 Default to `common_value` when uncertain (conservative; triggers haircut).
 
-**Step 4: Invoke `auction-winners-curse-haircut`** — keyed off CONTESTED bidders, not the full field:
+**Step 4: Invoke `auction-winners-curse-haircut`** — first resolve both counts under Step 5, then call with CONTESTED bidders, not the full field:
 ```
 inputs = { raw_valuation: base_value, value_type, n_informed_bidders: n_contesters,
            signal_dispersion: 40 (default) }
@@ -98,8 +98,8 @@ inputs = { raw_valuation: base_value, value_type, n_informed_bidders: n_conteste
 `n_contesters` = rivals realistically expected to bid on THIS specific target (see Step 5). **Do NOT pass the full plausible field here.** The winner's-curse haircut (Step 4) and the first-price shade (Step 6) MUST key off different counts — otherwise one "many bidders" signal is counted twice and we systematically under-bid contested closers/call-ups to ~58% of true value (audit 2026-06-02, the verified `mlb-faab-sizer` double-count). If `n_contesters <= 1` the target is effectively uncontested → the haircut short-circuits to 0 (treat as private-value). Consume `adjusted_valuation`; preserve `classification_rationale`. Dispersion defaults: 60 prospects, 30 established, 40 otherwise.
 
 **Step 5: Estimate the TWO bidder counts** from opponent profiles (they are deliberately different numbers; they converge only when a target is genuinely hotly contested):
-- `n_contesters` (drives Step 4 haircut) — rivals with positional_need > 50 AND faab > 20% original AND activity >= moderate AND a concrete reason to want THIS player. In our deflated market (modal winning bid $1-2) this is typically **1-2**, occasionally 3-4 for a confirmed closer change. Clamp [0, 6].
-- `N_field` (drives Step 6 shading) — the broader set who *could* plausibly bid. Clamp [1, 8]. Defaults: common superstar 6, role-player 3, private 1-2.
+- `n_contesters` (drives Step 4 haircut) — rivals with positional_need > 50 AND faab > 20% original AND activity >= moderate AND a concrete reason to want THIS player. Use observed bids in the supplied league; the old $1-2 modal market is not a default. Clamp [0, min(6, actual opponent count)].
+- `N_field` (drives Step 6 shading) — the broader set who *could* plausibly bid. Bound by the real league size and method range [1, 8]. Missing profiles require explicit caller-authorized scenario assumptions or `needs_input`; the historical 6/3/1–2 guesses are not observed counts.
 
 **Step 6: Invoke `auction-first-price-shading`** — keyed off the full field:
 ```
@@ -108,9 +108,9 @@ inputs = { true_value: adjusted_valuation, n_bidders_estimate: N_field,
            risk_aversion: 0.2 (bump to 0.4 for contending September),
            budget_remaining: faab_remaining }
 ```
-`shaded_bid` becomes pre-guardrail `faab_rec_bid`. Set `faab_max_bid = round(adjusted_valuation x 0.90)`.
+`shaded_bid` becomes pre-guardrail `faab_rec_bid`. Set the pre-guardrail ceiling to `adjusted_valuation x 0.90`; after caps, round down to the legal increment, within the remaining balance.
 
-**Step 7: Apply baseball guardrails** (see below). Never silently violate.
+**Step 7: Apply baseball guardrails** (see below). Never silently violate. PASS is terminal: return `status: pass` with reason and source inputs, omit numeric bid fields, and skip subsequent bid arithmetic. Log only with caller permission. Do not send null bid values through numeric signal validation; persist PASS only if the supplied schema defines it, otherwise return inline.
 
 **Step 8: Emit** via `mlb-signal-emitter`. User-facing rationale MUST name both sibling skills by purpose. Validate with [rubric](resources/evaluators/rubric_mlb_faab_sizer.json). Minimum 3.5.
 
@@ -126,13 +126,13 @@ inputs = { true_value: adjusted_valuation, n_bidders_estimate: N_field,
 
 ## Guardrails
 
-1. **April 40% cap**: weeks 1-13, `faab_max_bid` ≤ 40% of FAAB remaining. Flag `april_40pct_cap_triggered`.
+1. **Early-season 40% cap**: before the supplied `faab_conservation_until` (unless explicitly `none`), `faab_max_bid` ≤ 40% of FAAB remaining. Flag `april_40pct_cap_triggered`.
 2. **Speculation 20% cap**: if `situation=speculation` or `role_certainty<30`, cap at 20%. Flag `speculation_20pct_cap_triggered`.
-3. **$1 floor**: if `shaded_bid` rounds to $0 but `positional_need_fit >= 30`, bid $1 (rolling-list tiebreak). Otherwise bid $0 and flag `zero_bid_preservation`.
-4. **Role certainty floor**: if `role_certainty < 20`, force `faab_rec_bid = $0`. Flag `role_certainty_floor`.
+3. **Legal-bid floor**: apply the supplied minimum, increment, and zero-bid policy. A minimum bid cannot exceed remaining balance or the computed ceiling; return PASS when no legal bid fits. Do not assume $1 or a rolling-list tiebreak.
+4. **Role certainty floor**: if `role_certainty < 20`, return PASS (do not place a zero bid merely because zero bids are legal). Flag `role_certainty_floor`.
 5. **Regression override**: if `regression_index < -30`, cut `faab_rec_bid` by 30%. Flag `regression_luck_discount`.
 6. **Variant divergence**: advocate/critic differ >30% -> take critic. Flag `variant_divergence_applied`.
-7. **Budget floor (post-July)**: if week >= 14 and remainder < $5, flag `budget_floor_near_zero`.
+7. **Budget floor (after conservation)**: after the supplied conservation cutoff (or immediately for explicit `none`), if remainder < 5% of the configured initial budget, flag `budget_floor_near_zero`.
 8. **Log the decision**: every computation via `mlb-decision-logger` (including $0 bids).
 
 **Do NOT duplicate sibling caps**: the `0.9 x true_value` ceiling is enforced by `auction-first-price-shading`; the 35% haircut cap is enforced by `auction-winners-curse-haircut`. Trust them.
@@ -144,19 +144,19 @@ inputs = { true_value: adjusted_valuation, n_bidders_estimate: N_field,
 base_value = acq_value x (pos_fit/100) x (role_cert/100) x urgency x pace_calibrated
 
 adjusted_valuation = auction-winners-curse-haircut(
-    raw_valuation=base_value, value_type, n_informed_bidders=N, signal_dispersion)
+    raw_valuation=base_value, value_type, n_informed_bidders=n_contesters, signal_dispersion)
 
 shaded_bid = auction-first-price-shading(
-    true_value=adjusted_valuation, n_bidders_estimate=N,
+    true_value=adjusted_valuation, n_bidders_estimate=N_field,
     value_distribution="log-normal", risk_aversion=0.2, budget_remaining)
 
-faab_rec_bid = round(shaded_bid)          # then baseball guardrails
-faab_max_bid = round(adjusted_valuation x 0.90)
+faab_rec_bid = shaded_bid                # then all guardrails and legal rounding
+faab_max_bid = adjusted_valuation x 0.90  # cap by balance/policy, round down to increment
 ```
 
-**Inputs required**: `acquisition_value`, `positional_need_fit`, `role_certainty`, FAAB remaining, week, situation label, `regression_index` (optional).
+**Inputs required**: actual-dollar `acquisition_value`, `positional_need_fit`, `role_certainty`, initial and remaining FAAB, scoring-period dates/week, legal bid rules, conservation/season-pace policy, situation label, and optional `regression_index`.
 
-**Outputs**: `faab_rec_bid`, `faab_max_bid`, `value_type`, `N`, `adjusted_valuation`, `shaded_bid`, multipliers, guardrail flags, user-facing rationale.
+**Outputs**: `faab_rec_bid`, `faab_max_bid`, `value_type`, `n_contesters`, `N_field`, `adjusted_valuation`, `shaded_bid`, multipliers, guardrail flags, user-facing rationale.
 
 **Sibling skills:**
 - `@skills/auction-first-price-shading/` -- `(N-1)/N` + distribution + risk-aversion

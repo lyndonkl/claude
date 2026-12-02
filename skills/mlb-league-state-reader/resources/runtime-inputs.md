@@ -3,6 +3,13 @@
 Use this contract for direct skill calls as well as agent-led runs. Instructions
 and examples do not supply a user's league, private workspace, or Yahoo access.
 
+## Contents
+
+- [Workspace and handoffs](#workspace-and-handoffs)
+- [Identity and sources](#identity-and-sources)
+- [Factual snapshot compatibility](#factual-snapshot-compatibility)
+- [Rules](#rules)
+
 ## Workspace and handoffs
 
 Require a caller-supplied `workspace_root` and resolved task paths, or the plain
@@ -89,3 +96,36 @@ affected method. These methods were authored for OBP/QS H2H categories; if a
 method's assumptions do not fit the supplied format, return the incompatibility
 instead of pretending to support it. Names, IDs, budgets, dates, and player facts
 in worked examples are historical illustrations, never runtime defaults.
+
+For the affected operation, resolve these values from the supplied config or its
+documented mapping (not from a date or an example roster):
+
+- League state: `league_size`, ordered `roster_slots`, `cat_list`,
+  `cat_inverse_list`, `cat_win_threshold`, `tie_rule`, minimum-IP/PA rules,
+  `current_week` with its dated scoring-period start/end, and lineup-lock policy.
+- FAAB: `faab_budget` (initial allocation), current `faab_remaining`, dated
+  winning bids and signed credits/adjustments, `minimum_bid`, `bid_increment`,
+  `zero_bids_allowed`, and waiver tiebreak rules. Reconcile
+  `remaining = initial + credits - debits - winning_bids`; never use $100 as the
+  initial allocation or infer spending solely from a balance when adjustments
+  are possible. A missing/incomplete ledger means spending is unknown; a dated
+  observed balance can still be reported with its source and limitations.
+- Bid policy: `faab_conservation_until` (date or explicit `none`), a supplied
+  season-pace policy/multiplier, and any explicit dollar caps (including the
+  handcuff ceiling when closer bids are requested). Legacy dollar
+  bands in the methods are illustrative $100-budget heuristics, not current
+  recommendations. Recompute through `mlb-faab-sizer` with actual units and
+  rules. Unknown valuation units block a bid; do not reinterpret a 0–100 score
+  as dollars. Round bids to the configured increment without exceeding balance
+  or the computed ceiling; if no legal affordable bid exists, return PASS.
+- Playoffs: `playoff_planning_start`, ordered `playoff_weeks` with each `week`,
+  `start`, and `end`, plus `trades_enabled` and `trade_deadline` if enabled.
+  A trade method using a late-season weight change also needs
+  `playoff_trade_weight_from` (date or explicit `none`). Missing policy is a
+  blocker, not an implicit July 1/15 boundary. Pre-gate stubs carry null values,
+  a reason, and the actual activation date; a missing gate is not a valid stub.
+
+Require valid dates, compatible scoring, positive whole-dollar bid increments for the current auction methods, nonnegative
+balances, and unambiguous nonoverlapping playoff windows before the dependent
+step. Different roster counts, budgets, IDs, and valid calendars are inputs;
+unsupported scoring or transaction rules must be returned as incompatibilities.

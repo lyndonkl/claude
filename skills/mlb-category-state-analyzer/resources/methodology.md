@@ -32,7 +32,7 @@ Authoritative reference: `context/frameworks/category-math.md`.
 ### Primary source
 
 - **URL pattern**: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/matchup?week=<N>`
-- **Week `N`**: read from `context/league-config.md` (season start + today's date → week number).
+- **Week `N`**: read from `context/league-config.md` (dated current_week or a complete league calendar; do not infer from MLB opening day).
 - **Auth**: session-level Yahoo login handled by the browser/tool layer. If the page returns a login wall, degrade gracefully.
 
 ### What to extract
@@ -63,7 +63,7 @@ For each of the 10 categories, both teams:
 
 ## Projecting Remaining Games
 
-For each roster, count games from **tomorrow through Sunday** (or end-of-scoring-period).
+For each roster, count games from the run time through the configured scoring-period end, including unplayed games today.
 
 ### Hitter volume (for R, HR, RBI, SB, OBP)
 
@@ -220,13 +220,13 @@ Once both projection dicts are built, call the sibling skill:
 inputs:
   our_per_cat_projection:  <dict from above>
   opp_per_cat_projection:  <dict from above>
-  cat_list:                [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV]
-  cat_inverse_list:        [ERA, WHIP]    # lower-is-better
-  cat_win_threshold:       6              # Yahoo 10-cat majority
+  cat_list:                <verified compatible configured categories>
+  cat_inverse_list:        <configured lower-is-better categories>
+  cat_win_threshold:       <configured win threshold>
   sim_mode:                "monte_carlo"
   n_simulations:           10000
   random_seed:             42             # reproducibility
-  tie_rule:                "half"         # matches Yahoo H2H convention
+  tie_rule:                <configured supported tie rule>
 
 outputs:
   matchup_win_probability:   float in [0,1]
@@ -450,7 +450,7 @@ This is NOT a Wins league. A 6 IP / 0 ER with a no-decision scores a QS but not 
 
 Everything is tied at 0. `cat_position` = tied across the board. `cat_pressure` defaults to 50 + volume adjustments. Projection-dict means are entirely driven by roster strength × games remaining; stddevs are largest (full-week uncertainty). The sim returns per-cat probs driven entirely by roster-quality margins. Use the season-long roster strength as the signal source for per-player rates.
 
-### Sunday (last day)
+### Configured scoring-period final day
 
 Locked-in status applies aggressively. Projection-dict stddevs shrink dramatically; sim naturally returns `per_cat_win_probability` near 0 or 1 for most cats. Many cats will be locked — set their `cat_pressure` to 20 or 30 manually, `cat_reachability` will be 100 (locked win) or 0 (locked loss) via the sim. Signal confidence 0.95+.
 

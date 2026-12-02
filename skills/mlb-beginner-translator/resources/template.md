@@ -100,7 +100,7 @@ Advanced stats are almost never needed in user output. Translate the conclusion,
 
 | Term | First-mention gloss template |
 |---|---|
-| FAAB | "...spend $12 from your FAAB budget (every team gets $100 for waiver claims across the season)." |
+| FAAB | "...spend $12 from your FAAB budget (your configured season budget is $<initial_budget>; $<remaining> remains)." |
 | Waivers | "...he clears waivers (a 1-day claim window) tomorrow." |
 | Rolling waivers | "...if no one bids, rolling waiver priority decides -- whoever has the highest priority gets him, and then drops to the bottom." |
 | H2H Categories | "...you face one team each week and win the categories you end the week ahead in (head-to-head categories, H2H)." |

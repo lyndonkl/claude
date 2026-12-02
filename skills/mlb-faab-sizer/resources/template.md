@@ -24,7 +24,7 @@ target:
   situation_label: ________               # new-callup | closer-change | platoon-promotion | injury-replacement | steady-state | speculation
 
 signals_from_player_analyzer:
-  acquisition_value_usd: ___              # $ on 1-100 scale
+  acquisition_value_usd: ___              # dollars in the actual supplied budget units; not a 0-100 score
   role_certainty: ___                     # 0-100
   regression_index: ___                   # -100 to +100 (optional)
 
@@ -33,8 +33,8 @@ signals_from_waiver_analyst:
 
 budget_state:
   faab_remaining_usd: ___                 # $
-  faab_original_usd: 100                  # Yahoo default
-  week_number: ___                        # 1-26
+  faab_original_usd: ___                  # actual supplied initial allocation, not a default
+  week_number: ___                        # from the dated league calendar
   today: YYYY-MM-DD
   team_contending: true | false
 
@@ -76,7 +76,7 @@ output:
     inputs:
       raw_valuation: $___
       value_type: ____
-      n_informed_bidders: ___
+      n_informed_bidders: ___              # n_contesters; target-specific rivals
       signal_dispersion: ___              # 0-100
       mix_common_weight: ___              # only if value_type == mixed
     outputs:
@@ -86,7 +86,7 @@ output:
       applied: true | false
 
   # Step 4 -- N estimate (computed by this skill)
-  n_bidders_estimate: ___                 # 1-8
+  n_bidders_estimate: ___                 # N_field; bounded by actual league size and 1-8
   n_estimate_source: opponent_profile_scan | default_table
 
   # Step 5 -- DELEGATED to auction-first-price-shading

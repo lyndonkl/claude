@@ -76,7 +76,7 @@ Closer Tracker Progress:
 
 **Step 1: Pull the RotoBaller closer depth chart**
 
-Web-search `site:rotoballer.com closer depth chart 2026` or hit the URL directly. This is the primary source for all 30 teams. Record each team's top 3 relievers with the role tag RotoBaller assigns (Closer / Next Man Up / Committee / Setup).
+Web-search `site:rotoballer.com closer depth chart {configured season}` or hit the URL directly. This is the primary source for all 30 teams. Record each team's top 3 relievers with the role tag RotoBaller assigns (Closer / Next Man Up / Committee / Setup).
 
 See [resources/methodology.md](resources/methodology.md#primary-source-rotoballer) for the source hierarchy and how to handle stale pages.
 
@@ -118,7 +118,7 @@ See [resources/template.md](resources/template.md#speculation-target-table) for 
 
 - [ ] Each target is cross-referenced against Yahoo availability
 - [ ] Targets ranked by expected save share × availability
-- [ ] No speculation bid > $10 FAAB without category-strategist concurrence (SV is the most punt-worthy cat)
+- [ ] No speculation bid above the supplied handcuff ceiling without category-strategist concurrence; absent ceiling blocks the dollar recommendation (SV is the most punt-worthy cat)
 
 **Step 6: Emit signal file**
 
@@ -161,7 +161,7 @@ Validate using [resources/evaluators/rubric_mlb_closer_tracker.json](resources/e
 
 3. **Committees penalize even the current closer.** If three sources call a situation a committee, the named closer does not get an 85 score — they get a 55 at most. Volatility = low certainty, regardless of who just got the last save.
 
-4. **Never recommend a FAAB bid above $10 on a single handcuff without category-strategist concurrence.** SV is this league's most punt-worthy pitcher category. Over-spending on speculative saves drains FAAB that could land a two-start SP or a breakout hitter. The waiver-analyst enforces this ceiling.
+4. **Never recommend a bid above the supplied handcuff ceiling without category-strategist concurrence; require the current budget/balance and legal bid rules.** SV is this league's most punt-worthy pitcher category. Over-spending on speculative saves drains FAAB that could land a two-start SP or a breakout hitter. The waiver-analyst enforces this ceiling.
 
 5. **Velocity is the leading indicator.** A 1+ mph drop on a closer's fastball, sustained across 3+ outings, predicts role loss better than any single blown save. Weight velocity trend heavily in the scoring rubric.
 
@@ -206,7 +206,7 @@ All components 0-5, weighted equally, rescaled to 0-100.
 | 3. Stable closer | 70-85 | ADD handcuff only if cheap ($0-1) |
 | 4. Elite closer | > 85 | IGNORE handcuff unless injury |
 
-**Punt-SV trigger**: If 4+ of your 5 RP slots would need to be speculation closers to compete in SV this week, punt SV instead. Hand off to `mlb-category-strategist` with a `cat_punt_score` boost request.
+**Punt-SV trigger**: If at least 80% of your configured eligible RP/flex slots would need to be speculation closers to compete in SV this week, punt SV instead. Hand off to `mlb-category-strategist` with a `cat_punt_score` boost request.
 
 **Key resources:**
 

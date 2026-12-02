@@ -39,7 +39,7 @@ https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
 Parse:
 - Full active roster: positions C, 1B, 2B, SS, 3B, OF, Util, SP (multiple), RP (multiple), BN
 - Per player: name, position eligibility, MLB team, injury status, starting/benched today
-- `faab_remaining` ($ remaining from original $100)
+- `faab_remaining` (dated current balance, with configured starting allocation and adjustments recorded)
 - `waiver_priority` (from the configured league rules and current standings)
 
 Fetch once per target team. Repeat for each selected opponent.
@@ -100,7 +100,9 @@ Cross-reference with `mlb-closer-tracker` for `save_role_certainty` (don't trust
 ```
 moves_per_week = count(adds + drops in season-to-date) / weeks_elapsed
 
-faab_spent_pct = ($100 - faab_remaining) / $100
+faab_spent_pct = documented_winning_bid_total / faab_budget
+# If initial allocation is zero/missing or ledger incomplete: null + missing-input note.
+# Balance changes from trades/commissioner adjustments are not bidding spend.
 
 faab_avg_bid = total_faab_spent / count(successful waiver claims with non-zero bid)
              = null if count == 0
@@ -213,7 +215,7 @@ Hardcoded by week number at run time. Do not allow callers to override (prevents
 
 ### Algorithm
 
-For each of the 10 cats, compute the team's projected season total then rank-normalize against the 12-team league:
+For each of the 10 cats, compute the team's projected season total then rank-normalize against the verified current league catalog. Require complete comparable projections for all league_size teams and league_size > 1; otherwise return the missing coverage rather than a full-league rank:
 
 ```
 for cat in [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV]:
@@ -221,15 +223,15 @@ for cat in [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV]:
 
 # Rank-normalize within the league:
 for cat in [R, HR, RBI, SB, K, QS, SV]:                # counting stats: higher = better
-    rank = position of team_projection[cat] within all 12 teams, 1 = best
-    cat_strength[cat] = round(100 - (rank - 1) * (100/11))
+    rank = position of team_projection[cat] within all configured teams, 1 = best
+    cat_strength[cat] = round(100 - (rank - 1) * (100/(league_size - 1)))
 
 for cat in [OBP]:                                       # rate: higher = better (same as above)
     (same formula)
 
 for cat in [ERA, WHIP]:                                 # rate: LOWER = better
-    rank = position of team_projection[cat] within 12 teams, 1 = best (lowest)
-    cat_strength[cat] = round(100 - (rank - 1) * (100/11))
+    rank = position of team_projection[cat] within all configured teams, 1 = best (lowest)
+    cat_strength[cat] = round(100 - (rank - 1) * (100/(league_size - 1)))
 ```
 
 This yields: league-best in a cat -> 100, league-worst -> 0, median -> 50.

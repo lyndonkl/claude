@@ -28,7 +28,7 @@
       "name": "Sim Delegation",
       "1": "Did not invoke matchup-win-probability-sim (still computing reachability with old heuristic), or invocation missing required fields (cat_list, cat_inverse_list, cat_win_threshold, projection dicts)",
       "3": "Sim invoked with the correct projection dicts and cat_list; cat_inverse_list may be partially incorrect; cat_win_threshold set; seed not passed (non-reproducible)",
-      "5": "Sim invoked with well-formed inputs: cat_list = [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV], cat_inverse_list = [ERA, WHIP], cat_win_threshold = 6, both projection dicts present with all 10 keys, sim_mode = monte_carlo (default) with n_simulations ≥ 10000, random_seed supplied for reproducibility, tie_rule = 'half'. Outputs (matchup_win_probability, per_cat_win_probability, expected_cats_won, variance_estimate) captured and persisted to the signal file frontmatter along with sim_meta block."
+      "5": "Sim invoked with well-formed inputs: cat_list = [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV], cat_inverse_list = [ERA, WHIP], cat_win_threshold from the supplied config, both projection dicts present with all 10 keys, sim_mode = monte_carlo (default) with n_simulations ≥ 10000, random_seed supplied for reproducibility, tie_rule matching supplied rules. Outputs (matchup_win_probability, per_cat_win_probability, expected_cats_won, variance_estimate) captured and persisted to the signal file frontmatter along with sim_meta block."
     },
     {
       "name": "cat_reachability — Sim Output Consumption",
@@ -66,7 +66,7 @@
       "target_score": 4.5,
       "key_requirements": [
         "Always pass cat_inverse_list = [ERA, WHIP] — forgetting this silently inverts those two cats",
-        "Always pass cat_win_threshold = 6 for the 10-cat Yahoo league",
+        "Pass the current configured threshold and validate scoring compatibility before simulation",
         "Always pass a random_seed for reproducibility (downstream diff comparisons break without it)",
         "Both projection dicts must have identical keys matching cat_list exactly",
         "Convention for mean (final vs. remaining) must be consistent across teams"

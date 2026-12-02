@@ -81,7 +81,7 @@ Slot | Player (name, team-pos, status badge) | Opp / Game Time | Season Stats ..
 Parsing strategy:
 
 - **Find the roster table** by looking for the header row containing "Pos" and "Offense" or "Player" columns.
-- **Iterate rows in DOM order** — Yahoo renders slots in the canonical order (C, 1B, 2B, 3B, SS, OF×3, UTIL×2, SP×3, RP×2, P×5, BN×3, IL×3).
+- **Iterate rows in DOM order** — check rendered slots against the ordered roster_slots in the supplied config; do not impose an example roster.
 - For each row, extract:
   - `slot`: first cell's text (e.g. "C", "1B", "Util", "BN", "IL")
   - `player`: the hyperlinked player name (first anchor in the player cell)
@@ -103,7 +103,7 @@ The page has two key tables: the overall standings, and an expandable "Cat Stats
 - Extract: rank (column 1), W-L-T (columns 2-4 or a combined "W-L-T" column), GB.
 
 **Per-category rank:** Yahoo shows each team's total in each cat. To compute our rank in each cat:
-- Extract all 12 teams' values for each cat.
+- Extract every configured team' values for each cat.
 - For rate stats (OBP: higher=better; ERA/WHIP: lower=better), sort accordingly.
 - Our rank = position in the sorted list.
 
@@ -139,7 +139,7 @@ The transactions page lists every roster move in chronological order (newest fir
 - Iterate all transaction rows filtered to the configured user team ID.
 - For each row containing a `$N` token in the add line, extract: `date`, `player added`, `player dropped` (if any), `bid amount`.
 - Sum all bid amounts → `FAAB spent`.
-- `FAAB remaining = $100 − FAAB spent`.
+- `FAAB remaining = faab_budget + faab_credits - faab_debits - FAAB spent`.
 
 ### Free agents page
 
@@ -159,20 +159,20 @@ Do not rank or score players here — that is `mlb-waiver-analyst`'s job. This i
 **Formula:**
 
 ```
-FAAB remaining = FAAB budget − Σ(all winning bids this season)
+FAAB remaining = faab_budget + faab_credits - faab_debits - sum(winning bids this season)
 ```
 
-FAAB budget defaults to $100 (from `league-config.md`). Verify against Yahoo's "FAAB balance" header if visible — if they disagree, trust the ledger computation and flag the discrepancy in the signal.
+Read the initial budget and signed adjustments from the supplied current league/account records. Compare the reconstructed balance with the dated visible balance. If they disagree or the ledger is incomplete, report the discrepancy and withhold a verified spending/bid budget until reconciled; do not silently choose one.
 
 **Edge cases:**
 
-1. **Commish adjustment.** If the commissioner has manually adjusted balances, the transactions page may show an entry like "Balance adjusted by commissioner: -$5." Include this as a negative addition to "spent."
+1. **Commish adjustment.** If the commissioner has manually adjusted balances, the transactions page may show an entry like "Balance adjusted by commissioner: -$5." Record it as a signed adjustment (a -$5 balance adjustment is a debit); it is not a winning bid.
 
 2. **Trade-related FAAB swaps.** Yahoo doesn't typically allow trading FAAB in this format, but if the league has enabled it, a trade line may show "+$10 FAAB" or "-$10 FAAB." Adjust accordingly.
 
 3. **Ties / coin flips.** Continuous FAAB with rolling-list tiebreak means ties are broken by rolling list, not price. You still pay the bid you entered. No adjustment needed.
 
-4. **Season restart or re-draft.** Not applicable to this league format; if it ever occurs, reset `FAAB spent = 0` and note it.
+4. **Season restart or re-draft.** Require the supplied restart/redraft policy and new dated allocation; do not reset spending or assume zero.
 
 If the transactions page fails to load and Yahoo's "FAAB balance" header IS visible on the team page, use that as a fallback with `faab_confidence: 0.7` — it's usually accurate but occasionally lags by a few hours after a bid clears.
 
@@ -206,7 +206,7 @@ Yahoo shows a small badge next to each player's name indicating availability. No
 | Navigation timeout | `navigate` returns error or `get_page_text` is empty after timeout | Retry once. If still failing, apply [Paste Parsing](#paste-parsing) fallback for that specific URL. |
 | Rate limited (429, captcha) | Page text contains "unusual activity" or captcha markers | Wait 30 seconds, retry once. If still blocked, prompt user to solve captcha manually. |
 | Unknown layout (Yahoo A/B test or redesign) | Expected table markers not found | Dump first ~4000 chars of page text into signal file under `raw_capture:`, drop confidence for that page's fields to 0.4, and continue to next URL. |
-| Parse error (regex misses) | Row count doesn't match expected (26 for roster, 10 for cats) | Re-fetch using `read_page` (accessibility tree) instead of `get_page_text`. If still wrong, fall back to paste parsing. |
+| Parse error (regex misses) | Row count does not match the supplied roster slots/categories | Re-fetch using `read_page` (accessibility tree) instead of `get_page_text`. If still wrong, fall back to paste parsing. |
 
 **Golden rule:** Never silently drop a page. Every failure must appear in `degraded_pages:` in the signal frontmatter and be described in the `## Notes` section of the signal body.
 

@@ -5,9 +5,9 @@
     {
       "name": "Input Completeness",
       "weight": 1.0,
-      "1": "One or more required inputs missing or assumed without citation. FAAB remaining not verified against team-profile.md. Week number inferred rather than computed from today's date. Role_certainty or positional_need_fit used without source signal.",
+      "1": "One or more required inputs missing or assumed without citation. FAAB remaining not verified against team-profile.md. Week number guessed rather than resolved from the dated league calendar. Role_certainty or positional_need_fit used without source signal.",
       "3": "All required inputs present (acquisition_value, positional_need_fit, role_certainty, FAAB remaining, week number, situation label). Each value has a source but some are stale or lack timestamp.",
-      "5": "All required inputs present, each tied to a named upstream signal (mlb-player-analyzer for acquisition_value and role_certainty; mlb-waiver-analyst for positional_need_fit) with computed_at timestamps. FAAB remaining reconciled against the latest team-profile.md entry. Week number computed from today's date. Regression index included when available."
+      "5": "All required inputs present, each tied to a named upstream signal (mlb-player-analyzer for acquisition_value and role_certainty; mlb-waiver-analyst for positional_need_fit) with computed_at timestamps. FAAB remaining reconciled against the latest team-profile.md entry. Week number resolved from the dated league calendar. Regression index included when available."
     },
     {
       "name": "Multiplier Justification",
@@ -40,8 +40,8 @@
     {
       "name": "Guardrail Enforcement (baseball-specific)",
       "weight": 1.5,
-      "1": "April 40% cap not enforced before July. Speculation 20% cap not enforced on low role_certainty targets. Variant divergence ignored. $0 bids not considered. Or: stacks caps that are already applied by sibling skills (re-applies 0.9x-value cap, re-caps at budget_remaining).",
-      "3": "All baseball-side guardrails (April 40%, speculation 20%, variant divergence, regression luck, role-certainty floor, $1 floor, budget floor) implemented and flagged when triggered. Does not duplicate sibling caps.",
+      "1": "configured early-season 40% cap not enforced before the supplied conservation cutoff. Speculation 20% cap not enforced on low role_certainty targets. Variant divergence ignored. $0 bids not considered. Or: stacks caps that are already applied by sibling skills (re-applies 0.9x-value cap, re-caps at budget_remaining).",
+      "3": "All baseball-side guardrails (configured early-season 40%, speculation 20%, variant divergence, regression luck, role-certainty floor, configured legal-bid floor, budget floor) implemented and flagged when triggered. Does not duplicate sibling caps.",
       "5": "All 8 baseball guardrails run in defined order after the shading delegation returns. Each triggered guardrail named, original and capped values shown, and reflected in the user-facing rationale. Explicitly notes which caps are left to the sibling skills (0.9x-value -> shading; 35% haircut ceiling -> haircut) and does not re-apply them. No silent violations."
     },
     {
@@ -103,8 +103,8 @@
     },
     {
       "failure": "Over-bid in April",
-      "symptom": "faab_max_bid exceeds 40% of FAAB remaining and week <= 13 without the april_40pct_cap_triggered flag",
-      "detection": "Check ratio faab_max_bid / faab_remaining when week <= 13",
+      "symptom": "faab_max_bid exceeds 40% of FAAB remaining and as_of before the supplied conservation cutoff without the april_40pct_cap_triggered flag",
+      "detection": "Check ratio faab_max_bid / faab_remaining when as_of before the supplied conservation cutoff",
       "fix": "Enforce guardrail 1. Cap at 40% and flag."
     },
     {
@@ -123,7 +123,7 @@
       "failure": "$0 / $1 bid opportunity missed",
       "symptom": "shaded_bid rounds to $0 but output shows $2-3 rec",
       "detection": "Compare shaded_bid in first_price_shading_delegation output to final faab_rec_bid",
-      "fix": "Apply $1 floor (if positional_need_fit >= 30) or $0 preservation (if below). Never inflate above what the shading sibling returned unless a baseball guardrail explicitly raises it."
+      "fix": "Apply configured legal-bid floor (if positional_need_fit >= 30) or $0 preservation (if below). Never inflate above what the shading sibling returned unless a baseball guardrail explicitly raises it."
     },
     {
       "failure": "Variant divergence silently resolved",
