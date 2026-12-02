@@ -99,10 +99,12 @@ If any required output field is missing, treat that PDF as failed and add to the
 
 ## Phase 2 — Reconcile
 
-For every cash, credit, and (where applicable) mortgage statement, invoke `statement-reconciler`. Pass:
+For every checking, savings, and credit-card statement, invoke `statement-reconciler`. Map the parser's nested fields explicitly and pass:
 - `account_id` (from manifest)
-- `period_start`, `period_end`
-- `opening_balance_cents`, `closing_balance_cents`
+- `account_type` (from the matched account and parser `account.type`; stop on disagreement)
+- `period_start`, `period_end` (parser `period.start/end`)
+- `opening_balance_cents`, `closing_balance_cents` (parser `balances.opening_cents/closing_cents`)
+- `balance_convention: household_ledger` (confirmed by parser evidence; card debt balances and purchases are negative, payments positive)
 - `transactions[]` (already signed per the household-ledger convention)
 - `tolerance_cents: 100` (default)
 
@@ -112,7 +114,9 @@ If the reconciler returns `ok: false`:
 - Note the failure in the bookkeeping report.
 - Continue with other statements.
 
-Brokerage / 401k / HSA holdings statements skip reconciliation but get a different consistency check: the reported `total_value` should equal `Σ holding.value_cents` within a small tolerance. If not, alert.
+Brokerage / 401k / HSA holdings statements skip this flow identity. Map the document's reported total (`total_value_cents`, `total_balance_cents`, or `total_cents`, respectively) and compare it with holdings plus separately reported cash within the stated tolerance. Count cash once: if a cash/sweep fund is already in the holdings list, do not add that same cash balance again. Missing component coverage or an unexplained difference blocks that snapshot and raises an alert; never infer a missing cash value as zero.
+
+Mortgage statements also skip the cash/credit identity. Validate each reported payment's allocation (principal, interest, escrow, and any separately stated extra principal without double counting). Only reconcile a principal roll-forward when opening principal and all principal changes are supplied; payment totals alone cannot establish it. Record checks performed and unavailable checks separately. Missing required fields or contradictory totals block the snapshot; do not label an unperformed roll-forward as reconciled.
 
 ---
 
@@ -293,7 +297,7 @@ Before declaring bookkeeping complete:
 
 **Rule 3: Append, never mutate.** Every JSON record is a fact at a point in time. Corrections append a new record with `correction_of`. The history is the audit trail.
 
-**Rule 4: Integer cents end-to-end.** No floats anywhere in the data store. Display layer can convert, but storage and arithmetic stay in cents.
+**Rule 4: Integer monetary totals end-to-end.** Store balances, transaction amounts, and holding values as integer cents and use exact arithmetic for them. Fractional shares, per-unit prices at their printed precision, rates, and confidence scores retain their declared units and precision; do not coerce them to integer cents or round them to whole numbers.
 
 **Rule 5: Confidence is honest.** A 0.6-confidence categorization is surfaced as such; a 0.95 is not. Downstream agents read confidence and decide whether to act on a record.
 
