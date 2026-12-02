@@ -6,6 +6,7 @@ description: Computes P(we win at least K of N categories) for a head-to-head ca
 
 ## Table of Contents
 - [Example](#example)
+- [Input contract](#input-contract)
 - [Workflow](#workflow)
 - [Common Patterns](#common-patterns)
 - [Guardrails](#guardrails)
@@ -13,9 +14,7 @@ description: Computes P(we win at least K of N categories) for a head-to-head ca
 
 ## Example
 
-**Scenario**: Yahoo MLB 10-category H2H matchup, Week 8, threshold = 6 of 10. Categories: R, HR, RBI, SB, OBP (hitting); K, ERA, WHIP, QS, SV (pitching). ERA and WHIP are inverse (lower is better).
-
-**Inputs** (remaining-week projections for both teams; mean = expected output, stddev = uncertainty):
+**Synthetic model check**, not a live league recommendation: ten categories, strict category wins, threshold 6. These are final-period projections under independent normal distributions; the low-count normal assumptions are illustrative, not validated baseball forecasts. ERA and WHIP are inverse.
 
 | Cat | Our mean | Our stddev | Opp mean | Opp stddev | Inverse? |
 |-----|----------|-----------|----------|-----------|----------|
@@ -30,212 +29,120 @@ description: Computes P(we win at least K of N categories) for a head-to-head ca
 | QS | 4 | 1.5 | 3 | 1.4 | no |
 | SV | 2 | 1.2 | 5 | 1.5 | no |
 
-**Run both modes** with `random_seed=42`, `cat_win_threshold=6`, `n_simulations=10000`:
+Using the unrounded normal probabilities gives:
 
-**Monte Carlo output**:
-- `matchup_win_probability` = 0.612
-- `expected_cats_won` = 6.18
-- `variance_estimate` = 2.42 (variance of cats-won count)
-- `per_cat_win_probability`: R 0.64, HR 0.35, RBI 0.47, SB 0.72, OBP 0.64, K 0.64, ERA 0.65, WHIP 0.68, QS 0.69, SV 0.08
+- `per_cat_win_probability`: R .646649, HR .353351, RBI .466908, SB .733914, OBP .633508, K .644922, ERA .644922, WHIP .690854, QS .687002, SV .059175.
+- Poisson-binomial: `matchup_win_probability = .526091`, `expected_cats_won = 5.561206`, `variance_estimate = 2.075626`.
+- A reproducible 10,000-draw example using Python `random.Random(42).gauss`, drawing our side then opponent for each category in the displayed order: probability `.5172`, mean `5.5455`, sample variance `2.088139`. This sampling difference is within two estimated standard errors (about `.0050` each); it does not establish a different correlation model.
 
-**Poisson-binomial output** (for comparison, uses the same per-cat win probs as inputs to the PB recurrence):
-- `matchup_win_probability` = 0.605
-- `expected_cats_won` = 6.18 (exact — sum of per-cat probs)
-- `variance_estimate` = 2.11 (variance of sum of independent Bernoullis)
+This is a close matchup under the stated assumptions. Pass the probability and uncertainty to the downstream variance policy; do not infer an automatic strategy from the word “favorite.” See the [template](resources/template.md#worked-example-yahoo-mlb-10-cat) for the full input and reproducible draw order.
 
-Interpretation: we are a modest favorite (~61%). SV is a hard-punt cat (8% win). HR is contested but we lean losing. The six most defensible pushes are SB, QS, WHIP, ERA, R, K (and OBP). Downstream `mlb-lineup-optimizer` uses `win_prob = 0.612` to classify us as a favorite → damp variance.
+## Input contract
+
+Required:
+- Nonempty unique `cat_list`, `cat_inverse_list` subset, and both `our_per_cat_projection` / `opp_per_cat_projection` covering every category without a resolved outcome override; no unknown extra keys.
+- Each projection has finite `mean` and nonnegative finite `stddev` in the category's natural units. Zero means deterministic; missing uncertainty is not zero and must not be replaced with a tiny floor.
+- `cat_win_threshold` and `tie_rule` from the caller's scoring contract. `tie_rule` is `strict` (ties score zero) or `half` (ties score 0.5); no universal league default. The supported matchup event is **category score >= threshold**. Require a positive threshold no greater than the category count, integer for strict scoring or half-integer for half scoring. If the actual win/tie/tiebreak rule cannot be represented by that event, return blocked rather than mislabel it a win probability.
+- Final-period projections: counts include observed totals plus remaining production; ratio projections combine actual numerators/denominators with projected remaining production. Remaining-only comparisons can discard an existing lead. Include the as-of time, period, units, sources and assumptions.
+
+Options: `sim_mode` (`monte_carlo` default or `poisson_binomial`), `n_simulations` (positive integer, at least 1000; default 10000), integer `random_seed`, `return_sim_trace` (default false), per-category `distribution_family` (`normal` default or `poisson`), and `cat_correlation_matrix` (null by default).
+
+For Poisson counts, each side additionally supplies `offset` (observed nonnegative integer count, default 0). `mean` remains the **final mean**; sample `offset + Poisson(mean - offset)`. Require nonnegative remaining mean and `stddev² = mean - offset` within a stated numeric tolerance. Do not ignore conflicting dispersion inputs. A different count distribution needs an explicitly supported model, not silent substitution.
+
+Optional `category_outcome_overrides`: a map from category to `win`, `tie`, or `loss`, with source/rule evidence, for already resolved outcomes such as a confirmed minimum-volume forfeit. These categories need no projection values: skip their draws and use the resolved score directly (null draws in traces). Do not encode forfeits as fictitious ERA/OBP values. Uncertain eligibility needs a joint scoring/volume model; if unavailable, block the affected overall probability.
+
+See [resources/template.md](resources/template.md#input-schema). Missing inputs or unsupported semantics return a blocked result naming the gap; do not fabricate numeric outputs. Use a real computation tool. If unavailable or execution fails, report that limitation; do not claim simulations ran.
 
 ## Workflow
 
-Copy this checklist and track progress:
-
 ```
 Matchup Win Probability Simulation Progress:
-- [ ] Step 1: Validate inputs and cat_list coverage
-- [ ] Step 2: Choose sim_mode (monte_carlo or poisson_binomial)
-- [ ] Step 3: Apply inverse-cat handling
-- [ ] Step 4: Run simulation with seeded RNG
-- [ ] Step 5: Compute per-cat and overall win probabilities
-- [ ] Step 6: Emit outputs with variance and optional sim_trace
+- [ ] Step 1: Validate projections, units and scoring contract
+- [ ] Step 2: Select a compatible mode and distributions
+- [ ] Step 3: Apply inverse comparison and resolved outcome rules
+- [ ] Step 4: Execute seeded simulation or deterministic recurrence
+- [ ] Step 5: Separate win probability, tie probability and category points
+- [ ] Step 6: Return outputs, assumptions and audit trace
 ```
 
-**Step 1: Validate inputs**
+### Step 1: Validate inputs
 
-Confirm every cat in `cat_list` has an entry in both `our_per_cat_projection` and `opp_per_cat_projection`, each with `{mean, stddev}`. Confirm `cat_win_threshold <= len(cat_list)`. Confirm `cat_inverse_list ⊆ cat_list`. See [resources/template.md](resources/template.md#input-schema).
+Check the input contract before calculating. Validate dates, matching period/units, observed totals, supported ratio uncertainty, category keys and finite parameters. A qualitative quality score is not a projection mean or dispersion estimate. Preserve valid deterministic rows; reject negative or unknown standard deviations.
 
-- [ ] Every cat in `cat_list` has both sides' projections
-- [ ] `stddev > 0` for all cats (zero stddev blocks correct simulation; use small floor if unknown)
-- [ ] `cat_win_threshold` in `[1, len(cat_list)]`
-- [ ] All `cat_inverse_list` entries are valid cat names
-- [ ] If `sim_mode == "monte_carlo"`, `n_simulations >= 1000` (10k default; 100k for tight confidence)
+### Step 2: Choose mode
 
-**Step 2: Choose sim_mode**
+- **Monte Carlo** supports independent normal or Poisson categories, half-point ties, and the normal correlation model defined in [methodology](resources/methodology.md#correlated-categories).
+- **Poisson-binomial (PB)** supports independent **binary strict wins** only. Reject `tie_rule=half` and any supplied correlation matrix; never substitute expected half-points for Bernoulli probabilities. Per-category strict-win probabilities may come from normal or Poisson models, with correct tie mass.
+- A correlation matrix with any non-normal category is unsupported by this joint-normal method. Request a compatible joint model or report blocked; do not silently ignore it.
 
-Default to `monte_carlo` for operational decisions (full distribution of cats-won). Use `poisson_binomial` when you need a deterministic, sub-millisecond answer and are willing to assume per-cat independence. See [resources/methodology.md](resources/methodology.md#when-to-use-which-mode).
+### Step 3: Apply comparison rules
 
-- [ ] `monte_carlo`: when you need `sim_trace` for audit, when distributions are non-normal, or when per-cat correlations are passed
-- [ ] `poisson_binomial`: when you need a fast closed-form approximation, or when calling this skill inside an inner optimization loop
+Keep both sides' draws in natural units. Compute `margin = our_draw - opp_draw`, negating for inverse categories. Positive is a strict win, zero a tie. Use documented resolved outcome overrides directly without drawing that category. No extra rounding of draws unless supplied scoring rules explicitly require it; such rounding must also be modeled when deriving PB probabilities.
 
-**Step 3: Apply inverse-cat handling**
+### Step 4: Execute
 
-For every cat in `cat_inverse_list`, flip the comparison: our team wins the cat when our draw is **less** than the opponent's draw (ERA 3.50 beats ERA 4.20). The cleanest implementation is to negate the margin `(our_draw - opp_draw) → (opp_draw - our_draw)` for inverse cats before counting the win. See [resources/methodology.md](resources/methodology.md#inverse-category-handling).
+For MC, seed a local RNG and draw both sides independently from the selected per-category distribution, or use the documented joint normal covariance model. Zero standard deviation returns the mean exactly. For each category and simulation record:
 
-- [ ] Identify inverse cats from `cat_inverse_list`
-- [ ] Negate margin (or flip comparison) per cat
-- [ ] Verify the per-cat win prob for a known-inverse cat aligns with intuition
+```
+strict_win = 1 if margin > 0 else 0
+is_tie = 1 if margin == 0 else 0
+category_points = strict_win + (0.5 * is_tie if tie_rule == "half" else 0)
+score = sum(category_points)
+matchup_won = (score >= cat_win_threshold)
+```
 
-**Step 4: Run simulation**
+For PB, obtain each **strict-win** probability from its distribution. Independent normals use `Phi(oriented_mean_margin / hypot(our_sd, opp_sd))`; if both SDs are zero, compare the means exactly. Independent Poisson differences use a discrete tail, including offsets; see [methodology](resources/methodology.md#non-normal-distributions). Resolved overrides supply their exact probabilities without projections. Apply the recurrence to the unrounded probabilities:
 
-With `random_seed` set, draw paired outcomes (one per team per cat per sim) from the configured distribution (normal default) and score each sim.
+```
+P_0(0) = 1
+P_i(k) = P_{i-1}(k) * (1-p_i) + P_{i-1}(k-1) * p_i
+P(matchup win) = sum(P_N(k) for k >= threshold)
+```
 
-- [ ] Seed the RNG deterministically from `random_seed`
-- [ ] For each of `n_simulations`:
-  - Draw `our_draw[cat] ~ Normal(our_mean, our_stddev)` for every cat
-  - Draw `opp_draw[cat] ~ Normal(opp_mean, opp_stddev)` for every cat
-  - For each cat, compute margin (negated for inverse)
-  - Count `cats_won = sum(margin > 0)` (tie-break rule: exact tie counts as 0.5 or 0; see guardrail #4)
-  - Record `matchup_win = (cats_won >= cat_win_threshold)`
+### Step 5: Compute outputs
 
-For Poisson-binomial mode instead: compute per-cat win prob `p_i = Φ(margin_mean_i / combined_stddev_i)` analytically (negate margin for inverse cats), then apply the PB recurrence to get `P(sum >= threshold)`.
+- `matchup_win_probability`: mean of the matchup indicator (MC), or PB tail.
+- `per_cat_win_probability`: probability of a **strict win**, never expected points.
+- `per_cat_tie_probability`: exact-tie probability, from the same model/run.
+- `per_cat_expected_points`: strict-win probability plus half the tie probability only for half scoring.
+- `expected_cats_won`: retained legacy field for **expected category points**; equals the sum of `per_cat_expected_points`. Under strict scoring it is the expected win count.
+- `variance_estimate`: sample variance of category-point totals (MC, divide by S−1), or `sum(p_i*(1-p_i))` for independent strict wins (PB).
 
-**Step 5: Compute outputs**
+Only binary-compatible consumers may treat strict-win probabilities as the entire scoring distribution. Pass the tie probabilities and scoring metadata unchanged; the binary allocation method must block fractional scoring rather than reinterpret it.
 
-- `matchup_win_probability` = mean of `matchup_win` across sims (MC) or closed-form PB result.
-- `per_cat_win_probability[cat]` = mean of `margin > 0` per cat (MC) or `Φ(...)` per cat (PB).
-- `expected_cats_won` = mean of `cats_won` (MC) or `Σ p_i` (PB).
-- `variance_estimate` = variance of `cats_won` across sims (MC) or `Σ p_i(1-p_i)` (PB, since cats are modeled as independent Bernoullis).
+### Step 6: Emit and check
 
-See [resources/methodology.md](resources/methodology.md#variance-estimation) for derivation.
+Return the output contract, including `meta` with scoring event, tie rule, mode, inputs' period/as-of, seed, RNG/library version and draw order, distribution/offsets, outcome overrides, correlation assumptions, and estimated MC standard error (null for PB). Include the first 100 actual simulations only when requested; PB has no simulation trace.
 
-**Step 6: Emit outputs and audit trace**
-
-Return the full output dict. If `return_sim_trace=true`, include the first 100 sims as `sim_trace` for caller-side audit (showing per-cat draws and the final cats_won vector).
-
-- [ ] All outputs present: `matchup_win_probability`, `per_cat_win_probability`, `expected_cats_won`, `variance_estimate`
-- [ ] Optional: `sim_trace` (first 100 sims only — keep payload small)
-- [ ] Cite `random_seed` used so the caller can reproduce
-- [ ] Validate using [resources/evaluators/rubric_matchup_win_probability_sim.json](resources/evaluators/rubric_matchup_win_probability_sim.json). Minimum standard: average score 3.5 or above.
+Check probabilities are in [0,1], win+tie <= 1 per category, and expected points reconcile. Validate with the [rubric](resources/evaluators/rubric_matchup_win_probability_sim.json); a good average score never overrides missing inputs or unsupported scoring.
 
 ## Common Patterns
 
-**Pattern 1: MLB Yahoo 5x5 (10 cats)**
-- **cat_list**: `[R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV]`
-- **cat_win_threshold**: 6
-- **cat_inverse_list**: `[ERA, WHIP]`
-- **Ratio cats needing volume weighting**: OBP (weight by PA), ERA (weight by IP), WHIP (weight by IP). Caller should pre-compute stddev that reflects volume — a half-week with 20 IP has larger ratio variance than a full week with 55 IP.
-- **Typical runtime**: 10k sims < 200ms in plain Python
-
-**Pattern 2: NBA 9-cat H2H**
-- **cat_list**: `[PTS, REB, AST, STL, BLK, 3PM, FG%, FT%, TO]`
-- **cat_win_threshold**: 5
-- **cat_inverse_list**: `[TO]` (turnovers — lower is better)
-- **Ratio cats**: FG%, FT% (volume-weight by FGA, FTA)
-- **Special**: NBA has higher cat-to-cat correlation than MLB (team usage patterns link PTS-AST-3PM); pass correlation matrix if available
-
-**Pattern 3: NHL 10-cat or similar**
-- **cat_list** example: `[G, A, +/-, PIM, PPP, SOG, W, GAA, SV%, SO]`
-- **cat_win_threshold**: 6
-- **cat_inverse_list**: `[GAA]` (goals against average)
-- **Ratio cats**: SV% (volume-weight by SA), GAA (volume-weight by games played)
-
-**Pattern 4: Mid-week live matchup (partial week elapsed)**
-- Caller should pass `{mean, stddev}` reflecting **remaining-week** output plus current running total. That is, `mean = running_total + expected_remaining`; `stddev` shrinks as less time remains.
-- `cat_position` from `mlb-category-state-analyzer` feeds directly: locked-in cats should have near-zero stddev and a mean far outside the opponent's distribution.
+- **MLB ten-category illustration**: R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV; ERA/WHIP inverse. Use the supplied threshold, ties and minimum-volume penalties. OBP uses its actual scoring denominator, ERA/WHIP innings recorded as outs before conversion.
+- **NBA nine-category illustration**: PTS, REB, AST, STL, BLK, 3PM, FG%, FT%, TO; TO inverse. Rate projections require attempts; correlations require a sourced compatible model.
+- **NHL illustration**: G, A, +/−, PIM, PPP, SOG, W, GAA, SV%, SO; confirm scoring direction. GAA uses time played, SV% shots faced.
+- **Mid-week**: retain observed counts as fixed offsets and project only remaining uncertainty. A final ratio's uncertainty can approach zero as remaining play disappears; do not apply a remaining-sample SD directly to the final ratio.
 
 ## Guardrails
 
-1. **Reproducibility requires a seed**. Without `random_seed`, two calls with identical inputs will return slightly different probabilities (Monte Carlo error). For audit logs and unit tests, always pass a seed. The Poisson-binomial mode is deterministic regardless.
-
-2. **Monte Carlo standard error**. With `n_simulations = N` and true probability `p`, the standard error is `sqrt(p(1-p)/N)`. For `N=10000` and `p=0.5`, SE ≈ 0.005. If the caller needs 3-decimal precision, use `N >= 100000`.
-
-3. **Inverse cats: negate the margin, not the mean**. A common bug is to negate `mean` at input time, which causes the Poisson-binomial `Φ` computation to flip sign but breaks the stddev interpretation. Preferred: keep inputs in their natural units (ERA = 3.85 stays 3.85) and negate the **computed margin** at comparison time. See [resources/methodology.md](resources/methodology.md#inverse-category-handling).
-
-4. **Tie-break convention must be stated**. If `our_draw == opp_draw` for a cat in a given sim, the convention is `cats_won += 0.5` for both sides (H2H Cats "ties count as half wins" style) OR `cats_won += 0` (strict majority). Default: `tie_rule = "half"` to match Yahoo H2H behavior. Document which rule is in effect.
-
-5. **Normal distribution assumption breaks for extreme counting cats**. Saves and Home Runs are low-count discrete quantities; a normal approximation puts non-trivial mass on negative values. For low-mean counting cats (`mean < 5`), the caller can specify `distribution_family = "poisson"` per cat; Monte Carlo handles this, Poisson-binomial does not (since PB needs a `Φ`-based per-cat prob — compute it from the Poisson-normal approximation with continuity correction).
-
-6. **Ratio cats need volume weighting**. OBP, ERA, WHIP are *ratios* (weighted aggregates over PAs or IP). The stddev of the ratio depends on the volume of observations: few PAs → wide stddev. The caller is responsible for supplying a volume-adjusted stddev (see methodology for the formula `stddev_ratio ≈ σ_per_obs / sqrt(n_obs)`). This skill treats the supplied stddev as truth.
-
-7. **Independence assumption is a simplification**. OBP and R are correlated (on-base runners generate runs). The default Monte Carlo assumes independence across cats. If the caller passes a `cat_correlation_matrix` (positive semi-definite, dimension equal to `len(cat_list)`), Monte Carlo uses it via Cholesky decomposition of the combined covariance. Poisson-binomial cannot accept correlation (the whole point of PB is independent Bernoullis).
-
-8. **Threshold must match the league format**. `cat_win_threshold = 6` for 10-cat MLB (strict majority), `5` for 9-cat NBA, etc. Passing the wrong threshold silently produces a meaningful but wrong `matchup_win_probability`. Always confirm the league's tie-break rules for the overall matchup too (some leagues award ties for half-wins in the aggregate count).
-
-9. **Don't aggregate across distinct matchups**. A single-call output answers "this week vs this opponent." Weighting a season-long playoff-probability from weekly win probs is a downstream caller's job (`mlb-playoff-planner`).
-
-10. **Document the variance estimate's meaning**. `variance_estimate` is the variance of the *cats-won count* (range 0..N). It is NOT the variance of `matchup_win_probability`. The latter is the MC standard-error variance `p(1-p)/N`. Both are useful; label them clearly if returning both.
+1. **Sampling precision is reported, not promised.** Estimated MC SE is `sqrt(p_hat*(1-p_hat)/S)`; at p=.5, 10,000 draws give .005 and 100,000 give .00158. Neither guarantees three-decimal accuracy. Boundary samples with no observed wins/losses do not prove certainty; use an appropriate interval or state the limitation.
+2. **Distribution support matters.** Normals can generate impossible negative counts or ratios. Disclose the approximation or use a supported model; clipping/rounding changes the distribution and must be propagated to both modes.
+3. **Ratio uncertainty needs evidence.** Require source/calibration and relevant volume. Generic per-observation constants are not verified facts. Missing denominators or uncertain minimum-volume penalties block the affected result.
+4. **Correlation needs a joint model.** A finite symmetric PSD correlation matrix with unit diagonal describes within-team, natural-unit normal draws in category order. The model assumes the same matrix for both teams and independence between teams. Use a PSD-capable factorization for singular covariance; do not add arbitrary jitter to deterministic rows. Other dependence requires another explicit model.
+5. **No universal correlation correction.** Correlation can change the tail and score variance; neither the sign nor size of a matchup-probability shift is fixed. PB cannot capture dependence from marginal probabilities alone.
+6. **Variance labels matter.** `variance_estimate` concerns category points, not estimator uncertainty. Independent binary variance is at most N/4; with dependence, the population bound is N²/4. Finite sample variance is not required to equal either bound.
+7. **One period, one opponent.** Season/playoff aggregation requires a separate conditional opponent-path model. Do not multiply unconditional weekly marginals and call it championship probability.
 
 ## Quick Reference
 
-**Core formulas**:
+| Need | Method |
+|---|---|
+| Half-point category ties or actual simulation trace | MC with supplied scoring event |
+| Independent binary outcomes, deterministic answer | PB |
+| Correlated normal categories | MC with documented PSD-capable joint model |
+| Independent low-count categories | MC or strict PB with shifted Poisson model |
+| Repeated optimizer calls | Compatible PB; validate final assumptions before use |
 
-```
-Monte Carlo (per sim):
-  For each cat c:
-    our_draw[c]  ~ Normal(our_mean[c],  our_stddev[c])
-    opp_draw[c]  ~ Normal(opp_mean[c],  opp_stddev[c])
-    margin[c]    = our_draw[c] - opp_draw[c]
-    if c in cat_inverse_list: margin[c] *= -1
-    cat_won[c]   = (margin[c] > 0)     # or 0.5 if exact tie and tie_rule="half"
-  cats_won       = sum(cat_won across cats)
-  matchup_won    = (cats_won >= cat_win_threshold)
+Resources: [input/output template and example](resources/template.md), [mathematical methods](resources/methodology.md), [evaluator](resources/evaluators/rubric_matchup_win_probability_sim.json).
 
-Monte Carlo aggregate (over N sims):
-  matchup_win_probability    = mean(matchup_won)
-  per_cat_win_probability[c] = mean(cat_won[c])
-  expected_cats_won          = mean(cats_won)
-  variance_estimate          = var(cats_won)
-
-Poisson-Binomial (closed form):
-  combined_stddev[c] = sqrt(our_stddev[c]^2 + opp_stddev[c]^2)
-  margin_mean[c]     = our_mean[c] - opp_mean[c]    # negated for inverse cats
-  per_cat_win_prob[c] = Φ(margin_mean[c] / combined_stddev[c])
-  P(exactly k of N wins) via PB recurrence:
-    P_0(0) = 1
-    P_i(k) = P_{i-1}(k) * (1 - p_i) + P_{i-1}(k-1) * p_i
-  matchup_win_probability = Σ_{k >= threshold} P_N(k)
-  expected_cats_won       = Σ p_i
-  variance_estimate       = Σ p_i (1 - p_i)
-```
-
-**When to use which mode**:
-
-| Need | Use |
-|------|-----|
-| Full distribution of cats-won, audit trace | `monte_carlo` |
-| Sub-millisecond, deterministic, exact PB result | `poisson_binomial` |
-| Per-cat correlations (e.g., OBP-R) | `monte_carlo` (with correlation matrix) |
-| Low-mean counting cats (SV, HR for a short week) | `monte_carlo` with `distribution_family="poisson"` |
-| Inside an inner optimization loop (thousands of calls) | `poisson_binomial` |
-| Default for weekly strategy | `monte_carlo` with `n_simulations=10000` |
-
-**Inputs required**:
-- `our_per_cat_projection`: `dict[cat, {mean: float, stddev: float}]`
-- `opp_per_cat_projection`: `dict[cat, {mean: float, stddev: float}]`
-- `cat_list`: `list[str]` — category names in canonical order
-- `cat_win_threshold`: `int` (6 for 10-cat, 5 for 9-cat)
-- `cat_inverse_list`: `list[str]` — cats where lower is better
-- `n_simulations`: `int` (default 10000)
-- `random_seed`: `int` (optional but recommended)
-- `sim_mode`: `"monte_carlo"` (default) or `"poisson_binomial"`
-- `tie_rule`: `"half"` (default) or `"strict"`
-- `cat_correlation_matrix`: optional `float[N][N]`
-- `distribution_family`: optional per-cat `dict[cat, "normal"|"poisson"]`
-- `return_sim_trace`: `bool` (default false)
-
-**Outputs produced**:
-- `matchup_win_probability`: `float` in `[0, 1]`
-- `per_cat_win_probability`: `dict[cat, float]`
-- `expected_cats_won`: `float`
-- `variance_estimate`: `float` (variance of cats-won count)
-- `sim_trace`: optional `list[dict]` (first 100 sims; present only if `return_sim_trace=true`)
-- `meta`: `{sim_mode, n_simulations, random_seed, tie_rule}` for audit
-
-**Key resources**:
-- **[resources/template.md](resources/template.md)**: Input schema, output schema, worked MLB 5x5 example with both modes
-- **[resources/methodology.md](resources/methodology.md)**: Monte Carlo formalization, Poisson-binomial recurrence, variance derivation, inverse & ratio cat handling, mode-selection criteria
-- **[resources/evaluators/rubric_matchup_win_probability_sim.json](resources/evaluators/rubric_matchup_win_probability_sim.json)**: 10 criteria for input-spec correctness, MC accuracy, PB accuracy, inverse-cat handling, ratio-cat volume weighting, threshold application, reproducibility, output completeness, variance estimation, citations
-
-**Upstream callers** (examples):
-- `mlb-category-state-analyzer` — passes remaining-week projections per cat (principles #1, #5, #6 in `frameworks/game-theory-principles.md`)
-- Any fantasy `*-category-state-analyzer` equivalent for NBA/NHL
-- Any caller that has per-cat `{mean, stddev}` and wants matchup-level win probability
+Upstream callers include `mlb-category-state-analyzer` and equivalent category analyzers. Downstream consumers include category allocation, lineup and variance policy. Preserve their configured rules and required evidence rather than supplying invented private framework files.

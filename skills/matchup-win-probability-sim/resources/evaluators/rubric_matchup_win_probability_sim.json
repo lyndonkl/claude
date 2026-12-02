@@ -3,76 +3,76 @@
     {
       "name": "Input-Spec Correctness",
       "1": "Inputs are missing required fields (cat_list, thresholds, or per-side projections), or field types do not match the schema, or cat_list does not match the keys of the projection dicts",
-      "3": "All required fields present with correct types, but minor issues such as missing cat_inverse_list when an inverse cat exists in the list, or stddev floor not enforced when a zero stddev is passed",
-      "5": "All required fields present with correct types; cat_list keys match both projection dicts exactly; cat_win_threshold is validated to be within [1, len(cat_list)]; cat_inverse_list is validated as a subset of cat_list; all stddev values positive (floored at 1e-6 if needed); distribution_family keys validated against cat_list; cat_correlation_matrix (if present) is square, symmetric, PSD, with correct dimension"
+      "3": "Required fields and finite units are present, but a supported edge case or provenance check is incomplete. Unknown inputs do not produce numeric success.",
+      "5": "Unique category coverage, finite means, nonnegative standard deviations, final-period units/as-of and scoring rule validated; zero dispersion is deterministic and unknown dispersion blocks. Shifted Poisson offsets/variance are consistent. Matrix is finite symmetric PSD with unit diagonal and supported normal-MC semantics. Overrides cite resolved rules."
     },
     {
       "name": "Monte-Carlo Accuracy",
-      "1": "MC implementation has a bug (wrong sampling distribution, forgotten inverse handling, or off-by-one in cats_won count); results disagree with PB by more than 3 standard errors consistently",
+      "1": "Wrong distribution, scoring, inversion, or unsupported inputs produce fabricated success.",
       "3": "MC formula correct and produces results broadly aligned with PB under independence; some edge cases (very low mean cats, ties) not handled cleanly",
-      "5": "MC draws X_s(c) and Y_s(c) independently from the specified distribution per cat; margin computed as (X_s - Y_s) then inverted for inverse cats; cats_won summed with the correct tie rule; matchup_win indicator thresholded at K; aggregate statistics computed over all S sims; monte_carlo_stderr returned in meta; results match PB (under independence, normal cats) within 2 standard errors"
+      "5": "Executes the selected normal/shifted-Poisson or supported joint-normal model, preserves deterministic rows and offsets, applies inverse comparisons and resolved rules, and separates strict wins, ties and category points. Uses real seeded draws and reports sample variance and sampling uncertainty. Compatible MC/PB comparisons allow expected sampling variation."
     },
     {
       "name": "Poisson-Binomial Accuracy",
       "1": "PB implementation has a bug: wrong per-cat probability formula (e.g., missing the combined stddev or the sqrt), or the recurrence is miswritten (missing the Bernoulli step), or tail sum starts at wrong index",
-      "3": "PB formulas correct in the common case but PB mode silently accepts a cat_correlation_matrix (which it should reject) or returns an undefined tail for edge cases like K=0 or K=N+1",
-      "5": "Per-cat p computed as Φ(margin_mean / combined_stddev) with inverse cats negated on margin_mean; recurrence implemented correctly with P_0(0)=1 and the standard two-term update; tail computed as Σ_{k>=K} P_N(k); expected_cats_won returned as exact Σ p_c; variance_estimate returned as exact Σ p_c(1-p_c); rejects cat_correlation_matrix with a clear error; gracefully handles K=0 (returns 1.0) and K > N (returns 0.0)"
+      "3": "Common recurrence works, but deterministic/discrete boundary handling or explicit unsupported-mode rejection is incomplete.",
+      "5": "Uses strict-win probabilities from the selected distribution with exact zero-variance handling; correct unrounded recurrence, tail, sum of probabilities and Bernoulli variance. Rejects half scoring, correlation and invalid thresholds instead of silently changing the event."
     },
     {
       "name": "Inverse-Cat Handling",
       "1": "Inverse cats are ignored (ERA/WHIP treated as higher-is-better), or the inversion is applied to input means breaking the sim_trace semantics, or the inversion is applied inconsistently across MC and PB modes",
       "3": "Inverse cats correctly inverted at comparison time in MC mode but PB mode has a sign bug, or vice versa; sim_trace shows natural-unit values but the inversion is not visible in the trace",
-      "5": "Inverse cats negate the computed margin (not the inputs) in both MC and PB modes; inputs preserved in natural units throughout; verified by the round-trip test (symmetric inputs for an inverse cat yield p_c = 0.5 exactly); a comment or assertion explains why margin-time negation is the chosen approach"
+      "5": "Compares natural-unit outcomes with an oriented margin in both modes; tests unequal deterministic lower-is-better wins/losses. Analytic symmetric nondegenerate normals have p=.5; MC estimates may fluctuate; deterministic ties have win probability zero."
     },
     {
       "name": "Ratio-Cat Volume Weighting",
       "1": "Ratio cats and count cats treated identically with no acknowledgment that OBP/ERA/WHIP stddevs depend on volume; caller silently passes a full-season stddev and the skill uses it without warning",
-      "3": "Methodology documents the volume-weighting formula (σ/sqrt(n)) and notes that the caller is responsible for supplying a volume-adjusted stddev; no runtime check or warning when a ratio cat looks suspicious",
-      "5": "Methodology documents the volume-weighting formula with worked examples for OBP/ERA/WHIP; skill treats the supplied stddev as truth but the documentation makes the caller's responsibility explicit; ratio-cat rows in the per-cat projection worksheet enumerate the expected scaling; guardrail covers minimum-volume frozen cats (near-zero stddev)"
+      "3": "Explains final-ratio volume and variance requirements but has an incomplete source/model audit.",
+      "5": "Requires actual numerator/denominator and a supported final-ratio uncertainty model; distinguishes remaining-only from final-rate dispersion and deterministic completion. Missing volume or unresolved minimum rules blocks probability; confirmed forfeits use explicit outcome overrides, not fake rates."
     },
     {
       "name": "Threshold Application",
       "1": "Wrong threshold semantics: using > instead of >=, hardcoded 6 instead of parameterized, or the tie rule is ignored",
       "3": "Threshold applied with correct >= semantics; tie rule applied consistently within a single mode but MC and PB disagree on tie convention",
-      "5": "Threshold applied as cats_won >= K uniformly; tie_rule (half | strict) documented and applied identically in MC and PB; matchup-level tie edge cases (T = K - 0.5 when half-wins are possible) discussed in methodology; threshold range validated against len(cat_list)"
+      "5": "Uses the supplied category-points >= K event and verifies equivalence to league scoring. Half ties supported by MC; strict wins by PB. No universal K-.5 win-or-tie formula, fixed six threshold or implicit league tie default."
     },
     {
       "name": "Reproducibility (seeding)",
       "1": "No random_seed parameter exposed; or seed is accepted but not propagated to the RNG so repeated calls give different results; or the seed only controls our draws and not the opponent's",
       "3": "random_seed is accepted and propagated to a local RNG instance (not the global numpy state); PB mode correctly noted as deterministic regardless of seed; documentation mentions the RNG library used",
-      "5": "random_seed is accepted and propagated to a fresh RNG instance (np.random.default_rng or equivalent); identical inputs + seed produce bit-exact identical output across runs; the RNG is used for both sides' draws and any correlation-induced covariance draws; meta returns random_seed and rng_library so external reviewers can reproduce; PB mode labeled as deterministic in meta; audit convention (seed = week number) suggested in documentation"
+      "5": "A local seeded RNG supplies all draws. Metadata records seed, library/version, generator and draw order; identical inputs and implementation reproduce the run. PB is deterministic with numerical tolerances across implementations. No illustrative trace is claimed as execution."
     },
     {
       "name": "Output Completeness",
       "1": "Missing one or more primary outputs (matchup_win_probability, per_cat_win_probability, expected_cats_won, or variance_estimate)",
       "3": "All four primary outputs present; sim_trace present only when requested; meta present with some fields; output dict shape varies slightly between MC and PB modes",
-      "5": "All four primary outputs present in every call; sim_trace present with first 100 sims only when return_sim_trace=true; meta includes sim_mode, n_simulations, random_seed, tie_rule, cat_list, cat_inverse_list, monte_carlo_stderr (null for PB), and rng_library; output schema identical between MC and PB modes (same keys, same nesting); all probabilities in [0, 1] and all per-cat probabilities sum consistently with expected_cats_won"
+      "5": "Successful outputs include strict-win probabilities, tie probabilities, expected category points, their summed legacy expected_cats_won field, score variance and complete reproducibility/scoring metadata. Win plus tie <=1. Trace contains actual MC draws only when requested. Blocked results name missing inputs instead of fabricated numeric success."
     },
     {
       "name": "Variance Estimation",
       "1": "Variance not returned, or the wrong variance is returned (e.g., variance of p_hat reported as variance_estimate, or sample variance with / N instead of / (N-1))",
-      "3": "variance_estimate returned as the variance of the cats-won count; MC uses the unbiased estimator (divide by S-1); PB uses the closed-form Σ p(1-p); meta distinguishes variance_estimate from monte_carlo_stderr",
-      "5": "variance_estimate explicitly documented as the variance of T (cats-won count), not the variance of the matchup-win estimator; MC uses the unbiased estimator (/(S-1)); PB uses the exact closed form Σ p(1-p); monte_carlo_stderr = sqrt(p(1-p)/S) returned separately under meta (null for PB); documentation explains when each variance is the correct one to use downstream (e.g., lineup-variance decision vs sim-precision decision)"
+      "3": "variance_estimate returned as the variance of the cats-won count; MC uses the unbiased estimator (divide by S-1); PB uses the closed-form \u03a3 p(1-p); meta distinguishes variance_estimate from monte_carlo_stderr",
+      "5": "MC returns sample variance of category points using S-1; PB uses sum p(1-p) for independent binary outcomes. Distinguishes estimator SE from score variance; no positive lower bound; independent binary population bound N/4 and general dependent bound N\u00b2/4 are not confused."
     },
     {
       "name": "Citations",
-      "1": "No references to upstream frameworks; skill does not cite game-theory-principles.md or category-math.md; no mention of which game-theory principles motivate the skill",
-      "3": "Skill cites category-math.md (matchup win probability section) and game-theory-principles.md in the SKILL.md or methodology; downstream usage referenced loosely (e.g., 'used by lineup optimizer')",
-      "5": "SKILL.md and methodology explicitly cite game-theory-principles.md principles #1 (dominated-strategy / 6-of-10 rule), #5 (matchup-contingent lineup), #6 (variance-seeking as underdog) as the decision-theoretic justification; cites category-math.md 'Matchup win probability' section as the methodology ancestor; identifies upstream callers (mlb-category-state-analyzer or equivalent) and downstream consumers (lineup optimizer, category strategist); every citation points to a specific file and section"
+      "1": "Method assumptions or sources are absent or invented.",
+      "3": "Distribution/scoring assumptions are documented but source or consumer mapping is incomplete.",
+      "5": "Names actual inputs and sources for projections/rules, links mathematical method references, and identifies upstream/downstream contracts without inventing unavailable private framework files."
     }
   ],
   "guidance_by_type": {
     "Yahoo MLB 10-Cat (5x5)": {
       "target_score": 4.5,
       "key_requirements": [
-        "cat_win_threshold = 6, cat_inverse_list = [ERA, WHIP]",
+        "Verify configured threshold/tie rules and inverse categories; six and ERA/WHIP are illustrative",
         "Default sim_mode = monte_carlo, n_simulations = 10000 for weekly strategy",
         "Ratio cats (OBP, ERA, WHIP) require volume-weighted stddev from upstream caller",
         "SV and HR (for short weeks) may warrant distribution_family = poisson",
         "Seed with week number by convention for audit log reproducibility"
       ],
       "common_pitfalls": [
-        "Caller passes full-season stddev for OBP (too tight) -> overstates cat-win certainty",
+        "Caller passes dispersion from a different period/volume -> unsupported cat-win certainty",
         "SV stddev drawn from normal on mean=2 -> non-trivial negative-side probability mass",
         "Forgetting to invert WHIP alongside ERA (easy to remember ERA, miss WHIP)"
       ]
@@ -83,7 +83,7 @@
         "cat_win_threshold = 5, cat_inverse_list = [TO]",
         "Ratio cats (FG%, FT%) need volume-weighted stddev from FGA and FTA",
         "Per-cat correlations stronger than MLB (usage patterns link PTS-AST-3PM); pass cat_correlation_matrix when available",
-        "Use monte_carlo mode when correlations matter; PB ignores correlation by definition"
+        "Use monte_carlo mode when correlations matter; PB rejects requested correlation"
       ],
       "common_pitfalls": [
         "Ignoring positive correlation between PTS, AST, 3PM -> variance_estimate understated",
@@ -94,7 +94,7 @@
       "target_score": 4.2,
       "key_requirements": [
         "cat_win_threshold = 6 typically, cat_inverse_list = [GAA]",
-        "Ratio cats (SV%, GAA) need volume-weighted stddev from shots against and games played",
+        "Ratio cats (SV%, GAA) need volume-weighted stddev from shots against and time played",
         "Moderate correlation between G, A, SOG at team-week level"
       ],
       "common_pitfalls": [
@@ -105,13 +105,13 @@
     "Optimizer Inner Loop": {
       "target_score": 4.0,
       "key_requirements": [
-        "Use sim_mode = poisson_binomial for 100-1000x speedup",
+        "Use compatible binary independent PB for repeated calls; measure runtime",
         "Skip sim_trace output (return_sim_trace = false)",
         "Final candidate should be re-scored with monte_carlo for confirmation"
       ],
       "common_pitfalls": [
         "Running monte_carlo 10000x inside a lineup optimizer (minutes to hours instead of seconds)",
-        "Using PB for an optimizer and never re-scoring with MC (missing correlation effects)"
+        "Using PB where dependence matters without a supported joint-model recheck"
       ]
     }
   },
@@ -119,8 +119,8 @@
     {
       "failure": "Sign-flip bug on inverse cats",
       "symptom": "per_cat_win_probability for ERA is symmetrically wrong (0.35 when it should be 0.65), or MC and PB disagree dramatically on inverse cats only",
-      "detection": "Feed symmetric inputs (mu_us = mu_op, sigma_us = sigma_op) for an inverse cat; per-cat prob must be exactly 0.5. If it is not, inversion is miswired.",
-      "fix": "Negate margin at comparison time, not inputs at ingest. Apply the negation identically in MC and PB code paths. Add a unit test for the symmetric-inputs invariant."
+      "detection": "Use unequal deterministic inverse inputs and verify lower wins/higher loses. Symmetric distributions alone cannot expose a sign-flip bug.",
+      "fix": "Invert the comparison margin consistently; preserve natural-unit draws."
     },
     {
       "failure": "Wrong combined stddev in PB mode",
@@ -138,19 +138,19 @@
       "failure": "Variance of p_hat returned as variance_estimate",
       "symptom": "variance_estimate is tiny (like 2.5e-5) and scales inversely with n_simulations",
       "detection": "variance_estimate of 2.5e-5 at N=10000 is p(1-p)/N, not Var(T).",
-      "fix": "variance_estimate should be Var(cats_won count), in the range 0.5 to N/4. Move p(1-p)/N to meta.monte_carlo_stderr (as sqrt)."
+      "fix": "Return sample variance of category-point totals; deterministic outcomes can have zero variance. The N/4 population bound is for independent binary scores, not general correlated scores. Put estimator standard error separately in meta."
     },
     {
       "failure": "Threshold applied with wrong comparison",
-      "symptom": "matchup_win_probability for a clearly-winning scenario (per_cat_probs all 0.9) is 0.0 instead of ~1.0",
-      "detection": "Construct inputs where every cat should have per-cat prob > 0.8 and verify matchup_win_probability > 0.95.",
+      "symptom": "A deterministic category-point total exactly at K is rejected, or a total just below K is accepted.",
+      "detection": "With a fixed configured K, construct deterministic outcomes totaling exactly K and the next supported score below K. The event must return 1 and 0 respectively; do not infer a universal tail probability from per-category p>.8 without N and K.",
       "fix": "Use cats_won >= cat_win_threshold, not >. Check PB tail sum starts at k=threshold, not k=threshold+1."
     },
     {
       "failure": "Normal approximation fails on low-mean counting cats",
       "symptom": "per_cat_win_probability for SV (mean=2 vs mean=5) shows meaningful probability mass on negative draws, distorting the cat win prob by ~5%",
       "detection": "Sample the raw draws for a sim; count fraction of draws below zero. If > 1% of SV draws are negative, normal is a poor fit.",
-      "fix": "Allow distribution_family = 'poisson' per cat. In MC use numpy.random.poisson(lam=mean). In PB approximate via Skellam-normal: p = Phi((mu_us - mu_op + 0.5) / sqrt(mu_us + mu_op)) with continuity correction."
+      "fix": "Choose a supported discrete model; shifted Poisson preserves observed offsets and requires remaining variance=mean. PB can use the strict discrete tail with tie mass; never the incorrect +.5 continuity numerator."
     },
     {
       "failure": "Correlation matrix silently ignored in PB mode",
@@ -160,21 +160,21 @@
     },
     {
       "failure": "Ratio cat stddev passed as full-season value",
-      "symptom": "OBP stddev = 0.025 regardless of how many PA are remaining; matchup_win_probability is too confident (too far from 0.5) on ratio cats",
-      "detection": "Check that OBP stddev scales with 1/sqrt(PA_remaining). For 100 PA, expect ~0.015; for 25 PA, expect ~0.030.",
-      "fix": "Document in the template that the caller must compute volume-weighted stddev. In the upstream skill (category-state-analyzer), implement the scaling explicitly."
+      "symptom": "Final-ratio uncertainty is copied from a remaining-only or season model without matching volume.",
+      "detection": "Audit observed/remaining numerators and denominators; with no remaining uncertainty the final ratio is deterministic.",
+      "fix": "Use a supported final-ratio model; request missing volume/calibration, never invent empirical constants."
     },
     {
       "failure": "Tie rule inconsistent between MC and PB",
-      "symptom": "For a cat with identical means and stddevs, MC returns per-cat prob 0.5 but PB returns 0.5 - epsilon or 0.5 + epsilon",
-      "detection": "Feed identical inputs and check both modes return exactly 0.5 for that cat.",
-      "fix": "In PB, Phi(0) = 0.5 exactly. In MC, with tie_rule='half', ensure exact ties (if they occur with discrete distributions) count as 0.5. For continuous normal draws, ties have measure zero so no effect."
+      "symptom": "Expected half-points are labeled strict-win probabilities or used as Bernoulli inputs.",
+      "detection": "Equal deterministic values give p_win=0, p_tie=1, expected points=.5 under half scoring. PB must reject half scoring.",
+      "fix": "Keep the three fields separate and check the configured event. Nondegenerate continuous symmetric MC estimates fluctuate around .5; they need not equal .5 exactly."
     },
     {
-      "failure": "No documentation of which frameworks this skill derives from",
-      "symptom": "SKILL.md makes no reference to game-theory-principles.md or category-math.md; a reviewer cannot trace the methodology back to its source",
-      "detection": "Grep SKILL.md and methodology for 'game-theory' and 'category-math' and 'principle'. If absent, the skill is unmoored.",
-      "fix": "Add explicit citations in SKILL.md (Quick Reference or intro) and in methodology. Identify principles #1, #5, #6 from game-theory-principles.md and the 'Matchup win probability' section of category-math.md as the source material."
+      "failure": "Missing or invented provenance",
+      "symptom": "A result cites unprovided private framework files or hides its projection/scoring assumptions.",
+      "detection": "Verify the sources exist and describe the actual model and consumer contract.",
+      "fix": "Cite supplied rules/projections and actual mathematical references; label assumptions and unsupported inputs."
     }
   ]
 }
