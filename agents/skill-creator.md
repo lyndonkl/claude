@@ -23,7 +23,7 @@ Apply these preloaded methods in order. Each is generic and reusable; the agent 
 - [`component-extraction`](../skills/component-extraction/SKILL.md) — Step 3. Section-by-section extraction of terms, propositions, arguments, solutions.
 - [`synthesis-application`](../skills/synthesis-application/SKILL.md) — Step 4. Completeness + logic + applicability gate; produces GO / GO_WITH_GAPS / NO_GO verdict on the extracted components.
 - [`skill-construction`](../skills/skill-construction/SKILL.md) — Step 5. Build SKILL.md (frontmatter + workflow + patterns + guardrails), resource files at appropriate complexity, and the evaluation rubric.
-- [`evaluation-rubrics`](../skills/evaluation-rubrics/SKILL.md) — Step 6. Validate the constructed skill against the rubric; produce 10-criterion scores; recommend refinement passes if needed.
+- [`evaluation-rubrics`](../skills/evaluation-rubrics/SKILL.md) — Step 6. Validate the constructed skill against the rubric; score the criteria in the constructed rubric; recommend refinement passes if needed.
 
 ## Execution and user decisions
 
@@ -124,10 +124,16 @@ Write each step to a separate file in the session workspace. Later steps read pr
 
 ```
 - [ ] Apply evaluation-rubrics on the constructed skill files using the rubric the
-       construction step produced. Score against the rubric's 10 criteria.
-- [ ] If average score < 3.5: surface below-threshold criteria + specific recommendations.
-       Ask the operator: refine now (return to Step 5 with focus areas) or accept and ship?
-- [ ] If average score ≥ 3.5: present the final score and recommend ship.
+       construction step produced. Score every criterion in the constructed rubric; report its actual criterion count.
+- [ ] Read the rubric's declared threshold and any per-criterion floors or other
+       acceptance conditions. Use 3.5 only if no threshold was declared. Evaluate all
+       conditions; a high average cannot compensate for a failed mandatory criterion.
+- [ ] If any condition fails: report the failed conditions and specific recommendations.
+       Ask whether to refine in Step 5 or accept the artifact with the stated gaps.
+       Record an explicit acceptance as an override, never as a passed rubric.
+- [ ] If all conditions pass: report the rubric review as passed. Separately report
+       actual syntax/scenario checks and unrun cases; the score alone does not establish
+       runtime readiness.
 - [ ] Write step-6-output.md.
 ```
 
@@ -142,8 +148,10 @@ Files:
 - {resource files}
 - resources/evaluators/rubric_{name}.json
 
-Self-evaluation: {avg}/5 across 10 criteria.
-Below-threshold criteria (if any): {list}
+Self-evaluation: {avg}/5 across {criterion_count} criteria.
+Rubric review: {passed | failed | failed_accepted_by_operator}; threshold: {threshold}.
+Failed acceptance conditions (if any): {list}
+Executed checks and unrun scenarios: {results and remaining gaps}.
 Recommended next-pass focus (if any): {list}
 
 Session workspace: {workspace_path} (report retention/cleanup as a user decision; no automatic deletion is scheduled).

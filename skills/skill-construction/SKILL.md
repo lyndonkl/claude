@@ -1,6 +1,6 @@
 ---
 name: skill-construction
-description: Methodology for building a properly structured Claude Code skill (SKILL.md + optional resources + evaluation rubric) from extracted components. Assesses complexity (Level 1 simple - SKILL.md only; Level 2 moderate - SKILL.md plus 1-3 resources; Level 3 complex - SKILL.md plus 4-8 resources), plans the resource grouping, drafts SKILL.md following Anthropic's authoring best practices (concise frontmatter with what + when triggers, body under 500 lines, progressive disclosure to resource files one level deep, workflow checklists), and constructs an evaluation rubric. Use when extracted components and a synthesis verdict are in hand and the next step is to materialize them as a skill. Trigger keywords - construct skill, build SKILL.md, skill construction, skill scaffolding, generate skill files.
+description: Methodology for building a properly structured Claude Code skill (SKILL.md + optional resources + evaluation rubric) from extracted components. Assesses complexity (Level 1 simple - SKILL.md and rubric; Level 2 moderate - SKILL.md plus 1-3 resources; Level 3 complex - SKILL.md plus 4-8 resources), plans the resource grouping, drafts SKILL.md following Anthropic's authoring best practices (concise frontmatter with what + when triggers, body under 500 lines, progressive disclosure to resource files one level deep, workflow checklists), and constructs an evaluation rubric. Use when extracted components and a synthesis verdict are in hand and the next step is to materialize them as a skill. Trigger keywords - construct skill, build SKILL.md, skill construction, skill scaffolding, generate skill files.
 ---
 
 # skill-construction
@@ -16,8 +16,8 @@ The skill is invoked by the calling agent (typically the `skill-creator` agent) 
 - [ ] Step 2: Plan resource files (or decide SKILL.md alone is enough)
 - [ ] Step 3: Draft SKILL.md frontmatter (name and description, with triggers inside description)
 - [ ] Step 4: Draft SKILL.md body (workflow checklist, key patterns, guardrails)
-- [ ] Step 5: Draft each resource file (focused topic, < 500 lines, WHY/WHAT structure)
-- [ ] Step 6: Construct an evaluation rubric (10 criteria, 1-5 scale)
+- [ ] Step 5: Draft only needed resource files, with focused topics and usable navigation
+- [ ] Step 6: Construct a task-specific evaluation rubric (1-5 scale)
 - [ ] Step 7: Output the constructed skill files
 ```
 
@@ -64,9 +64,9 @@ Body sections (typical order):
 
 Each resource file:
 - Focused on one cohesive topic (don't sprawl)
-- < 500 lines
+- Add a table of contents to reference files longer than 100 lines; split when topics or navigation warrant it
 - Cross-referenced from SKILL.md as a one-level-deep link
-- Follows a `## Why X` then `## What to do` structure (the WHY activates context; the WHAT gives concrete instructions)
+- Supplies the context and actionable detail needed by its reader. WHY/WHAT headings are one option, not a required format
 
 Two grouping approaches:
 - **By workflow step** (best for complex skills) — one resource file per major step, named for the step
@@ -74,7 +74,7 @@ Two grouping approaches:
 
 ## Evaluation rubric
 
-Always include `resources/evaluators/rubric_{skill_name}.json`. 10 criteria, each scored 1-5. Common criteria:
+Include `resources/evaluators/rubric_{skill_name}.json` for this construction workflow. Choose distinct, observable criteria suited to the task (4-8 is a useful starting point, not a required count), each scored 1-5. Record the actual criteria and acceptance thresholds. Candidates include:
 
 1. Description specificity (third person, what + when, triggers)
 2. Workflow completeness (all major steps captured)
@@ -85,9 +85,9 @@ Always include `resources/evaluators/rubric_{skill_name}.json`. 10 criteria, eac
 7. Token efficiency (no over-explanation; assumes Claude is smart)
 8. Consistency (terminology stable; format matches across sections)
 9. Triggers explicit (key phrases listed in description)
-10. Tested (at least one real-world test case considered)
+10. Verification evidence (actual checks and scenario results, with unrun cases marked unverified)
 
-Target average ≥ 3.5 before shipping.
+Use the declared rubric threshold (3.5 by default) for self-assessment. A score does not prove runtime readiness. Report metadata checks and actual scenario results separately; planning a test does not mean it ran. Do not add unnecessary files or headings merely to improve a score.
 
 ## Output structure
 
@@ -103,7 +103,7 @@ Structure: {file list}
 - {target_dir}/SKILL.md ({line count} lines)
 - {target_dir}/resources/{file}.md ({line count} lines) — {topic}
 - ...
-- {target_dir}/resources/evaluators/rubric_{name}.json (10 criteria)
+- {target_dir}/resources/evaluators/rubric_{name}.json ({criterion_count} criteria)
 
 ### Self-evaluation against the rubric
 - Average score: {X / 5}
@@ -120,7 +120,7 @@ Conform to Anthropic's [agent skills authoring best practices](https://platform.
 
 - **Concise is key.** Only add context Claude doesn't already have. Challenge each piece: "does Claude need this explanation?"
 - **Set appropriate degrees of freedom.** High freedom (text instructions) for judgment calls; low freedom (specific scripts) for fragile procedures.
-- **Keep references one level deep.** SKILL.md links directly to resource files; resources don't link to other resources.
+- **Keep references one level deep.** SKILL.md links directly to resource files; essential instructions are reachable directly rather than hidden behind chains of references.
 - **Workflow checklists for complex tasks.** Calling agent can copy and check off as it progresses.
 - **Feedback loops.** Validator → fix errors → repeat.
 - **Avoid Windows-style paths.** Forward slashes always.
@@ -144,11 +144,11 @@ The "extracted components" come from an existing skill that's grown too large or
 ## Guardrails
 
 1. **Don't construct without a GO verdict.** If `synthesis-application` returned NO_GO, return upstream — building a skill from incomplete components is wasted work.
-2. **Don't exceed 500 lines in SKILL.md body.** Push depth into resource files.
-3. **Don't skip the rubric.** Self-evaluation gates ship-readiness; without a rubric there's no objective standard.
+2. **Keep the SKILL.md body under 500 lines.** Move detail into focused resources; this target is not a blanket limit on every supporting file.
+3. **Keep the rubric task-specific.** This workflow produces a rubric, but its scores supplement actual validation and do not certify behavior.
 4. **Don't over-engineer.** A 3-step methodology is Level 1 — don't build it as Level 3 because resources feel "more professional."
-5. **Don't use Anthropic's reserved words in `name`.** "claude", "anthropic" — silently breaks discovery.
-6. **Don't claim test coverage you don't have.** The rubric's "Tested" criterion is a real check; mark it 1 if no test scenario was considered.
+5. **Don't use Anthropic's reserved words in `name`.** "claude", "anthropic" — these violate the portable skill-authoring name restrictions.
+6. **Don't claim test coverage you don't have.** Record whether a scenario was planned, executed, passed, failed, or blocked, and which model/runtime ran it. Leave unexecuted scenarios unverified.
 
 ## Related
 
