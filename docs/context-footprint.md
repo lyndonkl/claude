@@ -22,6 +22,14 @@ and [context guidance](https://platform.claude.com/docs/en/agents-and-tools/agen
 
 ## Reduction policy
 
+Claude includes custom agent names and descriptions in its startup context and
+warns when their combined estimate exceeds 15,000 tokens. Keep descriptions focused
+on role, invocation triggers, and routing boundaries; move operational details into
+the agent body, which loads when invoked. The warning covers the combined catalog,
+so reducing this plugin alone cannot guarantee its absence in every installation.
+See [Anthropic's agent guidance](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)
+and [warning reference](https://code.claude.com/docs/en/errors#agent-descriptions-are-over-the-15000-token-limit).
+
 First measure an execution-correct family. Removing redundant invocation examples
 can reduce agent-body size while retaining every method. Preserve trigger terms,
 resource entry points, decision gates, evidence rules, and output contracts.

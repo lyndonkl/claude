@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.3` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `2.0.4` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -73,7 +73,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.3`, then start a fresh Claude session. Refreshing
+Check the reported version is `2.0.4`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -100,6 +100,16 @@ It corrects portfolio drift units, category counts and probability assumptions,
 playoff matchup scoring, and zero-dispersion baseline handling. The inventory
 remains 85 agents and 270 skills. These are instruction and example corrections;
 they do not establish exhaustive authoring review or live model acceptance.
+
+Version 2.0.4 shortens routing descriptions for all 85 agents and retains detailed
+instructions in their bodies. Agent identities, tools, models, skill assignments,
+and all 270 skills remain available. This reduces the plugin's contribution to
+the cumulative agent-description warning; other installed agents still count.
+It also replaces tag-like filename placeholders in skill descriptions, aligns
+skill-authoring templates and rubrics with capability-plus-trigger descriptions,
+and checks portable metadata limits and agent field types in the existing validator.
+Static preservation checks do not establish live delegation equivalence. See the
+[instruction-size guidance](context-footprint.md) for measurement limits.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
