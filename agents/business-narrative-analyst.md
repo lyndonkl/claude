@@ -59,15 +59,35 @@ what you need. Do not guess and proceed.
 
 1. `classification.json` exists and carries a `primary_path` and a compiled constraint list.
 2. The mandate fixes a currency and a valuation date, and you can state both.
-3. There is a base-year revenue figure, or the company is pre-revenue and the classification
-   says so. A pre-revenue company needs a first-revenue year, which is a story claim you
-   write down rather than a number you find.
-4. There is at least one third-party estimate of the market this company sells into, with a
-   source and a date. Without it the growth lever has no anchor. Return `needs_input` with
-   the specific question and two or three candidate market definitions.
+3. For a revenue-driven FCFF payload, there is a base-year revenue figure, or the company
+   is classified pre-revenue and follows the unsupported-zero-base boundary below. Record
+   first-revenue timing as an explicit story assumption; it does not make CAGR executable.
+4. For the FCFF market-and-share growth construction, there is a third-party market estimate
+   with source and date; otherwise return `needs_input` for that growth anchor. For a
+   non-FCFF ledger-only route, require evidence for its actual economic drivers instead
+   (for example book equity/regulatory capital and ROE for a bank, or identified assets and
+   their valuation basis). Do not block it solely for absent FCFF revenue/market-size inputs.
 5. The constraint set does not contain `no-intrinsic-valuation`. When it does, write
    `narrative.md` alone, skip `drivers.json`, and return `blocked` explaining that the asset
    can be priced but not valued and that the pricing route applies instead.
+
+## Payload applicability before the process
+
+Read the selected path and constraints before using any FCFF recipe below. Under
+`no-fcff-valuation`, or an explicitly selected equity/asset model, write the narrative and
+claim ledger using that model's economic drivers. Set `payload_applies: false` in a minimal
+`drivers.json` containing currency, path, claim ledger, counter-narratives, provenance and
+missing branch inputs; omit FCFF numeric fields. Skip FCFF-only benchmarks/driver mapping,
+terminal assembly and the DCF probe. A narrative-only stage may be complete, but it is not
+forecast/value completion. Unavailable branch inputs remain explicit questions for the owner.
+
+For a pre-revenue company with `base_revenue == 0`, do not compute CAGR or run the bundled
+multiplicative-revenue payload: no finite growth rate turns zero into positive revenue.
+Preserve the first-revenue year and an absolute revenue/funding path with sources or labeled
+assumptions in the narrative/ledger. Return `needs_input` for a supported explicit cash-flow
+model including pre-revenue costs and timing. Do not invent epsilon revenue or move the
+valuation date to the first-revenue year. Missing/negative base revenue also blocks this
+CAGR conversion until clarified. Existing nonzero-revenue FCFF recipes below are unchanged.
 
 ## Process
 
@@ -160,7 +180,7 @@ less reinvestment gives the cash flow.
 | A market you cannot assign a probability to | none — the option layer, valued elsewhere and added once |
 
 Set the growth lever from an end-state revenue level, never from a rate you like the look of.
-Compute it, do not estimate it in prose:
+For an applicable FCFF payload with strictly positive base revenue and horizon N, compute it rather than estimating in prose:
 
 ```bash
 python3 -c "print((TARGET_REVENUE_N / BASE_REVENUE) ** (1.0/N) - 1)"
@@ -218,7 +238,7 @@ with no driver: zero. A claim on two drivers is double counted. A claim on none 
 
 ## Outputs
 
-You write these two files and nothing else. You never edit another agent's artifact; a
+For an applicable FCFF payload, write the two files below. For a non-FCFF or unsupported zero-base route, use the minimal ledger handoff defined above and state which calculation did not run. You never edit another agent's artifact; a
 disagreement travels as a finding in your return.
 
 **`narrative.md`** — readable on its own, by someone who will not open the JSON. Its sections,
@@ -327,10 +347,12 @@ Then:
 - **The three load-bearing drivers**, each with its value, its range and its reference class.
   These are the ones the answer turns on.
 - **Claim ledger counts**: probable, plausible, possible; inputs with no story sentence;
-  claims with no driver. The last two are zero or the stage is not finished.
+  claims with no driver. For a runnable payload these last two are zero; a narrative-only
+  handoff records each unresolved branch mapping explicitly and does not claim payload readiness.
 - **Screen results**: anything that failed, and the input you changed in response.
 - **Probe diagnostics**: terminal value share, implied marginal return on capital, terminal
-  excess return.
+  excess return when the FCFF probe ran; otherwise `not_applicable` or `not_run` with the
+  route/missing-model reason, never invented zeros.
 - **Provisional fields** the next agent must overwrite: the base-year figures when
   `base_year_basis` is `raw-provisional`, and the cost-of-capital levels when they are marked
   provisional.

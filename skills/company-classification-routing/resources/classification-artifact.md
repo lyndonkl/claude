@@ -7,6 +7,8 @@ written by `company-diagnostician` and by nobody else.
 Gate `G2_classified` passes when the JSON validates and a primary path plus a constraint
 set exist. Everything downstream is blocked until then.
 
+For S0 `no-intrinsic-valuation`, this intrinsic classification artifact is not applicable: there is no implemented pricing-only primary path/engine branch. Return `needs_input` with the evidence and request for a separate pricing contract. Do not invent an intrinsic route or claim G2 passed.
+
 ## Field by field
 
 ### Signal block
