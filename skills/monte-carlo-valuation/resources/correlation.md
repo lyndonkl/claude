@@ -1,5 +1,8 @@
 # Correlation: the common-factor model and its limits
 
+Before running these commands, set `SKILL_DIR` to the absolute installed `monte-carlo-valuation` directory containing its `SKILL.md`; confirm the script exists. Quote script paths and keep payloads/outputs in the caller’s project. Ask for a missing installation path rather than guessing; this variable is explicitly assigned, not a global default.
+
+
 ## Why it matters
 
 Independent draws on correlated drivers produce trials that describe no possible company.
@@ -46,7 +49,7 @@ see the difference rather than assume it away.
 Check it directly with `sample`, which needs no valuation:
 
 ```bash
-python3 resources/simulate.py sample --example | python3 resources/simulate.py sample
+python3 "$SKILL_DIR/resources/simulate.py" sample --example | python3 "$SKILL_DIR/resources/simulate.py" sample
 ```
 
 ## Choosing loadings
