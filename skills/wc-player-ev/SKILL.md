@@ -29,7 +29,7 @@ Accept either the scout's explicit personnel intermediate or a completed scout s
 ```
 - [ ] 1. Read the supplied personnel intermediate or scout signal for this player+round (start_prob, p60, npxg90, xa90, setpiece_share, pen_taker, rotation_risk, injury, suspension, minutes_model). DO NOT re-scout.
 - [ ] 2. Read the round fixture signal (opponent strength / mismatch) and the clean-sheet signal (p_cs, expected_ga for the player's team). DO NOT recompute them.
-- [ ] 3. Confirm scoring-rules.md point values: is `confirmed: true`? If not, set a provisional flag — relative ordering holds, absolute magnitudes carry a calibration caveat.
+- [ ] 3. Confirm the supplied scoring table, eligibility thresholds and bracket rules. If unconfirmed but explicitly supplied, label every result provisional; neither absolute values nor relative ordering are guaranteed. Missing/contradictory rules block the affected calculation.
 - [ ] 4. Resolve the minutes projection: expected_minutes from minutes_model; derive minutes_factor (= proj_min / 90) and the two appearance probabilities (P(plays), P(plays60+)).
 - [ ] 5. Scale attacking output: xG_adj = npxg90 × minutes_factor × fixture_mult; xA_adj = xa90 × minutes_factor × fixture_mult. Add the penalty/set-piece premium into xG_adj/xA_adj where the scout confirms the duty.
 - [ ] 6. Compute each EV term with the position-specific lambdas (goal weights GK10/DEF6/MID5/FWD4; cs weights GK4/DEF4/MID1/FWD0; etc.).
@@ -41,35 +41,33 @@ Accept either the scout's explicit personnel intermediate or a completed scout s
 
 ## The method
 
-### The formula (verbatim from scoring-rules.md, with the terms specified)
+### Formula and sign convention (validate against the supplied scoring rules)
 
 ```
-xEV(player) =   P(plays)        · appearance_tier_EV        # the 1–59' floor
-              + P(plays 60+)     · minutes_bonus             # the 60' cliff (step, not ramp)
-              + λ_goal(pos)      · xG_adj                    # fixture- & minutes-scaled npxG (+ pen/SP premium)
-              + λ_assist         · xA_adj                    # fixture- & minutes-scaled xA  (+ SP-creation premium)
-              + λ_cs(pos)        · P(clean sheet | fixture)  # GK/DEF/MID only — needs 60'
-              + λ_save           · expected_saves            # GK only
-              + λ_defact         · P(def-actions threshold)  # DEF / ball-winning MID
-              + λ_setpiece       · set_piece_share           # residual premium not already in xG_adj/xA_adj
-              − λ_card           · card_risk                 # yellow/red expectation
-              − λ_concede(pos)   · expected_GA               # GK/DEF — the −1 per 2 conceded bracket
+xEV(player) =   p_play · appearance_below_threshold
+              + p60 · (appearance_at_threshold − appearance_below_threshold)
+              + λ_goal(pos) · xG_adj
+              + λ_assist · xA_adj
+              + λ_cs(pos) · p_cs_eligible_player
+              + E[save_points] + E[def_action_points]
+              + E[set_piece_residual_points]
+              + E[card_points] + E[concede_points]  # signed nonpositive terms, added once
 ```
 
-All point magnitudes (`appearance_tier_EV`, `minutes_bonus`, the `λ`s) are read from `scoring-rules.md`. The skill never hard-codes them in a way that survives a rules update — if that file says `confirmed: false`, every absolute number below is provisional.
+All point values and scoring functions are read from `scoring-rules.md`. `minutes_bonus` is the difference between the total qualifying tier and the lower appearance tier, never the full qualifying tier again. Card/concede expectations are signed points; do not subtract an already negative value. The skill never hard-codes them in a way that survives a rules update — if that file says `confirmed: false`, every absolute number below is provisional.
 
 ### Position weight table (from scoring-rules.md — the part that makes positions differ)
 
 | λ | GK | DEF | MID | FWD | note |
 |---|---|---|---|---|---|
-| `appearance_tier_EV` (1–59') | +1 | +1 | +1 | +1 | floor of any pick that gets on the pitch |
-| `minutes_bonus` (the 60' tier, total when 60+) | +2 | +2 | +2 | +2 | the cliff — modelled as the *extra* above the 1–59' tier |
+| `appearance_below_threshold` (1–59') | +1 | +1 | +1 | +1 | floor of any pick that gets on the pitch |
+| `appearance_at_threshold` (60+ total) | +2 | +2 | +2 | +2 | incremental bonus is 2−1=1, not 2 |
 | `λ_goal` | **10** | **6** | **5** | **4** | a DEF goal pays more but fires far less often |
 | `λ_assist` | 3 | 3 | 3 | 3 | position-flat |
 | `λ_cs` (clean sheet, 60+) | 4 | 4 | 1 | 0 | the defensive-stack engine; MID gets a token, FWD nothing |
-| `λ_save` (per 3 saves) | ~0.33/save | — | — | — | GK only; expected_saves × (1/3) |
+| save scoring (per 3 saves) | +floor(saves/3) | — | — | — | average the scoring function over the save distribution |
 | `λ_defact` (def-actions threshold) | — | +2 | +2 | — | CB/full-back clearances-blocks-interceptions or tackles; the hidden floor |
-| `λ_concede` (per 2 conceded) | −0.5/goal | −0.5/goal | — | — | GK/DEF only; expected_GA × (1/2) |
+| concede scoring (per 2 conceded) | −floor(goals/2) | −floor(goals/2) | — | — | signed bracket expectation; not −expected_GA/2 |
 | `λ_card` | −1 yellow / −3 red | same | same | same | position-flat |
 
 The asymmetry the manager already knows but the math must honour: **a defender's goal is worth 6 to a forward's 4, but a centre-back's per-match npxG is a fraction of a striker's**, so on raw goal EV forwards still win — *except* a set-piece-threat CB against a weak, set-piece-vulnerable opponent, whose `xG_adj` can spike enough that `6 × xG_adj` rivals a forward's `4 × xG_adj`. That crossover is exactly what this skill exists to surface; do not pre-judge it, compute it.
@@ -79,8 +77,9 @@ The asymmetry the manager already knows but the math must honour: **a defender's
 **1. Minutes resolution (do this first — it gates everything).**
 From the scout's `minutes_model` derive an `expected_minutes` projection. Then:
 - `minutes_factor = expected_minutes / 90` (a 70-minute projection ⇒ ~0.78; this scales all open-play output linearly — a player on the pitch 78% of the match generates ~78% of a 90-minute xG/xA baseline).
-- `P(plays)` = `start_prob` + (cameo probability if a likely sub). Use the scout's `start_prob`/`p60` directly; do not invent them.
-- `P(plays 60+)` = `p60` from the scout. This is the gate on the appearance bonus **and** on every clean-sheet/defensive return (those require the 60' threshold).
+- `P(plays) = p_play` from the numerical minutes model. If derived from start/cameo probabilities, cameo is an unconditional, disjoint substitute-appearance probability; do not add a conditional chance directly to `start_prob`.
+- `P(plays 60+) = p60` is **unconditional**, with `0 ≤ p60 ≤ p_play ≤ 1`. If the input instead gives `P(60+ | plays)`, multiply by `p_play` once and label the conversion. Use the actual rule threshold if it differs from 60.
+- Require numerical expected minutes and probabilities (or a supplied minutes distribution from which to compute them); qualitative labels such as “90-floor” alone do not determine a number. Separate any defensive-action eligibility rule from appearance/CS thresholds; do not impose 60 minutes where the supplied rule does not.
 
 The cliff in practice: a nailed starter with `p60 ≈ 0.92` banks the bonus tier almost every week; a 65%-to-start rotation risk with `p60 ≈ 0.5` loses roughly half the appearance bonus *and* half the clean-sheet EV *and* widens variance — model it as the probability-weighted step, never as "minutes × a rate."
 
@@ -100,18 +99,13 @@ xG_adj += P(team wins a penalty this match) · P(this player takes it) · P(scor
 ```
 A primary penalty taker on a side that draws ~0.25–0.4 penalties/match is carrying meaningful extra goal expectation that open-play npxG misses entirely — this is the premium, and it is why pen-takers are a top-3 scout focus. For primary set-piece *delivery* (corners, direct free-kicks), add the incremental created-chance expectation into `xA_adj`. Whatever portion of set-piece value you have **already** folded into `xG_adj`/`xA_adj` here must NOT be re-added by the standalone `λ_setpiece · set_piece_share` term — that residual term covers only set-piece duty value not already expressed as xG/xA (e.g. a "won penalty" the player draws but doesn't take). Keep the books clean: premium counted once.
 
-**4. Clean-sheet term (GK/DEF, token MID).**
-```
-+ λ_cs(pos) · P(clean sheet | fixture, team)
-```
-`P(clean sheet)` is read straight from the `clean-sheet` signal (`wc-clean-sheet-model`) for the player's team in this fixture — **never recompute it here.** Note it is implicitly conditioned on the player surviving to 60'; if `p60` is low, the realised clean-sheet EV is `P(cs) · (p60 / typical_starter_p60)` — a rotation-risk defender cannot bank a clean sheet he's subbed out of. FWD: this term is zero. MID: token (×1), but it still tips marginal mid choices toward the strong-defence side.
+**4. Clean-sheet term (position-specific).**
+
+Use `λ_cs(pos) × p_cs_eligible_player`, where the probability is the **joint event** that the player meets the supplied minutes threshold and satisfies the clean-sheet rule over their scoring exposure. Read team `p_cs` from the upstream clean-sheet signal; it is a full-match team probability, not already conditioned on player minutes. A documented full-match proxy with independent eligibility uses `p_cs_eligible_player = p60 × p_cs`, with bounds `0 ≤ p_cs_eligible_player ≤ p60`; do not divide by an invented `typical_starter_p60` or multiply p60 twice. If exit-time rules matter, use a supplied compatible joint model or mark the term unassessed; a goal conceded after a qualifying substitution does not automatically erase an earned clean sheet under such rules.
 
 **5. Saves (GK only).**
-```
-+ λ_save · expected_saves   where  expected_saves ≈ opponent_shots_on_target_estimate (from fixture signal),
-                                   scored at (1/3) point per save.
-```
-A shot-stopper behind a mid-tier defence facing a strong attack can paradoxically out-save-EV a keeper behind a dominant side who faces three shots — the save points and the clean-sheet points pull in opposite directions, and this skill exposes both so the caller sees the trade.
+
+Compute `E[save_points] = Σ_s P(s saves during scoring exposure) × save_points(s)` using the supplied scoring function (for example `floor(s/3)`). Shots on target include goals and are not all saves. Do not substitute shots-on-target or divide their mean by 3 as an exact bracket expectation. A sourced save distribution/exposure model is required; absent it, return this term unassessed rather than inventing it.
 
 **6. Defensive-actions threshold (DEF / ball-winning MID — the hidden floor).**
 ```
@@ -119,30 +113,33 @@ A shot-stopper behind a mid-tier defence facing a strong attack can paradoxicall
 ```
 From the scout's per-90 defensive-action rate and the fixture (a defender vs a side that attacks a lot sees more clearance/interception volume → higher threshold-hit probability). This is the term that gives a busy attacking full-back or a destroyer-mid a floor independent of clean sheets, and it is why such players are not pure clean-sheet lottery tickets.
 
-**7. Negative terms.**
-```
-− λ_card   · card_risk      (E[yellow] · 1  + E[red] · 3 ;  a booking-prone player or a derby/high-stakes ref tilts this up;
-                             watch yellow-card accumulation before knockouts — a suspension-risk yellow has cost beyond the −1)
-− λ_concede(pos) · expected_GA   (GK/DEF only; expected_GA from the clean-sheet signal, scored at −0.5/goal i.e. −1 per 2 conceded)
-```
-`expected_GA` is the same upstream `clean-sheet` signal's field — read it. A leaky defence's downside enters here; it is what makes a cheap defender on a bad side a negative-tail pick even when his clean-sheet term is non-zero.
+**7. Signed card and conceding terms.**
 
-### Worked micro-example (illustrative; magnitudes provisional until scoring-rules confirmed)
+Apply the supplied card scoring to the joint yellow/red outcomes, including any second-yellow treatment; do not double-charge or independently add mutually exclusive card outcomes. `E[card_points] ≤ 0` is added once.
 
-A set-piece centre-back, nailed starter (`p60 ≈ 0.9`), `npxg90 = 0.12`, on a tournament favourite vs a weak set-piece-vulnerable minnow (`fixture_mult ≈ 1.4`, `P(cs) ≈ 0.55`, `expected_GA ≈ 0.7`), not a pen-taker, hits the defensive-actions threshold ~60% of matches:
+Read the upstream signed conceding expectation/distribution. For a full-match player under the stated rule `penalty(g) = −floor(g/2)`, use `E[concede_points] = Σ_g P(G=g) × penalty(g) ≤ 0`, added once. This is not `−expected_GA/2`: floor scoring is nonlinear. The team distribution must match the player's scoring exposure; if a shorter exposure requires adjustment, use a supplied documented model or return the term unassessed. Never treat missing points as zero.
+
+### Worked micro-example (synthetic supplied rules; not a current scoring assertion)
+
+Assume a defender plays 90 minutes with probability 1 (`p_play=p60=1`), lower appearance tier 1 and qualifying total 2, goal weight 6, clean-sheet weight 4, `npxg90=.12`, fixture multiplier 1.4, and supplied assist EV .2. Goals conceded are Poisson with mean .7, so full-match `p_cs=exp(−.7)=.496585`. The supplied defensive-action threshold probability is .60 with reward 2; expected signed card points are −.15. No penalty/set-piece residual is added beyond the rates.
+
 ```
-appearance       ≈ 0.95 · 1   + 0.90 · 2(extra→ here total 2)   ≈ ~2.8   (floor: he plays and clears 60')
-goal     6 · xG_adj  = 6 · (0.12 · 1.0 · 1.4)            ≈ 6 · 0.168 ≈ 1.0
-assist   3 · xA_adj  ≈ small                              ≈ 0.2
-clean    4 · 0.55                                          ≈ 2.2
-defact   2 · 0.60                                          ≈ 1.2
-concede −0.5 · 0.7                                         ≈ −0.35
-card    −1 · ~0.15                                         ≈ −0.15
-xEV ≈ 7.1   ceiling ≈ 16 (header + CS),  floor ≈ 1 (no 60' / conceded 2+)
+appearance = 1*1 + 1*(2−1)                  = 2.000000
+scoring xG = .12*1*1.4                      = .168000
+goal = 6*.168                              = 1.008000
+assist                                     = .200000
+clean = 4*exp(−.7)                         = 1.986341
+def_actions = 2*.60                         = 1.200000
+concede = −E[floor(G/2)], G~Poisson(.7)     = −.161649
+card                                       = −.150000
+xEV                                        = 6.082692
 ```
-The point is mechanical, not the exact total: against the right opponent the `λ_goal=6` weight plus a real CS probability lifts a set-piece CB into captain-ladder-adjacent territory — and the decomposition shows the manager it's a set-piece-and-stack bet, not form.
+
+For this Poisson example, `E[floor(G/2)] = λ/2 − (1−exp(−2λ))/4`; this identity verifies the bracket expectation, not a replacement for a different supplied scoring/exposure model. These marginal means alone do not establish variance or percentiles; report those unassessed until a joint outcome distribution is supplied.
 
 ### Variance, ceiling, floor
+
+Numerical variance/P10/P90 require an explicit joint outcome model and executed computation; means and plausible best/worst stories are insufficient. Record distribution/dependence assumptions and distinguish a heuristic scenario bound from a percentile. Missing required terms or a missing distribution produce an explicitly partial result with null/unassessed fields only when the supplied schema permits; otherwise return blocked. Downstream fitness/captain ranking must not consume missing values as zero.
 
 - **variance** — from the spread of the discrete outcome lattice: appearance tier (binary cliff), goals (0/1/2 at xG_adj), assists, the clean-sheet binary, cards. A pen-taker and a set-piece CB are *high-variance-up* (fat right tail); a no-attacking-return holding mid on a coin-flip-minutes leash is *high-variance-down*. Report a single variance number plus a `variance_band: low|medium|high`.
 - **ceiling** — the realistic top line (≈P90): the player starts, plays 90, returns (goal/assist), and the team keeps a clean sheet where applicable. This is what the captain ladder cares about.
@@ -174,19 +171,20 @@ minutes:
   expected_minutes: <n>
   minutes_factor: <proj_min/90>
   start_prob: <0–1>            # from scout — not re-derived
-  p60: <0–1>                   # from scout — the cliff gate
+  p_play: <0–1>                # unconditional appearance probability
+  p60: <0–p_play>              # unconditional qualifying-minutes probability
 xEV: <number>                  # the headline
 decomposition:                 # signed, sums to xEV — MANDATORY (the board/fitness explain through it)
   appearance: <n>
   minutes_60_bonus: <n>
   goal:      <n>   # λ_goal(pos) · xG_adj
   assist:    <n>   # λ_assist · xA_adj
-  clean_sheet: <n> # λ_cs(pos) · P(cs)   (0 for FWD)
+  clean_sheet: <n> # λ_cs(pos) · joint eligible-player CS probability
   saves:     <n>   # GK only
   def_actions: <n> # DEF/ball-winning MID
   set_piece_residual: <n>   # premium NOT already folded into goal/assist
-  card:      <-n>
-  concede:   <-n>  # GK/DEF only
+  card:      <nonpositive n> # signed expectation, added once
+  concede:   <nonpositive n> # signed bracket expectation, added once; GK/DEF only
 scaled_inputs:
   xG_adj: <n>      # npxg90 · minutes_factor · fixture_mult (+ pen premium if taker)
   xA_adj: <n>
@@ -209,9 +207,9 @@ recheck_before_lock: <true|false>   # true whenever minutes are projected, not c
 
 - **Read the scout signal; never re-scout.** `start_prob`, `p60`, `npxg90`, `xa90`, `setpiece_share`, `pen_taker`, `rotation_risk`, `injury`, `suspension` all come from the `scout` signal. The initial evaluation may read the assigned personnel intermediate instead of a completed scout signal. If neither provides the required fields for this player+round, return that personnel scouting must run first — do not fabricate minutes or rates.
 - **Never recompute an upstream signal.** `P(clean sheet)`, `expected_GA`, and `fixture_mult` are read from `wc-clean-sheet-model` and `wc-fixture-progression`. Re-deriving them here would desync the system and double-handle uncertainty.
-- **Confirm `scoring-rules.md` is `confirmed: true` before trusting absolute magnitudes.** If it is not, set `provisional_scoring: true` and caveat the xEV — *relative ordering between players is still usable, exact point totals are not.*
+- **Confirm `scoring-rules.md` is `confirmed: true` before trusting absolute magnitudes.** If it is not, set `provisional_scoring: true` and caveat the xEV — *both relative ordering and absolute magnitudes may change when rules are confirmed.*
 - **Cap confidence at 0.35 when minutes are unconfirmed** (predicted XI not yet out, or `injury`/`suspension` unresolved) or any other load-bearing fact could not be web-confirmed, and set `recheck_before_lock: true`. Minutes are the dominant lever — an unconfirmed start makes the whole distribution speculative.
-- **Honour the 60' cliff as a step, not a ramp.** Do not approximate the appearance bonus as `minutes/90 × bonus`. It is gated on `p60`. Clean-sheet and defensive returns are gated on the same threshold.
+- **Honour the 60' cliff as a step, not a ramp.** Do not approximate the appearance bonus as `minutes/90 × bonus`. It is gated on `p60`. Apply each clean-sheet/defensive eligibility rule separately as supplied; do not infer all use the appearance threshold.
 - **Count the set-piece/penalty premium exactly once.** Whatever you fold into `xG_adj`/`xA_adj` must not also appear in the `set_piece_residual` term. Report `pen_premium_in_xG` so the caller can see it.
 - **xEV is neutral; archetype tilt belongs to the caller.** Do not bake ownership leverage, rank objective, or genotype weighting into xEV — that is `wc-fitness-eval`'s and the strategists' job. This skill emits the raw per-round distribution they sample.
 - **Decomposition is mandatory and must sum to xEV.** The board and the fitness function explain options through it; a bare number is not a valid output.

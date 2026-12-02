@@ -121,7 +121,8 @@ Turn the facts into the exact `scout` input fields `wc-player-ev` consumes. Be n
 | Field | What it is | How you set it |
 |---|---|---|
 | `start_prob` | P(in the starting XI) | 0.95+ nailed regular; 0.75–0.9 likely starter; 0.4–0.6 genuine toss-up / rotation; <0.3 likely bench. Lower it for a rotating manager in a dead rubber. |
-| `p60` | P(plays ≥60 min **given he features**) → the 60' tier | Starter who plays full matches ≈0.85–0.95; starter often subbed ~65' ≈0.55–0.7; impact sub ≈0.05–0.15. This is the floor driver — set it carefully. |
+| `p_play` | unconditional probability of any appearance | From the numerical minutes model; start and substitute appearance events must be disjoint. |
+| `p60` | unconditional P(plays ≥60 min) | Require `0 ≤ p60 ≤ p_play ≤ 1`. If only conditional `P(60+ given appearance)` is available, multiply by `p_play` once and record that basis. |
 | `npxg90` | non-penalty xG per 90 | From recent underlying numbers, **before** the fixture scaling `wc-player-ev` applies (don't double-count opponent strength — that's the fixture signal's job). Strip penalties out; pen value is carried separately. |
 | `xa90` | xA per 90 | Same basis — per-90, pre-fixture-scaling. |
 | `setpiece_share` | penalties + direct FKs + corner-delivery duty, as a share/flag | Confirmed primary pen+FK+corners → high; corners only → moderate; none → 0. The single biggest non-open-play EV lever. |
@@ -129,11 +130,11 @@ Turn the facts into the exact `scout` input fields `wc-player-ev` consumes. Be n
 | `rotation_risk` | low / med / high | High in dead rubbers, for rotating managers, on congested turnarounds, or for a fringe XI player. Independent of injury. |
 | `injury` | none / knock / doubt / out | The fitness state, with the source and (if a knock/doubt) a re-check-near-lock flag. |
 | `suspension` | none / risk(on N bookings) / banned(this round) | Include the **yellow-accumulation horizon**: "available this round but 1 booking from a R16 ban." `banned` zeroes the pick this round. |
-| `minutes_model` | the expected-minutes shape | e.g. `90-floor` (plays the lot), `~70-then-off`, `60-bench-risk`, `impact-sub`, `cameo-only`. The qualitative model behind `start_prob`×`p60`. |
+| `minutes_model` | the expected-minutes shape | e.g. `90-floor` (plays the lot), `~70-then-off`, `60-bench-risk`, `impact-sub`, `cameo-only`. Accompany the label with numeric expected minutes, p_play/p60 and the distribution or assumptions that produced them; a label alone is insufficient for EV. |
 
 In `personnel`, stop after persisting the input fields; no EV calculation is ready yet. In `evaluate`, **apply `wc-player-ev` yourself** to the supplied personnel record, fixture and team clean-sheet inputs. Give the method that player's assigned output path. Validate and read back each resulting player-EV signal before attaching its path, decomposition and distribution to the completed scout output. The method defines the formula; this agent executes it. Missing prerequisites return a blocked evaluation, never a claim that an uncalled worker calculated the result.
 
-If `scoring-rules.md` is still `confirmed: false`, note that every xEV downstream is provisional and say so on the signal — the point *structure* is right but the magnitudes await the official table.
+If `scoring-rules.md` is still `confirmed: false`, note that every xEV downstream is provisional and say so on the signal — both magnitudes and relative ordering may change when the table is confirmed; missing scoring rules block the affected calculation.
 
 ## Phase 3 — Trust check (reason each key player from your given lens)
 
@@ -177,7 +178,9 @@ players:
     price: <$m, cited>
     # --- EV inputs (the fields wc-player-ev consumes) ---
     start_prob: <0–1>
-    p60: <0–1>
+    p_play: <0–1>              # unconditional appearance probability
+    p60: <0–p_play>            # unconditional qualifying-minutes probability
+    expected_minutes: <numeric, from supplied minutes model>
     npxg90: <xG/90, pre-fixture-scaling>
     xa90: <xA/90, pre-fixture-scaling>
     setpiece_share: <0–1 or {pens, fks, corners}>
