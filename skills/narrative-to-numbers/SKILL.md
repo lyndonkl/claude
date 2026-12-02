@@ -28,6 +28,22 @@ This skill owns stages S1, S2, S11 (the driver choices) and S18 of
 
 Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
 
+## Applicability and missing-model boundary
+
+The numbered payload/value sequence is for an FCFF model with a strictly positive base
+revenue and horizon. Read classification/constraints first. `no-intrinsic-valuation` stops
+this model work and returns a pricing-method question. `no-fcff-valuation` or a selected
+non-FCFF path permits narrative/claim-ledger work only: set `payload_applies: false`, omit
+FCFF fields, skip the DCF run and hand branch-specific assumptions to the named valuation
+owner. Do not claim that a skipped model/validator passed.
+
+For zero base revenue, record first-revenue timing, absolute revenue levels and funding
+needs, but return `needs_input` for a supported explicit cash-flow model and its input/output
+contract. The bundled growth-rate model cannot generate positive revenue from zero. Do not
+substitute epsilon revenue, invent an opening base or omit pre-revenue costs/discounting.
+Negative or missing base revenue also blocks this conversion until the model basis is clarified.
+A supplied alternative model remains a separately validated route, not a disguised FCFF payload.
+
 ## The sequence
 
 ```
@@ -163,7 +179,7 @@ the working core of the skill.
 | A market you cannot assign a probability to | None — the option layer | Not in this payload. Value it with `option-valuation-toolkit` and add it once, after the DCF |
 
 **The market-and-share conversion.** The engine takes a revenue path, not a market and a
-share. Do the multiplication yourself, then hand over the growth rate:
+share. For a strictly positive base and positive horizon N, do the multiplication yourself, then hand over the growth rate:
 
 ```
 target revenue_N = total market_N x market share_N x revenue slice

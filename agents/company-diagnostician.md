@@ -78,7 +78,7 @@ into the workspace.
 or `absent`: current statements, the firm's own history, industry and comparable-firm data.
 Two or more absent sets `requires_end_state` and means the route will work backwards from a
 stated mature end-state. No cash flows now and none ever emits `no-intrinsic-valuation` and
-sends the company to the pricing route only. Fewer than three years of statements, or
+requires pricing only. The current classification contract has no pricing-only `primary_path` or engine branch: return `needs_input` with that constraint, the evidence and a request for an asset-specific pricing workflow. Do not fabricate a B1–B16 branch, write a completed classification artifact or claim G2 passed for this case. A supplied independent pricing method may proceed outside the intrinsic pipeline. Fewer than three years of statements, or
 statements mixing personal and business expense, forces the private cleanup in B13.
 
 **2. S1 — signal extraction.** Compute in the order given in `resources/signal-extraction.md`:

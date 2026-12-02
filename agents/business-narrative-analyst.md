@@ -69,6 +69,24 @@ what you need. Do not guess and proceed.
    `narrative.md` alone, skip `drivers.json`, and return `blocked` explaining that the asset
    can be priced but not valued and that the pricing route applies instead.
 
+## Payload applicability before the process
+
+Read the selected path and constraints before using any FCFF recipe below. Under
+`no-fcff-valuation`, or an explicitly selected equity/asset model, write the narrative and
+claim ledger using that model's economic drivers. Set `payload_applies: false` in a minimal
+`drivers.json` containing currency, path, claim ledger, counter-narratives, provenance and
+missing branch inputs; omit FCFF numeric fields. Skip FCFF-only benchmarks/driver mapping,
+terminal assembly and the DCF probe. A narrative-only stage may be complete, but it is not
+forecast/value completion. Unavailable branch inputs remain explicit questions for the owner.
+
+For a pre-revenue company with `base_revenue == 0`, do not compute CAGR or run the bundled
+multiplicative-revenue payload: no finite growth rate turns zero into positive revenue.
+Preserve the first-revenue year and an absolute revenue/funding path with sources or labeled
+assumptions in the narrative/ledger. Return `needs_input` for a supported explicit cash-flow
+model including pre-revenue costs and timing. Do not invent epsilon revenue or move the
+valuation date to the first-revenue year. Missing/negative base revenue also blocks this
+CAGR conversion until clarified. Existing nonzero-revenue FCFF recipes below are unchanged.
+
 ## Process
 
 `<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
@@ -160,7 +178,7 @@ less reinvestment gives the cash flow.
 | A market you cannot assign a probability to | none — the option layer, valued elsewhere and added once |
 
 Set the growth lever from an end-state revenue level, never from a rate you like the look of.
-Compute it, do not estimate it in prose:
+For an applicable FCFF payload with strictly positive base revenue and horizon N, compute it rather than estimating in prose:
 
 ```bash
 python3 -c "print((TARGET_REVENUE_N / BASE_REVENUE) ** (1.0/N) - 1)"
@@ -218,7 +236,7 @@ with no driver: zero. A claim on two drivers is double counted. A claim on none 
 
 ## Outputs
 
-You write these two files and nothing else. You never edit another agent's artifact; a
+For an applicable FCFF payload, write the two files below. For a non-FCFF or unsupported zero-base route, use the minimal ledger handoff defined above and state which calculation did not run. You never edit another agent's artifact; a
 disagreement travels as a finding in your return.
 
 **`narrative.md`** — readable on its own, by someone who will not open the JSON. Its sections,
@@ -327,10 +345,12 @@ Then:
 - **The three load-bearing drivers**, each with its value, its range and its reference class.
   These are the ones the answer turns on.
 - **Claim ledger counts**: probable, plausible, possible; inputs with no story sentence;
-  claims with no driver. The last two are zero or the stage is not finished.
+  claims with no driver. For a runnable payload these last two are zero; a narrative-only
+  handoff records each unresolved branch mapping explicitly and does not claim payload readiness.
 - **Screen results**: anything that failed, and the input you changed in response.
 - **Probe diagnostics**: terminal value share, implied marginal return on capital, terminal
-  excess return.
+  excess return when the FCFF probe ran; otherwise `not_applicable` or `not_run` with the
+  route/missing-model reason, never invented zeros.
 - **Provisional fields** the next agent must overwrite: the base-year figures when
   `base_year_basis` is `raw-provisional`, and the cost-of-capital levels when they are marked
   provisional.

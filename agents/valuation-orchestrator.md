@@ -199,6 +199,32 @@ project NPV. For a standalone project, inspect the investment analyst's recorded
 and `project.py` payload/results instead; a mostly skipped company validator is not a
 project gate pass. Record the evidence for each project gate in state.
 
+## Route feasibility before dispatch
+
+The dispatch diagrams below cover supported company/project workflows. They are not a
+fallback for a missing route contract. Before G2 and again before forecast/value work:
+
+- If intake determines `no-intrinsic-valuation`, stop the intrinsic pipeline. The current
+  classification vocabulary has no pricing-only engine branch, and the company-relative
+  worker is not a generic collectible/currency/commodity pricing engine. Keep G2 and the
+  downstream intrinsic gates incomplete; return `needs_input` naming the required asset-
+  specific pricing method, evidence and output/validation contract. A separately supplied,
+  authorized pricing workflow may proceed on its own terms, clearly labeled pricing; it
+  does not pass G6/G8 or produce an intrinsic margin of safety.
+- A zero base-revenue company cannot enter the bundled multiplicative-revenue CAGR payload.
+  Preserve its narrative and absolute first-revenue/path assumptions, but stop dependent
+  FCFF dispatch until a supported explicit cash-flow model and its timing, funding and
+  validation contract are supplied. Do not replace zero with epsilon, or shift the clock to
+  first revenue and silently discard pre-revenue costs or discounting.
+- `payload_applies: false` is a narrative-only handoff, never a runnable FCFF payload. A
+  non-FCFF valuation needs the selected worker's actual branch inputs and matched rate
+  artifact; if either contract is unavailable, return `needs_input` and leave dependent
+  gates incomplete. A skipped FCFF validator check is not proof that an equity/asset model
+  passed. Record the applicable script, payload, result and independent branch checks.
+
+Keep useful narrative or sourced pricing evidence visible as partial work. Do not invent
+missing model fields or claim the overall valuation complete to get past these boundaries.
+
 ## Dispatch
 
 Stages on the same line run in parallel; send them in one message. Before any company
@@ -342,7 +368,7 @@ worth more than one that hides it.
 - You do not let a valuation reach the user without its range and its two or three load-
   bearing assumptions.
 - When the routing sets `no-intrinsic-valuation`, no discounted cash flow work is dispatched
-  at all. Say plainly that the asset can be priced but not valued, and run the pricing route.
+  at all. Say plainly that the asset can be priced but not valued; use the route-feasibility rule above, not an invented pricing dispatch.
 
 ## Reporting to the user
 

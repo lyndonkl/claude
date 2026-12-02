@@ -112,7 +112,7 @@ Three decision rules follow.
   backwards. Set `route.requires_end_state = true`.
 - No cash flows exist and none ever will — a currency, a collectible, a bare commodity
   holding. The asset can be priced, never valued. Emit `no-intrinsic-valuation` and route
-  to pricing only. See `knowledge/concepts/narrative-numbers/value-vs-price-gap.md`.
+  to pricing only conceptually. The implemented classification vocabulary below has no pricing-only primary path/engine branch. Return `needs_input` with the constraint and evidence, requesting an asset-specific pricing method and output/validation contract; do not force a B1–B16 route or emit a completed classification artifact. See `knowledge/concepts/narrative-numbers/value-vs-price-gap.md`.
 - Fewer than three years of statements, or statements that mix personal and business
   expense — private-company cleanup runs before any forecast. See B13.
 
@@ -423,6 +423,8 @@ exactly as spelled here.
 | `no-intrinsic-valuation` | S0, when no cash flows will ever exist | The asset is priceable only. |
 
 ## Writing classification.json
+
+This output applies only after a supported intrinsic company route is selected. An S0 no-cash-flows-ever pricing referral returns `needs_input` instead, as above.
 
 The contract in `knowledge/architecture/SPEC.md` §5, extended by the S7 route record. Both blocks
 belong in the one file.

@@ -7,6 +7,8 @@ Every claim moves one lever. Every lever is chosen against a reference class. Th
 holds the mapping, the reference menus, the terminal defaults, and what overriding each
 default requires you to say out loud.
 
+The mapping below applies only to the supported FCFF payload with positive base revenue. Read the skill’s applicability boundary first: non-FCFF routes keep a narrative/claim ledger with `payload_applies: false`, and zero-base/pre-revenue cases need an explicit supported cash-flow model instead of this CAGR conversion. Do not run a DCF probe on those ledger-only handoffs.
+
 The target is the `dcf-valuation-engine` payload. Check the shape before you write it:
 
 ```bash
@@ -36,7 +38,7 @@ and 40% in year 10 is almost always a modelling error rather than a forecast.
 ### Total market and market share → `base_revenue`, `revenue_growth`
 
 The engine consumes a revenue path, not a market times a share. Do the multiplication
-yourself and hand over the implied growth rate:
+yourself and hand over the implied growth rate only when base revenue and N are strictly positive:
 
 ```
 target revenue_N = total market_N x market share_N x revenue slice
