@@ -1,5 +1,10 @@
 # Category Allocation Best-Response — Template
 
+The numeric examples below use independent binary category outcomes and an integer
+threshold, without fractional tie points. They illustrate arithmetic, not verified
+live Yahoo scoring. Confirm the caller's rules before applying the probability step;
+incompatible fractional-tie scoring blocks binary PB and needs a compatible simulator.
+
 ## Input Schema
 
 ```yaml

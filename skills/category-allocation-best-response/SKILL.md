@@ -13,7 +13,7 @@ description: Computes the best-response allocation of roster resources across ca
 
 ## Example
 
-**Scenario**: Yahoo MLB 10-category H2H, Week 8. Threshold = 6 of 10. Upstream `matchup-win-probability-sim` returned `per_cat_win_probability` for the current week. Our resources: 5 open roster slots, $80 FAAB, 3 streamer starts.
+**Scenario**: Synthetic MLB 10-category binary-win model, Week 8. Threshold = 6 of 10; no fractional category-tie points. Upstream `matchup-win-probability-sim` returned `per_cat_win_probability` for the current week. Our resources: 5 open roster slots, $80 FAAB, 3 streamer starts.
 
 **Inputs**:
 
@@ -73,7 +73,8 @@ Category Allocation Best-Response Progress:
 
 - [ ] Every cat appears in `our_per_cat_capacity`, `opp_per_cat_projection`, and `per_cat_win_probability`
 - [ ] All `per_cat_win_probability` values are in `[0, 1]`
-- [ ] `cat_win_threshold` is in `[1, N]` where `N = len(cats)`
+- [ ] `cat_win_threshold` is an integer in `[1, N]` where `N = len(cats)`, taken from the supplied scoring rules
+- [ ] Confirm the probabilities describe binary category wins (0 or 1 per category). If fractional category-tie points or an unspecified overall tiebreaker affect the requested outcome, mark the probability stage blocked and request a compatible upstream simulation; do not run binary PB as a substitute
 - [ ] `inverse_cats` is a subset of the cat list
 - [ ] `resources_available` dict is present (even if empty — downstream skills may still consume leverage weights without a resource plan)
 - [ ] Upstream `random_seed` from `matchup-win-probability-sim` is recorded for audit
@@ -120,7 +121,7 @@ If Step 4 fails, look for `conceded_cats` with `per_cat_win_probability` in the 
 
 **Step 6: Compute k_of_n_win_probability via Poisson-binomial**
 
-Treat per-cat wins as independent Bernoullis (the same approximation used by `matchup-win-probability-sim` in `poisson_binomial` mode). Compute `P(sum >= cat_win_threshold)` via the standard PB recurrence. See [resources/methodology.md](resources/methodology.md#poisson-binomial-recurrence).
+Within the binary scoring scope confirmed in Step 1, treat per-cat wins as independent Bernoullis (the same approximation used by `matchup-win-probability-sim` in `poisson_binomial` mode). Compute `P(sum >= cat_win_threshold)` via the standard PB recurrence. See [resources/methodology.md](resources/methodology.md#poisson-binomial-recurrence).
 
 ```
 P_0(0) = 1
@@ -178,7 +179,7 @@ Rationale is a 2–4 sentence plain-English summary of the allocation logic. Nam
 
 3. **Contested-cat leverage stays 1.5 even if we are favored in the cat**. The 1.5 multiplier captures the marginal value of one extra unit — which is high whenever the cat is close. A cat at `per_cat_win_probability = 0.68` is contested and receives leverage 1.5. At exactly 0.70 it enters the pushed band and receives 1.2.
 
-4. **Threshold and count must match the league format**. `cat_win_threshold = 6` for 10-cat MLB (strict majority). `5` for 9-cat NBA. `6` for 10-cat NHL. Passing the wrong threshold produces a silently wrong classification. Always confirm the league's tie-break rules — some leagues award ties for half-wins.
+4. **Threshold and count must match the league format**. `cat_win_threshold = 6` for 10-cat MLB (strict majority). `5` for 9-cat NBA. `6` for 10-cat NHL. Passing the wrong threshold produces a silently wrong classification. Always confirm the league's tie rules. This binary recurrence cannot represent half-point category outcomes; incompatible scoring blocks its probability stage rather than changing the threshold or rounding ties.
 
 5. **Dominated-strategy elimination is per-matchup, not per-season**. A cat conceded this week vs a closer-heavy opponent may be a push cat next week vs a different opponent. Do not cache `conceded_cats` across weeks. Re-run the classification every matchup.
 
@@ -231,7 +232,8 @@ k_of_n_win_probability = sum_{k=K}^{N} P_N(k)
 - `our_per_cat_capacity`: `dict[cat, number]` — our projected per-cat output (remaining-week or full-week)
 - `opp_per_cat_projection`: `dict[cat, number]` — opponent's projected per-cat output
 - `per_cat_win_probability`: `dict[cat, float in [0,1]]` — FROM `matchup-win-probability-sim`
-- `cat_win_threshold`: `int` — 6 for MLB 10-cat, 5 for NBA 9-cat, 6 for NHL 10-cat
+- `cat_win_threshold`: `int` — from the supplied binary scoring rules; strict-majority examples are 6 of 10 and 5 of 9
+- Scoring/tie semantics for the supplied probabilities and requested event — fractional category-tie outcomes require a compatible simulator instead of this binary recurrence
 - `resources_available`: `dict[str, number]` — e.g., `{"roster_slots": 5, "faab": 80, "streamer_starts": 3}`
 - `inverse_cats`: `list[str]` — cats where lower is better (ERA, WHIP, TO, GAA, etc.)
 

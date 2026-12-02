@@ -37,7 +37,7 @@ See Roberson (2006) "The Colonel Blotto game" for the canonical mixed-strategy s
 
 ## The H2H Categories Variant: K-of-N, Not Winner-Takes-All
 
-Yahoo H2H Categories matchups are won by reaching `K` cat-wins out of `N`, where `K = ceil(N/2) + 1` typically (6 of 10 for MLB 5x5, 5 of 9 for NBA). This changes the strategic structure meaningfully:
+For a binary K-of-N category-win model, strict majority means `K = floor(N/2) + 1` (6 of 10, 5 of 9). The caller's configured threshold is authoritative; do not infer live league scoring from these examples. This changes the strategic structure meaningfully:
 
 **Winner-takes-all Blotto** (classical): Every battlefield win matters equally up to majority. Losing by 4–6 is indistinguishable from losing by 0–10. Optimal play distributes troops broadly and trusts the coin flips.
 
@@ -53,9 +53,9 @@ This motivates the four-tier classification: locked (>0.85), pushed (0.70–0.85
 
 When both teams have identical per-cat distributions (`our_capacity == opp_projection` for every cat with identical variance), the per-cat win probability is 0.5 everywhere. Every cat is contested. The equilibrium allocation is uniform: spread resources evenly across all N cats, and let variance determine who wins the K-of-N threshold.
 
-Expected cats-won under uniform symmetric allocation: `N * 0.5 = N/2`. With `K = N/2 + 1` (strict majority), the matchup is a coin flip — the Poisson-binomial distribution over N independent 0.5-Bernoullis is symmetric around `N/2`, so `P(sum >= N/2 + 1) ≈ 0.5`.
+Expected cats-won under uniform symmetric allocation: `N * 0.5 = N/2`. For odd N, a strict-majority win has probability 0.5. For even N, the middle outcome is an overall category-count tie, so `P(strict-majority win) = (1 - P(sum = N/2)) / 2`. With N=10 and K=6, this is 0.376953125; the tie probability is 0.24609375. A symmetric matchup is not a 50% strict-win event when ties are possible.
 
-This is the baseline: absent asymmetry, absent variance differences, the game is 50-50. Any deviation from this baseline comes from (a) asymmetric capacities or (b) asymmetric variances.
+Use the configured event and threshold consistently. Counting an overall tie as half a win is a different score/expectation from the probability of reaching K wins.
 
 **Implication for this skill**: if `per_cat_win_probability` clusters tightly around 0.5 (all cats between 0.40 and 0.60), every cat is contested. Resources should distribute broadly. If the skill returns "all cats contested", that's not a bug — that's the symmetric case correctly identified.
 
@@ -184,7 +184,7 @@ Matchup win probability:
 k_of_n_win_probability = sum_{k = K}^{N} P_N(k)
 ```
 
-With ties counted as half-wins (Yahoo default), the threshold comparison uses `k >= K` with a half-unit added to the count of tied cats. In practice, with continuous stats and rounded display, exact ties are vanishingly rare — the `k >= K` strict comparison suffices for operational use.
+This recurrence counts binary category wins only: each category contributes 0 or 1. It cannot add half-points for category ties, nor resolve an overall matchup tiebreaker. It is valid when supplied probabilities mean strict wins and ties count as zero, or when category ties are impossible. If fractional category-tie points affect the configured threshold, mark this probability stage blocked and require a compatible upstream simulation; do not assume ties are rare or silently round away half-points. Overall-tie awards likewise need a separately specified event; `P(sum >= K)` is only the configured binary threshold event.
 
 **Why PB, not Monte Carlo, here**: this skill lives inside the decision loop (we may call it many times while exploring lineup options). Deterministic PB is sub-millisecond; MC is 100–200ms for 10k sims. Since the upstream `matchup-win-probability-sim` already ran MC (in the caller's initial invocation), using PB here is fine for downstream consistency.
 

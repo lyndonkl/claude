@@ -22,7 +22,7 @@
       "name": "Threshold Satisfaction Check",
       "1": "Step 4 coverage check omitted, locked cats excluded, buckets double-counted, or heuristic coverage confused with mathematical certainty",
       "3": "Correct locked + pushed + contested count, but missing handling of a coverage shortfall or confusion between coverage and computed win probability",
-      "5": "Disjoint locked + pushed + contested categories count toward K. Six locked cats satisfy K=6 without upgrades. A shortfall triggers evaluated borderline-upgrade consideration, not a declaration of impossibility. Remaining gaps are reported and variance-pivot is assessed from the computed probability over all categories."
+      "5": "Disjoint locked + pushed + contested categories count toward K. Six locked cats satisfy K=6 without upgrades. A shortfall triggers evaluated borderline-upgrade consideration, not a declaration of impossibility. Remaining gaps are reported and variance-pivot is assessed from the computed probability over all categories. The configured event/threshold remains authoritative. Fractional category-tie scoring is marked incompatible with the binary probability stage, not silently approximated as a completed league result."
     },
     {
       "name": "Rationale Quality",
