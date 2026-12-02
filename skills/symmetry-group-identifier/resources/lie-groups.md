@@ -6,7 +6,7 @@ This reference covers continuous (Lie) groups commonly used in geometric deep le
 
 A **Lie group** is a group that is also a smooth manifold, where the group operations (multiplication and inversion) are smooth functions.
 
-**Key insight**: Lie groups are continuous symmetries that can be parameterized by real numbers.
+**Key insight**: Positive-dimensional Lie groups have local real parameters. Disconnected components require additional labels; discrete groups are zero-dimensional cases.
 
 ## The Lie Algebra
 
@@ -35,7 +35,7 @@ R(θ) = [cos(θ)  -sin(θ)]
 
 **Irreducible representations**:
 - Complex exponentials e^{inθ} for integer n
-- In terms of real matrices: 2×2 rotation matrices
+- Over the reals: the trivial 1D representation and 2D rotation representations with positive integer frequencies
 
 ### SO(3) - 3D Rotations
 
@@ -57,12 +57,14 @@ R(θ) = [cos(θ)  -sin(θ)]
 ```
 
 **Irreducible representations**:
-| l | Dimension | Name | Parity |
-|---|-----------|------|--------|
-| 0 | 1 | Scalar | Even (e) |
-| 1 | 3 | Vector | Odd (o) |
-| 2 | 5 | Matrix/Tensor | Even (e) |
-| l | 2l+1 | Higher tensor | (-1)^l |
+| l | Dimension | Example under rotations |
+|---|-----------|-------------------------|
+| 0 | 1 | Scalar |
+| 1 | 3 | Vector |
+| 2 | 5 | Symmetric traceless rank-2 tensor |
+| l | 2l+1 | Higher angular degree |
+
+SO(3) does not specify inversion parity. Each degree can extend to either parity of O(3); the spherical-harmonic family uses parity (−1)^l.
 
 **Spherical harmonics** Y_l^m form a basis for irrep l.
 
@@ -75,18 +77,18 @@ R(θ) = [cos(θ)  -sin(θ)]
 - det = -1: Improper rotations (rotoreflections)
 
 **Irreps**: Same dimensions as SO(3), but with parity label:
-- **Even (e)**: Invariant under inversion (scalars, even-rank tensors)
-- **Odd (o)**: Change sign under inversion (vectors, pseudovectors)
+- **Even (e)**: Unchanged under inversion (ordinary scalars and axial vectors/pseudovectors are examples)
+- **Odd (o)**: Change sign under inversion (polar vectors and pseudoscalars are examples)
 
 **e3nn notation**: "1x0e + 1x1o" means 1 even scalar + 1 odd vector
 
 ### SE(3) - 3D Rigid Motions
 
-**Elements**: (R, t) where R ∈ SO(3), t ∈ ℝ³
+**Elements**: (t, R) where t ∈ ℝ³, R ∈ SO(3), acting by x ↦ Rx + t
 
-**Composition**: (R₁, t₁) · (R₂, t₂) = (R₁R₂, R₁t₂ + t₁)
+**Composition**: (t₁, R₁) · (t₂, R₂) = (t₁ + R₁t₂, R₁R₂)
 
-**Structure**: Semidirect product SE(3) = SO(3) ⋊ ℝ³
+**Structure**: Semidirect product SE(3) = ℝ³ ⋊ SO(3)
 
 **Parameters**: 6 (3 for rotation + 3 for translation)
 
@@ -102,11 +104,11 @@ R(θ) = [cos(θ)  -sin(θ)]
 
 **Elements**: SE(3) + reflections
 
-**Structure**: E(3) = O(3) ⋊ ℝ³
+**Structure**: E(3) = ℝ³ ⋊ O(3)
 
 **Components**: 2 (orientation-preserving and reversing)
 
-**Most common in chemistry**: Molecules can be reflected without changing energy.
+**Most common in chemistry**: Isolated molecular energy under parity-symmetric interactions is a common example; external fields and chiral targets require a separate task analysis.
 
 ## Representations in Practice
 
@@ -134,7 +136,7 @@ In e3nn, representations are specified as strings:
 Meaning:
 - 2 even scalars (l=0, even parity)
 - 3 odd vectors (l=1, odd parity)
-- 1 even rank-2 tensor (l=2, even parity)
+- 1 even symmetric traceless rank-2 tensor (l=2, even parity)
 
 Total dimension: 2×1 + 3×3 + 1×5 = 16
 
@@ -153,13 +155,15 @@ Clebsch-Gordan coefficients tell you how to do this combination.
 
 ## Choosing the Right Group
 
-| Data Type | Position Matters | Orientation Matters | Handedness Matters | Group |
-|-----------|-----------------|--------------------|--------------------|-------|
-| Molecules (energy) | No | No | No | E(3) |
-| Molecules (chiral) | No | No | Yes | SE(3) |
-| Point clouds | Sometimes | No | No | SO(3) or SE(3) |
-| Robotics | Yes | Yes | Yes | SE(3) |
-| Physics simulation | Depends | Depends | Depends | Varies |
+The output action, not whether position or orientation “matters,” determines the requirement. A robot pose may change equivariantly rather than remain fixed.
+
+| Setting | Candidate and condition |
+|---------|-------------------------|
+| Isolated molecular energy | E(3) invariance under parity-symmetric interactions |
+| Chiral label | SE(3) invariance, reflections may change the label |
+| Point cloud | SO(3), SE(3), O(3) or E(3), according to supported translation/reflection actions |
+| Robotics with fixed gravity | Often a subgroup preserving gravity; full SE(3) only if relevant context transforms jointly |
+| Physics simulation | Specify transformed states, fields and boundaries before selecting a group |
 
 ## Implementation Tips
 

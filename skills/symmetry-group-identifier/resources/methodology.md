@@ -14,8 +14,8 @@ A group (G, ·) consists of a set G with an operation · satisfying:
 
 Groups formalize symmetry mathematically. When we say data has "rotation symmetry," we mean the rotation group SO(n) acts on it. Building this into networks:
 - Reduces parameters through weight sharing
-- Guarantees generalization across transformations
-- Improves sample efficiency
+- Enforces the specified transformation behavior under implementation assumptions
+- Can improve sample efficiency when the task symmetry is correct
 
 ### Representations
 
@@ -34,7 +34,7 @@ For SO(3), irreps are labeled by l = 0, 1, 2, ... with dimension 2l+1:
 - **Equivariant**: f(g·x) = g·f(x) - output transforms consistently
 
 For ML tasks:
-- Classification → Invariant output
+- Classification → Invariant only for label-preserving actions
 - Segmentation/Detection → Equivariant output
 - Force prediction → Equivariant (vector output)
 
@@ -42,11 +42,11 @@ For ML tasks:
 
 ### Semidirect Products
 
-SE(3) = SO(3) ⋊ ℝ³ means rotations and translations don't commute. The rotation "twists" how translations compose.
+SE(3) = ℝ³ ⋊ SO(3), with translations the normal factor and rotations acting on them. For (t, R) acting as Rx + t, composition is (t₁ + R₁t₂, R₁R₂). Noncommutativity alone does not identify this decomposition.
 
 ### Gauge Equivariance
 
-For manifolds without global coordinate systems, we need gauge equivariance - invariance to choice of local frame. This generalizes standard equivariance.
+For manifolds without global coordinate systems, we need gauge equivariance - consistent transformation under a change of local frame, with invariant physical predictions. This generalizes standard equivariance.
 
 ### Representation Theory in Practice
 
