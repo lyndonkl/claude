@@ -222,21 +222,11 @@ Instead of one story, create multiple:
 
 ### Aggregate the Paths
 
-**Calculate probability for each path:**
-- Path 1 (Internal): 40%
-- Path 2 (Market): 30%
-- Path 3 (Regulatory): 20%
-- Path 4 (Black Swan): 10%
+Separate `P(path | failure)` from the unconditional `P(failure)`. Under the imagined failure, mutually exclusive and exhaustive causal categories can have shares 40%, 30%, 20%, and 10%; those shares sum to 100% **conditional on failure**. They provide no basis for saying the actual forecast underestimates failure by 75 points.
 
-**Total failure probability:** 100% (since we assumed failure)
+If the independently justified failure probability is 25%, those conditional shares imply joint path-and-failure probabilities 10%, 7.5%, 5%, and 2.5%. This illustrates the arithmetic, not evidence for the 25% input. If paths overlap, do not force their shares to sum to one without a stated attribution scheme.
 
-**Insight:** But in reality, your prediction gives 25% failure. This means you're underestimating by 75 percentage points, OR these paths are not independent.
-
-**Adjustment:**
-If paths are partially overlapping (e.g., internal failure AND market shift), use:
-```
-P(A or B) = P(A) + P(B) - P(A and B)
-```
+To revise the failure probability, estimate unconditional events from evidence for the same horizon. For two events, use `P(A or B) = P(A) + P(B) - P(A and B)`. Summation is valid for mutually exclusive events; the independent-event product rule needs justified independence. Unknown overlap requires bounds and an explicit limitation. Do not add risks already represented in the forecast again.
 
 ---
 
@@ -339,12 +329,10 @@ Where do the timelines split? That's your critical uncertainty.
 - Reasoning: Strong team, good market, solid plan
 - Confidence interval: 70-90%
 
-**After Backcasting:**
-- Identified failure modes: Regulatory (20%), Execution (15%), Market (10%), Black Swan (5%)
-- Total failure probability from backcasting: 50%
-- **Realized:** Current 80% is too high
-- **Adjusted forecast:** 60% success
-- **Adjusted CI:** 45-75% (wider, reflecting uncertainty)
+**After Backcasting (illustrative, dependence unresolved):**
+- Listed terminal-failure events have assumed unconditional probabilities 20%, 15%, 10%, and 5%.
+- Their union lies between 20% and 50% without overlap information. This does not by itself contradict an 80% success forecast.
+- Next action: investigate overlap, omitted failure causes, and which risks are already included. Record a changed point forecast only when a supported update warrants it; do not turn the upper bound into an estimate.
 
 ---
 
