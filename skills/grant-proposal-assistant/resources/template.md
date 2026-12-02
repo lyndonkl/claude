@@ -1,12 +1,12 @@
 # Grant Templates
 
-This resource provides structural templates for grant proposal sections.
+This resource provides structural templates for grant proposal sections. Resolve the actual notice, due date, and current sponsor instructions first; adapt every section, field, and limit to those sources. Templates do not establish compliance. Missing factual inputs stay placeholders, and required but unverified declarations remain unresolved.
 
 ---
 
 ## Specific Aims Template
 
-### Structure (1 Page Maximum)
+### Structure (Common NIH One-Page Aims Pattern; Verify the Notice)
 
 ```markdown
 [OPENING PARAGRAPH - 5-7 sentences]
@@ -67,7 +67,7 @@ This work will lay the foundation for [future studies/applications].
 
 ### Specific Aims Checklist
 
-- [ ] Fits on exactly 1 page (no spillover)
+- [ ] Fits within the applicable aims limit (commonly one page for NIH; do not pad to exactly one page)
 - [ ] Hypothesis stated explicitly in opening paragraph
 - [ ] Each aim starts with action verb (Determine, Establish, Test, Evaluate)
 - [ ] Aims are independent (project survives if one fails)
@@ -192,38 +192,23 @@ The proposed research is innovative in the following ways:
 
 ## Compliance Checklist
 
-### NIH R01 Requirements
+Build this checklist from the specific notice and current sponsor instructions; report the source/date and `verified`, `failed`, or `unresolved` for each applicable item. The following are prompts, not an exhaustive or fixed list of requirements.
 
-**Format:**
-- [ ] Arial 11pt or Georgia 11pt (or equivalent)
-- [ ] Margins: 0.5 inch minimum
-- [ ] Page numbers included
+### NIH Applications
 
-**Page Limits:**
-- [ ] Specific Aims: 1 page
-- [ ] Research Strategy: 12 pages (Significance + Innovation + Approach)
-- [ ] Bibliography: No page limit
-- [ ] Biosketch: 5 pages per person
+- [ ] Font, margins, attachment format, and naming match current instructions.
+- [ ] Each attachment meets its applicable page/character limit; any shared limit is applied to the combined content. For standard individual K applications, candidate information/goals and research strategy share the specified allowance.
+- [ ] All sections required by the notice are present, including applicable research plans, resource authentication, data sharing, and other attachments.
+- [ ] Biosketch content uses the applicable Common Form and NIH Supplement instructions. Do not impose the legacy five-page limit on the current combined form.
+- [ ] Product counts and narrative-field limits match the actual form. Current and Pending (Other) Support remains separate.
+- [ ] Applicant SciENcv preparation/export and required certifications are confirmed by the responsible person; a Markdown draft does not satisfy these steps.
+- [ ] The review framework matches the mechanism and due date; do not confuse a local craft rubric with official review scores.
 
-**Required Sections:**
-- [ ] Specific Aims
-- [ ] Significance
-- [ ] Innovation
-- [ ] Approach
-- [ ] Bibliography
-- [ ] Resource Sharing Plan (if applicable)
-- [ ] Authentication of Key Resources
+### NSF Applications
 
-**Biosketch Format:**
-- [ ] Uses current NIH format
-- [ ] Personal statement tailored to project
-- [ ] Contributions to science (up to 5)
-- [ ] Publications listed (up to 4 per contribution)
-
-### NSF Requirements
-
-- [ ] Project Summary: 1 page (separate Intellectual Merit and Broader Impacts)
-- [ ] Project Description: 15 pages
-- [ ] References Cited: No page limit
-- [ ] Biographical Sketch: 3 pages per senior personnel
-- [ ] Data Management Plan: 2 pages
+- [ ] The solicitation, applicable PAPPG edition, and supplemental notices are recorded.
+- [ ] Project Summary, Project Description, references, and other required attachments meet their actual instructions and limits.
+- [ ] Both Intellectual Merit and Broader Impacts are addressed as required; no invented equal numerical weights.
+- [ ] The current biosketch Common Form/SciENcv requirements and field limits are checked; do not impose the obsolete three-page biosketch limit.
+- [ ] Required data-management/sharing, mentoring, support, and personnel documents are present where applicable.
+- [ ] Applicant certifications/export checks remain unresolved until actually confirmed.

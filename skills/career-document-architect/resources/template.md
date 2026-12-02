@@ -183,18 +183,19 @@ I am committed to contributing to this goal throughout my career.
 
 ---
 
-## NIH Biosketch Personal Statement Template
+## NIH Biosketch Personal Statement Content Draft
+
+Use this as prose scaffolding only. Confirm the current NIH Supplement field instructions and character limit; it is not a complete biosketch or SciENcv export. Put product/citation entries only in fields permitted by the applicable current form. Retain placeholders for unsupported claims and ask the applicant for evidence.
 
 ```markdown
-A. PERSONAL STATEMENT
+PERSONAL STATEMENT — map to the applicable NIH Supplement field
 
 I am uniquely qualified to lead [project] because of my [relevant expertise]. My
 research has focused on [area], resulting in [key accomplishments].
 
 [Paragraph on relevant technical expertise]
 I have extensive experience in [methods/approaches] relevant to this project. My
-work on [past project] demonstrated [relevant skills], as shown in [publications
-below].
+work on [past project] demonstrated [relevant skills], supported by [verified products/experience; map references to permitted fields].
 
 [Paragraph on relevant scientific contributions]
 My contributions to the field of [area] include [discoveries/methods]. These
@@ -207,11 +208,7 @@ for success. My [position/institution] provides [relevant support].
 In summary, my expertise in [area], track record of [accomplishments], and
 access to [resources] position me well to successfully complete this project.
 
-Publications relevant to this statement:
-1. [Citation 1]
-2. [Citation 2]
-3. [Citation 3]
-4. [Citation 4]
+[Check the current field instructions before adding any citation or product list.]
 ```
 
 ---

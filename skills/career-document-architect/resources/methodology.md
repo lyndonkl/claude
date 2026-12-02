@@ -4,6 +4,10 @@ This resource supports the Career Document Architect skill with detailed methods
 
 ---
 
+## Applicable Requirements
+
+Before applying a template, read the opportunity notice and form instructions effective for the due date. Record the source, version/date, required sections, and page/character limits. Specific opportunity requirements take precedence over generic examples. Without those inputs, prepare a provisional content draft and list unresolved checks; do not label it submission-ready. For NIH biosketches, use the current Common Form/Supplement instructions and keep Other Support separate. Applicant review, SciENcv entry/export, and certifications remain explicit completion steps.
+
 ## Audience Analysis
 
 ### Know Your Readers
@@ -207,7 +211,7 @@ Your through-line is the unifying theme connecting all your work.
 - [ ] Closing memorable
 
 **Format:**
-- [ ] Within page limit
+- [ ] Meets the applicable page/character limits and current form requirements (source/date recorded)
 - [ ] Consistent formatting
 - [ ] Professional appearance
 - [ ] Proofread for errors

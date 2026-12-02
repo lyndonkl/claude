@@ -59,7 +59,7 @@ Grant Proposal Progress:
 
 **Step 1: Identify Grant Mechanism and Constraints**
 
-Determine mechanism (R01, R21, K, NSF, Foundation). Note page limits, required sections, and review criteria. R01 = 12 pages; R21 = 6 pages; K = 12 pages + career development. See [resources/methodology.md](resources/methodology.md#grant-mechanisms) for mechanism-specific guidance.
+Determine sponsor, mechanism, actual funding notice, due date, and applicable application/form instructions. Record their source and effective date, page/character limits, required sections, and review criteria. Specific notice requirements take precedence over generic examples. Without current instructions, continue content critique but mark compliance unresolved. For standard individual NIH K applications, candidate information/goals and research strategy share a combined 12-page limit unless the notice says otherwise; career content is not an extra allowance. See [resources/methodology.md](resources/methodology.md#grant-mechanisms) for mechanism-specific guidance.
 
 **Step 2: Core Questions Audit**
 
@@ -87,7 +87,7 @@ Read as a non-expert reviewer would. Can they understand significance without de
 
 **Step 8: Compliance Verification**
 
-Check page limits, required sections, biosketch format, reference formatting. Verify all required components present. Validate using [resources/evaluators/rubric_grant_proposal.json](resources/evaluators/rubric_grant_proposal.json). **Minimum standard**: Average score ≥ 3.5.
+Check page/character limits, required sections, current biosketch/form instructions, and reference formatting against the sources resolved in Step 1. Report verified, failed, and unresolved checks separately; a prose-quality score cannot establish administrative compliance. Validate using [resources/evaluators/rubric_grant_proposal.json](resources/evaluators/rubric_grant_proposal.json). **Minimum standard**: Average score ≥ 3.5.
 
 ## Section Frameworks
 
@@ -192,7 +192,7 @@ When will this be completed? Dependencies on other aims?
 - Reviewers assigned based on expertise (but may not be YOUR exact field)
 - Primary reviewers read carefully; secondary skim
 - 3 reviewers score; others may not read deeply
-- Scored on: Significance, Investigators, Innovation, Approach, Environment
+- Use the review framework specified by the notice and due date. For covered NIH research project grants, the simplified framework groups the five regulatory criteria into Importance of the Research, Rigor and Feasibility, and Expertise and Resources; the first two are scored and the third assessed for sufficiency. Do not impose this framework on mechanisms outside its scope.
 - Overall Impact = "How important is this research?"
 
 ### What Reviewers Look For
@@ -237,19 +237,23 @@ When will this be completed? Dependencies on other aims?
 - **[resources/template.md](resources/template.md)**: Specific aims template, approach per-aim structure
 - **[resources/evaluators/rubric_grant_proposal.json](resources/evaluators/rubric_grant_proposal.json)**: Quality scoring
 
-**Page limits:**
+**Illustrative NIH page limits (verify the notice and current instructions):**
 | Mechanism | Research Strategy | Specific Aims |
 |-----------|------------------|---------------|
 | R01 | 12 pages | 1 page |
 | R21 | 6 pages | 1 page |
 | R03 | 6 pages | 1 page |
-| K-series | 12 pages (+career) | 1 page |
+| Individual K (where applicable) | 12 pages combined with candidate information/goals | 1 page |
 
 **NIH scoring:**
-- 1-3: Exceptional to Excellent (funded)
-- 4-5: Very Good to Good (may fund)
-- 6-7: Satisfactory to Fair (unlikely)
-- 8-9: Marginal to Poor (not funded)
+- 1-3: Exceptional to Excellent
+- 4-5: Very Good to Good
+- 6-7: Satisfactory to Fair
+- 8-9: Marginal to Poor
+
+These are review descriptors, not funding predictions. Distinguish the repository's 1–5 craft rubric from NIH's 1–9 scores and any overall impact score.
+
+Official requirement sources to resolve for each run: [NIH page limits](https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/page-limits), [NIH biosketch forms](https://grants.nih.gov/grants-process/write-application/forms-directory/biosketch), [NIH simplified review framework](https://grants.nih.gov/policy-and-compliance/policy-topics/peer-review/simplifying-review/framework), and [NSF PAPPG](https://www.nsf.gov/policies/pappg) plus the specific solicitation and applicable notices.
 
 **Typical writing time:**
 - Specific Aims (polished): 3-5 days
@@ -259,10 +263,11 @@ When will this be completed? Dependencies on other aims?
 
 **Inputs required:**
 - Research idea with preliminary data
-- Grant mechanism and deadline
+- Sponsor, grant mechanism, funding notice, due date, and applicable application/form instructions
 - Institutional resources available
 
 **Outputs produced:**
 - Structured grant sections
 - Commentary on strengths/weaknesses
 - Reviewer-perspective critique
+- Requirement sources/date and verified, failed, or unresolved compliance checks
