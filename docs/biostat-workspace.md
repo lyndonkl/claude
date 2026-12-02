@@ -19,7 +19,7 @@ interpret a manifest's existence as permission to edit every file it names.
 | Tutor / assessor | Conventions, selected module, its question bank, actual learner answers | Approved session/assessment notes and scheduled review updates |
 | Editor | Draft, requested passes, conventions/template; real voice profile for profile checks | Suggestions in chat only |
 | Scribe | Conventions, relevant templates, named source/evergreen claims | Requested draft notes/posts with provenance |
-| Emergence | Conventions, evergreen graph, existing structure notes/template | Approved proposed structure note |
+| Emergence | Conventions, evergreen graph, existing structure notes/template | Inline proposal first; saved structure note only after approval of its content and destination |
 | Health | Conventions and folders included in the requested audit | Dated health report only; missing folders mean unknown metrics |
 | Lab | Conventions, project/module, dataset/provenance, learner prediction | Scoped code/results and proposed claims |
 | Viz | Conventions, existing claim, site assets/layout | Requested site files and a pending design-review packet |
