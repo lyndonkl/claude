@@ -55,9 +55,9 @@ See [resources/audit-procedures.md](resources/audit-procedures.md) for the ledge
 
 Step 2.1: List every structural slot the piece uses (inciting incident, each turning point, revelation, climax, resolution) and the event you have placed in each.
 
-Step 2.2: For each slot record four dates: the event date, the date of the EARLIEST source that treats the event as significant, the outcome date, and the date of the source you actually cited. If the earliest-significance date falls after the outcome date, tag the slot RETROSPECTIVE-ONLY.
+Step 2.2: For each slot record four dates: the event date, the date of the earliest source found in the supplied/searched corpus that treats the event as significant, the outcome date, and the date of the source you actually cited. If the earliest-significance date falls after the outcome date, tag the slot RETROSPECTIVE-ONLY.
 
-Step 2.3: For every RETROSPECTIVE-ONLY slot, run the substitution test: name two other events in the same window that a narrator with a different ending would have chosen instead. Cannot name two? You have not searched the corpus; go back.
+Step 2.3: For every RETROSPECTIVE-ONLY slot, run the substitution test: name two other events in the same window that a narrator with a different ending would have chosen instead. Record the search scope and the alternatives found, up to two. If fewer are supported, state that limit; do not invent events or treat a documented search as unperformed.
 
 Step 2.4: Apply the rule. A RETROSPECTIVE-ONLY slot may not carry unhedged causal language. Either downgrade the verb or add one body sentence stating that the significance is visible only in hindsight. Do not demote the slot merely for being retrospective: slow demographic shifts, accumulating technical debt, and gradual definitional drift are real causes that nobody present could see.
 
@@ -67,9 +67,9 @@ Step 2.5: If the subject is quantitative, run the INSTRUMENT CHECK on every cand
 
 Step 3.1: OUTCOME-BLIND REWRITE. Extract every evaluative adjective and dispositional noun applied to any actor: visionary, reckless, disciplined, prescient, complacent, bloated, naive. Require a dated source predating the outcome for each, attributed in line with its date; otherwise replace the adjective with the action taken, the information set available at that date, and the alternatives visibly on the table. Then run the FLIP TEST and the SEPARATION TEST. Apply the identical pass to system protagonists: "an efficient market", "a rational consolidation", "an inevitable standardisation" are outcome-derived characterisations of a prior state.
 
-Step 3.2: INEVITABILITY AUDIT. Extract every causal sentence. For each, cite what the actors at the time expected, and name one live alternative someone in the material was actually pursuing. Enforce the banned-without-licence list. Insert at least one forecast-vs-outcome beat: a documented prediction from inside the material that turned out wrong, with the reasoning that made it reasonable at the time.
+Step 3.2: INEVITABILITY AUDIT. Extract every causal sentence. For each, seek contemporaneous expectations and a documented live alternative; record missing evidence rather than reconstructing beliefs. An absent alternative in the archive does not prove inevitability. Enforce the evidence limits below. Include a forecast-vs-outcome beat only if an actual documented prediction and outcome support it; otherwise report searched/not found, unavailable, or not applicable. Never invent a wrong forecast to satisfy the form.
 
-Step 3.3: OVERSHOOT CHECK. Does the draft contain at least one confidently asserted "X caused Y"? If not, the brake has become hedge fog, which is abdication rather than honesty. The target is a small number of confident causal claims each carrying its counterfactual, not a large number of hedged ones.
+Step 3.3: OVERSHOOT CHECK. Compare the draft with the ledger: did editing weaken a warranted L1 mechanism claim without reason? If so, restore only the strength and scope its evidence supports and assess documented alternatives. If the ledger contains no supported L1 claim, zero confident causal assertions is correct. Report that limit; never promote correlation, sequence or conjecture merely to meet a claim-count target.
 
 Step 3.4: ANACHRONISM FLAG. Where a category, a metric, or a moral frame used in the text did not exist at the time described, say so in the body. Flag the anachronism; do not adjudicate whether present-day categories may be applied. That larger dispute is contested and is not this skill's business.
 
@@ -107,13 +107,13 @@ Every row ends in a label, a rewrite, or a disclosure. No row ends in a deletion
 
 | Check | Failure looks like | Required output on failure |
 |---|---|---|
-| Retrospective slot audit | Earliest significance date is after the outcome date | Body sentence: "nobody at the time treated this as a turning point", plus a downgraded verb |
-| Substitution test | Cannot name two rival slot-fillers | Return to the corpus; the search was not done |
+| Retrospective slot audit | Earliest significance date is after the outcome date | Body sentence: "the supplied corpus contains no contemporaneous source treating this as a turning point", plus a downgraded verb |
+| Substitution test | Alternatives asserted without a recorded search or sources | Run and record the search; report supported alternatives or the evidence limit |
 | Outcome-blind rewrite | Adjective has no dated pre-outcome source | Replace with action + information set + alternatives, written as vivid specifics |
 | Flip test | Sentence would not have been written that way under the opposite outcome | Rewrite so the evidence, not the ending, supplies the judgment |
 | Separation test | One sentence carries both decision quality and outcome quality | Split into two sentences; the outcome sentence may not supply the decision adjective |
 | Inevitability audit | Banned construction with no live alternative named | Replace with contingency language, or state the binding constraint that made it overdetermined |
-| Overshoot check | Zero confident causal claims in the piece | Restore the best-evidenced causal claim and give it its counterfactual |
+| Overshoot check | A supported L1 claim was weakened below its warranted strength | Restore only its supported scope/strength; zero L1 claims in the ledger permits zero confident causal claims |
 | Graveyard pass | No comparison entities found | State the search and the finding, or state "base rate unknown" in the body |
 | Counterfactual gate | Fails any of the six tests | Reject the node, or narrow the antecedent until it passes |
 | Proportion audit | Words and evidence tier are inverted | Written justification, or rebalance; never a mechanical word quota |
@@ -124,14 +124,14 @@ Every row ends in a label, a rewrite, or a disclosure. No row ends in a deletion
 
 ## Banned Constructions and Their Licences
 
-These are banned without a licence earned in Step 3.2:
+Treat these as audit triggers in Step 3.2; they must not add certainty beyond the ledger:
 
 - "inevitably", "was always going to", "was bound to"
 - "the writing was on the wall", "in retrospect it is obvious"
 - "set the stage for", "paved the way", "the seeds of its own destruction"
 - "primitive", "advanced", "matured into"
 
-The licence is a named live alternative that someone in the material was actually advocating or pursuing at that moment, or a stated binding constraint (physical, accounting, contractual, thermodynamic) that made the path overdetermined. Overdetermination must be stated, never implied.
+A named live alternative demonstrates contingency; it does not license "inevitably" or "was bound to". Necessity requires a documented binding constraint and explicit conditions that rule out the relevant alternatives. Missing records are not that proof. Attribute a participant's prediction as their belief rather than adopting it as fact. Causal wording still requires the ledger's L1 warrant; disclosure alone never upgrades a tier.
 
 Replacements that carry the same information without the teleology: "happened to", "persisted given", "survived the conditions of", "nobody on the shift expected", "of the paths then on the table, this was the one funded".
 
@@ -183,7 +183,7 @@ Worked contrast, three domains:
 **Outputs produced:**
 - Slot table with four dates per slot and its retrospectivity tag
 - Rewritten evaluative sentences with the flip and separation tests applied
-- Inevitability audit results, including the forecast-vs-outcome beat and the overshoot verdict
+- Inevitability audit results, the supported forecast-vs-outcome beat or its unavailable/not-applicable status, and the evidence-based overshoot verdict
 - Graveyard result, counterfactual nodes admitted and rejected, proportion table, omission list with reasons
 - The agency reading for each major outcome
 - Hedge budget count and, if binding, an architecture recommendation

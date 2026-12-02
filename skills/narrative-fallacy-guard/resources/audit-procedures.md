@@ -59,13 +59,13 @@ Produce this table. It ships with the deliverable; it is not scratch.
 |---|---|---|---|---|---|---|
 | Inciting incident | ... | ... | ... | ... | ... | RETROSPECTIVE-ONLY / CONTEMPORANEOUS-PARTIAL / CONTEMPORANEOUS |
 
-Tag rule: if (b) is after (c), the slot is RETROSPECTIVE-ONLY. If (b) sits between the event and the outcome, it is CONTEMPORANEOUS-PARTIAL. If a source dated at or before the event names it as consequential, it is CONTEMPORANEOUS.
+Dates and absence claims describe the supplied/searched corpus, not every source that ever existed; record that scope. Tag rule: if (b) is after (c), the slot is RETROSPECTIVE-ONLY. If (b) sits between the event and the outcome, it is CONTEMPORANEOUS-PARTIAL. If a source dated at or before the event names it as consequential, it is CONTEMPORANEOUS.
 
-Substitution test, run on every RETROSPECTIVE-ONLY slot: name two other events in the same window that a narrator with a different ending would have picked. If you cannot name two, you have not searched the corpus.
+Substitution test, run on every RETROSPECTIVE-ONLY slot: name two other events in the same window that a narrator with a different ending would have picked. Record where you searched and the supported alternatives found, up to two. Fewer than two is an evidence limitation, not permission to invent an event or a claim that no search ran.
 
 Worked example, supply chain. The piece opens on a 2019 decision to single-source a component, because a 2022 shortage made that decision famous. Earliest source treating the 2019 decision as significant: a 2022 trade-press retrospective. That is after the outcome date. Tag RETROSPECTIVE-ONLY. Substitution test produces two rivals: the 2018 qualification of a second supplier that was then never ordered from, and the 2020 decision to cut safety stock by a third. A narrator whose story ended in a successful cost programme would have opened on either.
 
-Required output once tagged: either downgrade the verb, or add one body sentence. "Nothing in the 2019 record treats the single-source decision as a risk event; the first document that does is dated three months after the shortage began."
+Required output once tagged: either downgrade the verb, or add one body sentence. "No source in the supplied 2019 corpus treats the single-source decision as a risk event; the earliest document found that does is dated three months after the shortage began."
 
 The failure mode to avoid is contemporaneity fetish. Some genuinely causal events are invisible to everyone present: a slow demographic shift, accumulating technical debt, a definitional drift in a metric, a mutation. Mechanically demoting every RETROSPECTIVE-ONLY slot over-weights whatever happened to be loud at the time. That is salience bias wearing the costume of rigor. The tag is a disclosure requirement.
 
@@ -117,12 +117,12 @@ Also scan the places the causal claim hides when the connectives are policed: fi
 
 For each causal sentence:
 
-1. What did the actors at the time believe would happen? Cite a contemporaneous forecast, plan, budget, or projection.
-2. Name one live alternative that was genuinely available, and that someone in the material was advocating or pursuing at that moment.
-3. If no live alternative exists, the outcome may genuinely have been overdetermined. Say so explicitly and give the binding reason: a physical limit, an accounting identity, a contractual obligation, a regulatory deadline. Do not leave overdetermination implied.
+1. What did the actors at the time believe would happen? Cite a contemporaneous forecast, plan, budget, or projection when available; otherwise state the missing record.
+2. Seek a live alternative that was genuinely available and that someone in the material advocated or pursued. Cite it, or report the search scope and evidence limit.
+3. Do not infer overdetermination from finding no alternative in the archive. Necessity requires a documented binding constraint and explicit conditions that exclude the relevant alternatives. A named live alternative supports contingency, not inevitability.
 4. Enforce the banned list. Replace with contingency language: "happened to", "persisted given", "survived the conditions of", "nobody on the shift expected", "of the paths then on the table, this was the one funded".
 
-Then insert the FORECAST-VS-OUTCOME BEAT. Find one documented prediction from inside the material that turned out wrong, and give the reasoning that made it reasonable at the time. One such beat does more anti-inevitability work than any quantity of hedging, because it lets the reader feel the uncertainty rather than being told about it.
+Then seek a FORECAST-VS-OUTCOME BEAT: a documented prediction from inside the material that turned out wrong, with the contemporaneous reasoning if available. Include it only when supported. Otherwise record searched/not found, unavailable or not applicable, with the relevant scope; do not fabricate a failed forecast or its rationale.
 
 Examples of the beat:
 
@@ -132,9 +132,9 @@ Examples of the beat:
 
 ### The overshoot check
 
-Does the draft contain at least one confidently asserted "X caused Y"? If not, the brake has become hedge fog, which is abdication rather than honesty.
+Compare each causal claim with the ledger. Restore a weakened L1 mechanism claim only to its warranted strength and scope; do not hedge established evidence merely for caution. Evaluate documented alternatives without inventing a counterfactual.
 
-The correct output of this audit is a small number of confidently asserted causal claims, each carrying its counterfactual, and not a large number of hedged ones. Count them. Zero is a failure of this audit, not a success of it.
+Report the count of supported L1 claims and the count retained at warranted strength. If no L1 claim is supported, zero confident causal assertions is the correct result. L2–L5 language must retain its limits even when those are the strongest claims available. A missing mechanism routes to research or an analytical form, never a quota-driven upgrade.
 
 ### Anachronism flag
 
@@ -159,7 +159,7 @@ Every "X did A and won" claim implies a population. The pass forces a search for
 
 Worked example, ML writeup. Claim: "the win came from curriculum ordering of the training data." Graveyard search finds two contemporaneous groups that used the same ordering scheme and reported no gain, and one that reported a loss. Required text: "Two other groups applied the same ordering and reported no improvement; a third reported a small regression. Whatever the ordering contributed here, it is not sufficient on its own."
 
-Worked example, biography. The subject's habit of writing to strangers is credited with the career break. The graveyard is unobservable: nobody records the letters that were never answered. Required text: "the base rate for this is unknown, and the people whose letters went unanswered did not leave archives."
+Worked example, biography. The subject's habit of writing to strangers is credited with the career break. The supplied archive contains only the subject's successful correspondence; the search found no comparison sample of unanswered letters. Required text: "the base rate for this is unknown; the available archive does not provide a comparison sample of people whose letters went unanswered."
 
 Failure mode: false symmetry. Some events genuinely have no comparison class. An agent required to produce counterexamples will manufacture weak analogies and present them as base rates, which is a fresh distortion dressed as a correction. Result three must be a first-class, non-embarrassing output.
 
@@ -187,7 +187,7 @@ A contingency node marks a decision point where the outcome was genuinely open. 
 | COTENABILITY | You can list what else would have to be true: the tooling, the audit, the lead time | You cannot enumerate the connecting principles |
 | MINIMAL REWRITE | Exactly one thing changes | Requires altering a second independent fact, which describes a different world |
 | HISTORICAL CONSISTENCY | The antecedent was physically, technically, and institutionally possible at that date, and someone proposed it | The antecedent needs a capability that did not exist |
-| THEORETICAL CONSISTENCY | The link uses a mechanism already established in the piece with L1 or L2 evidence | The link is asserted only here |
+| THEORETICAL CONSISTENCY | The link uses a documented L1 mechanism, with assumptions needed for transfer stated | The link is asserted only here, or L2 correlation is treated as an established mechanism |
 | STATISTICAL CONSISTENCY | Where base rates exist, the counterfactual outcome falls inside them | The counterfactual outcome is an outlier nobody achieved |
 
 Rendering rules:
