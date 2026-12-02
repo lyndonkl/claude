@@ -1,6 +1,6 @@
 # MLB Playoff Scheduler Templates
 
-Signal file template, per-team games grid, per-opponent quality table, and per-player mapping for the caller-supplied playoff windows. Concrete rows below are historical examples, not current values; regenerate column labels, dates, URLs, counts, and normalizers from config.
+Signal file template, per-team games grid, per-opponent quality table, and per-player mapping for the caller-supplied playoff windows. Concrete rows below are synthetic arithmetic illustrations in a historical setting, not verified player facts; regenerate column labels, dates, URLs, counts, and normalizers from config.
 
 ## Table of Contents
 - [Signal File Template (After Activation)](#signal-file-template-after-activation)
@@ -153,7 +153,9 @@ The required "output: per-MLB-team grid of games in each playoff week." Sort des
 
 For each team, list the opponents faced across the three playoff weeks and the key opponent metrics. This drives `playoff_matchup_quality`.
 
-### Example: Tampa Bay Rays (TB)
+### Synthetic example: Tampa Bay Rays (TB)
+
+Assumed compatible league baselines for this illustration only: staff allowed 0.320, lineup vs RHP 0.315, lineup vs LHP 0.310; slope 500. In an actual output, add source URLs, season, cutoff, split, and coverage for each baseline and opponent metric. These constants are not live defaults. The abbreviated table below omits games; the supplied full 20-game totals define its stated averages.
 
 | Game Date | Opponent | Venue | Home/Away | Opp Staff wOBA Allowed (season) | Opp Lineup wOBA vs RHP | Opp Lineup wOBA vs LHP |
 |---|---|---|---|---|---|---|
@@ -164,36 +166,36 @@ For each team, list the opponents faced across the three playoff weeks and the k
 | 2026-08-22 | TOR | Tropicana Field | Home | 0.328 | 0.330 | 0.320 |
 | 2026-08-23 | TOR | Tropicana Field | Home | 0.328 | 0.330 | 0.320 |
 | ... | ... | ... | ... | ... | ... | ... |
-| **Volume-weighted averages** | | | | **0.323** | **0.327** | **0.319** |
+| **Volume-weighted averages** | | | | **0.3234** | **0.327** | **0.319** |
 
 **Computed signals for TB**:
 - `playoff_games` = 20
-- `playoff_matchup_quality` (hitter view) = 100 - (0.323 - 0.300) x 1000 = **77**
-- `playoff_matchup_quality` (RHP pitcher view) = 100 - (0.327 - 0.300) x 1000 = **73**
-- `playoff_matchup_quality` (LHP pitcher view) = 100 - (0.319 - 0.300) x 1000 = **81**
+- `playoff_matchup_quality` (hitter view) = 50 + (0.3234 - 0.320) x 500 = **51.7**
+- `playoff_matchup_quality` (RHP pitcher view) = 50 + (0.315 - 0.327) x 500 = **44**
+- `playoff_matchup_quality` (LHP pitcher view) = 50 + (0.310 - 0.319) x 500 = **45.5**
 
 ---
 
 ## Per-Player Mapping Table
 
-Map every rostered player to their team's signals. This is what downstream agents consume.
+Map every rostered player to the applicable quality view and role-specific opportunity count, then recompute holding_value. For the illustrated hitter, 0.6 x (20 / 21 x 100) + 0.4 x 51.7 = 77.82. Retain precision until display rounding. This is what downstream agents consume.
 
 | Player | MLB Team | Position | Role (Bat/Pit/Hand) | `playoff_games` | `playoff_matchup_quality` | `holding_value` |
 |---|---|---|---|---|---|---|
-| Junior Caminero | TB | 3B | Bat (RHB) | 20 | 77 | 88 |
+| Junior Caminero | TB | 3B | Bat (RHB) | 20 | 51.7 | 77.82 |
 | Zac Gallen | ARI | SP | Pit (RHP) | _ | _ | _ |
 | Josh Naylor | SEA | 1B | Bat (LHB) | _ | _ | _ |
 | ... | | | | | | |
 
-**Grouping for the user-facing brief**:
+**Grouping for the user-facing brief** (within compatible roles/opportunity units and windows only; these thresholds are heuristic, not a cross-role trade verdict):
 
 **Strong holds (`holding_value` >= 70)**:
 | Player | `holding_value` | Why |
 |---|---|---|
-| Junior Caminero | 88 | 20 games + soft opposing staffs (Aug) |
+| Junior Caminero | 77.82 | 20 games; slightly softer staffs than the stated baseline |
 | ... | | |
 
-**Neutral (40-70)**:
+**Intermediate (40 <= holding_value < 70)**:
 | Player | `holding_value` | Why |
 |---|---|---|
 | ... | | |
@@ -211,9 +213,11 @@ Pitchers need a separate `playoff_matchup_quality` because the opposing lineup t
 
 | Pitcher | MLB Team | Hand | Opp Lineup wOBA vs [hand] (avg) | `playoff_matchup_quality` | `playoff_games` (team starts + relief appearances projected) | `holding_value` |
 |---|---|---|---|---|---|---|
-| Blake Snell | LAD | LHP | 0.312 | 88 | 4 starts projected | 72 |
-| Zac Gallen | ARI | RHP | 0.328 | 72 | 4 starts projected | 68 |
+| Blake Snell | LAD | LHP | 0.312 | 49 | 4 starts projected | 31.03 |
+| Zac Gallen | ARI | RHP | 0.328 | 43.5 | 4 starts projected | 28.83 |
 | ... | | | | | | |
+
+The two synthetic pitcher rows use the same illustrative hand-specific baselines above and 21 calendar days: 0.6 x (4 / 21 x 100) + 0.4 x quality. Their lower volume scores reflect starts instead of hitting games, not evidence that every pitcher should be traded. Do not rank them directly against hitter rows or infer a cross-role verdict from these scores.
 
 **Note on SP `playoff_games`**: for starting pitchers, `playoff_games` should reflect projected *starts* in the window (typically 4, occasionally 3 or 5), not calendar games for the team. This is the volume input that matters for SP-only categories (K, QS). Document the assumed turn order in the notes.
 
@@ -228,10 +232,10 @@ Before writing the signal file:
 - [ ] Supplied date gate checked (stub only before activation; missing gate blocks)
 - [ ] All 30 MLB teams in the games grid
 - [ ] Doubleheaders explicitly noted
-- [ ] Opponent wOBA sourced for each opponent (URL captured)
+- [ ] Every required opponent wOBA and matching league baseline sourced with season/cutoff/split and complete coverage; missing or incompatible inputs leave quality and holding_value null
 - [ ] Volume-weighted averages computed (not simple averages of the three weekly averages)
-- [ ] Handedness split applied for pitcher rows
+- [ ] Handedness split and matching baseline applied for pitcher rows; higher allowed wOBA raises hitter quality and higher lineup wOBA lowers pitcher quality
 - [ ] Per-player table includes every player on the user's roster
-- [ ] Strong-hold / neutral / trade-candidate grouping provided for the user-facing brief
+- [ ] Null rows excluded from rankings; comparisons use compatible roles/windows and the heuristic limitation is disclosed
 - [ ] `source_urls` frontmatter lists every URL consulted
 - [ ] `red_team_findings` lists at least one risk (makeup game TBD, rotation uncertainty, etc.)

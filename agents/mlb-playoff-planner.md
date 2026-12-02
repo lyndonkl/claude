@@ -142,19 +142,22 @@ The skill reads the configured Yahoo league, returns:
 **Action:** Apply the `mlb-playoff-scheduler` skill to compute `playoff_games`, `playoff_matchup_quality`, and `holding_value` for every relevant player across the configured `playoff_weeks`.
 
 Provide the skill with three player sets:
-1. **All 26 rostered players** (including IL).
+1. **All configured rostered players** (including IL).
 2. **Top-of-waiver candidates** — the top 15 available hitters and top 10 available pitchers by rest-of-season projected value. The waiver-analyst's most recent signal is the source; if stale, the scheduler pulls fresh.
 3. **Tradeable-target list** — every player the user has flagged, plus any name the trade-analyzer has recently profiled.
 
 The skill returns a table per player:
-- `playoff_games` — total MLB games that player's team plays in weeks 21+22+23 combined (max around 21, typically 18–20).
-- `playoff_matchup_quality` — 0–100 average of per-game matchup scores (opposing SP quality, park, platoon fit, weather risk) across those games.
-- `holding_value` — 0–100 composite answering "should I keep (or acquire) this player specifically for the playoff window?" Weighted: 45% playoff_games × playoff_matchup_quality, 30% player's rest-of-season projection, 25% positional scarcity and roster-fit.
+- `playoff_games` — opportunity count in the configured windows: hitting games, projected starts, or documented relief opportunities, with units recorded.
+- `playoff_matchup_quality` — the scheduler's 0–100 wOBA heuristic: 50 equals the sourced matching league baseline; higher opposing staff wOBA allowed benefits hitters, while lower opposing lineup wOBA benefits pitchers. This is not a park/weather composite or calibrated probability.
+- `holding_value` — the scheduler's heuristic 0.6 x volume_score + 0.4 x quality, with volume_score = min(100, opportunity_count / window_calendar_days x 100). Preserve the score definition; do not replace it with a different composite under the same name.
 
-**After skill completes:** Summarize to the user:
-- Top 5 rostered players by `holding_value` (the playoff core — do NOT trade these).
-- Bottom 3 rostered players by `holding_value` (soft playoff schedules + weak matchups — trade candidates).
-- Top 5 non-rostered players by `holding_value` (acquisition targets via waiver or trade).
+Exclude null or unresolved rows from rankings and dependent trade arithmetic; request the exact missing source/baseline. Compare only compatible roles, opportunity units, and windows. Separate roster value and category analysis must support cross-role trade decisions; schedule holding_value alone cannot do so.
+
+**After skill completes:** Summarize complete rows within each compatible role:
+- Highest schedule holding_value among rostered players, as candidates for the playoff core.
+- Lowest schedule holding_value among rostered players, for further roster/category review.
+- Highest schedule holding_value among available targets, subject to valuation and availability checks.
+- Unresolved rows and missing inputs; no ranking is a trade verdict by itself.
 
 **Bridge to Phase 3:** Carry forward every `holding_value` score and the top/bottom roster splits.
 
@@ -348,8 +351,8 @@ source_urls:
 ```
 
 The body is tables, not prose. Required sections:
-1. **Playoff core** — top 5 rostered by `holding_value`; verb: `HOLD (untouchable)`.
-2. **Trade candidates out** — bottom 3 rostered by `holding_value`; verb: `TRADE (offer in package)`.
+1. **Playoff core candidates** — complete schedule scores grouped by compatible role; support any HOLD with the later roster/category analysis, not an automatic top-five rule.
+2. **Roster review candidates** — lower within-role schedule scores with the independent value/category evidence required before suggesting a trade. Include unresolved players and missing inputs; do not force three trade candidates.
 3. **Acquisition targets** — 3–5 names with verbs `PURSUE`, `MONITOR`, or `SKIP`, and outbound-package suggestions.
 4. **IL playbook** — per IL player: `HOLD`, `STASH (ADD)`, or `DROP`.
 5. **Variant dissent** — every place Aggressor and Stabilizer disagreed, with the synthesized resolution.
@@ -420,19 +423,17 @@ Trade deadline: [configured deadline and days remaining, or confirmed none/disab
 Playoff weeks: [configured week IDs and date ranges]
 FAAB remaining: $[X]
 
-PLAYOFF CORE (untouchable)
+PLAYOFF CORE CANDIDATES (group by compatible role)
 -----------------------------------------------------------------
-1. [Player] — holding_value [XX]   HOLD
-2. [Player] — holding_value [XX]   HOLD
-3. [Player] — holding_value [XX]   HOLD
-4. [Player] — holding_value [XX]   HOLD
-5. [Player] — holding_value [XX]   HOLD
+[Player] — holding_value [XX], opportunity units [units]
+  [HOLD only with independent roster/category rationale]
+[Repeat only for supported candidates; no required count]
 
-TRADE CANDIDATES OUT (low playoff value)
+ROSTER REVIEW CANDIDATES (within-role schedule comparison)
 -----------------------------------------------------------------
-1. [Player] — holding_value [XX]   OFFER IN PACKAGE
-2. [Player] — holding_value [XX]   OFFER IN PACKAGE
-3. [Player] — holding_value [XX]   OFFER IN PACKAGE
+[Player] — holding_value [XX]   REVIEW [separate value/category evidence]
+[Unresolved player] — not ranked; missing [source/baseline/input]
+[Trade package only after independent valuation supports it]
 
 ACQUISITION TARGETS (configured deadline: [date or none/disabled])
 -----------------------------------------------------------------

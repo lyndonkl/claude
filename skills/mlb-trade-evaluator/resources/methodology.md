@@ -350,6 +350,8 @@ Add contributions, clamp to [−100, +100].
 
 ### Formula
 
+Before arithmetic, require finite non-null scheduler counts/quality for every included player, the same sourced baseline definition and playoff windows, and compatible opportunity units on both sides. Do not sum hitter games with pitcher starts/relief opportunities or replace missing inputs with 0/50. Missing inputs or mixed units without a supplied compatible method leave playoff_impact null/unassessed with a reason; skip its weights and verdict thresholds. Independent supported category/value analysis may continue with that limitation, without an automatic HOLD/TRADE from the unavailable playoff component.
+
 ```
 contribution_player = playoff_games × playoff_matchup_quality
 raw_playoff_delta = Σ contribution_IN − Σ contribution_OUT
