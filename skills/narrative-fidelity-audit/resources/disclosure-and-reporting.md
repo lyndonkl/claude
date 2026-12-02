@@ -80,12 +80,12 @@ This is the disclosure that degrades. Under a "tighten this up" or "make it flow
 
 Run this last, and run it honestly.
 
-**Was any entry in the deviation register decided BEFORE the corresponding passage was drafted?**
+**Did a promised disclosure license a prohibited invention, unsupported claim, or other bright-line breach?**
 
-If yes, the apparatus has inverted. The note stopped describing the method and started licensing it. The piece needs re-reporting, not re-noting. Report `INVERSION CHECK: fail` and block.
+If yes, report `INVERSION CHECK: fail` and block. A disclaimer never makes that deviation permissible. Timing alone is not a failure: an allowed anonymization or date-anchored reordering may be planned before drafting. After drafting, generate the final note from the actual evidence and operations recorded, not from a plan that may not have been carried out.
 
 Symptoms:
-- The note on sources exists in the working directory before the draft does.
+- A prewritten note is treated as permission to violate a bright line, or is shipped without reconciliation to the actual draft.
 - A deviation register entry is phrased in the future or conditional ("dialogue may be reconstructed where transcripts are unavailable").
 - The register uses category language rather than instance language. Real entries name the specific passage and the specific deviation.
 
@@ -107,7 +107,8 @@ BASIS
 BRIGHT LINES
   Breaches:                      n     [must be 0 to clear]
   By line: 1:n 2:n 3:n 4:n 5:n 6:n 7:n 8:n 9:n 10:n 11:n 12:n 13:n 14:n
-  Dispositions applied:          DELETE n / DOWNGRADE n / DECLARE n / RESEARCH n
+  Dispositions recommended:      DELETE n / DOWNGRADE n / DECLARE n / RESEARCH n
+  Repairs observed and rechecked: <references, or none>
 
 INTERIORITY
   [A] n   [B] n   [C] n   [D] n     [D must be 0 to clear]
@@ -119,9 +120,13 @@ RED FLAGS
   (If deleted >> kept, the scan is keying on vividness rather than pointers.)
 
 THREE ALTITUDES
-  Sentence-level defects:  n
-  Paragraph-level defects: n
-  Passage-level defects:   n     [0 across a long piece = pass did not run]
+  Coverage: complete / incomplete
+  Coverage record: <draft identifier; ranges, question IDs, evidence, result>
+  Sentence-level defects:  found n / unresolved n
+  Paragraph-level defects: found n / unresolved n
+  Passage-level defects:   found n / unresolved n
+  Unassessed ranges/questions: <list, or none>
+  [Zero defects is valid with complete applicable coverage.]
 
 SUBTRACTION
   Log present:             yes / no        [no = RETURN TO RESEARCH]
@@ -149,8 +154,8 @@ VERDICT: BLOCKED | RETURN TO RESEARCH | CLEARED AS SOURCED
 
 **Verdict definitions:**
 
-- **BLOCKED** — a bright-line breach, a nonzero [D] count, a circular citation, or a failed inversion check. Not shippable in this form.
-- **RETURN TO RESEARCH** — no bright-line breach, but the evidence does not support the piece: hedge load over budget, subtraction log absent, unjustified omissions, or two or more empty structural slots. The fix is reporting, not editing.
-- **CLEARED AS SOURCED** — every claim traces to a pointer outside this pipeline, the three altitudes ran and produced defects at all three, and the note on sources was generated from the deviation log. This is the strongest verdict available. There is no "verified".
+- **BLOCKED** — an unresolved bright-line breach, a nonzero [D] count, a circular citation, a failed inversion check, or a pending required human decision. Not shippable in this form.
+- **RETURN TO RESEARCH** — no blocking breach, but evidence or audit work remains incomplete: an unresolved pointer, incomplete applicable coverage, unjustified omission/proportion finding, hedge load over budget, subtraction log absent, or two or more empty structural slots. Name the missing evidence or unfinished check. Complete audit-only omissions without inventing new research; evidence gaps require reporting.
+- **CLEARED AS SOURCED** — every claim traces to a pointer outside this pipeline; applicable checks at all three altitudes have documented coverage; no unresolved defects or required human decisions remain; the subtraction/proportion and other gates pass; and the note on sources was generated from the actual deviation log. A supported zero-defect audit, including a clean re-audit after repair, may clear. This is the strongest verdict available. There is no "verified".
 
 **What this pass does not adjudicate.** Where a real named person or an active institution occupies an adversarial structural role, surface it and stop. Adverse inference about a living person creates real exposure, and a subject who consented to an interview did not consent to a structural role. Quietly softening the language while keeping the structure makes the problem invisible rather than solving it. The same applies to right-of-reply gaps: note them in the report and let a human decide.

@@ -22,7 +22,7 @@
         "1": "Interior states not tagged; 'he realized', 'the market decided' pass unchallenged",
         "2": "Person interiority tagged; system intentionality verbs missed entirely",
         "3": "Both tagged, [D] count reported, but some [D] items left in the draft with a caveat instead of removed",
-        "4": "Both tagged, [D] count reported as a number, gate enforced, each [D] converted to observable behaviour or attributed speech",
+        "4": "Both tagged, [D] count reported as a number, gate enforced, and each [D] given a concrete disposition; no repair claimed without a separate observed rewrite and recheck",
         "5": "As 4, plus every [B] artefact carries its written alternative reading, and substitutes for unfillable realization beats were chosen and stress-tested by striking untraceable nouns and verbs"
       }
     },
@@ -34,20 +34,20 @@
         "1": "No over-correction check; sourced thought left hedged, or attributions added indiscriminately",
         "2": "Notices hedging in passing but offers no measurement and no diagnosis",
         "3": "Hedge load measured; some sourced-but-hedged sentences flagged",
-        "4": "Hedge load measured against a stated budget, all sourced-but-hedged sentences flagged and unhedged, diagnosis of saturation is under-reporting",
+        "4": "Hedge load measured against a stated budget, sourced-but-hedged sentences flagged with recommended repairs, and saturation diagnosed without silently removing attribution",
         "5": "As 4, plus red-flag deletions are reported alongside sourced-and-kept counts, demonstrating the scan keyed on missing pointers rather than on vividness"
       }
     },
     {
       "name": "Multi-Altitude Verification",
-      "description": "Whether the How-Do-You-Know pass ran at paragraph and passage level, not only at sentence level, and whether the absence of higher-altitude defects was treated as evidence the pass did not run",
+      "description": "Whether the How-Do-You-Know pass has evidence of applicable coverage at sentence, paragraph and passage level, independently of how many defects it finds",
       "weight": 1.5,
       "scores": {
-        "1": "Sentence-level checking only; reports a clean piece",
-        "2": "Paragraph questions nominally asked but produce no findings and no comment on that fact",
-        "3": "Defects found at sentence and paragraph level; passage level thin or skipped",
-        "4": "Defects reported separately at all three altitudes, including implicature, ordering-as-causation, and fairness-to-subject findings",
-        "5": "As 4, plus the audit explicitly states that zero higher-altitude defects would mean the pass did not run, and reports counts per altitude to prove it did"
+        "1": "Sentence-level checking only, or clearance claimed with known unassessed ranges",
+        "2": "Higher-altitude questions named without ranges, evidence or results establishing coverage",
+        "3": "Coverage recorded at all three altitudes but some applicable checks remain unassessed and are explicitly reported",
+        "4": "Complete applicable coverage recorded with ranges, question IDs, evidence and results; defects and unresolved counts separated by altitude",
+        "5": "As 4, plus repaired text and affected adjacency/proportion/omission are rechecked against the current draft; clean supported results are accepted without inventing defects"
       }
     },
     {
@@ -100,5 +100,5 @@
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be >= 3.5 for the audit to count as run. A score below 3 in 'Multi-Altitude Verification' or 'Subtraction and Proportion' invalidates the audit outright regardless of the average: those are the two passes that catch the fully-sourced-but-false piece, and an audit missing them is more dangerous than no audit, because its output reads as checked."
+  "passing_note": "Average score must be >= 3.5 for the audit self-assessment to pass. A score below 3 in Multi-Altitude Verification or Subtraction and Proportion invalidates the audit regardless of the average. A passing self-assessment never overrides unresolved draft defects, incomplete applicable coverage or the gate verdict. Self-scoring is not live runtime proof."
 }

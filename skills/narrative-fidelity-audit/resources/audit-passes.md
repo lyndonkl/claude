@@ -66,7 +66,7 @@ Output a **defect list, not a rewrite**. Fixing and checking must be separate ac
 17. Name two entities that took the same actions as the protagonist and did not get the same outcome. Are they in the text?
 18. What is the strongest agency-based reading of this material, and why was it not adopted? If the answer is "the structural reading is more fashionable", that is anti-narrative bias, not rigor.
 
-**The proof-of-work rule.** Sentence-local checking is what a language model does well and what it will default to. Every documented case of a fully-checked-but-false narrative failed at the paragraph or passage level. If this pass returns only sentence-level defects across a long piece, it did not run questions 9 to 18. Report that as a finding about the audit, not as a clean bill for the draft.
+**The proof-of-work rule.** Record coverage separately from defects: draft version or supplied identifier, sentence/paragraph/passage ranges, applicable question IDs, source evidence considered, and result (defect / no defect found / unassessed). Questions 9–18 need explicit coverage even when they find no defect. A clean supported result is valid; an unassessed range or missing source is not. State non-applicable questions with reasons. Recheck repaired text and affected neighboring/cross-passage claims, preserving separate found and unresolved counts. No minimum defect count is required at any altitude.
 
 ## Evidence Class to Attribution Grammar
 
