@@ -1,5 +1,7 @@
 # Domain-Specific Symmetry Examples
 
+These are conditional examples, not inferred properties of every dataset in a domain. Confirm the target, input/output actions, external context and valid range first. UNKNOWN remains a candidate needing evidence. Architecture names are possibilities, not guarantees of the required transformation behavior.
+
 ## Image Data
 
 ### Classification Tasks
@@ -49,7 +51,7 @@ Symmetry Analysis:
 - Rotation: EQUIVARIANT (box rotates with image)
 - Scale: EQUIVARIANT (box scales with image)
 
-Result: All geometric transforms are equivariant, not invariant
+Result: Equivariance is a candidate on valid transformed images with a matching box representation; axis-aligned boxes require an explicit transformed-label construction, and cropping may remove objects
 Architecture: Feature pyramid + equivariant heads
 ```
 
@@ -61,7 +63,7 @@ Architecture: Feature pyramid + equivariant heads
 
 **Example: Energy Prediction**
 ```
-Data: 3D atomic coordinates + atom types
+Data: 3D atomic coordinates + atom types, isolated parity-symmetric interactions
 Task: Predict molecular energy (scalar)
 
 Symmetry Analysis:
@@ -76,7 +78,7 @@ Architecture: SchNet, EGNN, or e3nn-based invariant networks
 
 **Example: Force Prediction**
 ```
-Data: 3D atomic coordinates + atom types
+Data: 3D atomic coordinates + atom types, isolated parity-symmetric interactions
 Task: Predict forces on each atom (vectors)
 
 Symmetry Analysis:
@@ -101,7 +103,7 @@ Symmetry Analysis:
 - Rotation: EQUIVARIANT (grasp rotates with object)
 - Gravity: BREAKS rotational symmetry (up is special)
 
-Result: SE(3) equivariance conditioned on gravity direction
+Result: SE(3) equivariance only when gravity is transformed jointly; with fixed gravity, test only its stabilizing subgroup
 Architecture: SE(3)-equivariant network with gravity conditioning
 ```
 
@@ -151,11 +153,11 @@ Data: Historical prices over time
 Task: Predict future prices
 
 Symmetry Analysis:
-- Time shift: Pattern can occur at any time → Time-translation
+- Time shift: Candidate only after checking calendar, regime and market-session effects
 - Time reversal: Forward ≠ backward (markets are directional)
-- Scale: Relative changes matter more than absolute → Scale equivariant
+- Scale: Specify a change-of-units action on all prices and the output; economic rescaling is a separate hypothesis
 
-Result: Time-translation invariant, not time-reversal symmetric
+Result: No time-shift symmetry established from the data type alone; validate task-level shifts and distinguish forecast indices from scalar labels
 Architecture: Temporal convolutions, or Transformers with positional encoding
 ```
 
@@ -167,10 +169,10 @@ Data: Sensor readings over time
 Task: Detect anomalies
 
 Symmetry Analysis:
-- Time shift: Anomaly can occur anytime → Time-translation invariant
+- Time shift: Candidate; a sequence of anomaly labels should shift with the readings, while a window-level flag may be invariant
 - Permutation of sensors: Sensors may be interchangeable → Check domain
 
-Result: Time-translation invariant, possibly sensor-permutation invariant
+Result: Candidate time-shift behavior depends on target granularity; sensor interchangeability requires evidence
 Architecture: 1D CNN or Transformer
 ```
 
@@ -220,7 +222,7 @@ Symmetry Analysis:
 - Translation: Total momentum conserved → Translation equivariant
 - Rotation: Angular momentum conserved → Rotation equivariant
 - Particle permutation: Identical particles → Permutation equivariant
-- Time reversal: Depends on forces (conservative = yes)
+- Time reversal: Requires reversible dynamics with the correct velocity reversal; conservation alone is insufficient
 
 Result: SE(3) equivariant + permutation equivariant
 Architecture: EGNN or SE(3)-Transformer

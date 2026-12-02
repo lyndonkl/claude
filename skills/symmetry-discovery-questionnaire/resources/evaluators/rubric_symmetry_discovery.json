@@ -32,7 +32,7 @@
         "1": "Symmetries claimed without evidence",
         "2": "Vague reasoning for symmetry claims",
         "3": "Clear reasoning for each claim with examples",
-        "4": "Strong domain-backed evidence for each symmetry",
+        "4": "Task-level domain or labeled-pair evidence, explicit input/output actions and no confirmation from model agreement alone",
         "5": "Rigorous analysis with counter-examples considered"
       }
     },
@@ -54,7 +54,7 @@
         "1": "All claims treated as certain with no caveats",
         "2": "Some uncertainty acknowledged but not detailed",
         "3": "Confidence levels assigned to each symmetry",
-        "4": "Clear high/medium/low confidence with validation recommendations",
+        "4": "Evidence-backed confidence with missing context explicitly uncertain and validation recommendations",
         "5": "Detailed uncertainty analysis with specific validation steps"
       }
     }
