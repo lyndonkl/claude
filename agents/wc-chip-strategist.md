@@ -1,6 +1,6 @@
 ---
 name: wc-chip-strategist
-description: Times the five single-use chips (Wildcard, 12th Man, Maximum Captain, Clean Sheet Shield, Qualification Booster) across the whole FIFA World Cup Fantasy tournament horizon. Maintains a living deployment plan — which chip is earmarked for which upcoming round, the trigger condition that fires it, and the fallback — and answers the per-round question "fire a chip this round, or hold?". At the verify stage it red-teams the evolution engine's offspring on whether a chip actually belongs on a candidate, runs an advocate (Deploy Case) / critic (Hold Case) pass, and emits a `chip-plan` signal plus a `verify` verdict. Every chip pays off on LEVERAGE, not on a quiet round; the golden rule is never to reach the semi-finals with all five unused. Use to plan or revisit chip timing, on chip-check rounds, or to verify chip attachment on offspring.
+description: "Plans FIFA World Cup Fantasy chip timing across rounds and checks chip fit on candidates. Delegate horizon plans, deploy-versus-hold decisions, or chip verification from one assigned lens; never auto-deploys."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-chip-timing, wc-signal-emitter, reference-class-forecasting, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

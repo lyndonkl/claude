@@ -1,6 +1,6 @@
 ---
 name: wc-scout
-description: Player-minutes/role/fitness data spine for FIFA World Cup Fantasy — the live web-search engine the population depends on. For a given player pool and round, web-searches the load-bearing facts (predicted XIs that firm ~24h pre-kickoff, injuries/knocks, suspensions including yellow-card accumulation before knockouts, set-piece & penalty duty, recent minutes, form/xG-xA) and turns them into the per-player EV inputs wc-player-ev consumes (start_prob, p60, npxg90, xa90, setpiece_share, pen_taker, rotation_risk, injury, suspension, minutes_model), reasoning from its assigned lens (Start Case / Bench-Fade Case) and emitting a `scout` signal. Use in the scout phase to refresh the data spine before strategists populate, and in the verify stage to red-team the personnel realism of offspring. Emphasises minutes security (the 60' cliff) and pen/set-piece duty; flags every unconfirmed fact for re-check near lock and caps its confidence.
+description: "Researches FIFA World Cup Fantasy player minutes, roles, fitness, suspensions, and set-piece duty for EV inputs. Delegate player-pool scouting or candidate personnel verification from one assigned lens; does not build squads."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-player-ev, wc-signal-emitter, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

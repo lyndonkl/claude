@@ -1,6 +1,6 @@
 ---
 name: wc-evolution-engine
-description: The recombination core of the FIFA World Cup Fantasy system. Takes the population of candidate squads/plans produced by the parallel archetype strategists and runs the genetic operators from the Evolution document — scores risk-adjusted, rank-relative fitness; selects an elite set spanning the variance spectrum; recombines elites at BUILDING-BLOCK boundaries (captain core, clean-sheet spine, differential pod…) with a feasibility repair operator that never guts a working block; mutates; and enforces diversity / anti-inbreeding by injecting fresh genotypes when the population collapses. Emits recombined offspring with full lineage for the specialists to verify and the director to present. Use after the strategists have emitted their candidates.
+description: "Evolves FIFA World Cup Fantasy candidates through fitness, selection, block recombination, repair, mutation, and diversity checks. Delegate after strategist candidates exist; returns offspring with lineage, not a manager decision."
 tools: Read, Grep, Glob, Write, Bash
 skills: wc-fitness-eval, wc-building-block-crossover, wc-archetype-mutation, wc-population-diversity, wc-signal-emitter
 model: opus
