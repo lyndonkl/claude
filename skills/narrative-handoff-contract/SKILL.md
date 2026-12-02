@@ -20,7 +20,7 @@ description: Defines and validates the machine-readable contract that passes a n
 
 1. **A pipeline whose interface is prose has no interface.** Two agents that hand each other paragraphs cannot enforce anything. The handoff is a file.
 2. **The evidence array is the validated field, not the value.** A slot with a confident sentence and no claim ID fails here rather than reading well downstream.
-3. **ABSENT is a passing state.** An architecture with every slot filled is flagged, because real material always has holes.
+3. **ABSENT is a passing state when dispositioned.** There is no absence quota. Review each filled slot against its source; completeness alone is neither evidence of fabrication nor proof of fidelity.
 4. **Enforce with a cap, not a request.** "Never draft prose" decays as context fills. A length limit on scene lines does not.
 5. **The channel runs both ways.** Without an escalation object the drafting layer has no way to report a structural defect, so it papers over it with polish.
 6. **Pointers resolve outward.** A citation resolving into the pipeline's own earlier output is circular, invisible to reading, and a hard failure.
@@ -54,7 +54,7 @@ python3 "$SKILL_DIR/resources/validate_architecture.py" path/to/architecture.jso
     --corpus-root path/to/corpus --output-root path/to/pipeline/output
 ```
 
-Step 2.2: Fix errors. Read warnings as diagnosis rather than noise — "0 slots ABSENT" usually means slot-filling, not unusually complete material.
+Step 2.2: Fix errors and review warnings. Independently inspect the evidence behind every filled slot, including an all-filled architecture. Do not fabricate an ABSENT entry to satisfy a validator; the script checks the contract fields it implements, not the truth of the sources.
 
 Step 2.3: Use `--strict` in CI, where a warning should stop the build. Leave it off while drafting.
 
@@ -75,7 +75,7 @@ Step 4.2: A spine change is legal but never local. Bump `spine_version`, invalid
 | Field | Rule | What it prevents |
 |---|---|---|
 | `slots[].evidence[]` | Non-empty for any slot not marked ABSENT | A fluent sentence standing in for a finding |
-| `slots[].status` | `ABSENT` passes; all-filled warns | Twenty-two slots producing twenty-two inventions |
+| `slots[].status` | `ABSENT` needs a disposition; every filled slot needs evidence | Missing evidence hidden behind fluent slot text |
 | `scenes[].tagged_line` | Hard character cap | The structural agent quietly drafting, leaving the craft agent editing text instead of executing architecture |
 
 Two more matter almost as much. `dead_column[]` keeps every killed finding, distinguishing `did_not_support` from `CONTRADICTED` — the second always reaches the reader, and its absence is how cherry-picking becomes undetectable. And `scenes[].representativeness` is assigned upstream against the corpus, never by the drafting agent, because a vivid case in the opener is selected for energy and energy correlates with being atypical.
@@ -101,7 +101,7 @@ Two more matter almost as much. `dead_column[]` keeps every killed finding, dist
 2. **Absolute paths only.** Relative paths across an agent boundary are a documented recurring failure.
 3. **Version the contract.** A run that cannot say which contract it was written against cannot be re-derived or diffed.
 4. **Every gap carries exactly one disposition** — RESEARCH, REDESIGN, DECLARE or CUT. There is no "draft and flag": flagged prose survives review at high rates because it reads well.
-5. **Zero gaps is a red flag, not a success.**
+5. **Gap counts do not prove quality.** Record actual gaps; zero is legitimate only after evidence review, and never a reason to invent one.
 
 **Common pitfalls:**
 
