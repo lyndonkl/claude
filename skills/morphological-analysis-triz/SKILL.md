@@ -31,7 +31,7 @@ Clarify problem statement, key objectives, constraints (cost, size, time, materi
 
 **Step 3: Build morphological box (if using MA)**
 
-1. Identify 3-7 independent parameters (changing one doesn't force another)
+1. Identify 3-7 distinct design parameters; record coupled choices and incompatible combinations rather than treating every Cartesian-product entry as feasible
 2. List 2-5 distinct options per parameter
 3. Create parameter × option matrix
 
@@ -42,13 +42,13 @@ See [resources/template.md](resources/template.md) for structure.
 State clearly:
 - **Improving parameter:** What to increase?
 - **Worsening parameter:** What degrades?
-- Look up in TRIZ contradiction matrix
+- Use an identified TRIZ contradiction-matrix source and record the improving/worsening parameter IDs; if no matrix is available, use the principle list as a heuristic and label it accordingly. Do not invent matrix recommendations.
 
-See [resources/template.md](resources/template.md) for 39 TRIZ parameters and contradiction matrix.
+See [resources/template.md](resources/template.md) for the 39-parameter quick reference and principle list; a complete contradiction matrix is not bundled.
 
 **Step 5: Apply TRIZ principles**
 
-1. Review 3-4 principles recommended by matrix
+1. Review relevant principles from the verified matrix entry, or explicitly heuristic candidates when no lookup is available
 2. Brainstorm applications of each principle
 3. Generate solution concepts
 4. Combine principles for stronger solutions
@@ -97,7 +97,7 @@ Use [resources/evaluators/rubric_morphological_analysis_triz.json](resources/eva
 
 **Morphological Analysis:**
 - **Limit parameters:** 3-7 parameters (too few = incomplete, too many = explosion)
-- **Ensure independence:** Changing one parameter shouldn't force changes in another
+- **Check compatibility:** Avoid redundant parameters; record dependencies and prune incompatible combinations before calling a configuration feasible
 - **Manageable options:** 2-5 per parameter (practical range)
 - **Don't enumerate all:** Focus on promising clusters
 
@@ -115,17 +115,17 @@ Use [resources/evaluators/rubric_morphological_analysis_triz.json](resources/eva
 ## Quick Reference
 
 **Resources:**
-- `resources/template.md` - Morphological structure, TRIZ contradiction matrix, 40 principles
+- `resources/template.md` - Morphological structure, TRIZ parameter reference, lookup record, 40 principles
 - `resources/methodology.md` - Advanced TRIZ (trends of evolution, substance-field, ARIZ algorithm)
 - `resources/evaluators/rubric_morphological_analysis_triz.json` - Quality criteria
 
 **Output:** `morphological-analysis-triz.md` with problem definition, morphological matrix (if used), contradictions, TRIZ principles applied, solution concepts, evaluation, selected solutions
 
 **Success Criteria:**
-- Parameters independent and essential (3-7 with 2-5 options each)
+- Parameters distinct and essential (usually 3-7 with 2-5 options each), with dependencies and exclusions recorded
 - Contradictions clearly stated (improving/worsening parameters)
 - Multiple principles applied per contradiction
-- Solutions are novel, feasible, address objectives
+- Solutions address objectives; distinguish proposed concepts from feasibility/novelty demonstrated by evidence
 - Top 3-5 selected with rationale
 - Score ≥ 3.5 on rubric
 
@@ -137,7 +137,7 @@ Use [resources/evaluators/rubric_morphological_analysis_triz.json](resources/eva
 
 **Common Mistakes:**
 1. Too many parameters (>7 = explosion)
-2. Dependent parameters (choosing A forces B)
+2. Unexamined dependencies (choosing A forces B, but the feasible set ignores this)
 3. Vague contradiction ("better vs cheaper" - be specific)
 4. Literal TRIZ (principles are metaphors)
 5. No evaluation (generate but don't filter)
@@ -151,21 +151,21 @@ Size: Pocket | Handheld | Tabletop
 Audio: Mono | Stereo | Surround
 Material: Plastic | Metal | Fabric
 Control: Button | Touch | Voice | App
-Result: 3×3×3×4×4 = 432 configs → Evaluate top 10
+Result: 3×3×3×3×4 = 324 nominal configs → Screen feasibility, then evaluate promising candidates
 ```
 
-**TRIZ (Electric Vehicle Range):**
+**TRIZ (Electric Vehicle Range; heuristic concept, not a verified matrix lookup):**
 ```
 Contradiction: Increase range → worsens cost (battery expensive)
 Principles: #6 (Universality - battery is structure), #35 (Parameter change - new chemistry)
-Solution: Structural battery pack + high energy density cells
+Proposed concept: Structural battery pack + high energy density cells; test cost, safety, mass and performance before claiming success
 ```
 
 **Combined:**
 ```
-Build morphological box for EV architecture → Top config has range/cost contradiction → Apply TRIZ Universality principle → Structural battery resolves both range and cost
+Build morphological box for EV architecture → Top config has range/cost contradiction → Apply TRIZ Universality principle → Structural battery is a candidate to test against both range and cost
 ```
 
 ---
 
-**For detailed principle explanations, contradiction matrix, advanced techniques (substance-field analysis, ARIZ, trends of evolution), and software/service adaptation, see [resources/template.md](resources/template.md) and [resources/methodology.md](resources/methodology.md).**
+**For the parameter/principle references and lookup protocol, advanced techniques (substance-field analysis, ARIZ, trends of evolution), and software/service adaptation, see [resources/template.md](resources/template.md) and [resources/methodology.md](resources/methodology.md).**
