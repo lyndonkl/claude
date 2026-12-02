@@ -5,21 +5,21 @@
   "criteria": [
     {
       "name": "Date Gate Discipline",
-      "1": "Emits a fully-computed signal file before 2026-07-01, fabricating schedule and opponent quality data. Or emits a malformed stub that downstream agents cannot distinguish from a live signal.",
-      "3": "Respects the July 1 gate and emits the stub template with null signals. Frontmatter includes stub marker. Body text explains the pre-July rationale.",
-      "5": "Respects the gate, emits the canonical stub, marks `stub: true` in run_metadata, sets all three signals to null, sets confidence to 0.0, and writes a dated `Next re-run: YYYY-MM-DD` line pointing to the first Sunday on or after July 1. Downstream agents have a machine-checkable flag to refuse consumption."
+      "1": "Emits a fully-computed signal file before the configured playoff_planning_start, fabricating schedule and opponent quality data. Or emits a malformed stub that downstream agents cannot distinguish from a live signal.",
+      "3": "Respects the configured activation gate and emits the stub template with null signals. Frontmatter includes stub marker. Body text explains the configured activation date.",
+      "5": "Respects the gate, emits the canonical stub, marks `stub: true` in run_metadata, sets all three signals to null, sets confidence to 0.0, and writes a dated `Next re-run: YYYY-MM-DD` line pointing to the configured activation date or a later caller-requested date. Downstream agents have a machine-checkable flag to refuse consumption."
     },
     {
       "name": "Week Window Accuracy",
-      "1": "Week 21-23 windows are wrong -- either misaligned to Yahoo Mon-Sun or off by a week. Dates do not terminate on Sep 6.",
-      "3": "Windows correctly spanning 2026-08-17 to 2026-09-06 with Mon-Sun boundaries. 21 calendar days total.",
+      "1": "Windows do not match the supplied week IDs/date ranges, overlap, or silently substitute historical dates.",
+      "3": "Every configured window is represented exactly, with valid start/end dates and explicit window_calendar_days.",
       "5": "Windows correctly defined, cross-referenced against league-config.md, and a note confirms the playoff end date matches the Yahoo league settings. Any league-config mismatch triggers a red-team finding rather than silent override."
     },
     {
       "name": "Schedule Coverage and Doubleheader Handling",
       "1": "Missing teams or weeks in the games grid. Doubleheaders treated as single games. No cross-check between MLB.com and FanGraphs.",
       "3": "All 30 teams present in the grid. Doubleheaders counted correctly when visible. One source (MLB.com) cited consistently.",
-      "5": "All 30 teams with per-week counts. MLB.com and FanGraphs cross-checked for every team whose total is outside 17-20. Doubleheaders explicitly flagged in the Notes column with the date. Makeup games called out with their origin date."
+      "5": "All 30 teams with per-week counts. MLB.com and FanGraphs cross-checked for every team whose total is inconsistent with the configured date union and known doubleheaders. Doubleheaders explicitly flagged in the Notes column with the date. Makeup games called out with their origin date."
     },
     {
       "name": "Opponent Quality Sourcing",
@@ -36,7 +36,7 @@
     {
       "name": "Holding Value Blend",
       "1": "Holding value formula wrong or arbitrary. Weights not disclosed. No rationale for weighting.",
-      "3": "`holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality` applied, with volume_score = (playoff_games / 21) x 100. Final value clamped to [0, 100].",
+      "3": "`holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality` applied, with volume_score = (playoff_games / window_calendar_days) x 100. Final value clamped to [0, 100].",
       "5": "Correct blend applied with explicit formula and weight justification in the signal body. Alternative weight profiles noted (punt-ERA, OBP-chase) if the user's category strategy is known. Thresholds for `Strong hold` / `Neutral` / `Trade candidate` explicitly stated (70 / 40)."
     },
     {
@@ -54,10 +54,10 @@
   ],
   "common_failure_modes": [
     {
-      "failure": "Pre-July precomputation",
-      "symptom": "Signal file before 2026-07-01 contains real numbers rather than the stub.",
-      "detection": "Check run date vs frontmatter; any live signal dated before 2026-07-01 fails this rubric.",
-      "fix": "Gate the compute path on the run date. Before July 1, emit only the stub template."
+      "failure": "Pre-activation precomputation",
+      "symptom": "Signal file before the configured playoff_planning_start contains real numbers rather than the stub.",
+      "detection": "Check run date vs frontmatter; any live signal dated before the configured playoff_planning_start fails this rubric.",
+      "fix": "Gate the compute path on the run date. Before the configured activation date, emit only the stub template."
     },
     {
       "failure": "Week-level averaging of opponent wOBA",
@@ -103,12 +103,12 @@
     }
   ],
   "scoring_notes": {
-    "context": "This skill fires weekly from July 5, 2026 through the end of the season. Pre-July, only the Date Gate Discipline criterion scores (others are N/A). Post-July, all 8 criteria apply.",
+    "context": "Runs occur only when requested. Before configured activation, only Date Gate Discipline applies; missing gate/windows fail rather than passing a stub. After activation all 8 criteria apply.",
     "target_score": 4.0,
     "fail_conditions": [
       "Average score below 3.5",
       "Any criterion scoring 1 (regardless of average)",
-      "Pre-July computation that bypasses the stub"
+      "Pre-activation computation that bypasses the stub"
     ]
   }
 }

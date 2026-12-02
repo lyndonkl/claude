@@ -325,10 +325,10 @@ Scored from −100 to +100. Neutral = 0.
 | Consolidate 2 bench players into 1 starter (frees a bench slot) | +10 |
 | Turn 1 starter into 2 bench players (fills bench) | −10 |
 | Create an orphaned IL-only slot | −10 |
-| Align SP count with 3 SP + 5 P (flex) starting slots | +10 to −10 depending on gap |
-| Align RP count with 2 RP + 5 P (flex) starting slots | +10 to −10 |
+| Align SP count with configured SP + eligible flex starting slots | +10 to −10 depending on gap |
+| Align RP count with configured RP + eligible flex starting slots | +10 to −10 |
 
-**Roster reference**: 26 slots (1C, 1 1B, 1 2B, 1 3B, 1 SS, 3 OF, 2 Util, 3 SP, 2 RP, 5 P flex, 3 BN, 3 IL).
+**Roster reference**: read the actual ordered slots and eligibility/lock rules from the supplied config. Do not infer flexibility from a 26-slot example.
 
 - **Scarce**: C, SS
 - **Moderately scarce**: 2B, 3B
@@ -344,9 +344,9 @@ Add contributions, clamp to [−100, +100].
 
 ### Applicability
 
-- Eval date < July 1: set `playoff_impact = 50` (neutral), note "N/A — pre-July."
-- July 1 to July 14: compute, weight ×1.
-- July 15 to Aug 6: compute, weight ×2 in verdict.
+- Before playoff_planning_start: playoff_impact is null and excluded from the verdict; label it deferred.
+- At/after playoff_planning_start and before playoff_trade_weight_from (or explicit none): compute, weight ×1.
+- At/after playoff_trade_weight_from through the configured trade deadline: compute, weight ×2. If trades are disabled or the deadline has passed, return not_applicable for a trade recommendation.
 
 ### Formula
 
@@ -431,7 +431,7 @@ If they disagree on ACCEPT vs COUNTER, default to COUNTER. If they disagree on C
 These still apply independent of the ladder:
 
 - Any player IN is on IL with unknown return date → REJECT until return date is known.
-- Evaluation is July 15+ and `playoff_impact` ≤ 40 → REJECT.
+- Evaluation is at or after the configured playoff_trade_weight_from (not none) and `playoff_impact` ≤ 40 → REJECT.
 - Commissioner-review risk very high AND `delta_pct` ≥ +25% (commissioner likely reverses).
 
 ### Forced ACCEPT: rare

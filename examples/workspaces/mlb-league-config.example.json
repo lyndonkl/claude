@@ -30,5 +30,6 @@
   ],
   "trades_enabled": true,
   "trade_deadline": "2030-07-31T17:00:00-07:00",
-  "faab_conservation_until": "2030-07-05"
+  "faab_conservation_until": "2030-07-05",
+  "playoff_trade_weight_from": "2030-07-15"
 }

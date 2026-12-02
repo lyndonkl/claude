@@ -1,6 +1,6 @@
 ---
 name: mlb-two-start-scout
-description: For a given fantasy week (Monday-Sunday), identifies every starting pitcher scheduled to start twice, validates both probable starts, grades each matchup against the league's Quality Starts (QS) scoring rules, and ranks the list by streamability_score. Flags bullpen-game and opener risks that nearly never produce QS. Use when user mentions "two-start pitchers", "weekly streaming", "Monday-Sunday pitcher plan", "double start", "2-start SP", or preparing the weekly streaming plan on Sunday nights.
+description: For a supplied fantasy scoring period, identifies every starting pitcher scheduled to start twice, validates both probable starts, grades each matchup against the league's Quality Starts (QS) scoring rules, and ranks the list by streamability_score. Flags bullpen-game and opener risks that nearly never produce QS. Use when user mentions "two-start pitchers", "weekly streaming", "Monday-Sunday pitcher plan", "double start", "2-start SP", or preparing the weekly streaming plan on Sunday nights.
 ---
 
 ## Runtime inputs
@@ -62,7 +62,7 @@ Copy this checklist and track progress:
 
 ```
 Two-Start Scout Progress:
-- [ ] Step 1: Define the fantasy week (Mon-Sun dates) and pull the two-start list
+- [ ] Step 1: Read the configured fantasy week dates/lock policy and pull the two-start list
 - [ ] Step 2: Cross-reference two lists and validate both probable starts per SP
 - [ ] Step 3: Flag bullpen-game and opener risks -- remove from board
 - [ ] Step 4: Compute per-start matchup signals (qs_probability, k_ceiling, era_whip_risk)
@@ -72,10 +72,10 @@ Two-Start Scout Progress:
 
 **Step 1: Define the week and pull the two-start list**
 
-Confirm the Monday-Sunday dates in ISO format (e.g., 2026-04-20 through 2026-04-26). Yahoo fantasy weeks lock at 9am ET Monday. See [resources/methodology.md](resources/methodology.md#week-definition) for week-boundary handling.
+Read the dated scoring-period start/end and lineup-lock policy from the supplied config; do not assume Monday 9am ET. Count starts only within that period, including short or extended weeks. See [resources/methodology.md](resources/methodology.md#week-definition) for week-boundary handling.
 
-- [ ] Monday date confirmed (start of week)
-- [ ] Sunday date confirmed (end of week)
+- [ ] Configured period start confirmed
+- [ ] Configured period end confirmed
 - [ ] Web-search FantasyPros two-start-pitchers.php for the upcoming week
 - [ ] Record URL and `computed_at` timestamp for the signal frontmatter
 
@@ -137,7 +137,7 @@ Minimum standard: average rubric score of 3.5 or above. Validate using [resource
 **Pattern 2: One good, one disaster (split decision)**
 - **Profile**: One start vs WSH or COL hitters (disaster), one vs OAK or CHW (plum).
 - **Action**: Depends on daily-lineup flexibility. If the user can START the good day and BENCH the bad day, this becomes a high-value add. If the league locks weekly, score this lower -- the bad start will tank ratios.
-- **Watch for**: Note the league's lineup cadence. Yahoo daily lineup lock means we can bench the bad start. Flag explicitly.
+- **Watch for**: Note the league's lineup cadence. Only a supplied daily-lock rule permits benching the bad start. Flag explicitly.
 
 **Pattern 3: Two bad matchups (avoid)**
 - **Profile**: Both starts vs top-10 offenses, one or both in hitter parks.
@@ -236,7 +236,7 @@ streamability_score (per SP, two-start week) =
 
 **Inputs required:**
 
-- Fantasy week definition (Monday date, Sunday date, ISO format)
+- Dated scoring-period start/end, timezone, and lineup-lock policy from the supplied config
 - Yahoo free-agent pool for SP position (or handoff from `mlb-league-state-reader`)
 - Web-search access (FantasyPros, FanGraphs, RotoWire weather, MLB.com)
 

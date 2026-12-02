@@ -1,9 +1,9 @@
 # MLB Playoff Scheduler Methodology
 
-Detailed procedures for counting games in fantasy playoff weeks 21-23, scoring opponent quality, and computing `playoff_games`, `playoff_matchup_quality`, and `holding_value`. All facts must come from web search with URL citations.
+Detailed procedures for counting games in the configured fantasy playoff windows, scoring opponent quality, and computing `playoff_games`, `playoff_matchup_quality`, and `holding_value`. All facts must come from web search with URL citations.
 
 ## Table of Contents
-- [Pre-July Stub](#pre-july-stub)
+- [Pre-Gate Stub](#pre-gate-stub)
 - [Week Window Definition](#week-window-definition)
 - [Schedule Lookup](#schedule-lookup)
 - [Opponent Quality Scoring](#opponent-quality-scoring)
@@ -15,38 +15,15 @@ Detailed procedures for counting games in fantasy playoff weeks 21-23, scoring o
 
 ---
 
-## Pre-July Stub
+## Pre-Gate Stub
 
-**Rule**: If the run date < 2026-07-01, emit the stub in [resources/template.md](template.md#pre-july-stub-template) and stop. Do not web-search, do not compute.
+Require the supplied `as_of`, timezone, `playoff_planning_start`, and ordered `playoff_weeks` (`week`, `start`, `end`). Missing/invalid fields return `needs_input` before writes; do not infer dates from a previous season. Before activation, emit the [stub](template.md#pre-gate-stub-template) with null signals, `confidence: 0.0`, the actual gate, and the next eligible run date. Do not compute or claim completed schedule research. A stub is not a usable numeric signal.
 
-**Why**: Schedule volatility between now and August is high enough that precomputed numbers mislead downstream agents:
-
-1. **Deadline trades (through Aug 6)**: A rostered player may change teams in late July. Pre-July his `playoff_games` is computed against the wrong schedule.
-2. **Opponent roster churn**: The wOBA-allowed of the opposing staff changes as teams shuffle rotations and call up prospects. Projections made in May are materially wrong by August.
-3. **Weather-driven makeup games**: Rain postponements from April-June get makeup-dated in July-August, often as doubleheaders that inflate game counts for affected teams.
-4. **Injury-driven rotation flux**: A July IL stint for an opposing ace shifts the matchup quality for that team's upcoming opponents.
-
-The honest answer is "we don't know yet." The stub communicates that to downstream consumers. Trade-analyzer and playoff-planner must treat a `null` signal as a blocker, not a zero.
-
-**First live run**: First Sunday on or after 2026-07-01 -> 2026-07-05. From that date, re-run every Sunday as the playoff-planner fires weekly.
-
----
+After activation, run when requested; this method does not schedule itself. Any weekly cadence belongs to the caller.
 
 ## Week Window Definition
 
-**Rule**: Fantasy weeks are Mon-Sun (Yahoo default). Playoffs are weeks 21, 22, 23; playoffs end Sun 2026-09-06.
-
-Working backward from Sep 6 (Sunday):
-
-| Fantasy Week | Start (Mon) | End (Sun) | Calendar Days |
-|---|---|---|---|
-| Week 21 | 2026-08-17 | 2026-08-23 | 7 |
-| Week 22 | 2026-08-24 | 2026-08-30 | 7 |
-| Week 23 | 2026-08-31 | 2026-09-06 | 7 |
-
-**Total window**: 21 calendar days. **Max games per team**: ~21 (rare; most teams log 17-20). A 21-game team almost certainly has a doubleheader from a makeup game -- flag in the notes column.
-
-**Cross-check**: If Yahoo's league page shows different week-to-date mapping (e.g., if the league commissioner shifted start-of-week for a specific holiday), the league config file wins. Re-read `yahoo-mlb/context/league-config.md` on every run to detect config changes.
+Read the configured week IDs and intervals directly. Validate ordered, nonoverlapping start/end dates and season/timezone compatibility. Build the date union, preserving gaps and short/extended scoring periods. Set `window_calendar_days` to the size of that union. Count every scheduled game in it, including both games of a doubleheader; do not impose a 21-game maximum. Record the actual windows in the output so consumers can reject incompatible dates.
 
 ---
 
@@ -62,15 +39,15 @@ Working backward from Sep 6 (Sunday):
 
 **Procedure**:
 
-1. For each of the 21 calendar days (Aug 17 - Sep 6), fetch the MLB.com daily schedule page. Record every scheduled game with: date, away team, home team, start time, status.
-2. For each MLB team, tally games that fall in each of the three weeks.
-3. Cross-check against the team-scoped FanGraphs page for any team whose total diverges from expected norm (17-20 games).
+1. For each date in the configured window union, fetch the MLB.com daily schedule page. Record every scheduled game with: date, away team, home team, start time, status.
+2. For each MLB team, tally games that fall in each configured week.
+3. Cross-check against the team-scoped FanGraphs page for any team whose total diverges from the available dates and known doubleheaders.
 4. Capture the URL for every page consulted into `source_urls:`.
 
 **Search queries (when URL patterns don't resolve)**:
-- `MLB schedule August 17 2026 all games`
-- `Rays schedule August 2026`
-- `Rays Yankees makeup game August 2026`
+- `MLB schedule {window_date} all games`
+- `{MLB team} schedule {configured season} {window month}`
+- `{MLB team} makeup games {configured season}`
 
 **Fallback**: If mlb.com is unreachable, use ESPN (`espn.com/mlb/schedule`) or CBS Sports (`cbssports.com/mlb/schedule`). Flag lower confidence (0.6 instead of 0.9) and add a red-team finding.
 
@@ -88,7 +65,7 @@ The opponent-quality input differs for hitters vs pitchers:
 
 **Source**:
 - FanGraphs team pitching leaderboard: `https://www.fangraphs.com/leaders.aspx?pos=all&stats=pit&lg=all&team=0&type=8`
-- Filter: season 2026, team totals, metric = wOBA (or xwOBA if available).
+- Filter: configured season, team totals, metric = wOBA (or xwOBA if available).
 - Alternative: Baseball Savant team pitching page.
 
 **Rule**: Use staff-level, not the expected starter's individual wOBA-allowed. The staff figure is more stable and captures the bullpen innings a hitter accumulates against.
@@ -119,7 +96,7 @@ For pitchers: inverse, against opp lineup OPS or wRC+ if ERA is not applicable.
 
 ## Normalization Rules
 
-All three signals use 0-100. `playoff_games` is a count (0-21). `playoff_matchup_quality` and `holding_value` are 0-100 with 50 = neutral.
+All three signals use 0-100. `playoff_games` is a nonnegative count over the supplied windows. `playoff_matchup_quality` and `holding_value` are 0-100 with 50 = neutral.
 
 ### `playoff_matchup_quality` (wOBA formula)
 
@@ -156,7 +133,7 @@ This anchor puts 50 at league-median. Higher = softer opposition. Lower = toughe
 
 ### `playoff_games`
 
-Integer count. No normalization -- it is the raw game count. Downstream consumers use it directly (they already know 17-20 is typical, 21 is max).
+Integer count. No normalization -- it is the raw game count. Downstream consumers use the count with its supplied windows; there is no fixed 21-game maximum.
 
 ### `holding_value`
 
@@ -169,7 +146,7 @@ See [holding-value-weights](#holding-value-weights) below.
 **Formula**:
 
 ```
-volume_score = (playoff_games / 21) x 100  (0-100, scales linearly)
+volume_score = min(100, (playoff_games / window_calendar_days) x 100)  (0-100, scales linearly)
 holding_value = 0.6 x volume_score + 0.4 x playoff_matchup_quality
                 clamp to [0, 100]
 ```
@@ -211,7 +188,7 @@ The default 0.60/0.40 is what this skill emits. The trade-analyzer and playoff-p
 **Switch pitchers**: For a rare switch-handedness pitcher or one with extreme reverse splits, note it in `red_team_findings` and use the hand that matches their actual deployment.
 
 **Starter vs reliever volume**:
-- For starters, `playoff_games` is projected *starts* in the 21-day window. Typical: 4 starts (if on a 5-day cycle). Document turn order in the notes.
+- For starters, `playoff_games` is projected *starts* in the configured playoff windows. Typical: 4 starts (if on a 5-day cycle). Document turn order in the notes.
 - For closers/high-leverage relievers, `playoff_games` approximates save/hold opportunities -- typically 0.6 x team game count for a primary closer.
 - For middle relief, `playoff_games` = team game count x usage rate (0.3-0.5 typical).
 

@@ -227,8 +227,8 @@ Score from −100 to +100.
 | C depth (scarce) | | | ±__ |
 | 2B depth (moderate scarcity) | | | ±__ |
 | OF depth (abundant) | | | ±__ |
-| SP count vs 3 slot + 5 flex | | | ±__ |
-| RP / closer count vs 2 slot + 5 flex | | | ±__ |
+| SP count vs configured SP + eligible flex slots | | | ±__ |
+| RP / closer count vs configured RP + eligible flex slots | | | ±__ |
 | Multi-position (2+) eligibility gained/lost | | | ±__ |
 | **Total `positional_flex_delta`** | | | **____** |
 
@@ -238,9 +238,11 @@ Note: bench-slot optionality is counted separately via `slot_value_delta` (dolla
 
 ## `playoff_impact` Block (July+)
 
-Only populate if evaluation date ≥ July 1, 2026.
+Populate only at or after the configured playoff_planning_start, using the supplied playoff_weeks; otherwise show null with the deferral reason.
 
-| Player | Side | Games in W21 | W22 | W23 | Total | Avg matchup_q (0-100) | Contribution |
+Regenerate this table with one games column for each supplied playoff window (its actual week ID and dates); the three columns below are illustrative only. Regenerate positional-flex rows from the supplied roster slots and eligibility.
+
+| Player | Side | Games in window A | Window B | Window C | Total | Avg matchup_q (0-100) | Contribution |
 |---|---|---|---|---|---|---|---|
 | (IN) | IN | | | | | | +___ |
 | (OUT) | OUT | | | | | | −___ |
@@ -267,7 +269,7 @@ playoff_impact = 50 + clamp(raw_playoff_delta / 200, −50, +50)
 | `trade_value_delta_adjusted` ($) | |
 | `delta_pct` (% of Σ$_OUT) | |
 | `positional_flex_delta` (−100 to +100) | |
-| `playoff_impact` (0-100; N/A if pre-July) | |
+| `playoff_impact` (0-100; null/not computed before configured activation) | |
 | Confidence (0.0-1.0) | |
 
 ### Ladder applied

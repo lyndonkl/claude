@@ -39,10 +39,12 @@ Replace example identities and dates with your actual supplied information.
 Playoff scheduling requires `playoff_planning_start`, ordered `playoff_weeks`
 entries with `week`/`start`/`end`, `trades_enabled`, and `trade_deadline` when trades
 are enabled. An explicit `trade_deadline: "none"` is allowed only when supported
-by the supplied league rules. Current-week filenames need a dated `current_week`
+by the supplied league rules. Trade impact weighting also requires `playoff_trade_weight_from` (date or explicit `none`); the historical July 15 change is not a default. Current-week filenames need a dated `current_week`
 or a complete league calendar; agents must not assume the fantasy season starts
 in MLB week 3. Invalid/missing fields block the affected stage by field name.
 The coach and trade/streaming specialists use this same activation/window.
+
+Standalone MLB skills use the [shared runtime input contract](../skills/mlb-league-state-reader/resources/runtime-inputs.md). Supply actual roster slots, scoring/tie/minimum rules, dated period/lock policy, and FAAB initial allocation, balance, ledger adjustments, legal minimum/increment/zero-bid rules. Dollar valuations must state their units; a 0–100 score is not a dollar bid.
 
 Date-dependent waiver conservation requires `faab_conservation_until` and the
 actual budget/balance. An explicit `none` means the owner chose no early-season

@@ -6,12 +6,12 @@ Step-by-step procedures for building the two-start pitcher board. Every procedur
 
 ## Week definition
 
-Yahoo fantasy weeks run **Monday 09:00 America/New_York through Sunday 23:59 America/New_York**. The lineup locks Monday at 09:00 ET -- adds after that point still take effect but cannot be started Monday.
+Read the scoring-period start/end, timezone, current_week, and lineup-lock policy from the supplied config/calendar. Missing boundaries or lock rules block affected recommendations. Do not impose Monday 09:00 ET or infer the week from MLB opening day.
 
 Steps:
-1. Determine the Monday of the upcoming fantasy week (the skill usually runs Sunday night for the following Monday).
-2. Record `week_start = YYYY-MM-DD` (Monday) and `week_end = YYYY-MM-DD` (Sunday) in the signal frontmatter.
-3. If the skill runs mid-week, use the CURRENT fantasy week (the Monday that has already passed). Note in `red_team_findings` that one or more starts may already be in the books.
+1. Resolve the requested upcoming/current fantasy period from the dated league calendar.
+2. Record its actual `week_start` and `week_end` in the signal.
+3. In a mid-period run, identify starts already completed and count only remaining starts for recommendations.
 
 Edge cases:
 - **First Monday of the season**: handle the shorter partial week at the start.

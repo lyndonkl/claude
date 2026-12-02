@@ -34,7 +34,7 @@
       "name": "Weather and Park Adjustments",
       "1": "Weather not checked. Park factors not applied. Coors Field treated the same as T-Mobile Park.",
       "3": "Park factor applied in per-start scoring. Weather flagged for obvious rain risk but not systematically.",
-      "5": "RotoWire weather pulled for each game. Rain probability >30% triggers a -5 per-start penalty and a note in the narrative block. Coors Field start triggers a -10 penalty and a streamability cap. Park factors are pulled per-game from the FanGraphs 2026 park-factor table and applied to both qs_probability (via pitcher_factor) and era_whip_risk (via hitter_factor). Wind direction noted for hitter-park games where it matters (out to CF at Wrigley, etc.)."
+      "5": "RotoWire weather pulled for each game. Rain probability >30% triggers a -5 per-start penalty and a note in the narrative block. Coors Field start triggers a -10 penalty and a streamability cap. Park factors are pulled per-game from the FanGraphs current configured-season park-factor table and applied to both qs_probability (via pitcher_factor) and era_whip_risk (via hitter_factor). Wind direction noted for hitter-park games where it matters (out to CF at Wrigley, etc.)."
     },
     {
       "name": "Variance Handling (Good Start / Bad Start)",
