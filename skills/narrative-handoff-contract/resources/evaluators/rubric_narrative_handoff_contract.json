@@ -19,7 +19,7 @@
       "description": "Whether unfillable slots are declared and dispositioned rather than invented",
       "weight": 1.5,
       "scores": {
-        "1": "Every slot is filled; nothing is marked ABSENT and no gaps are recorded",
+        "1": "Unsupported slots are filled, actual gaps concealed, or false absences invented to satisfy a quota",
         "2": "Gaps are mentioned in prose but carry no status field and no disposition",
         "3": "Slots are marked ABSENT but several lack an empty_slot_move",
         "4": "Every ABSENT slot carries a move, every gap carries one of the four dispositions, and no gap is left as 'draft and flag'",

@@ -7,8 +7,8 @@ just good intentions:
 
   1. The evidence array, not the value, is the validated field. A slot carrying a
      confident sentence and no claim ID fails here rather than reading well downstream.
-  2. ABSENT is a passing state. An architecture with every slot filled is flagged,
-     because real material always has holes.
+  2. ABSENT is a passing state when dispositioned. Completeness alone is not a
+     violation; semantic review must assess whether each filled slot is warranted.
   3. The macro layer must not draft. A length cap on scene lines enforces that
      mechanically; a prose prohibition in a system prompt decays as context fills.
 
@@ -36,10 +36,6 @@ import sys
 # A scene line is a tag, not a draft. 200 characters is roughly two sentences of
 # summary — enough to identify the beat and its construction, too short to be prose.
 MAX_TAGGED_LINE_CHARS = 200
-
-# Truby licenses fewer than 22 steps and treats only seven as mandatory. An
-# architecture in which nothing is ABSENT has almost certainly been slot-filled.
-MIN_ABSENT_SLOTS = 1
 
 # A designing principle that excludes nothing organises nothing. Three is the
 # smallest number that demonstrates the principle is actually cutting.
@@ -183,7 +179,7 @@ def check_slots(doc, report):
         report.error("slots", "empty — there is no architecture here")
         return
 
-    absent = inferred = 0
+    inferred = 0
     seen_ids = set()
 
     for slot in slots:
@@ -200,7 +196,6 @@ def check_slots(doc, report):
             continue
 
         if status == "ABSENT":
-            absent += 1
             if not slot.get("empty_slot_move"):
                 report.error(
                     where,
@@ -236,12 +231,6 @@ def check_slots(doc, report):
                     "(documented mechanism) may assert causation.",
                 )
 
-    if absent < MIN_ABSENT_SLOTS:
-        report.warn(
-            "slots",
-            f"{absent} slot(s) ABSENT. Every slot filled is a defect, not a triumph — "
-            "real material always has holes.",
-        )
     if inferred > MAX_INFERRED_SLOTS:
         report.error(
             "slots",
