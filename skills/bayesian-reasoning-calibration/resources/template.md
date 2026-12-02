@@ -31,7 +31,7 @@ Test how posterior changes with different prior values and likelihoods to assess
 
 **Step 5: Calibrate and validate with quality checklist**
 
-Check for overconfidence, base rate neglect, and extreme posteriors. Use [Calibration Check](#calibration-check) and [Quality Checklist](#quality-checklist) to verify prior is justified, likelihoods have reasoning, evidence is diagnostic (LR ≠ 1), calculation correct, and assumptions stated.
+Check for overconfidence, base rate neglect, and extreme posteriors. Use [Calibration Check](#calibration-check) and [Quality Checklist](#quality-checklist) to verify prior is justified, likelihoods have reasoning, diagnosticity is correctly assessed (LR = 1 may validly produce no update), calculation correct, and assumptions stated.
 
 ## Quick Template
 
@@ -63,7 +63,7 @@ Check for overconfidence, base rate neglect, and extreme posteriors. Use [Calibr
 
 **Justification**: {Why this prior?}
 
-**Range if uncertain**: {min%} to {max%}
+**Uncertainty**: {Sensitivity range and varied assumptions; or credible/confidence interval with its method and interpretation}
 
 ---
 
@@ -138,7 +138,9 @@ If P(E|H) was {different value}:
 
 ## Calibration Check
 
-**Am I overconfident?**
+**Calibration evidence**: {Resolved forecast set, event definitions, horizons and observed outcomes; or unassessed if unavailable}. A plausibility checklist does not establish calibration.
+
+**Assumption checks:**
 - Did I anchor on initial belief? {yes/no - reasoning}
 - Did I ignore base rates? {yes/no - reasoning}
 - Is my posterior extreme (>90% or <10%)? {If yes, is evidence truly that strong?}
@@ -214,7 +216,7 @@ Define success criteria numerically when possible.
 Ask: "If hypothesis were true, how likely is this evidence?"
 Then: "If hypothesis were false, how likely is this evidence?"
 
-**Example - Medical test**:
+**Synthetic example - Medical test** (assumed prevalence and test performance, not medical guidance):
 - Hypothesis: Patient has disease (prevalence 1%)
 - Evidence: Positive test result
 - P(positive test | has disease) = 90% (test sensitivity)
@@ -240,7 +242,7 @@ Then: "If hypothesis were false, how likely is this evidence?"
 ### Step 5: Calibrate
 
 **Calibration questions**:
-- If you made 100 predictions at X% confidence, would X actually occur?
+- Among resolved forecasts near probability p, what fraction of the defined events occurred, with what sample size and uncertainty?
 - Are you systematically over/underconfident?
 - Does your posterior pass the "outside view" test?
 
@@ -263,9 +265,9 @@ Then: "If hypothesis were false, how likely is this evidence?"
 - Claiming P(E|H) = 99% when evidence is ambiguous
 - Not considering alternative explanations
 
-**Anchoring on prior**:
-- Weak evidence + starting at 50% = staying near 50%
-- Solution: Use base rates, not 50% default
+**Unsupported prior**:
+- Assigning 50% without a reference class or explicit uncertainty rationale
+- Weak evidence legitimately causes little movement from a justified prior; do not force an update
 
 **Treating all evidence as equally strong**:
 - Check likelihood ratio (LR)
@@ -300,9 +302,9 @@ Then: "If hypothesis were false, how likely is this evidence?"
 
 - [ ] Prior is justified (base rate + adjustments)
 - [ ] Likelihoods have reasoning (not just guesses)
-- [ ] Evidence is diagnostic (LR significantly different from 1)
+- [ ] Evidence direction and diagnosticity are honestly assessed, including LR = 1
 - [ ] Calculation is correct
-- [ ] Posterior is in reasonable range (not 0% or 100%)
+- [ ] Posterior follows the stated model; extreme values and model limitations are justified
 - [ ] Assumptions are stated
 - [ ] Sensitivity analysis performed
 - [ ] Decision implications clear

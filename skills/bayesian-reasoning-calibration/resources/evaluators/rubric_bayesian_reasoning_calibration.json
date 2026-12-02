@@ -19,7 +19,7 @@
     },
     {
       "name": "Likelihood Justification",
-      "description": "Likelihoods P(E|H) and P(E|¬H) are estimated with clear reasoning",
+      "description": "Likelihoods P(E|H) and P(E|\u00acH) are estimated with clear reasoning",
       "scoring": {
         "1": "No likelihoods or purely guessed",
         "2": "Likelihoods given but no justification",
@@ -30,13 +30,13 @@
     },
     {
       "name": "Evidence Diagnosticity",
-      "description": "Evidence meaningfully distinguishes between hypotheses (LR ≠ 1)",
+      "description": "Evidence direction and informativeness are assessed without inventing a strong update",
       "scoring": {
-        "1": "Evidence is not diagnostic at all (LR ≈ 1)",
-        "2": "Evidence is weakly diagnostic (LR = 1-2)",
-        "3": "Evidence is moderately diagnostic (LR = 2-5)",
-        "4": "Evidence is strongly diagnostic (LR = 5-10)",
-        "5": "Evidence is very strongly diagnostic (LR > 10)"
+        "1": "No evidence definition or likelihood direction; invented diagnosticity",
+        "2": "Likelihoods stated without accounting for dependence or alternative hypotheses",
+        "3": "Correct direction and calculation, including an unchanged posterior when LR=1",
+        "4": "Justified likelihoods, dependence handling and limitations, regardless of LR magnitude",
+        "5": "Empirical/model support and sensitivity checks; honest nondiagnostic or unavailable result accepted"
       }
     },
     {
@@ -52,13 +52,13 @@
     },
     {
       "name": "Calibration & Realism",
-      "description": "Posterior is calibrated, not overconfident (avoids extremes without justification)",
+      "description": "Calibration claims require resolved forecasts; uncertainty and model limitations are explicit",
       "scoring": {
-        "1": "Posterior is 0% or 100% without extreme evidence",
-        "2": "Posterior is very extreme (>95% or <5%) with weak evidence",
-        "3": "Posterior is reasonable but might be slightly overconfident",
-        "4": "Well-calibrated posterior with appropriate uncertainty",
-        "5": "Exceptional calibration with explicit confidence bounds"
+        "1": "Claims calibration from a single unresolved probability or fabricates validation",
+        "2": "Checks plausibility but conflates it with calibration or invents an interval",
+        "3": "States assumptions and labels calibration unassessed when no resolved set exists",
+        "4": "Evaluates available resolved forecasts with defined events/horizons, sample limits and appropriate baseline; otherwise records a concrete follow-up plan",
+        "5": "Uses suitable out-of-sample calibration assessment with uncertainty, or gives a rigorous unassessed status and validation plan when data are unavailable"
       }
     },
     {
@@ -119,17 +119,17 @@
   ],
   "overall_assessment": {
     "thresholds": {
-      "excellent": "Average score ≥ 4.5 (publication quality)",
-      "very_good": "Average score ≥ 4.0 (most forecasts should aim for this)",
-      "good": "Average score ≥ 3.5 (minimum for important decisions)",
-      "acceptable": "Average score ≥ 3.0 (workable for low-stakes predictions)",
+      "excellent": "Average score \u2265 4.5 (publication quality)",
+      "very_good": "Average score \u2265 4.0 (most forecasts should aim for this)",
+      "good": "Average score \u2265 3.5 (minimum for important decisions)",
+      "acceptable": "Average score \u2265 3.0 (workable for low-stakes predictions)",
       "needs_rework": "Average score < 3.0 (redo before using)"
     },
     "stakes_guidance": {
-      "low_stakes": "Personal predictions, low-cost decisions: aim for ≥ 3.0",
-      "medium_stakes": "Business decisions, moderate cost: aim for ≥ 3.5",
-      "high_stakes": "Major decisions, high cost of error: aim for ≥ 4.0"
+      "low_stakes": "Personal predictions, low-cost decisions: aim for \u2265 3.0",
+      "medium_stakes": "Business decisions, moderate cost: aim for \u2265 3.5",
+      "high_stakes": "Major decisions, high cost of error: aim for \u2265 4.0"
     }
   },
-  "usage_instructions": "Rate each criterion on 1-5 scale. Calculate average. For important forecasts or decisions, minimum score is 3.5. For high-stakes decisions where cost of error is high, aim for ≥4.0. Check especially for base rate neglect, prosecutor's fallacy, and overconfidence - these are the most common errors."
+  "usage_instructions": "Rate each criterion on 1-5 scale. Calculate average. For important forecasts or decisions, minimum score is 3.5. For high-stakes decisions where cost of error is high, aim for \u22654.0. Check especially for base rate neglect, prosecutor's fallacy, and overconfidence - these are the most common errors."
 }
