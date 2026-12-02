@@ -15,7 +15,7 @@ Bayesian Reasoning Progress:
 
 **Step 1: Define hypotheses and assign priors**
 
-List all competing hypotheses (including catch-all "Other") and assign prior probabilities that sum to 1.0. See [Multiple Hypothesis Updates](#multiple-hypothesis-updates) for structuring priors with justifications.
+Define a mutually exclusive, exhaustive hypothesis partition (including Other when needed), and assign finite nonnegative prior probabilities that sum to 1. Overlapping causes need a joint-state model, not a table that normalizes them as exclusive. See [Multiple Hypothesis Updates](#multiple-hypothesis-updates) for structuring priors with justifications.
 
 **Step 2: Assign likelihoods for each evidence-hypothesis pair**
 
@@ -41,7 +41,7 @@ Track forecasts over time and compare stated probabilities to actual outcomes us
 
 Often you have 3+ competing hypotheses and need to update all simultaneously.
 
-**Example:**
+**Synthetic single-primary-cause example:** Assume these hypotheses are mutually exclusive for this exercise; real incidents may have several causes. All numerical priors/likelihoods are illustrative inputs, not measurements.
 - H1: Bug in payment processor code
 - H2: Database connection timeout
 - H3: Third-party API outage
@@ -126,54 +126,24 @@ P(H1|E1) = 44.9% (payment bug)
 P(H3|E1) = 26.2% (API outage)
 ```
 
-**Step 2: Use posterior as new prior, update with E2**
+**Steps 2–3: Retain every hypothesis and use conditional likelihoods**
 
-Evidence E2: "External API status page shows outage"
+For each new evidence item, normalize over the full hypothesis partition. Do not silently drop H2/H4/H5. The following additional likelihoods are synthetic assumptions conditioned on the evidence already seen, so shared incident information is not counted as if it were independent.
 
-New prior (from E1 posterior):
-- P(H1) = 0.449 (payment bug)
-- P(H3) = 0.262 (API outage)
+| Hypothesis | Original prior | After E1 | P(E2 given E1,H) | After E2 | P(E3 given E1,E2,H) | After E3 |
+|---|---|---|---|---|---|---|
+| H1: Payment bug | 30.0% | 44.86% | 0.20 | 23.97% | 0.10 | 3.40% |
+| H2: DB timeout | 25.0% | 14.02% | 0.15 | 5.62% | 0.30 | 2.39% |
+| H3: API outage | 20.0% | 26.17% | 0.95 | 66.42% | 0.99 | 93.19% |
+| H4: DDoS | 10.0% | 9.35% | 0.10 | 2.50% | 0.20 | 0.71% |
+| H5: Other | 15.0% | 5.61% | 0.10 | 1.50% | 0.15 | 0.32% |
 
-Likelihoods given E2:
-- P(E2|H1) = 0.20 (bug wouldn't cause external API status change)
-- P(E2|H3) = 0.95 (API outage would definitely show on status page)
+E2 normalizer = Σᵢ P(E2|E1,Hᵢ)P(Hᵢ|E1) = 0.374299.
+E3 normalizer = Σᵢ P(E3|E1,E2,Hᵢ)P(Hᵢ|E1,E2) = 0.705593.
+For each stage, posteriorᵢ = conditional likelihoodᵢ × previous posteriorᵢ / normalizer.
+Calculate with full precision; displayed percentages are rounded. Every posterior vector sums to 1 before rounding.
 
-```
-P(E2) = (0.20 × 0.449) + (0.95 × 0.262) = 0.0898 + 0.2489 = 0.3387
-
-P(H1|E1,E2) = (0.20 × 0.449) / 0.3387 = 0.265 (26.5%)
-P(H3|E1,E2) = (0.95 × 0.262) / 0.3387 = 0.698 (69.8%)
-```
-
-**Interpretation**: E2 strongly favors H3 (API outage). H1 dropped from 44.9% → 26.5%.
-
-**Step 3: Update with E3**
-
-Evidence E3: "Other services using same API also failing"
-
-New prior:
-- P(H1) = 0.265
-- P(H3) = 0.698
-
-Likelihoods:
-- P(E3|H1) = 0.10 (payment bug wouldn't affect other services)
-- P(E3|H3) = 0.99 (API outage would affect all services)
-
-```
-P(E3) = (0.10 × 0.265) + (0.99 × 0.698) = 0.0265 + 0.6910 = 0.7175
-
-P(H1|E1,E2,E3) = (0.10 × 0.265) / 0.7175 = 0.037 (3.7%)
-P(H3|E1,E2,E3) = (0.99 × 0.698) / 0.7175 = 0.963 (96.3%)
-```
-
-**Final conclusion**: 96.3% confidence it's API outage, not payment bug.
-
-**Summary of belief evolution:**
-```
-        Prior   After E1   After E2   After E3
-H1 (Bug):  30%  →  44.9%  →  26.5%  →   3.7%
-H3 (API):  20%  →  26.2%  →  69.8%  →  96.3%
-```
+Under these assumptions H3 ends at 93.19%. This is a result of the stated model, not a verified incident diagnosis. If likelihoods for a remaining hypothesis are missing, stop for inputs or show labeled sensitivity cases; never discard its probability mass to force a result.
 
 ---
 
@@ -189,7 +159,7 @@ H3 (API):  20%  →  26.2%  →  69.8%  →  96.3%
 - E1: "User reports payment failing"
 - E2: "Another user reports payment failing"
 
-If E1 and E2 are from same incident, they're not independent evidence!
+Reports from the same incident may share information. Model their dependence; shared provenance alone does not establish the exact conditional dependence or justify discarding all repeated measurements.
 
 ### Solution 1: Treat as Single Evidence
 
@@ -216,7 +186,7 @@ P(H|E1,E2) ∝ P(E2|E1,H) × P(E1|H) × P(H)
 
 Not:
 ```
-P(H|E1,E2) ≠ P(E2|H) × P(E1|H) × P(H)  ← Assumes independence
+P(H|E1,E2) ∝ P(E2|H) × P(E1|H) × P(H)  ← Valid only if E1 and E2 are conditionally independent given H
 ```
 
 **Example:**
@@ -230,12 +200,12 @@ Conditional:
 ### Red Flags for Dependent Evidence
 
 Watch out for:
-- Multiple reports of same incident (count as one)
+- Multiple reports of one incident (check conditional dependence or model the joint report event)
 - Cascading failures (downstream failure caused by upstream)
-- Repeated measurements of same thing (not new info)
+- Repeated measurements (may add information, but shared errors/dependence must be modeled)
 - Evidence from same source (correlated errors)
 
-**Principle**: Each update should provide **new information**. If E2 is predictable from E1, it's not independent.
+**Principle**: Use P(E2|E1,H) and P(E2|E1,¬H). If E2 is fully determined by already-observed E1 under every remaining hypothesis, it contributes no additional update. Marginal correlation alone is not the criterion for multiplying likelihoods.
 
 ---
 
