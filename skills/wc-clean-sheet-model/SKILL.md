@@ -26,10 +26,10 @@ The Director assigns the producing worker and exact output paths. In the initial
 - [ ] 1. Read inputs: team, opponent, fixture; the `fixture` signal (team xGA, opp xG, difficulty, p_advance) and supplied personnel facts; θ/k and composition only in stack mode
 - [ ] 2. Build expected_GA = blend(team defensive xGA-against-this-opponent, opponent attacking xG) × game-state and home/neutral adjustments
 - [ ] 3. p_cs = Poisson P(opponent scores 0 | expected_GA) = exp(−expected_GA), refined by defensive-quality and low-block/game-state tilt
-- [ ] 4. STACK MODE ONLY — Per-player defensive EV: λ_cs(pos)·p_cs + clean-sheet-conditional save/defact terms − λ_concede(pos)·E[concede-bracket penalty]
+- [ ] 4. STACK MODE ONLY — Per-player defensive EV: joint player-eligibility CS probability plus expected save/defact points and signed conceding points, each under the supplied rule
 - [ ] 5. STACK MODE ONLY — model the joint via a shared team-defence latent; compute P(whole stack clean) and the marginal-vs-joint gap → stack_corr_bonus
 - [ ] 6. STACK MODE ONLY — Apply θ sign: amplify stack_corr_bonus when gain, discount when protect; flag Clean Sheet Shield fit if a full 3+1 stack vs a weak attack
-- [ ] 7. Emit the assigned `clean-sheet` signal: team mode returns p_cs, expected_ga, conceding distribution/downside and confidence; stack mode additionally returns assessed player/stack/θ fields. Team mode skips Steps4–6, computes only the team conceding bracket in Method4, and does not require player p60 or composition.
+- [ ] 7. Emit the assigned `clean-sheet` signal: team mode returns p_cs, expected_ga, conceding distribution/downside and confidence; stack mode additionally returns assessed player/stack/θ fields. Team mode skips Steps 4–6, computes only the team conceding bracket in Method 4, and does not require player p60 or composition.
 ```
 
 ---
@@ -65,31 +65,32 @@ p_cs(team, fixture) = P(opponent scores 0) = exp(−expected_GA)          # firs
 Sanity anchors (use to gut-check, not to override the model): `expected_GA = 0.7 → p_cs ≈ 0.50`; `1.0 → 0.37`; `1.3 → 0.27`; `1.6 → 0.20`; `2.0 → 0.14`. A clean sheet is a **minority outcome even for a big favourite** — never carry `p_cs` above ~0.60 without a confirmed mismatch, and treat anything above 0.65 as a flag to re-examine expected_GA.
 
 **Refinements on the raw Poisson:**
-- **Defensive-quality / low-block tilt:** elite low-block defences (and packed-in underdogs parking the bus) suppress the *tail* of goals against more than Poisson assumes — apply a small positive shrink to `p_cs` (+0.02 to +0.05) for a genuinely disciplined defensive setup, and a small negative one for a high-line side that bleeds chances even in wins. Keep the adjustment bounded; it tunes, it never dominates expected_GA.
-- **60-minute rule:** the clean-sheet point requires the player on the pitch for 60+ and the sheet intact at the player's exit. For a rotation-risk defender (early-sub or in-game-management substitution likely), multiply the CS-return EV by `p60` from the scout signal — a stack's correlation is worthless on a player who comes off at the hour with the score 0-0 and concedes after.
-- **Optional Poisson-difference upgrade:** when both teams' xG are reliable, model home/away goals as a Skellam (Poisson-difference) to get `P(opp = 0)` jointly with the win/draw distribution — useful when game state feeds back (a team protecting a lead drops deeper, lowering late expected_GA). Default to the simple exponential unless the fixture signal carries reliable two-sided xG.
+- **Distribution coherence:** use one declared goals-against distribution for `expected_ga`, `p_cs = P(G=0)` and conceding-bracket expectations. Do not add an arbitrary .02–.05 to `p_cs` while retaining the original Poisson distribution for other terms. A defensive/game-state adjustment requires a sourced or explicitly calibrated change to that distribution, followed by recomputation of all derived quantities; otherwise retain the stated Poisson assumption and disclose its limits.
+- **Player eligibility:** `p_cs` is a full-match team probability; `p60` from personnel is unconditional. Player CS EV uses the joint eligibility/clean-sheet event. `p60*p_cs` is a labeled full-match proxy under independent eligibility, not an exact exit-time model. If the supplied rules preserve a qualifying player's sheet at substitution, a later goal does not erase it; require a compatible exposure model for that distinction. Team mode does not compute player eligibility.
+- **Optional joint-score model:** require a supplied joint distribution of both teams' goals to evaluate score-dependent behavior or joint win/clean-sheet events. A Skellam goal-difference distribution alone does not identify the probability the opponent scores zero. Derive marginal clean-sheet/conceding quantities from the same explicit joint model, or retain the documented marginal Poisson model without claiming game-state feedback was modeled.
 
 ### 3. Per-player defensive-returns EV
 
 For a GK or DEF (and partial-credit MID per the scoring table), the clean-sheet-and-defence contribution to `xEV` (the term `wc-player-ev` consumes) is:
 
 ```
-def_EV(player) =  λ_cs(pos) · p_cs · p60                         # clean-sheet point, gated on 60'+
-                + λ_save · E[saves]                  (GK only)    # E[saves] rises as expected_GA rises — partial hedge vs the CS miss
-                + λ_defact · P(hit defensive-actions threshold)   (DEF / ball-winning MID)
-                − λ_concede(pos) · E[concede-bracket penalty]     # the downside — see below
+def_EV(player) = λ_cs(pos) · p_cs_eligible_player
+               + E[save_points] + E[def_action_points]
+               + E[concede_points]  # signed nonpositive bracket points, added once
 ```
 
 - `λ_cs(pos)` from `scoring-rules.md` (provisional GK/DEF +4, MID +1, FWD 0 — confirm). The MID clean-sheet rule is a real, often-overlooked floor on a defensive-minded midfielder in a strong side; surface it.
-- **The GK hedge:** higher `expected_GA` *lowers* `p_cs` but *raises* `E[saves]` — a keeper behind a busy-but-resolute defence has a partial floor even without the sheet. Estimate `E[saves] ≈ shots_on_target_faced` (scales with expected_GA and opponent xG); credit the per-3-saves point and the penalty-save tail.
-- **Defensive-actions floor (DEF/MID):** attacking full-backs and ball-winning mids can hit the CBI/tackles threshold even in a leaky game — this is a *non-correlated* floor that partially offsets a stack's shared downside. Flag when a stack member carries it (it diversifies the bet from within).
+- **The GK trade-off:** within a Poisson model higher `expected_GA` lowers `p_cs`; it does not determine expected saves. Shot volume, shot quality and stopping performance jointly determine whether a keeper has meaningful save upside when the sheet fails. Shots on target include goals and are not all saves. Require a supplied save-count/exposure distribution and apply the actual save scoring function (e.g. floor(saves/3)) before averaging. A missing distribution leaves save points unassessed; do not invent a neutral value.
+- **Defensive-actions floor (DEF/MID):** attacking full-backs and ball-winning mids can hit the CBI/tackles threshold even in a leaky game — this may supply points when the clean sheet fails, but it is not automatically independent of team defence, possession or teammate returns. State the covariance/joint assumptions before claiming diversification.
 
 ### 4. The conceding-points downside (the bracket)
 
 The mirror of the clean sheet. GK/DEF lose points per the concede bracket (provisional: −1 per 2 goals conceded). Because expected_GA is the same latent that drives both, the downside is **mechanically tied** to the upside — and for a stack it is **shared** (they all sit in the same conceding bracket together). Return it explicitly so the board can show the floor, not just the ceiling:
 
 ```
-E[concede_penalty(team)] = Σ_g P(opponent scores g | expected_GA) · penalty_bracket(g)     # Poisson over goals conceded
+E[concede_penalty(team)] = Σ_g P(opponent scores g | expected_GA) · penalty_bracket(g)
+# penalty_bracket is signed (e.g. −floor(g/2)); expectation ≤ 0, added once to EV
+# Full-match team distribution; player-specific exposure must be compatible
 ```
 
 For a **stack of `k` defenders + GK**, the concede penalty is incurred by *every* stacked player on the same goals-against draw — so the downside scales ~linearly with stack size on the bad draws, while the upside also scales on the good draws. That two-sidedness is the heart of the stack bonus below.
@@ -100,7 +101,9 @@ This is the term BB2 exists for and that `fitness-function.md` adds as `cs_corr_
 
 ```
 clean-sheet indicator for the whole stack  =  1{ opponent scores 0 }          # a SINGLE Bernoulli, shared by all k+1 players
-P(whole stack returns the CS point)         =  p_cs · Π p60(member)            # ~p_cs, lightly haircut for any rotation-risk member
+P(whole stack returns the CS point) = p_cs · Π p60(member)
+# Full-match proxy only if member eligibility is independent of team CS and each other.
+# Otherwise require the joint minutes/CS model; do not claim this product is exact.
 ```
 
 The fantasy value of the stack is the **joint** distribution of its total defensive points, which has two parts a naive sum misses:
@@ -115,7 +118,8 @@ Compute the bonus as the gap between the joint ceiling/variance the stack actual
 ceiling_lift   =  ρ · k · λ_cs(DEF) · p_cs · (1 − p_cs)         # ρ→1 within a team; grows with stack size k and with how live the CS is
 
 # shared-downside term (the cost of zero internal diversification on the CS axis):
-shared_floor   =  ρ · k · E[concede_penalty_per_player]          # the same bad draw hits all k+1 together
+concede_loss_magnitude = −E[concede_penalty_per_player]          # nonnegative
+shared_floor   = ρ · k · concede_loss_magnitude                 # nonnegative risk-cost magnitude
 
 stack_corr_bonus =  sign(θ) · ceiling_lift  −  damp(θ) · shared_floor
 ```
@@ -157,8 +161,8 @@ team: <team>
 fixture: { opponent: <opp>, round: <round>, venue: neutral|host|home, kickoff_utc: <ts> }
 
 expected_ga: <float>             # expected goals conceded this match (the engine quantity)
-p_cs: <0.00–1.00>                # = exp(−expected_ga), refined; clean sheet is a minority outcome
-p_cs_60: <0.00–1.00>             # p_cs × representative p60 (the actually-bankable CS prob for a starter)
+p_cs: <0.00–1.00>                # P(G=0) from the same declared goals distribution as expected_ga/bracket points
+p_cs_60: <0.00–p60 or unassessed> # stack mode only; joint eligible-player probability with named player/model
 
 defensive_ev:
   gk:  { cs_point: <n>, e_saves: <n>, save_points: <n>, concede_penalty: <-n>, def_ev: <n> }
@@ -175,7 +179,7 @@ stack:
   rho: <0.0–1.0>                 # within-team CS correlation (~1 same team)
   p_stack_clean: <0.00–1.00>     # P(whole stack returns the CS point together)
   ceiling_correlated_haul: <n>   # points the stack pays AT ONCE on the good draw (e.g. (k+1)·λ_cs + set-piece spike)
-  shared_floor: <-n>             # points all members lose together on the bad draw
+  shared_floor: <nonnegative n>  # risk-cost magnitude subtracted by damp(theta), not signed points
   stack_corr_bonus: <+/- n>      # the fitness term, AFTER the θ sign flip
   theta_applied: { theta: protect|gain|neutral, k: <n> }
 
@@ -196,7 +200,7 @@ For stack-mode outputs the decomposition is mandatory: `wc-fitness-eval` reads c
 
 - **A clean sheet is a minority outcome.** Do not let `p_cs` drift above ~0.60 without a confirmed mismatch (`mismatch_list`); above 0.65 is a flag to re-examine `expected_GA`. Big favourites still concede.
 - **Never sum a stack as independent draws.** That is the exact error BB2 and this skill exist to prevent. A same-team GK + k defenders share **one** clean-sheet Bernoulli — report `p_stack_clean`, not `p_cs^(k+1)`.
-- **The stack bonus is two-sided.** In stack mode, always emit `shared_floor` alongside `ceiling_correlated_haul`; neither is assessed in team mode. A correlation that lifts the ceiling lifts the floor's depth equally — hiding the downside would mislead a protecting manager into a single fragile bet.
+- **The stack bonus is two-sided.** In stack mode, always emit `shared_floor` alongside `ceiling_correlated_haul`; neither is assessed in team mode. Dependence can change both tail exposures; their magnitudes depend on the joint model and need not be equal. Hiding shared downside would mislead a protecting manager into a concentrated bet.
 - **Respect the θ sign.** In stack mode, if `θ` is not supplied, return the missing input to the caller — do not silently default to neutral on a stack-heavy candidate; the sign flip is the whole point of the term for fitness.
 - **Gate player/stack returns on minutes.** In stack mode, use member `p60` from the supplied personnel intermediate or completed scout signal. Do not require p60 for team p_cs/expected_ga; team mode performs no player or stack calculation. Preserve any player minutes uncertainty for the later EV/stack producer.
 - **Consume, don't re-derive.** Team xGA, opponent xG, fixture difficulty and `p_advance` come from the `fixture` signal; personnel facts from the supplied personnel intermediate or completed scout signal, with member minutes required only for player/stack calculations. Do not require a completed scout/EV signal to produce the initial team signal. Re-deriving them violates `signal-framework.md` and risks contradicting an upstream agent.
