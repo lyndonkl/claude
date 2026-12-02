@@ -22,7 +22,7 @@
       "name": "EV Calculation Accuracy",
       "1": "No formal EV calculation, 'seems like good idea', or calculation errors (wrong formula, arithmetic mistakes, probabilities don't sum to 1.0)",
       "3": "EV calculated correctly (Σ p×v), shown for all alternatives, comparison table present, minor errors",
-      "5": "EV calculated correctly with full transparency (table showing outcomes, probabilities, payoffs, p×v for each), variance and standard deviation computed (risk measures), coefficient of variation for risk-adjusted comparison, all calculations verified"
+      "5": "EV calculated correctly with full transparency (table showing outcomes, probabilities, payoffs, p×v for each), variance and standard deviation computed (risk measures), coefficient of variation only when its positive-mean domain is appropriate, with no universal CV ranking, all calculations verified"
     },
     {
       "name": "Sensitivity Analysis",
@@ -159,7 +159,7 @@
         "Scenario Completeness (≥4): Comprehensive scenarios including tail risks, explicit exhaustiveness check",
         "Probability Calibration (≥4): Multiple methods (base rates, inside view, experts, data), triangulation, confidence ranges",
         "Payoff Quantification (≥4): NPV for multi-period, non-monetary factors quantified (time, reputation, learning)",
-        "EV Calculation (≥5): Correct with variance/std dev, coefficient of variation for risk comparison",
+        "EV Calculation (≥5): Correct with variance/std dev, coefficient of variation only when applicable (otherwise N/A)",
         "Sensitivity Analysis (≥4): One-way for key variables, tornado diagram, scenario analysis, breakeven",
         "Risk Adjustment (≥4): Utility function if risk-averse, EU calculated, risk premium",
         "Bias Mitigation (≥4): Base rates used, sunk costs excluded, tail risks not ignored",
@@ -225,7 +225,7 @@
       "failure": "No risk adjustment for one-shot high-stakes decisions",
       "symptom": "Recommendation to 'maximize EV' for decision that could bankrupt (bet life savings), no mention of risk aversion or utility",
       "detection": "Ask 'Is this decision repeated or one-shot? Can we afford to lose?' If one-shot high-stakes and only EV considered → missing risk adjustment.",
-      "fix": "Use expected utility (EU) instead of EV. Specify utility function (U(x) = √x or log(x) for risk aversion). Calculate EU, certainty equivalent, risk premium. Recommendation: Choose based on EU, not just EV."
+      "fix": "Use expected utility (EU) instead of EV. Specify starting wealth W₀, net payoffs v, and an elicited utility with a valid domain for every W₀+v; sqrt requires nonnegative wealth and log requires positive wealth. If inputs are missing, report EU unassessed. Calculate EU, net certainty equivalent U⁻¹(EU)−W₀, and risk premium. Recommendation: Choose based on EU, not just EV."
     },
     {
       "failure": "Ignoring optionality in sequential decisions",

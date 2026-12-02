@@ -92,7 +92,7 @@ Estimate probability for each outcome using multiple methods, then reconcile.
 | Method | Estimate | Notes |
 |--------|----------|-------|
 | **Base rates** (reference class) | [X%] | [Similar situations: N cases, frequency] |
-| **Inside view** (causal model) | [Y%] | [Key factors: p_A × p_B × p_C] |
+| **Inside view** (causal model) | [Y%] | [p(A) × p(B|A) × p(C|A,B); use marginal probabilities only with justified independence] |
 | **Expert judgment** | [Z%] | [Average of expert estimates] |
 | **Data/model** | [W%] | [Forecast, confidence interval] |
 
@@ -142,14 +142,14 @@ Calculate expected value for each alternative.
 
 **Standard Deviation**: σ = √Var = [σ]
 
-**Coefficient of Variation**: CV = σ / EV = [CV] (lower = better risk-adjusted return)
+**Coefficient of Variation**: CV = σ / EV = [CV or not applicable]. Use only for meaningful positive EV away from zero; never rank zero/negative EV alternatives by this ratio. Compare downside and risk preferences separately.
 
 ### Comparison Across Alternatives
 
 | Alternative | EV | σ (risk) | CV | Rank by EV |
 |-------------|-------|----------|-----|------------|
-| [Alt 1] | [EV₁] | [σ₁] | [CV₁] | [1] |
-| [Alt 2] | [EV₂] | [σ₂] | [CV₂] | [2] |
+| [Alt 1] | [EV₁] | [σ₁] | [CV₁ or N/A] | [1] |
+| [Alt 2] | [EV₂] | [σ₂] | [CV₂ or N/A] | [2] |
 | [Alt 3] | [EV₃] | [σ₃] | [CV₃] | [3] |
 
 **Preliminary recommendation** (based on EV): [Highest EV alternative]
@@ -206,17 +206,17 @@ Test how sensitive the decision is to changes in key assumptions.
 
 **Risk profile**: Risk-neutral / Risk-averse / Risk-seeking? One-shot or repeated decision?
 
-**Utility function** (if risk-averse): U(x) = x (neutral), √x (moderate aversion), log(x) (strong aversion)
+**Starting wealth**: W₀=[supplied amount]. **Utility**: U(w)=[elicited function/parameters], w=W₀+v. Check w≥0 for √w and w>0 for log(w); otherwise choose a justified domain-valid model or leave EU unassessed. U(w)=w is risk-neutral.
 
 ### Expected Utility (if risk-averse)
 
-| Outcome | p | v | U(v) | p × U(v) |
+| Outcome | p | Net payoff v | U(W₀+v) | p × U(W₀+v) |
 |---------|---|---|------|----------|
-| [Out 1] | [p₁] | [v₁] | [U(v₁)] | [p₁ × U(v₁)] |
-| [Out 2] | [p₂] | [v₂] | [U(v₂)] | [p₂ × U(v₂)] |
+| [Out 1] | [p₁] | [v₁] | [U(W₀+v₁)] | [p₁ × U(W₀+v₁)] |
+| [Out 2] | [p₂] | [v₂] | [U(W₀+v₂)] | [p₂ × U(W₀+v₂)] |
 | **Total** | **1.0** | | | **EU = Σ** |
 
-**Certainty Equivalent**: CE = U⁻¹(EU). **Risk Premium**: EV - CE.
+**Certainty Equivalent**: CE = U⁻¹(EU) − W₀ (net payoff). **Risk Premium**: EV - CE.
 
 **Non-monetary factors**: Strategic value [$/qualitative], Alignment with mission [score 1-5], Regret [low/med/high]
 
@@ -230,43 +230,24 @@ For sequential decisions (make choice, observe outcome, make another choice).
 
 ### Tree Structure
 
-```
-[Decision 1] → [Outcome A] → [Decision 2a] → [Outcome C]
-                                           → [Outcome D]
-             → [Outcome B] → [Decision 2b] → [Outcome E]
-                                           → [Outcome F]
+Label decisions (□, controlled actions), chance nodes (○, uncertain outcomes), and terminal net payoffs. Put conditional probabilities only on chance branches; probabilities at each chance node sum to 1.
+
+```text
+□ Start
+├─ Stop → $0
+└─ Invest (cost C now) → ○ Outcome
+   ├─ Success (p) → □ Follow-up: choose action X or Y
+   └─ Failure (1−p) → □ Follow-up: choose action Z or Stop
 ```
 
 ### Fold-Back Induction (work backwards from end)
 
-**Step 1: Calculate EV at terminal nodes** (final outcomes)
-- Outcome C: [payoff = $X]
-- Outcome D: [payoff = $Y]
-- Outcome E: [payoff = $Z]
-- Outcome F: [payoff = $W]
+1. At each terminal node, record its payoff and when costs are incurred. Count each cost once.
+2. At each follow-up decision, evaluate every available action's complete downstream value. Use a probability-weighted SUM for any chance outcomes within that action, then choose the highest-valued feasible action.
+3. Let V_success and V_failure be the optimized follow-up values. The initial investment value is `−C + p×V_success + (1−p)×V_failure`, not the maximum of the two weighted chance branches.
+4. At Start, compare that investment value with Stop=$0. Decision nodes use max; chance nodes use sum. Record a contingent action for each reachable follow-up state.
 
-**Step 2: Calculate EV at Decision 2a**
-- If choose path to C: [p(C) × $X]
-- If choose path to D: [p(D) × $Y]
-- **Optimal Decision 2a**: [Choose whichever has higher EV]
-- **EV(Decision 2a)**: [max of the two]
-
-**Step 3: Calculate EV at Decision 2b**
-- If choose path to E: [p(E) × $Z]
-- If choose path to F: [p(F) × $W]
-- **Optimal Decision 2b**: [Choose whichever has higher EV]
-- **EV(Decision 2b)**: [max of the two]
-
-**Step 4: Calculate EV at Decision 1**
-- If choose path to A: [p(A) × EV(Decision 2a)]
-- If choose path to B: [p(B) × EV(Decision 2b)]
-- **Optimal Decision 1**: [Choose whichever has higher EV]
-- **Overall EV**: [max of the two]
-
-**Optimal Strategy**:
-1. At Decision 1: [Choose A or B]
-2. If A occurs, at Decision 2a: [Choose path to C or D]
-3. If B occurs, at Decision 2b: [Choose path to E or F]
+**Check**: For a simple investment costing 100 with success payoff 300 at p=.6 and failure payoff 0, value=−100+.6×300+.4×0=80; choose Invest over Stop. No actor chooses whether success or failure happens.
 
 **Value of Information**: If you could know outcome before Decision 1, how much would that be worth?
 - EVPI = EV(with perfect info) - EV(current decision)
@@ -307,8 +288,8 @@ For sequential decisions (make choice, observe outcome, make another choice).
 
 | Alternative | EV | σ (risk) | CV |
 |-------------|-------|----------|-----|
-| [Alt 1] | [EV₁] | [σ₁] | [CV₁] |
-| [Alt 2] | [EV₂] | [σ₂] | [CV₂] |
+| [Alt 1] | [EV₁] | [σ₁] | [CV₁ or N/A] |
+| [Alt 2] | [EV₂] | [σ₂] | [CV₂ or N/A] |
 
 **Highest EV**: [Alt X with EV = $Y]
 

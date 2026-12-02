@@ -19,7 +19,7 @@ EV = (p₁ × v₁) + (p₂ × v₂) + ... + (pₙ × vₙ)
 where probabilities must sum to 1.0
 ```
 
-**Example**: Launch feature with 60% chance of $100k revenue, 40% chance of -$20k sunk cost.
+**Example**: Illustrative future net payoffs after all future costs: launch a feature with 60% chance of +$100k and 40% chance of −$20k. Previously incurred costs are excluded.
 EV = (0.6 x $100k) + (0.4 x -$20k) = $60k - $8k = **$52k** (positive EV, rational to launch if risk tolerance allows)
 
 ## Workflow
@@ -88,9 +88,9 @@ Validate using [resources/evaluators/rubric_expected_value.json](resources/evalu
 **Pattern 4: Continuous Distribution (Monte Carlo)**
 - **Structure**: Outcomes are continuous (revenue could be $0-$1M), use probability distributions
 - **Use case**: Financial modeling, project timelines, resource planning, sensitivity analysis
-- **Pros**: Captures full uncertainty, avoids discrete scenario bias, provides confidence intervals
+- **Pros**: Captures full uncertainty, avoids discrete scenario bias, provides modeled outcome intervals
 - **Cons**: Requires distributional assumptions, computationally intensive, harder to communicate
-- **Example**: Revenue ~ Normal($500k, $100k std dev). Run 10,000 simulations → mean = $510k, 90% CI = [$350k, $670k].
+- **Example**: Revenue ~ Normal($500k, $100k std dev). Its theoretical mean is $500k and its central 90% outcome interval is approximately [$336k, $664k]. Report simulated estimates only after an actual run, with the seed and draw count; these quantiles are not a confidence interval for the mean.
 
 **Pattern 5: Competitive Game (Payoff Matrix)**
 - **Structure**: Your outcome depends on competitor's choice, create payoff matrix
@@ -132,10 +132,10 @@ Validate using [resources/evaluators/rubric_expected_value.json](resources/evalu
 
 **Expected Value**: EV = Σ (pᵢ × vᵢ) where p = probability, v = value
 
-**Expected Utility** (for risk aversion): EU = Σ (pᵢ × U(vᵢ)) where U = utility function
-- Risk-neutral: U(x) = x (EV = EU)
-- Risk-averse: U(x) = √x or U(x) = log(x) (concave)
-- Risk-seeking: U(x) = x² (convex)
+**Expected Utility** (for risk aversion): EU = Σ (pᵢ × U(W₀ + vᵢ)), where vᵢ is net payoff, W₀ is stated starting wealth, and U applies to final wealth. Do not invent W₀; elicit it or choose a justified utility defined on the supplied payoff domain.
+- Risk-neutral: U(w) = w (EU = W₀ + EV; same ranking)
+- Risk-averse: U(w) = √w requires w≥0; U(w) = log(w) requires w>0. Never feed a negative net payoff directly into either function.
+- Risk-seeking illustration: U(w) = w² is increasing and convex only on w≥0; specify the domain.
 
 **Net Present Value**: NPV = Σ (CF_t / (1+r)^t) where CF = cash flow, r = discount rate, t = time period
 
@@ -143,7 +143,7 @@ Validate using [resources/evaluators/rubric_expected_value.json](resources/evalu
 
 **Standard Deviation**: σ = √Var
 
-**Coefficient of Variation** (risk/return ratio): CV = σ / EV (lower = better risk-adjusted return)
+**Coefficient of Variation**: CV = σ / EV only for a meaningful positive mean sufficiently away from zero. Mark CV not applicable for zero/negative/near-zero EV; it is descriptive, not a universal risk-adjusted ranking. Compare EV, downside, and stated utility/risk limits.
 
 **Breakeven probability**: p* where EV = 0. Solve: p* × v_success + (1-p*) × v_failure = 0.
 
