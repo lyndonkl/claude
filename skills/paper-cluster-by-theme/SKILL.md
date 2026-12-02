@@ -13,10 +13,10 @@ A "cluster" here is not a topic label — it's an argument. "Diffusion models fo
 
 ```
 - [ ] Step 1: Read the supplied records or per-paper summaries; validate identities and preserve evidence limits
-- [ ] Step 2: Identify 2-5 candidate themes from the abstract content
+- [ ] Step 2: Identify supported themes from the supplied content, using the empty/thin-batch exceptions
 - [ ] Step 3: Assign each paper to its best-fit theme (or to outliers)
 - [ ] Step 4: Re-name each theme as an argument-shaped phrase
-- [ ] Step 5: Validate clusters (no empty cluster, no over-stuffed cluster, no paper in two)
+- [ ] Step 5: Validate complete one-to-one assignments and evidence-supported groupings; review dominant clusters without forcing splits
 - [ ] Step 6: Return clusters + outliers + assignment rationale
 ```
 
@@ -126,7 +126,7 @@ Validate before returning:
 | 1             | Thin week (≤ 5 papers, no real grouping)           |
 | 2-3           | Default for focused weekly digest                  |
 | 4-5           | Broad watchlist or unusually busy week             |
-| 6+            | Reject — merge until ≤ 5                           |
+| 6+            | At most five themes; combine only supported groups or retain outliers |
 
 | Naming test                                                      | Pass? |
 | ---------------------------------------------------------------- | ----- |

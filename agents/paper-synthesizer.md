@@ -183,8 +183,9 @@ care about.]
          `dropped_records_path` as `{title} — {first_author} et al. — reason: {reason}`
 - [ ] Step 9: For each `*.md` file in `per_paper_summary_dir`, replace the
        placeholder line `<!-- Mode B fills this line after clustering. Leave the placeholder. -->`
-       with one sentence stating how this paper fits its assigned cluster (what
-       it contributes to the cluster's argument). Use the Edit tool.
+       with one sentence stating its supported contribution to an assigned theme.
+       For outliers or `Notable single papers`, state individual relevance and
+       any evidence limitation; never invent a shared argument. Use the Edit tool.
 - [ ] Step 10: If `append_to_recent_digests=true`, append a one-line entry to the
        project README's "Recent digests" section (top of list) — `- [{digest_path}]
        — {one-sentence headline pulled from the Headline section}`. Use the Edit
