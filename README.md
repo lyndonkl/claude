@@ -15,7 +15,7 @@ It covers thinking frameworks, research, writing, design, and data/ML. It covers
 
 > **Note:** [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) needs `pandoc` and a LaTeX engine. See [Optional dependencies](#optional-native-dependencies) below.
 
-For the tested Claude Code baseline, update commands, and migration from the earlier plugin version, see [Compatibility and upgrades](docs/compatibility-and-upgrades.md). Plugin versions and Claude Code versions are separate.
+For the tested Claude Code baseline, update commands, and migration from earlier plugin versions, see [Compatibility and upgrades](docs/compatibility-and-upgrades.md). Plugin versions and Claude Code versions are separate. Repository checks and local script tests have run; live Claude delegation and end-to-end workflow acceptance remain unverified. Specialized workflows also require their documented workspace inputs and dependencies.
 
 ---
 
@@ -35,7 +35,7 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Write a paper / grant / recommendation letter | [`scientific-writing-editor`](agents/scientific-writing-editor.md) |
 | Improve any piece of writing (blog, memo, essay) | [`writing-assistant`](agents/writing-assistant.md) |
 | Turn a pile of research into structured long-form nonfiction (find the shape, then write it) | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md), with [`writing-assistant`](agents/writing-assistant.md) |
-| Make a calibrated forecast or probability estimate | [`superforecaster`](agents/superforecaster.md) |
+| Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
 | Design a dashboard, viz, or UI grounded in cognition | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
 | Design equivariant / symmetry-aware neural networks | [`geometric-deep-learning-architect`](agents/geometric-deep-learning-architect.md) |
@@ -94,9 +94,9 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | [**literature-scan-coach**](agents/literature-scan-coach.md) | Search worker: one query/window across four sources; returns deduped records and source diagnostics in a JSON envelope; writes no files |
 | [**paper-extractor**](agents/paper-extractor.md) | Extraction worker: one paper and one pass depth per call; writes inspectional/content/deep-reading notes and returns the file path |
 | [**paper-synthesizer**](agents/paper-synthesizer.md) | Synthesis worker: Mode A turns extraction notes into one paper summary; Mode B clusters KEEP summaries into a digest and papers list. The parent owns fetching, filtering, and sequencing |
-| [**skill-creator**](agents/skill-creator.md) | Orchestrates Adler's six-step methodology to transform a methodology document (PDF, markdown, paper, framework guide) into a properly structured Claude Code skill — SKILL.md + resources + rubric |
+| [**skill-creator**](agents/skill-creator.md) | Applies a six-step workflow to turn a methodology document into a Claude Code skill, with supporting resources and a rubric when the task needs them |
 | [**graphrag-specialist**](agents/graphrag-specialist.md) | Knowledge graph construction, embedding fusion, retrieval orchestration |
-| [**valuation-orchestrator**](agents/valuation-orchestrator.md) | Entry point for all company analysis. Classifies the company, enforces the gates, routes to 14 specialists, reconciles the verdict |
+| [**valuation-orchestrator**](agents/valuation-orchestrator.md) | Company and project analysis entry point. Classifies the mandate, checks supported routes and inputs, and coordinates 14 specialists |
 | [**company-diagnostician**](agents/company-diagnostician.md) | Classifies the company and compiles the hard constraints that bind every later stage |
 | [**financial-data-collector**](agents/financial-data-collector.md) | Gathers filings, market data and reference tables; reports gaps honestly |
 | [**business-narrative-analyst**](agents/business-narrative-analyst.md) | Builds the business story and converts it into valuation drivers |
@@ -104,7 +104,7 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | [**cost-of-capital-analyst**](agents/cost-of-capital-analyst.md) | Riskfree rate, equity risk premium, bottom-up beta, synthetic rating, WACC |
 | [**intrinsic-valuation-analyst**](agents/intrinsic-valuation-analyst.md) | Runs the DCF to a value per share, then says what the market price assumes |
 | [**relative-valuation-analyst**](agents/relative-valuation-analyst.md) | Prices against peers and the market; says when a multiple is not usable |
-| [**special-situations-analyst**](agents/special-situations-analyst.md) | Banks, pre-revenue, distressed, private, cyclical — the branches standard DCF cannot handle |
+| [**special-situations-analyst**](agents/special-situations-analyst.md) | Banks, pre-revenue, distressed, private and cyclical analysis; checks branch-specific inputs and available methods before reporting a value |
 | [**capital-structure-analyst**](agents/capital-structure-analyst.md) | How much debt the firm should carry, and what kind |
 | [**payout-policy-analyst**](agents/payout-policy-analyst.md) | Whether the company returns the right amount of cash to its owners |
 | [**investment-analyst**](agents/investment-analyst.md) | Projects and acquisitions on incremental cash flows; control and synergy |
@@ -630,7 +630,7 @@ Pairs with a companion working folder (inbox, corpus, shared-context, ops). Voic
 - **[recommend-prune](skills/recommend-prune/SKILL.md)** — Retire / merge / reassign with reasons-to-reject.
 - **[update-section-map](skills/update-section-map/SKILL.md)** — Atomic write of section-map.md with snapshot backup.
 - **[classify-post-to-section](skills/classify-post-to-section/SKILL.md)** — Assign a draft or published post to the best-fitting section.
-- **[derive-section-voice-overlay](skills/derive-section-voice-overlay/SKILL.md)** — Draft per-section voice delta once section has ≥3 posts.
+- **[derive-section-voice-overlay](skills/derive-section-voice-overlay/SKILL.md)** — Propose a per-section voice delta after ≥3 posts; activate only after writer approval.
 
 ### Growth Strategist (7) — quarterly zoomout
 
