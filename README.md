@@ -763,6 +763,15 @@ Keep essential instructions in `SKILL.md` and link to supporting material with g
 
 ---
 
+## Setup and maintenance guides
+
+| Area | Guides |
+|---|---|
+| Workspace setup | [Biostat](docs/biostat-workspace.md), [Substack](docs/substack-workspace.md), [MLB](docs/mlb-workspace.md), [World Cup](docs/world-cup-workspace.md) |
+| Workflow examples | [Coordinator launches](docs/orchestrator-launches.md), [literature research](docs/literature-workflow.md), [writing](docs/writing-assistant-workflow.md), [scientific editing](docs/scientific-writing-workflow.md) |
+| Script setup | [Dependencies](docs/runtime-dependencies.md), [portable script calls](docs/portable-skill-scripts.md), [finance agent paths](docs/finance-script-paths.md) |
+| Maintenance | [Finance selftests](docs/finance-selftests.md), [finance data vintages](docs/finance-data-maintenance.md), [knowledge tools](knowledge/tools/README.md), [context measurements](docs/context-footprint.md) |
+
 ## Contributing
 
 Fork, branch, and submit a PR. For skill changes:

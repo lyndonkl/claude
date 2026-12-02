@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `2.0.2` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -73,7 +73,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.1`, then start a fresh Claude session. Refreshing
+Check the reported version is `2.0.2`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -84,6 +84,15 @@ changed handoff contracts. Version 2.0.1 corrects scientific-writing skill execu
 adds its required `Skill`/`Write` access, and preserves missing evidence as gaps;
 see the [scientific-writing workflow](scientific-writing-workflow.md). Installation
 still provides 85 agents and 270 skills; the retired readability feature is excluded.
+
+Version 2.0.2 coordinates the family execution, workspace onboarding, portable
+script, and maintenance corrections. Optional audit notes are kept outside the
+plugin; the README links the retained setup guides and workflow examples.
+Existing agent and skill identities remain available. Review the applicable
+workspace guide before running specialized agents, and the
+[dependency setup](runtime-dependencies.md) before executing scripts. The release
+does not establish live model acceptance; missing runtime capabilities still
+produce explicit blocked steps.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
