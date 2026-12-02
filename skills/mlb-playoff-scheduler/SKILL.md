@@ -2,6 +2,11 @@
 name: mlb-playoff-scheduler
 description: Counts MLB games per team during the Yahoo fantasy playoff window (weeks 21, 22, 23 -- Aug 17 through Sep 6, 2026) and grades the quality of each team's opponents. Emits three signals per rostered player -- playoff_games (int, max ~21), playoff_matchup_quality (0-100), holding_value (0-100) -- that drive trade-deadline and playoff-lineup decisions. Use when the user mentions playoff weeks, weeks 21-23, playoff schedule, game count, holding value, or asks whether to keep/trade a player for the playoff run. Pre-July 1 this skill returns "insufficient signal -- too early"; from July 1 onward it fires weekly.
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Playoff Scheduler
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Counts MLB games per team during the Yahoo fantasy playoff window (
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: It is 2026-07-14. The trade deadline (Aug 6) is three weeks away. User asks "should I hold Junior Caminero (TB, 3B) or trade him for a pitcher?" The trade-analyzer needs `playoff_games`, `playoff_matchup_quality`, and `holding_value` for Caminero before it can weigh the offer.
 

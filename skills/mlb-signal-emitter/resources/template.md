@@ -13,7 +13,9 @@ This file documents the canonical shape of a signal file. Every signal written t
 
 ## Canonical Blank Template
 
-Copy this as the starting point for any signal file. Fill in every `<placeholder>`. Required fields are marked REQUIRED; optional fields can be omitted but should be included when applicable.
+This is the score-signal template. Factual `league-state` and `opponent_profile_summary` snapshots use the caller's explicit schema under the [compatibility gate](../../mlb-league-state-reader/resources/runtime-inputs.md#factual-snapshot-compatibility); return them inline if that contract is unavailable. Never populate this template with invented variants or URLs.
+
+Copy this as the starting point for a score signal file. Fill in every `<placeholder>`. Required fields are marked REQUIRED; optional fields can be omitted but should be included when applicable.
 
 ```markdown
 ---

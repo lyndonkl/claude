@@ -2,6 +2,11 @@
 name: mlb-two-start-scout
 description: For a given fantasy week (Monday-Sunday), identifies every starting pitcher scheduled to start twice, validates both probable starts, grades each matchup against the league's Quality Starts (QS) scoring rules, and ranks the list by streamability_score. Flags bullpen-game and opener risks that nearly never produce QS. Use when user mentions "two-start pitchers", "weekly streaming", "Monday-Sunday pitcher plan", "double start", "2-start SP", or preparing the weekly streaming plan on Sunday nights.
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Two-Start Scout
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: For a given fantasy week (Monday-Sunday), identifies every starting
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: Fantasy week of Monday 2026-04-20 through Sunday 2026-04-26. League scores Quality Starts (QS = 6+IP and <=3ER), not Wins. User needs to decide which two-start SPs to stream from free agency.
 

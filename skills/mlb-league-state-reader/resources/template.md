@@ -1,6 +1,10 @@
 # MLB League State Reader Templates
 
+Substitute the configured identity, timestamps, roster/rules, and actual source URLs in every template; numeric/date examples are illustrative only.
+
 Output formats for the two artifacts this skill produces: the overwritten `team-profile.md` and the dated signal file.
+
+Snapshot persistence requires the supplied framework to support the exact type, naming, and real URL/export/paste provenance under the [shared compatibility gate](../../mlb-league-state-reader/resources/runtime-inputs.md#factual-snapshot-compatibility). Otherwise return the prepared payload inline with `needs_schema`. The example URLs below are not substitute evidence.
 
 ## Table of Contents
 - [Team Profile Output Format](#team-profile-output-format)
@@ -19,7 +23,7 @@ Output formats for the two artifacts this skill produces: the overwritten `team-
 Overwrite `yahoo-mlb/context/team-profile.md` with the following structure. This file is "current state" — do not preserve prior runs.
 
 ```markdown
-# Team Profile — ⚾ K L's Boomers
+# Team Profile — <configured team name>
 
 **Refresh:** Rebuilt from Yahoo by `mlb-league-state-reader` at the start of every run. Owner of truth for "what I have right now."
 
@@ -95,6 +99,9 @@ Write to `yahoo-mlb/signals/YYYY-MM-DD-league-state.md`. Must conform to `contex
 ```markdown
 ---
 type: league-state
+league_id: <configured league ID>
+team_id: <configured user team ID>
+season: <configured season>
 date: 2026-04-17
 emitted_by: mlb-league-state-reader
 variant_synthesis: false
@@ -102,11 +109,11 @@ variants_fired: []
 confidence: 0.9
 computed_at: 2026-04-17T13:42Z
 source_urls:
-  - https://baseball.fantasysports.yahoo.com/b1/23756/5
-  - https://baseball.fantasysports.yahoo.com/b1/23756?lhst=stand
-  - https://baseball.fantasysports.yahoo.com/b1/23756/matchup
-  - https://baseball.fantasysports.yahoo.com/b1/23756/transactions
-  - https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}?lhst=stand
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/matchup
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A
 degraded_pages: []                     # list any URL that failed
 ---
 
@@ -269,7 +276,7 @@ When any page fails, include a structured note in the signal file's `## Notes` s
 
 **Degraded pages:**
 
-- `https://baseball.fantasysports.yahoo.com/b1/23756/transactions` — navigation timeout after 2 retries. Fallback applied: asked user for FAAB remaining directly; user reported $86. FAAB ledger detail is unavailable for this run.
+- `https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions` — navigation timeout after 2 retries. Fallback applied: asked user for FAAB remaining directly; user reported $86. FAAB ledger detail is unavailable for this run.
 
 **Impact on downstream agents:**
 

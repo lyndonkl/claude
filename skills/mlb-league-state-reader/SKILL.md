@@ -2,6 +2,11 @@
 name: mlb-league-state-reader
 description: Parses Yahoo Fantasy Baseball league state (roster, standings, current matchup, FAAB remaining, free agents) from authenticated Yahoo team pages via Claude-in-Chrome browser automation, then grounds it against league-config.md and team-profile.md to emit a normalized league-state bundle every other agent can consume without re-scraping. Use when the coach or any downstream agent needs to read Yahoo roster, refresh team profile, pull league state, get current matchup, check FAAB remaining, list free agents, or when user mentions "what's on my roster", "who am I playing this week", "how much FAAB do I have left", or "refresh my team".
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB League State Reader
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Parses Yahoo Fantasy Baseball league state (roster, standings, curr
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: Morning brief run on 2026-04-17. Coach needs current roster, matchup, FAAB, and standings before launching lineup-optimizer.
 
@@ -62,20 +69,20 @@ League State Reader Progress:
 
 Load the authoritative contract and the last known state before touching Yahoo. This both verifies the league ID/URL and provides the skeleton to diff against.
 
-- [ ] Read `yahoo-mlb/context/league-config.md` — confirm league ID 23756, team 5, roster shape (C/1B/2B/3B/SS/3OF/2UTIL/3SP/2RP/5P/3BN/3IL = 26), FAAB budget $100
+- [ ] Read `yahoo-mlb/context/league-config.md` — resolve league ID, user team ID, season, roster shape, and FAAB budget from the supplied config; return missing fields rather than substituting example values
 - [ ] Read `yahoo-mlb/context/team-profile.md` — capture prior FAAB remaining, prior roster for diff
 - [ ] Read `yahoo-mlb/context/frameworks/signal-framework.md` — confirm signal file format
 - [ ] Read `yahoo-mlb/context/frameworks/data-sources.md` — confirm the 5 Yahoo URLs
 
 **Step 2: Pull Yahoo pages via Claude-in-Chrome**
 
-The user is already authenticated in the browser. Navigate in order; parse page text; if any step fails, jump to [Degraded Mode](#degraded-mode) for that specific URL only (do not abort the whole run). See [resources/methodology.md](resources/methodology.md#yahoo-navigation-sequence) for the exact tool-call sequence and page-parsing patterns.
+Verify that an authenticated browser connection is available and permitted, or use the caller's dated export/paste. When connected, navigate in order; parse page text; if any step fails, jump to [Degraded Mode](#degraded-mode) for that specific URL only (do not abort the whole run). See [resources/methodology.md](resources/methodology.md#yahoo-navigation-sequence) for the exact tool-call sequence and page-parsing patterns.
 
-- [ ] Team page: `https://baseball.fantasysports.yahoo.com/b1/23756/5`
-- [ ] Standings: `https://baseball.fantasysports.yahoo.com/b1/23756?lhst=stand`
-- [ ] Matchup: `https://baseball.fantasysports.yahoo.com/b1/23756/matchup`
-- [ ] Transactions (for FAAB): `https://baseball.fantasysports.yahoo.com/b1/23756/transactions`
-- [ ] Free agents: `https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A`
+- [ ] Team page: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}`
+- [ ] Standings: `https://baseball.fantasysports.yahoo.com/b1/{league_id}?lhst=stand`
+- [ ] Matchup: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/matchup`
+- [ ] Transactions (for FAAB): `https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions`
+- [ ] Free agents: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A`
 
 **Step 3: Parse and normalize**
 
@@ -87,9 +94,9 @@ Extract structured data from each page. See [resources/methodology.md](resources
 - [ ] FAAB: sum all `-$N` entries from transactions history this season; remaining = $100 - total spent
 - [ ] Free agents: capture top 25 by rostered% — enough for waiver-analyst to start ranking
 
-**Step 4: Update team-profile.md in place**
+**Step 4: Prepare the team-profile update**
 
-See [resources/template.md](resources/template.md#team-profile-output-format) for the exact output shape. Overwrite the existing file (not append); this file is meant to always reflect "as of the latest run."
+See [resources/template.md](resources/template.md#team-profile-output-format). Prepare the current-state update in memory. Apply it only after Step 5 validates usable evidence and the caller permits this shared write; preserve the last valid profile on a blocked/failed run. Mark any partial fields unknown with their source dates instead of copying stale facts as current.
 
 - [ ] Header: `## As of YYYY-MM-DD`
 - [ ] State table: record, rank, FAAB remaining, current opponent, acquisitions used, IL slots used
@@ -98,11 +105,11 @@ See [resources/template.md](resources/template.md#team-profile-output-format) fo
 
 **Step 5: Emit signal file**
 
-Write `yahoo-mlb/signals/YYYY-MM-DD-league-state.md` with YAML frontmatter per the signal framework. Every URL navigated must appear in `source_urls`. Degraded fetches drop `confidence` to 0.5; full-failure fields drop to 0.3 and are flagged. See [resources/template.md](resources/template.md#signal-file-output-format).
+Prepare `yahoo-mlb/signals/YYYY-MM-DD-league-state.md` under the supplied signal framework. Apply the shared factual-snapshot compatibility gate: preserve actual URL/export/paste provenance, unknown fields, and source dates. Missing schema support returns an inline `needs_schema` payload; total source failure returns `needs_input`. Partial source coverage must lower confidence and identify blocked operations. See [resources/template.md](resources/template.md#signal-file-output-format).
 
 - [ ] Frontmatter: `type: league-state`, `date`, `emitted_by: mlb-league-state-reader`, `confidence`, `source_urls[]`
 - [ ] Body: roster table, standings table, matchup table, FAAB ledger, top-25 free agents
-- [ ] Validate via `mlb-signal-emitter` before writing (if that skill is available in this run); otherwise write directly
+- [ ] Validate via `mlb-signal-emitter` before writing; if unavailable, return the inline payload and validation blocker. Replace an existing signal only with caller-authorized `overwrite: true`
 
 ## Degraded Mode
 
@@ -115,7 +122,8 @@ Chrome can fail for several reasons: tab not open, session expired, Yahoo rate-l
 | Navigation error / timeout | Retry once. If still failing, ask user: "Paste the contents of `{URL}` and I'll parse from that." |
 | Session expired (login page returned) | Ask user: "Please log into Yahoo in your Chrome tab, then say 'retry'." Do not attempt to re-authenticate. |
 | Page loads but parse fails (unknown layout) | Dump the first ~4000 chars of `get_page_text` into the signal file under `raw_capture:` and drop confidence to 0.4 for that field. |
-| Free-agents page gated / empty | Mark `free_agents: []` and flag in the signal. The waiver-analyst can still run on roster + standings. |
+| Free-agents page gated/unreadable | Set availability to unknown (`free_agents: null`) with the missing source; block free-agent recommendations until refreshed. |
+| Successfully observed empty free-agent pool | Set `free_agents: []`, cite the dated source, and label observed-empty. |
 | Transactions page gated | Ask user: "What's your FAAB remaining right now? Visible at the top of the transactions page." Accept user value; mark `faab_confidence: 0.6`. |
 
 **User-paste template** (reuse for any Yahoo page):
@@ -126,32 +134,32 @@ Parse the pasted text with the same regex/row patterns as the live page. See [re
 
 ## Guardrails
 
-1. **Never assume the roster is still what it was yesterday.** Waivers clear daily and trades can fire any time. Always re-read the Yahoo team page at the start of every run, even if `team-profile.md` looks fresh.
+1. **Never assume the roster is still what it was yesterday.** Waivers clear daily and trades can fire any time. Require a current compatible source/handoff for this task; refresh missing or stale fields through the permitted connection or caller export.
 
 2. **FAAB remaining is derived, not displayed.** Yahoo's UI sometimes shows "FAAB Balance" and sometimes doesn't. The authoritative computation is: `$100 minus sum of all winning bids on the transactions page this season`. Do not trust a single visible number over the ledger.
 
 3. **Cite every URL.** The signal file's `source_urls:` list must contain every Yahoo page actually visited. If a page was skipped because of degradation, note it in the signal body, not silently.
 
-4. **Do not re-scrape downstream.** Once this skill has emitted today's league-state signal, lineup-optimizer / waiver-analyst / category-strategist MUST read that signal rather than re-visit Yahoo. Re-scraping wastes tokens and risks drift.
+4. **Do not re-scrape downstream.** Downstream agents reuse the signal only when its league/season/team, source age, and coverage meet their task; refresh missing or stale fields rather than relying on today's filename. Re-scraping wastes tokens and risks drift.
 
-5. **Overwrite team-profile.md; append nowhere.** This file is "current state." Preserving yesterday's roster pollutes it. The append-only log lives in `tracker/decisions-log.md`, not here.
+5. **Replace team-profile.md only after validated evidence and write authorization.** This file is current state; a failed refresh must not erase the last valid profile. The append-only log lives in `tracker/decisions-log.md`, not here.
 
 6. **Status values are normalized enums.** Map Yahoo's labels (`P`, `DTD`, `IL-10`, `IL-60`, `NA`, `SUSP`) to the normalized enum: `active | BN | IL | DTD | NA | SUSP`. Downstream agents branch on the enum, not Yahoo's strings.
 
 7. **Today's opponent may be blank.** Off-days, postponements, and doubleheaders all produce unusual `opp_today` values. Record exactly what Yahoo shows (`@TEX`, `TEX`, `Off`, `PPD`, `DH1/DH2`) — do not normalize away information the downstream lineup-optimizer needs.
 
-8. **Don't emit a signal with zero source URLs.** If every page failed, write an empty-body signal with `confidence: 0.0` and a prominent note to the coach: "Could not reach Yahoo — paste or retry required before any downstream agent runs."
+8. **Do not manufacture provenance.** Export-only inputs follow the shared snapshot schema gate. If every source failed, return `needs_input` with retry/paste requirements; do not emit a success signal or replace the profile.
 
 ## Quick Reference
 
 **The five Yahoo URLs (from `context/frameworks/data-sources.md`):**
 
 ```
-Team:         https://baseball.fantasysports.yahoo.com/b1/23756/5
-Standings:    https://baseball.fantasysports.yahoo.com/b1/23756?lhst=stand
-Matchup:      https://baseball.fantasysports.yahoo.com/b1/23756/matchup
-Transactions: https://baseball.fantasysports.yahoo.com/b1/23756/transactions
-Free agents:  https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A
+Team:         https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
+Standings:    https://baseball.fantasysports.yahoo.com/b1/{league_id}?lhst=stand
+Matchup:      https://baseball.fantasysports.yahoo.com/b1/{league_id}/matchup
+Transactions: https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions
+Free agents:  https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A
 ```
 
 **Chrome tool order (load via `ToolSearch` first, then call):**
@@ -190,11 +198,11 @@ emitted_by: mlb-league-state-reader
 variant_synthesis: false
 confidence: 0.9
 source_urls:
-  - https://baseball.fantasysports.yahoo.com/b1/23756/5
-  - https://baseball.fantasysports.yahoo.com/b1/23756?lhst=stand
-  - https://baseball.fantasysports.yahoo.com/b1/23756/matchup
-  - https://baseball.fantasysports.yahoo.com/b1/23756/transactions
-  - https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}?lhst=stand
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/matchup
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A
 ---
 ```
 
@@ -206,7 +214,7 @@ source_urls:
 
 **Inputs required:**
 
-- Authenticated Yahoo Fantasy session in Chrome (user's responsibility)
+- Available permitted authenticated Yahoo connection, or dated caller export/paste
 - `context/league-config.md` (league ID, team ID, roster shape)
 - `context/team-profile.md` (prior state, may be stub)
 

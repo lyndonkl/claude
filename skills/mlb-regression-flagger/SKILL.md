@@ -2,6 +2,11 @@
 name: mlb-regression-flagger
 description: Identifies fantasy baseball players whose surface stats (wOBA, ERA, batting average) are diverging from their underlying Statcast quality (xwOBA, FIP, xBA) — emits a `regression_index` from -100 (very lucky, sell high) to +100 (very unlucky, buy low). Primary signal for buy-low/sell-high decisions on trades and waivers. Use when user mentions "buy low", "sell high", "regression candidate", "lucky", "unlucky", "xwOBA gap", "ERA-FIP gap", "BABIP", "due for regression", or is deciding whether to trade for / trade away a player based on over- or under-performance.
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Regression Flagger
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Identifies fantasy baseball players whose surface stats (wOBA, ERA,
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: User asks "Is Junior Caminero a buy-low candidate or am I chasing noise?"
 

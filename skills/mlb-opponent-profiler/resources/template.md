@@ -226,15 +226,17 @@ Output file at `context/opponents/<team-slug>.md`. Structure matches `opponent-p
 ```markdown
 ---
 team_name: {canonical Yahoo team name}
-team_id: {1-12}
+league_id: {configured league ID}
+season: {configured season}
+team_id: {selected opponent ID from verified catalog}
 manager_alias: {first name / handle}
 last_updated: {YYYY-MM-DD}
 confidence: {0.00-1.00}
 source_urls:
-  - https://baseball.fantasysports.yahoo.com/b1/23756/teams
-  - https://baseball.fantasysports.yahoo.com/b1/23756/{team_id}
-  - https://baseball.fantasysports.yahoo.com/b1/23756/{team_id}/draftresults
-  - https://baseball.fantasysports.yahoo.com/b1/23756/transactions?tid={team_id}
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/teams
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/draftresults
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions?tid={team_id}
 # Populated by classifier; downstream agents can read the full posterior.
 posterior:
   balanced:          {p}

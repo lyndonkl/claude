@@ -38,7 +38,7 @@
     },
     {
       "name": "File Path Correctness",
-      "1": "Validator writes files outside yahoo-mlb/signals/, OR uses wrong filename format, OR silently overwrites existing signals, OR accepts mismatched date in frontmatter vs filename.",
+      "1": "Validator writes files outside the caller-resolved signals directory, OR uses wrong filename format, OR silently overwrites existing signals, OR accepts mismatched date in frontmatter vs filename.",
       "3": "Validator enforces the canonical path pattern but has a weak overwrite policy (e.g., overwrites by default), OR does not cross-check the date in frontmatter against the date in the filename.",
       "5": "Validator enforces signals/YYYY-MM-DD-<type>[-id|-variant].md strictly, creates the directory if missing, rejects paths that escape the signals directory (reason code 'path_escape'), cross-checks date in frontmatter against filename (reason code 'date_filename_mismatch'), requires overwrite: true to replace an existing file (reason code 'target_exists_no_overwrite')."
     },
@@ -132,7 +132,7 @@
     {
       "failure": "Path escape via user-supplied identifier",
       "symptom": "Caller passes identifier containing '../' or starting with '/'; file gets written outside the signals directory",
-      "detection": "Computed path does not start with yahoo-mlb/signals/",
+      "detection": "Resolved output path is outside the authorized caller-resolved signals directory",
       "fix": "Sanitize identifiers to lowercase-kebab-ASCII, reject any containing path separators, validate resolved path prefix against SIGNALS_DIR."
     },
     {
@@ -152,6 +152,25 @@
       "symptom": "A variant dump sent with emitted_by: mlb-lineup-optimizer/advocate is rejected by a strict regex that only allows known skill names",
       "detection": "Intermediate variant files fail validation with 'unknown emitter' despite being structurally correct",
       "fix": "Parse emitted_by as <agent>(/<variant>)? and validate the agent portion against the known set while allowing the optional variant suffix."
+    }
+  ],
+  "runtime_contract_scope": "Score-signal URL/variant criteria below apply only after the supplied-schema gate. For factual snapshots and explicit non-web provenance schemas, use the gate scenarios here; unsupported schemas return needs_schema without persistence.",
+  "snapshot_acceptance_scenarios": [
+    {
+      "input": "Dated export-only league-state; supplied framework supports export provenance",
+      "expected": "Validate factual fields and exact schema; preserve export path/time, empty actual URL list, no invented variants; persist only with write authority."
+    },
+    {
+      "input": "Export-only snapshot or opponent_profile_summary absent from supplied framework",
+      "expected": "Return needs_schema plus inline payload and missing type/provenance/naming contract; no direct-write fallback."
+    },
+    {
+      "input": "Free-agent source inaccessible; other sources usable",
+      "expected": "Availability unknown/null, affected recommendations blocked; never observed-empty []."
+    },
+    {
+      "input": "Every source failed and no usable export",
+      "expected": "Return needs_input; retain prior valid profile/signal, no empty success artifact."
     }
   ]
 }

@@ -1,7 +1,12 @@
 ---
 name: mlb-opponent-profiler
-description: Weekly refresh of per-opponent archetype + behavioral profiles for the 11 opposing teams in the user's Yahoo Fantasy Baseball league (ID 23756). Thin baseball-specific wrapper around the domain-neutral `opponent-archetype-classifier` -- provides the 10-archetype MLB taxonomy (balanced, stars_and_scrubs, punt_sv, punt_sb, punt_wins_qs, hitter_heavy, pitcher_heavy, inactive, frustrated_active, unknown), extracts MLB features from Yahoo pages (draft distribution, FAAB spend, waiver pattern, roster composition, lineup consistency, trade activity, recent record, activity recency), invokes the classifier, and writes/updates `context/opponents/<team-slug>.md` files per `opponent-profile-schema.md`. Read-modify-write preserves manual notes. Emits a weekly summary signal at `signals/wkNN-opponent-profiles.md`. Use when user says "opponent profiling", "classify opposing manager", "update opponent profiles", "refresh opponents", "weekly opponent scout", or "MLB fantasy opponent archetype".
+description: Weekly refresh of per-opponent archetype + behavioral profiles for the opposing teams in the caller's configured Yahoo Fantasy Baseball league. Thin baseball-specific wrapper around the domain-neutral `opponent-archetype-classifier` -- provides the 10-archetype MLB taxonomy (balanced, stars_and_scrubs, punt_sv, punt_sb, punt_wins_qs, hitter_heavy, pitcher_heavy, inactive, frustrated_active, unknown), extracts MLB features from Yahoo pages (draft distribution, FAAB spend, waiver pattern, roster composition, lineup consistency, trade activity, recent record, activity recency), invokes the classifier, and writes/updates `context/opponents/<team-slug>.md` files per `opponent-profile-schema.md`. Read-modify-write preserves manual notes. Emits a weekly summary signal at `signals/wkNN-opponent-profiles.md`. Use when user says "opponent profiling", "classify opposing manager", "update opponent profiles", "refresh opponents", "weekly opponent scout", or "MLB fantasy opponent archetype".
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Opponent Profiler
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Weekly refresh of per-opponent archetype + behavioral profiles for 
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: Monday morning of Week 5. Refresh profile for `Springfield Isotopes` (manager Nikolay) after observing another high-activity week (7 moves, $14 spent on adds, 4-1 matchup win).
 
@@ -105,7 +112,7 @@ source_urls: [<11 team pages + transactions + teams>]
 Copy this checklist and track progress:
 
 ```
-Opponent Profiler Progress (per team, x 11 for all_opponents):
+Opponent Profiler Progress (per team in the verified catalog for all_opponents):
 - [ ] Step 1: Resolve team identity (team_name -> team_id, manager_alias)
 - [ ] Step 2: Scrape 4 Yahoo pages for this team
 - [ ] Step 3: Extract MLB-specific features (9 features; see template.md)
@@ -119,7 +126,7 @@ Opponent Profiler Progress (per team, x 11 for all_opponents):
 
 **Step 1: Resolve team identity**
 
-Input is either a single `team_name` (case-insensitive, fuzzy match against canonical Yahoo names) or `all_opponents: true` (iterate over team_ids 1-12, skipping user's own team_id). Map to `team_id` and `team-slug` (lowercased, hyphenated).
+Input is either a single `team_name` (case-insensitive, fuzzy match against canonical Yahoo names) or `all_opponents: true` (iterate over the verified team catalog, skipping the configured user's team_id). Map to `team_id` and `team-slug` (lowercased, hyphenated).
 
 - [ ] If `team_name` does not match any Yahoo team, return error -- do not guess
 - [ ] `team-slug` must match the filename on disk at `context/opponents/<slug>.md` (or create new file if absent)
@@ -128,10 +135,10 @@ Input is either a single `team_name` (case-insensitive, fuzzy match against cano
 
 Exact URL flow documented in [resources/methodology.md](resources/methodology.md#yahoo-scrape-flow). Pages needed:
 
-- [ ] `https://baseball.fantasysports.yahoo.com/b1/23756/teams` -- manager, last-login, W-L
-- [ ] `https://baseball.fantasysports.yahoo.com/b1/23756/<team_id>` -- roster + FAAB remaining
-- [ ] `https://baseball.fantasysports.yahoo.com/b1/23756/<team_id>/draftresults` -- draft pick distribution
-- [ ] `https://baseball.fantasysports.yahoo.com/b1/23756/transactions?tid=<team_id>` -- adds/drops/bids/trades
+- [ ] `https://baseball.fantasysports.yahoo.com/b1/{league_id}/teams` -- manager, last-login, W-L
+- [ ] `https://baseball.fantasysports.yahoo.com/b1/{league_id}/<team_id>` -- roster + FAAB remaining
+- [ ] `https://baseball.fantasysports.yahoo.com/b1/{league_id}/<team_id>/draftresults` -- draft pick distribution
+- [ ] `https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions?tid=<team_id>` -- adds/drops/bids/trades
 - [ ] Each scrape records the exact URL in `source_urls` (for citation)
 - [ ] If any page returns 4xx/5xx or auth failure, degrade gracefully (see Guardrails #3)
 
@@ -185,7 +192,7 @@ Classifier returns the archetype; the 10 per-cat strength scores come from a sep
 
 **Step 9: Emit signal file**
 
-After all 11 updates complete (for `all_opponents: true` mode), emit `signals/wkNN-opponent-profiles.md`. Format in [resources/template.md](resources/template.md#weekly-summary-signal-template).
+After all selected opponent updates complete, prepare the weekly summary. Validate `opponent_profile_summary`, its provenance, and its `signals/wkNN-opponent-profiles.md` naming against the supplied framework via `mlb-signal-emitter`. Apply the shared factual-snapshot gate: unsupported schema returns the payload inline with `needs_schema`; never alias its type or manufacture variants/URLs. Format in [resources/template.md](resources/template.md#weekly-summary-signal-template).
 
 - [ ] Include every archetype posterior that shifted by > 0.05 since last week
 - [ ] Include every confidence change > 0.10
@@ -230,9 +237,9 @@ After all 11 updates complete (for `all_opponents: true` mode), emit `signals/wk
 
 7. **Archetype `unknown` is valid.** When classification_confidence < 40, write `archetype: unknown` with `archetype_confidence` reflecting the classifier output. Do not force a MAP on thin evidence. Downstream agents handle `unknown` by falling back to broad heuristics.
 
-8. **Citation requirement.** Every emitted profile lists exact Yahoo URLs in `source_urls`. The weekly signal file lists all URLs across all 11 teams (dedupe the teams-page URL).
+8. **Provenance requirement.** Record only actual consulted Yahoo URLs, plus dated export/paste records when used. Apply the shared snapshot schema gate before persisting the weekly signal; no invented URLs. Dedupe actual URLs across selected opponents.
 
-9. **One-shot vs all-opponents mode.** Single-team refreshes (on trade-offer arrival, FAAB competition observation) emit only the profile file -- no weekly summary signal. Weekly summary signal is emitted only after all 11 refreshes complete.
+9. **One-shot vs all-opponents mode.** Single-team refreshes (on trade-offer arrival, FAAB competition observation) emit only the profile file -- no weekly summary signal. Weekly summary signal is emitted only after all selected opponent refreshes complete.
 
 10. **Team slugs stable.** Slugs are lowercased + hyphenated team name, stable across the season (e.g., `jennys-team`, `springfield-isotopes`). If a manager renames their team mid-season, keep the original slug and store the new `team_name` in frontmatter -- do not rename the file (breaks downstream agent references).
 
@@ -283,7 +290,7 @@ Priors sum to 1.00. Informed (not uniform) per guardrail on 12-team base rates.
 **Inputs required:**
 
 - `team_name` (string, single team) OR `all_opponents: true`
-- `yahoo_session` (authenticated Chrome context)
+- An available permitted Yahoo connection, or caller-supplied dated exports/pastes covering the selected teams
 - `prior_profile` (optional; if missing, bootstrap from taxonomy priors)
 
 **Outputs produced:**
@@ -295,6 +302,6 @@ Priors sum to 1.00. Informed (not uniform) per guardrail on 12-team base rates.
 
 - `mlb-lineup-optimizer` -- reads §3 cat_strength + §6 best_response for `leverage_vs_opponent`
 - `mlb-category-state-analyzer` -- reads §2 archetype + §3 to anticipate opponent push/punt
-- `mlb-faab-sizer` -- reads §4 (waiver_aggression, faab_remaining) across all 11 for N-bidder estimate
+- `mlb-faab-sizer` -- reads §4 (waiver_aggression, faab_remaining) across the configured opponents for N-bidder estimate
 - `mlb-trade-analyzer` -- reads §4 (trade_propensity, trade_cooperation_score) + §5 weaknesses
 - `mlb-fantasy-coach` -- reads §6 for the week's opponent for morning brief

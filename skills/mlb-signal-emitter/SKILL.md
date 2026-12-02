@@ -2,6 +2,11 @@
 name: mlb-signal-emitter
 description: Validates and persists signal files to the yahoo-mlb signals directory. Every MLB skill calls this skill before writing a signal. Enforces the signal-framework.md schema -- required YAML frontmatter fields (type, date, emitted_by, confidence, source_urls), range-checks numeric signals (0-100 unipolar, -100 to +100 bipolar), verifies variant_synthesis metadata, and enforces file naming. On validation failure, does not persist and routes a failure entry to mlb-decision-logger. Use when an agent or skill needs to emit a signal, validate a signal file, write to signals/YYYY-MM-DD-<type>.md, or check signal frontmatter. Triggers — "emit signal", "validate signal", "write signal file", "signal frontmatter".
 ---
+
+## Runtime inputs
+
+Before using this method, read the [shared MLB runtime input contract](../mlb-league-state-reader/resources/runtime-inputs.md). Use the caller's resolved workspace, current league/team identity, rules, and dated source inputs; the examples below are not live defaults. Missing or incompatible inputs block the affected step.
+
 # MLB Signal Emitter
 
 ## Table of Contents
@@ -12,6 +17,8 @@ description: Validates and persists signal files to the yahoo-mlb signals direct
 - [Quick Reference](#quick-reference)
 
 ## Example
+
+Historical illustration only; replace identities, dates, rules, and budgets with the supplied inputs.
 
 **Scenario**: `mlb-player-analyzer` has computed a `daily_quality` signal for Junior Caminero on 2026-04-17 and wants to persist it.
 
@@ -57,6 +64,8 @@ Signal Emission Progress:
 
 **Step 1: Receive signal payload**
 
+First apply [factual snapshot compatibility](../mlb-league-state-reader/resources/runtime-inputs.md#factual-snapshot-compatibility). The caller must provide the resolved signal framework. Known factual snapshots use its declared type/body/provenance/naming rules; unsupported contracts return `needs_schema` without writing. All calendar payloads likewise need explicit type/filename and provenance support, plus nullable-field support for deferred results; otherwise return the payload inline. The checklist below describes score signals unless a snapshot rule explicitly applies.
+
 The caller hands in three things: (1) YAML frontmatter key-value pairs, (2) signal body (markdown tables), (3) intent (e.g., "this is a final synthesized signal" vs. "this is an intermediate variant dump"). See [resources/template.md](resources/template.md) for the canonical input shape.
 
 - [ ] Frontmatter fields collected
@@ -67,11 +76,11 @@ The caller hands in three things: (1) YAML frontmatter key-value pairs, (2) sign
 
 Confirm all required keys are present and well-typed. See [resources/methodology.md](resources/methodology.md#required-frontmatter-fields) for the full list.
 
-- [ ] `type` present and in the allowed enum (lineup, waivers, streaming, trade, category-plan, playoff-push, player, matchup, regression, two-start, closer, faab, cat-state)
+- [ ] `type` present and declared by the supplied framework; score types use the catalog below, while `league-state` and `opponent_profile_summary` require the explicit factual-snapshot schema
 - [ ] `date` present and formatted `YYYY-MM-DD`
 - [ ] `emitted_by` present and references a known skill or agent
 - [ ] `confidence` present as a float in [0.0, 1.0]
-- [ ] `source_urls` present as a non-empty list of URLs
+- [ ] `source_urls` present as actual URLs; score signals require a non-empty list unless the supplied schema explicitly supports the actual dated export/paste provenance
 
 **Step 3: Range-check numeric signals**
 
@@ -89,7 +98,7 @@ If this is a synthesized final signal, it must declare which variants produced i
 
 - [ ] If `variant_synthesis: true`, `variants_fired` is a list with >= 1 entry
 - [ ] If `variant_synthesis: true`, `synthesis_confidence` is present and in [0.0, 1.0]
-- [ ] If `variant_synthesis: false`, the file is an intermediate variant dump; filename must include the variant suffix (see Step 5)
+- [ ] For score signals, `variant_synthesis: false` means an intermediate variant dump with a variant suffix. Factual snapshots follow their schema and must not claim variants that did not run
 - [ ] `red_team_findings` (if present) is a list of objects with `severity`, `likelihood`, `score`, `note` fields
 
 **Step 5: Determine and validate file path**
@@ -145,7 +154,7 @@ If all checks pass: write the file, return the absolute path. If any check fails
 
 5. **`confidence` is required, not optional.** Even a perfectly-computed signal with three source URLs must carry a confidence float. A missing confidence is a validator failure, not a warning.
 
-6. **`source_urls` must be a non-empty list.** Per CLAUDE.md rule 1 ("Web-search everything"), every factual signal is backed by a live source. An empty `source_urls` list means the signal was not grounded -- reject and log.
+6. **Require real provenance.** Score signals require non-empty actual URLs unless the supplied framework explicitly permits dated export/paste records. Factual snapshots follow the shared compatibility gate. Unsupported non-web provenance returns `needs_schema`; inventing URLs is never a workaround.
 
 7. **Variant synthesis claims must be provable.** If `variant_synthesis: true` but `variants_fired` is empty or missing, that is a lie about the team's process. Reject and log.
 
@@ -158,7 +167,7 @@ If all checks pass: write the file, return the absolute path. If any check fails
 - `date` (YYYY-MM-DD)
 - `emitted_by` (string)
 - `confidence` (float 0.0-1.0)
-- `source_urls` (non-empty list)
+- `source_urls` (actual URLs; schema-supported non-web sources follow the snapshot compatibility gate)
 
 **Required when `variant_synthesis: true`:**
 - `variants_fired` (list, >= 1)

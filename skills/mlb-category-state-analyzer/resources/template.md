@@ -49,7 +49,7 @@ red_team_findings:                                             # optional list
     note: "Opp has two-start ace (Skubal) scheduled — could flip K, ERA, WHIP together"
     mitigation: "Stream a second ace on our two-start day Friday"
 source_urls:                                                   # required, min 2
-  - https://baseball.fantasysports.yahoo.com/b1/23756/5/matchup?week=3
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/matchup?week=3
   - https://www.mlb.com/schedule/2026-04-17
 delegated_skills:                                              # required when sim invoked
   - matchup-win-probability-sim

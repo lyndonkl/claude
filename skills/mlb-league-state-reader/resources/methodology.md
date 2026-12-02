@@ -23,23 +23,23 @@ Detailed how-to for every step of reading Yahoo Fantasy Baseball state via Claud
 
 Always visit the five pages **in this order**, because each later step depends on context from the earlier ones:
 
-1. **Team page** — `https://baseball.fantasysports.yahoo.com/b1/23756/5`
+1. **Team page** — `https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}`
    - Authoritative for: roster, today's opponents per player, status flags
    - Reveals: whether the session is still authenticated (if redirected to login, stop and prompt user)
 
-2. **Standings** — `https://baseball.fantasysports.yahoo.com/b1/23756?lhst=stand`
+2. **Standings** — `https://baseball.fantasysports.yahoo.com/b1/{league_id}?lhst=stand`
    - Authoritative for: W-L-T, rank, per-category league rank
    - Reveals: whether the season has started scoring yet (pre-Week 3, this page shows zeros)
 
-3. **Matchup** — `https://baseball.fantasysports.yahoo.com/b1/23756/matchup`
+3. **Matchup** — `https://baseball.fantasysports.yahoo.com/b1/{league_id}/matchup`
    - Authoritative for: this week's opponent + live scoreline across 10 cats
    - Reveals: day-of-week position within the weekly matchup (early-week scores dominated by randomness)
 
-4. **Transactions** — `https://baseball.fantasysports.yahoo.com/b1/23756/transactions`
+4. **Transactions** — `https://baseball.fantasysports.yahoo.com/b1/{league_id}/transactions`
    - Authoritative for: FAAB bid history → FAAB remaining
    - Also captures: trades, add/drops without bids, IL moves
 
-5. **Free agents** — `https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A`
+5. **Free agents** — `https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A`
    - Authoritative for: top-25 list for `mlb-waiver-analyst` to rank downstream
 
 Why this order? If step 1 fails (auth), none of the rest will work either — bail early. If steps 1–3 succeed and 4 fails, downstream lineup decisions are still possible; only waiver bidding is blocked.
@@ -48,7 +48,7 @@ Why this order? If step 1 fails (auth), none of the rest will work either — ba
 
 ## Chrome Tool Loading
 
-Claude-in-Chrome tools are deferred. Before any `mcp__claude-in-chrome__*` call, load the tool schema via `ToolSearch`:
+Only when Claude-in-Chrome is available and permitted, its tools may be deferred. Before any `mcp__claude-in-chrome__*` call, load the tool schema via `ToolSearch`:
 
 ```
 ToolSearch(query: "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page", max_results: 10)
@@ -99,7 +99,7 @@ Parsing strategy:
 The page has two key tables: the overall standings, and an expandable "Cat Stats" view.
 
 **Overall standings parse:**
-- Find the row whose team cell contains "K L's Boomers" (or the team ID 5).
+- Find the row whose team link matches the configured user team ID; use its verified display name only as a secondary check.
 - Extract: rank (column 1), W-L-T (columns 2-4 or a combined "W-L-T" column), GB.
 
 **Per-category rank:** Yahoo shows each team's total in each cat. To compute our rank in each cat:
@@ -114,7 +114,7 @@ If the season hasn't started scoring yet (pre-Week 3 or before first game), all 
 The matchup page shows a head-to-head breakdown: your team on one side, opponent on the other, 10 rows for the 10 categories.
 
 **Parse:**
-- Header row: opponent team name (look for a team link that isn't "K L's Boomers").
+- Header row: opponent team name (look for the other team link after resolving our configured team ID).
 - 10 category rows: each has our value, opponent value, and often a visual indicator (green checkmark = winning).
 - Compute `status` per row yourself (don't trust Yahoo's indicator in case of rendering oddities):
   - **Counting stats (R, HR, RBI, SB, K, QS, SV):** higher wins
@@ -136,7 +136,7 @@ The transactions page lists every roster move in chronological order (newest fir
 - **Failed bid** → Yahoo usually doesn't show these on the transactions page (only winning bids). If you see one, do NOT count it.
 
 **Parse strategy:**
-- Iterate all transaction rows filtered to our team ("K L's Boomers").
+- Iterate all transaction rows filtered to the configured user team ID.
 - For each row containing a `$N` token in the add line, extract: `date`, `player added`, `player dropped` (if any), `bid amount`.
 - Sum all bid amounts → `FAAB spent`.
 - `FAAB remaining = $100 − FAAB spent`.
@@ -240,12 +240,12 @@ Before writing the signal file, validate it against `context/frameworks/signal-f
    - One page degraded or pasted: **0.8**
    - Two or more pages degraded: **0.6**
    - FAAB uncertain: **0.6**
-   - Everything failed: **0.3** (still write the signal, as a record of the failure)
-4. **`source_urls` must list every URL actually visited** (including failed attempts, marked in the body).
+   - Everything failed: return `needs_input` without replacing a signal/profile.
+4. **Provenance follows the shared factual-snapshot compatibility gate.** Record actual URLs and dated export/paste records. Failed attempts are diagnostics; empty URLs are allowed only when the supplied schema supports the actual non-web provenance. Otherwise return the payload inline with `needs_schema`.
 5. **`degraded_pages` must list every URL that failed** (so downstream agents can decide whether to trust this signal).
 
-If the `mlb-signal-emitter` skill is available in this run, invoke it to validate before write. Otherwise, write directly and note in `tracker/decisions-log.md` that validation was skipped.
+Use `mlb-signal-emitter` before persistence. If it or the required snapshot schema is unavailable, return the inline payload and blocker; never skip validation or invent a replacement framework.
 
-**File path:** `yahoo-mlb/signals/YYYY-MM-DD-league-state.md` — one signal per day. If two runs happen on the same day, overwrite (the newer is more accurate). Do not append.
+**File path:** `yahoo-mlb/signals/YYYY-MM-DD-league-state.md` — one signal per day. If the target exists, replace only with caller-authorized `overwrite: true`. Do not append.
 
-**Downstream contract:** Once this signal exists for today, every other agent must read it instead of re-scraping Yahoo. This is the single source of truth for league state until tomorrow.
+**Downstream contract:** Reuse only when identity, source date, and task-specific coverage remain compatible. An incomplete or stale same-day signal requires the affected sources refreshed, not blind reuse.

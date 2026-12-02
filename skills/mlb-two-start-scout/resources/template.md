@@ -19,7 +19,7 @@ source_urls:
   - https://www.fangraphs.com/roster-resource/probables-grid?date=2026-04-20
   - https://www.fangraphs.com/roster-resource/probables-grid?date=2026-04-21
   - https://www.rotowire.com/baseball/weather-forecast.php
-  - https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A&pos=SP
+  - https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A&pos=SP
 red_team_findings:
   - severity: 2
     likelihood: 3

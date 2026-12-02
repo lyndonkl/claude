@@ -31,7 +31,7 @@ Authoritative reference: `context/frameworks/category-math.md`.
 
 ### Primary source
 
-- **URL pattern**: `https://baseball.fantasysports.yahoo.com/b1/23756/5/matchup?week=<N>`
+- **URL pattern**: `https://baseball.fantasysports.yahoo.com/b1/{league_id}/{team_id}/matchup?week=<N>`
 - **Week `N`**: read from `context/league-config.md` (season start + today's date → week number).
 - **Auth**: session-level Yahoo login handled by the browser/tool layer. If the page returns a login wall, degrade gracefully.
 

@@ -28,7 +28,7 @@ Input schema, per-category delta tables, value/slot/adverse-selection/flex/playo
 |---|---|
 | Evaluation date | YYYY-MM-DD |
 | Initiating team (other side) | ____ |
-| User's team | ⚾ K L's Boomers |
+| User's team | <configured team name and ID> |
 | Opponent archetype (from `context/opponents/<team>.md`) | active / expert / dormant / frustrated / unknown |
 | Offer expires at | ____ |
 | League standings position (us) | __ / 12 |

@@ -71,7 +71,7 @@ Two-start SPs are only actionable if they are free agents. Filter the ranked boa
 2. **`rostered-other`**: Rostered by another league team. Include for context but no action.
 3. **`rostered-user`**: Already on the user's team. Include with a "START both" verdict if streamability is high.
 
-**URL (data-sources.md):** https://baseball.fantasysports.yahoo.com/b1/23756/players?status=A&pos=SP
+**URL (data-sources.md):** https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?status=A&pos=SP
 
 **Procedure (handoff to `mlb-league-state-reader`):**
 - The two-start scout does NOT directly scrape Yahoo. It reads the latest output from `mlb-league-state-reader`, which owns the authenticated Chrome session.
