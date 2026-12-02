@@ -132,7 +132,7 @@ Write to `output_path`. Emit a footer with generation timestamp, schema version,
 
 **Data**: monthly component snapshots from `balances.json`, `investments.json`, `mortgage.json`, and the sourced home-value estimate. Compute cash + investments + home equity − non-mortgage debt using the Step 1 rules. Credit-card or other debt already represented in signed balances must not be subtracted again. Missing historical components produce a gap, not a fabricated point.
 
-**Chart**: line chart with annotated key events (mortgage origination, large contributions, market dislocations). Y-axis starts at 0 (this is a net-worth scale where 0 matters); X-axis covers the full history.
+**Chart**: line chart with annotated key events (mortgage origination, large contributions, market dislocations). The Y-axis includes zero and the full signed observed range; never clip negative net-worth points. X-axis covers the full supported history, with missing points shown as gaps.
 
 **Headline annotation**: latest value + delta vs prior snapshot.
 
