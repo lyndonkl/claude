@@ -86,13 +86,13 @@ see the [scientific-writing workflow](scientific-writing-workflow.md). Installat
 still provides 85 agents and 270 skills; the retired readability feature is excluded.
 
 Version 2.0.2 coordinates the family execution, workspace onboarding, portable
-script, and maintenance corrections in the [cleanup review index](cleanup-review-index.md).
+script, and maintenance corrections. Optional audit notes are kept outside the
+plugin; the README links the retained setup guides and workflow examples.
 Existing agent and skill identities remain available. Review the applicable
 workspace guide before running specialized agents, and the
 [dependency setup](runtime-dependencies.md) before executing scripts. The release
 does not establish live model acceptance; missing runtime capabilities still
-produce explicit blocked steps. All runtime PRs in the batch defer their manifest
-bump to this release, which must follow the selected prerequisites.
+produce explicit blocked steps.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
