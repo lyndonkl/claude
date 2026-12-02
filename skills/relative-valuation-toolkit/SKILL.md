@@ -17,15 +17,19 @@ relative valuations in disguise, with a terminal value set at 8x year-5 EBITDA.
 The arithmetic here is scripted. Your job is choosing the comparable set, choosing the
 control technique, and deciding what an unexplained residual means.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
+
 ## The script
 
 `resources/multiples.py` — pure standard library, no installation needed. Every
 subcommand takes JSON on stdin (or `--in FILE`) and prints JSON.
 
 ```bash
-python3 resources/multiples.py <subcommand> --example    # show input shape
-python3 resources/multiples.py <subcommand> --in payload.json
-python3 resources/multiples.py selftest                  # verify the engine
+python3 "$SKILL_DIR/resources/multiples.py" <subcommand> --example    # show input shape
+python3 "$SKILL_DIR/resources/multiples.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/multiples.py" selftest                  # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -69,7 +73,7 @@ comparable list, accounting rules included. The same name hides many variants, s
 borrow a multiple without knowing how it was built.
 
 ```bash
-python3 resources/multiples.py multiples --example | python3 resources/multiples.py multiples
+python3 "$SKILL_DIR/resources/multiples.py" multiples --example | python3 "$SKILL_DIR/resources/multiples.py" multiples
 ```
 
 Supply `market_cap` (or `price_per_share` and `shares_outstanding`), `debt`, `cash`,
@@ -110,7 +114,7 @@ the 90th percentile. Use the median or a percentile band. The mean of a multiple
 to meaningless.
 
 ```bash
-python3 resources/multiples.py peer-stats --example | python3 resources/multiples.py peer-stats
+python3 "$SKILL_DIR/resources/multiples.py" peer-stats --example | python3 "$SKILL_DIR/resources/multiples.py" peer-stats
 ```
 
 Each firm needs `multiple`, and optionally `companion` and `risk`. Pass `universe_size` as
@@ -130,7 +134,7 @@ runs out as soon as firms differ on more than one dimension.
 To place a multiple in the wider market rather than in your peer set:
 
 ```bash
-echo '{"table": "us_trailing_pe_2021", "value": 14.2}' | python3 resources/multiples.py locate
+echo '{"table": "us_trailing_pe_2021", "value": 14.2}' | python3 "$SKILL_DIR/resources/multiples.py" locate
 ```
 
 **Thresholds decay.** "Buy below 6x EBITDA" put you in the middle of the US distribution in
@@ -156,7 +160,7 @@ differences is the **companion variable** — the thing you have to control for.
 
 ```bash
 echo '{"multiple": "PBV", "roe": 0.2022, "growth": 0.04, "cost_of_equity": 0.09,
-       "actual_multiple": 2.09}' | python3 resources/multiples.py intrinsic
+       "actual_multiple": 2.09}' | python3 "$SKILL_DIR/resources/multiples.py" intrinsic
 ```
 
 Use an equity model for equity multiples and a firm model for enterprise multiples. Take
@@ -199,8 +203,8 @@ Pick the control technique by counting how many fundamentals differ.
 The third row is the normal case.
 
 ```bash
-python3 resources/multiples.py regress --example | python3 resources/multiples.py regress
-python3 resources/multiples.py predict --example | python3 resources/multiples.py predict
+python3 "$SKILL_DIR/resources/multiples.py" regress --example | python3 "$SKILL_DIR/resources/multiples.py" regress
+python3 "$SKILL_DIR/resources/multiples.py" predict --example | python3 "$SKILL_DIR/resources/multiples.py" predict
 ```
 
 `regress` fits by the normal equations, solved with Gauss-Jordan elimination and partial
@@ -269,8 +273,8 @@ A conglomerate is not one comparable set. Price each division against its own se
 the pieces, then take out what the segments never contained.
 
 ```bash
-python3 resources/multiples.py sum-of-parts --example | python3 resources/multiples.py sum-of-parts
-python3 resources/multiples.py cross-holdings --example | python3 resources/multiples.py cross-holdings
+python3 "$SKILL_DIR/resources/multiples.py" sum-of-parts --example | python3 "$SKILL_DIR/resources/multiples.py" sum-of-parts
+python3 "$SKILL_DIR/resources/multiples.py" cross-holdings --example | python3 "$SKILL_DIR/resources/multiples.py" cross-holdings
 ```
 
 ### Pricing each division

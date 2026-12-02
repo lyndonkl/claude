@@ -13,15 +13,19 @@ effort on the four numbers that actually decide the answer.
 The engine never invents a driver. Every growth rate, margin and reinvestment assumption
 arrives as an input you chose and can defend.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
+
 ## The script
 
 `resources/dcf.py` — pure standard library, no installation needed. JSON on stdin (or
 `--in FILE`), JSON out.
 
 ```bash
-python3 resources/dcf.py value --example        # show the input shape
-python3 resources/dcf.py value --in drivers.json
-python3 resources/dcf.py selftest               # verify the engine
+python3 "$SKILL_DIR/resources/dcf.py" value --example        # show the input shape
+python3 "$SKILL_DIR/resources/dcf.py" value --in drivers.json
+python3 "$SKILL_DIR/resources/dcf.py" selftest               # verify the engine
 ```
 
 | Subcommand | Purpose |
@@ -136,7 +140,7 @@ subtracted option value — that double-counts.
 A point estimate implies a false precision. Show a range.
 
 ```bash
-python3 resources/dcf.py sensitivity --in grid.json
+python3 "$SKILL_DIR/resources/dcf.py" sensitivity --in grid.json
 ```
 
 Point `axes` at any leaf with a dotted path — `terminal.growth_rate`,
@@ -150,7 +154,7 @@ true for that price to be right?
 ```bash
 echo '{"base_case": {...}, "path": "operating_margin.end",
        "target_value_per_share": 42.00, "low": 0.01, "high": 0.40}' \
-  | python3 resources/dcf.py implied
+  | python3 "$SKILL_DIR/resources/dcf.py" implied
 ```
 
 This is often the most useful output in the whole analysis. "The stock is worth $31 and

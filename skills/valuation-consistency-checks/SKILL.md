@@ -22,15 +22,19 @@ run it  ->  fix what it flags  ->  run it again  ->  no errors left
 You are done when the run comes back with zero errors and every warning has a written
 defence. A warning you cannot defend is an error you have not admitted yet.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
+
 ## The script
 
 `resources/validate.py` — pure standard library, no installation needed. It reads JSON
 files by path and prints findings.
 
 ```bash
-python3 resources/validate.py --capital capital.json --dcf dcf.json --classification cls.json
-python3 resources/validate.py --dcf dcf.json --capital capital.json --quiet
-python3 resources/validate.py --dcf dcf.json --capital capital.json --json
+python3 "$SKILL_DIR/resources/validate.py" --capital capital.json --dcf dcf.json --classification cls.json
+python3 "$SKILL_DIR/resources/validate.py" --dcf dcf.json --capital capital.json --quiet
+python3 "$SKILL_DIR/resources/validate.py" --dcf dcf.json --capital capital.json --json
 ```
 
 | Flag | Effect |
@@ -365,7 +369,7 @@ the files you think it is reading, which matters because of the trap below.
 ## Wiring it into a pipeline
 
 ```bash
-python3 resources/validate.py \
+python3 "$SKILL_DIR/resources/validate.py" \
   --mandate mandate.json --classification classification.json \
   --capital capital.json --forecast forecast.json --dcf dcf.json \
   --quiet || { echo "valuation gate failed"; exit 1; }
