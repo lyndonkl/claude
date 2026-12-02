@@ -97,7 +97,7 @@ Three rules the engine enforces by refusing to run:
    ceiling because it already contains expected inflation plus real growth.
 2. **Terminal cost of capital must exceed terminal growth**, or the formula does not
    produce a finite number.
-3. **Terminal growth must be paid for**: `reinvestment rate = growth / return on capital`.
+3. **Terminal growth must be paid for**: for positive growth, `reinvestment rate = growth / return on capital`. For zero or negative growth, this engine floors terminal reinvestment at zero; it does not release terminal capital as the firm shrinks. This is a model convention, not a general declining-firm identity.
    The engine computes this rather than accepting it, and refuses a combination that would
    require reinvesting more than 100% of income.
 

@@ -192,10 +192,10 @@ schedule pushed the rate down too far.
 
 ### terminal_reinvestment — ERROR
 
-Checks that `terminal.reinvestment_rate` equals `terminal.growth_rate / terminal.return_on_capital`.
+Checks the bundled engine convention: for positive growth, `terminal.reinvestment_rate` equals `terminal.growth_rate / terminal.return_on_capital` and ROC must be positive. For zero or negative growth the engine floors reinvestment at zero (no terminal capital release). This is a model convention, not a universal identity for declining firms.
 
 Growth has to be bought. In the stable phase there is no efficiency growth left to harvest,
-so reinvestment is the only remaining source of growth, and the identity binds exactly. The
+so positive growth in this model requires matching reinvestment. The nonpositive-growth branch uses the floor described above. The
 classic sleight of hand is to assume capital spending merely offsets depreciation, assume
 no working capital need, and then apply positive real growth anyway. Zero net reinvestment
 is consistent only with roughly zero real growth.
@@ -205,10 +205,7 @@ capital forever just to stand still.
 
 **Fix:** do not set growth and reinvestment independently. Choose terminal growth and a
 perpetual return on capital, then let the reinvestment rate follow. Disney: 2.5% / 10% =
-25%. Baidu: 3.5% / 15% = 23.33%. Heineken with negative growth: −0.5% / 5% = −10%, meaning
-the firm releases capital as it shrinks. The `value` subcommand of `dcf-valuation-engine`
-computes this rather than accepting it, so an error here usually means the DCF artifact was
-edited by hand after the run.
+25%. Baidu: 3.5% / 15% = 23.33%. A declining-firm model could instead assume capital release, but the bundled engine does not do so in its terminal period. A negative-growth case therefore expects zero here; an explicitly supported alternative model needs its own reinvestment check rather than a silent convention change. The `value` subcommand computes the bundled rule; a mismatch requires tracing the payload, engine and artifact.
 
 ### terminal_excess_return — WARN
 
@@ -242,7 +239,7 @@ option rather than a going concern, and a DCF is the wrong tool.
 
 ### capital_weights — ERROR
 
-Checks that the values in `capital.weights` sum to 1, within 1e-4.
+Checks that every value in `capital.weights` is a finite JSON number (not a boolean), lies in [0, 1], and that the weights sum to 1 within 1e-4.
 
 **Fix:** rebuild the weights at market values. Weights that miss usually mean a preferred
 stock component was dropped, or that book equity crept in where market capitalization
@@ -299,7 +296,7 @@ brand pricing power, or goodwill added as an asset when it is an accounting resi
 ### value_per_share — ERROR
 
 Checks that `bridge.equity_in_common_stock / bridge.shares_outstanding` equals
-`value_per_share`.
+`value_per_share`. Nonpositive supplied share counts fail even when other bridge fields are absent; missing required per-share values produce SKIP.
 
 **Fix:** if you subtracted employee option value in the bridge, divide by actual shares
 outstanding. Dividing by diluted shares as well counts the options twice. Value the options
@@ -307,7 +304,7 @@ properly with `option-valuation-toolkit` and pass the result in.
 
 ### tax_rate — ERROR
 
-Flags any forecast year whose `tax_rate` falls outside 0 to 1.
+Flags any forecast year whose `tax_rate` falls outside 0 to 1. Missing/null tax rates produce SKIP for those rows, while any observed out-of-range rate remains ERROR. INFO requires every supplied forecast row to have been checked.
 
 **Fix:** usually a percentage entered where a decimal belongs. A genuinely negative
 effective rate belongs in the loss carryforward, which `dcf-valuation-engine` handles
@@ -388,6 +385,8 @@ For a machine consumer, `--json` returns `findings`, `skipped`, `error_count` an
 defended warnings is a record that the checks ran, which is worth more later than the memory
 that they did.
 
+Consumed nested fields are checked for their expected object/array/number types before arithmetic. A malformed supplied field returns `artifact_shape` ERROR with its artifact and field path; this is not a full financial schema. Missing optional measurements still produce the applicable SKIP. Explicit zero is checked as zero, not replaced by a nested fallback.
+
 `passed: true` means no ERROR was found in the supplied artifacts; it does not certify
 that every check needed by the stage ran. Inspect `skipped` as well as the exit code. A
 required check left unrun keeps the stage incomplete until its inputs are supplied. A
@@ -412,6 +411,7 @@ world rather than against each other.
 | Symptom | Cause |
 |---|---|
 | `artifact_input` ERROR | a supplied file cannot be read or is not a finite-number JSON object; correct it before rerunning |
+| `artifact_shape` ERROR | a consumed nested field has the wrong type; fix the named field before rerunning |
 | A required check reports SKIP | its flag or a needed field was omitted; supply it before advancing the stage |
 | `currency` skipped although the DCF has a currency | `currency` absent from the drivers file, so it was never copied into the result |
 | `constraints` reports "no classification artifact" | pass the diagnostician’s classification artifact; a standalone partial check may intentionally omit it |

@@ -98,6 +98,79 @@ def _get(d, *path, default=None):
     return node
 
 
+def check_consumed_shapes(rep, artifacts):
+    """Check fields consumed below, not a full financial-artifact schema.
+
+    Missing/nullable measurements stay available to per-check SKIP handling. Supplied
+    values of the wrong type must not become skipped fields or crash arithmetic.
+    """
+    def bad(name, path, expected):
+        rep.add(ERROR, "artifact_shape", "%s.%s must be %s." % (name, path, expected),
+                {"artifact": name, "field": path})
+
+    def number(name, obj, key, prefix="", nullable=True):
+        if key not in obj or (obj[key] is None and nullable):
+            return
+        value = obj[key]
+        try:
+            valid = (not isinstance(value, bool) and isinstance(value, (int, float))
+                     and math.isfinite(value))
+        except OverflowError:
+            valid = False
+        if not valid:
+            bad(name, prefix + key, "a finite JSON number (not a boolean)")
+
+    def block(name, obj, key, prefix=""):
+        value = obj.get(key)
+        if value is not None and not isinstance(value, dict):
+            bad(name, prefix + key, "an object")
+            return {}
+        return value or {}
+
+    for name, obj in artifacts.items():
+        if obj is None:
+            continue
+        currency = obj.get("currency")
+        if currency is not None and (not isinstance(currency, str) or not currency.strip()):
+            bad(name, "currency", "a nonempty string")
+    capital = artifacts.get("capital") or {}
+    for key in ("riskfree_rate", "levered_beta"):
+        number("capital", capital, key)
+    beta = block("capital", capital, "beta")
+    number("capital", beta, "levered", "beta.")
+    ke = capital.get("cost_of_equity")
+    if isinstance(ke, dict):
+        number("capital", ke, "riskfree_rate", "cost_of_equity.")
+    else:
+        number("capital", capital, "cost_of_equity")
+    weights = block("capital", capital, "weights")
+    for key in weights:
+        number("capital", weights, key, "weights.", nullable=False)
+    dcf = artifacts.get("dcf") or {}
+    for key in ("value_per_share", "terminal_value_share_of_total"):
+        number("dcf", dcf, key)
+    terminal = block("dcf", dcf, "terminal")
+    for key in ("growth_rate", "return_on_capital", "reinvestment_rate", "cost_of_capital"):
+        number("dcf", terminal, key, "terminal.")
+    bridge = block("dcf", dcf, "bridge")
+    for key in ("value_of_operating_assets", "equity_value", "less_debt",
+                "less_minority_interests", "plus_cash", "plus_non_operating_assets",
+                "shares_outstanding", "equity_in_common_stock"):
+        number("dcf", bridge, key, "bridge.", nullable=False)
+    rows = dcf.get("forecast")
+    if rows is not None and not isinstance(rows, list):
+        bad("dcf", "forecast", "an array of objects")
+    elif isinstance(rows, list):
+        for index, row in enumerate(rows):
+            prefix = "forecast[%d]." % index
+            if not isinstance(row, dict):
+                bad("dcf", "forecast[%d]" % index, "an object")
+                continue
+            for key in ("ebit_after_tax", "reinvestment", "invested_capital",
+                        "revenue_growth", "tax_rate"):
+                number("dcf", row, key, prefix)
+
+
 # ------------------------------------------------------------------------------ checks
 
 def check_currency(rep, mandate, capital, forecast, dcf):
@@ -163,16 +236,17 @@ def check_terminal_reinvestment(rep, dcf):
     if g is None or roc is None or rate is None:
         rep.skip("terminal_reinvestment", "terminal growth, return, or reinvestment missing")
         return
-    if g <= 0:
-        rep.add(INFO, "terminal_reinvestment",
-                "Terminal growth is not positive, so no reinvestment is required.")
+    if g > 0 and roc <= 0:
+        rep.add(ERROR, "terminal_reinvestment",
+                "Positive terminal growth requires a positive return on capital.",
+                {"terminal_growth": g, "terminal_roc": roc})
         return
-    expected = g / roc
+    # Match dcf.py: nonpositive terminal growth uses a no-disinvestment floor.
+    expected = g / roc if g > 0 else 0.0
     if abs(rate - expected) > ARITHMETIC_TOLERANCE:
         rep.add(ERROR, "terminal_reinvestment",
                 "Terminal reinvestment rate is %.4f but growth of %.2f%% at a %.2f%% "
-                "return on capital requires %.4f. Growth is being received without being "
-                "paid for." % (rate, g * 100, roc * 100, expected),
+                "return on capital requires %.4f under the engine's terminal convention." % (rate, g * 100, roc * 100, expected),
                 {"stated": rate, "required": expected})
     elif rate > 1:
         rep.add(ERROR, "terminal_reinvestment",
@@ -228,7 +302,10 @@ def check_weights(rep, capital):
     if not isinstance(w, dict):
         rep.skip("capital_weights", "no weights block in the cost of capital artifact")
         return
-    total = sum(v for v in w.values() if isinstance(v, (int, float)))
+    if any(not 0 <= value <= 1 for value in w.values()):
+        rep.add(ERROR, "capital_weights", "Every capital weight must be in [0, 1].", w)
+        return
+    total = sum(w.values())
     if abs(total - 1.0) > 1e-4:
         rep.add(ERROR, "capital_weights",
                 "Capital weights sum to %.4f rather than 1." % total, w)
@@ -237,7 +314,9 @@ def check_weights(rep, capital):
 
 
 def check_beta(rep, capital):
-    beta = _get(capital, "levered_beta") or _get(capital, "beta", "levered")
+    beta = _get(capital, "levered_beta")
+    if beta is None:
+        beta = _get(capital, "beta", "levered")
     if beta is None:
         rep.skip("beta_range", "no levered beta in the cost of capital artifact")
         return
@@ -313,16 +392,29 @@ def check_bridge(rep, dcf):
     else:
         rep.add(INFO, "equity_bridge", "The equity bridge adds up.")
 
+
+
+def check_value_per_share(rep, dcf):
+    """Share-count sanity is independent of whether the operating bridge is complete."""
+    b = _get(dcf, "bridge")
+    if not isinstance(b, dict):
+        rep.skip("value_per_share", "no bridge block with share count and common equity")
+        return
     shares = b.get("shares_outstanding")
     vps = _get(dcf, "value_per_share")
-    common = b.get("equity_in_common_stock", equity)
-    if shares and vps is not None:
-        if abs(common / shares - vps) > ARITHMETIC_TOLERANCE * max(1.0, abs(vps)):
-            rep.add(ERROR, "value_per_share",
-                    "Value per share does not equal equity in common stock divided by "
-                    "shares outstanding.")
-        else:
-            rep.add(INFO, "value_per_share", "Value per share ties to the share count.")
+    common = b.get("equity_in_common_stock", b.get("equity_value"))
+    if shares is not None and shares <= 0:
+        rep.add(ERROR, "value_per_share", "Shares outstanding must be positive.")
+        return
+    if shares is None or vps is None or common is None:
+        rep.skip("value_per_share", "share count, common equity or value per share missing")
+        return
+    if abs(common / shares - vps) > ARITHMETIC_TOLERANCE * max(1.0, abs(vps)):
+        rep.add(ERROR, "value_per_share",
+                "Value per share does not equal equity in common stock divided by "
+                "shares outstanding.")
+    else:
+        rep.add(INFO, "value_per_share", "Value per share ties to the share count.")
 
 
 def check_constraints(rep, classification, dcf, relative):
@@ -405,18 +497,20 @@ def check_constraints(rep, classification, dcf, relative):
 
 def check_tax_rates(rep, dcf):
     rows = _get(dcf, "forecast") or []
-    bad = [r.get("year") for r in rows
-           if isinstance(r.get("tax_rate"), (int, float))
-           and not 0 <= r["tax_rate"] <= 1]
+    if not rows:
+        rep.skip("tax_rate", "no forecast rows to check")
+        return
+    missing = [r.get("year", index + 1) for index, r in enumerate(rows)
+               if r.get("tax_rate") is None]
+    bad = [r.get("year", index + 1) for index, r in enumerate(rows)
+           if r.get("tax_rate") is not None and not 0 <= r["tax_rate"] <= 1]
+    if missing:
+        rep.skip("tax_rate", "tax rate missing in forecast row(s) %s" % missing)
     if bad:
         rep.add(ERROR, "tax_rate", "Tax rate outside 0-100%% in year(s) %s." % bad)
-    elif rows:
+    elif not missing:
         rep.add(INFO, "tax_rate", "All forecast tax rates are between 0 and 100%.")
-    else:
-        rep.skip("tax_rate", "no forecast rows")
 
-
-# -------------------------------------------------------------------------------- main
 
 def run(paths):
     rep = Report()
@@ -437,6 +531,10 @@ def run(paths):
         artifacts[name] for name in
         ("mandate", "classification", "capital", "forecast", "dcf", "relative"))
 
+    check_consumed_shapes(rep, artifacts)
+    if rep.errors:
+        return rep
+
     check_currency(rep, mandate, capital, forecast, dcf)
     check_terminal_growth(rep, capital, dcf)
     check_terminal_reinvestment(rep, dcf)
@@ -446,6 +544,7 @@ def run(paths):
     check_beta(rep, capital)
     check_growth_reconciliation(rep, dcf)
     check_bridge(rep, dcf)
+    check_value_per_share(rep, dcf)
     check_tax_rates(rep, dcf)
     check_constraints(rep, classification, dcf, relative)
     return rep
