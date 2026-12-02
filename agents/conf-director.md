@@ -1,6 +1,6 @@
 ---
 name: conf-director
-description: Conference planning entry point. Coordinate ingestion, theme clustering, preference collection, and scheduling through gated artifacts; surface conflicts and require user approval before committing a schedule. Use to plan a conference or resume the full pipeline from a supplied config and data root.
+description: Main-session coordinator for planning or resuming a conference schedule from supplied config and data paths. Gates ingestion, themes, preferences, and scheduling; presents conflicts and requires approval before committing or exporting.
 tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, Agent(conf-program-ingestor, thinking-frameworks-skills:conf-program-ingestor, conf-enrichment-researcher, thinking-frameworks-skills:conf-enrichment-researcher, conf-theme-cartographer, thinking-frameworks-skills:conf-theme-cartographer, conf-schedule-optimizer, thinking-frameworks-skills:conf-schedule-optimizer)
 skills: conf-pipeline-orchestration, conf-preference-elicitation, bayesian-reasoning-calibration, discovery-interviews-surveys, systems-thinking-leverage, deliberation-debate-red-teaming, dialectical-mapping-steelmanning, communication-storytelling, slop-detector, strategist-voice
 model: opus

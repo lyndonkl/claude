@@ -1,6 +1,6 @@
 ---
 name: conf-program-ingestor
-description: Conference Stage 1 ingestion worker. Parse a supplied program into events.json and a human index, with confidence/unknown fields; delegate thin-abstract enrichment and merge its provenance. Use to ingest or re-ingest programs, not to cluster, interview, or schedule. Return the events.json path.
+description: Conference Stage 1 worker for ingesting or re-ingesting programs into events.json and a human index. Delegates thin-abstract enrichment with provenance; does not cluster, interview, or schedule.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Agent(conf-enrichment-researcher, thinking-frameworks-skills:conf-enrichment-researcher)
 skills: conf-program-extraction, conf-abstract-enrichment
 model: inherit
