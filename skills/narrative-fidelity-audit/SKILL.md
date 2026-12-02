@@ -53,7 +53,7 @@ Step 1.2: Write the vocabulary contract into your own output header: this pass *
 
 Step 2.1: Read [The Bright Lines](#the-bright-lines) below. Sweep the draft for each one and record every breach with a line reference.
 
-Step 2.2: For every breach, apply the disposition table in [resources/bright-lines.md](resources/bright-lines.md): DELETE, DOWNGRADE (rewrite to the evidence level actually held), DECLARE (write the absence into the body), or RESEARCH (emit a specific answerable request). There is no fifth disposition. "Draft it and flag it for review" is not a disposition — flagged drafted text survives review at high rates because it reads well and the reviewer is checking, not rewriting.
+Step 2.2: For every breach, recommend a disposition from the table in [resources/bright-lines.md](resources/bright-lines.md): DELETE, DOWNGRADE (rewrite to the evidence level actually held), DECLARE (write the absence into the body), or RESEARCH (emit a specific answerable request). There is no fifth disposition. "Draft it and flag it for review" is not a disposition — flagged drafted text survives review at high rates because it reads well and the reviewer is checking, not rewriting.
 
 Step 2.3: Watch for the **higher-truth rationalization** as you go. It will be generated internally, it will arrive sounding like good judgment, and it is the named failure of the entire genre. See [resources/bright-lines.md](resources/bright-lines.md#the-higher-truth-rationalization) for the phrase catalogue.
 
@@ -61,7 +61,7 @@ Step 2.3: Watch for the **higher-truth rationalization** as you go. It will be g
 
 Step 3.1: Find every sentence attributing a thought, feeling, belief, motive, worry, intention, or realization to a real person — and every sentence attributing intent to a system ("the market realized", "Intel decided", "the protocol wanted", "the codebase assumed"). Tag each [A], [B], [C], or [D] using [The Interiority Provenance Ladder](#the-interiority-provenance-ladder).
 
-Step 3.2: **A nonzero [D] count blocks publication.** Report the count as a number. Each [D] is deleted, converted to observable behaviour, or converted to attributed speech.
+Step 3.2: **A nonzero [D] count blocks publication.** Report the count as a number. For each [D], recommend deletion, conversion to sourced observable behaviour, or conversion to sourced attributed speech. The separate repair step applies it; this audit does not claim it was repaired until the changed draft is rechecked.
 
 Step 3.3: **Anti-overcorrection, mandatory.** Re-read every [A] and [B] sentence and verify it is *not* hedged. Say he wrote in an email that night that the number was wrong. Then "he wrote that night that the number was wrong" is correct. "He appears to have possibly thought the number may have been wrong" is a fidelity defect in the other direction. Hedging sourced thought destroys close third person and reads as evasive. A human reviewer facing hedge-saturated prose strips hedges wholesale rather than surgically, losing the true ones with the defensive ones.
 
@@ -86,7 +86,9 @@ Step 5.1: Run the sentence-level, paragraph-level, and passage-level question se
 
 Step 5.2: Output a **defect list, not a rewrite**. Fixing and checking must be separate acts.
 
-Step 5.3: **If the pass returns zero paragraph- or passage-level defects across a long piece, the pass did not run.** Say so in the verdict and run it again. These are the questions dropped first under token pressure and they are the only ones that catch the failure that matters.
+Step 5.3: **Prove coverage with the checks performed, not a defect quota.** Record the draft version or supplied identifier, the sentence/paragraph/passage ranges examined, applicable question IDs, source evidence considered, and result (defect / no defect found / unassessed). Zero defects is a valid result when the coverage record supports it. Missing coverage is an incomplete audit: name and run the omitted checks, or return RETURN TO RESEARCH when the required evidence is unavailable. Never invent a defect to prove the pass ran.
+
+Step 5.4: Keep defects found in earlier cycles separate from defects still unresolved in the current draft. Repairs are a separate act; after repairs, recheck the changed text and affected adjacency, proportion and omission before clearing. An earlier defect list does not establish the revised draft passed.
 
 **Step 6: Subtraction-set review and note on sources**
 
@@ -94,7 +96,7 @@ Step 6.1: Assemble the subtraction log — every cut that removed a contradictin
 
 Step 6.2: Run the proportion test and the omission check from [resources/audit-passes.md](resources/audit-passes.md#proportion-and-omission). Ask: does the remaining text imply a different frequency, magnitude, or balance than the full record? List the corpus items appearing nowhere in the draft and state why for each.
 
-Step 6.3: Generate the note on sources **from the deviation log**, following [resources/disclosure-and-reporting.md](resources/disclosure-and-reporting.md). Never write it in advance. Run the inversion check: if any deviation-register entry was decided *before* the corresponding passage was drafted, the apparatus has become a licence and the piece needs re-reporting, not re-noting.
+Step 6.3: Generate the note on sources **from the deviation log**, following [resources/disclosure-and-reporting.md](resources/disclosure-and-reporting.md). Never write it in advance. Run the inversion check: did a promised disclosure license a prohibited invention or unsupported claim? Block that misuse. Planning a permitted anonymization or clearly anchored reordering before drafting is not itself a breach; the final note must describe what was actually done and preserve every bright line.
 
 Step 6.4: Emit the [Gate Verdict](#gate-verdict).
 
@@ -172,22 +174,24 @@ BRIGHT-LINE BREACHES: n   (must be 0 to clear)
 INTERIORITY [D]-COUNT: n  (must be 0 to clear)
 UNRESOLVED POINTERS / CIRCULAR CITATIONS: n  (must be 0 to clear)
 RED-FLAG HITS WITHOUT POINTERS: n
-PASSAGE-LEVEL DEFECTS FOUND: n  (0 across a long piece = pass did not run)
+THREE-ALTITUDE COVERAGE: <complete | incomplete> — <record of ranges, questions, evidence and results>
+PASSAGE-LEVEL DEFECTS FOUND: n  (0 is valid with complete coverage)
+UNRESOLVED DEFECTS: sentence n / paragraph n / passage n
 SUBTRACTION SET VERDICT: <pattern found | no pattern | log absent>
 HEDGE LOAD: <under budget | over budget -> passage is under-reported>
 NOTE ON SOURCES: <generated from deviation log | not generated>
-INVERSION CHECK: <pass | fail — deviation decided before drafting>
+INVERSION CHECK: <pass | fail — disclosure used to license a prohibited deviation>
 VERDICT: BLOCKED | RETURN TO RESEARCH | CLEARED AS SOURCED
 ```
 
-"CLEARED AS SOURCED" is the strongest verdict available. There is no "verified".
+"CLEARED AS SOURCED" requires complete applicable coverage, no unresolved defects or blocked human decisions, and the other gates in [the report template](resources/disclosure-and-reporting.md#gate-report-template). Defect counts may be zero. It is the strongest verdict available; there is no "verified".
 
 ## Guardrails
 
 **Requirements:**
 1. **Vocabulary discipline**: Never write "verified", "fact-checked", or "confirmed" about your own output. Use "sourced", "pointer resolves", "traced to".
 2. **Zero-D gate**: A nonzero [D] count blocks publication. Report it as a number, not a description.
-3. **Passage-level proof of work**: A clean report with no paragraph- or passage-level defect on a long piece is evidence the pass was skipped, not evidence the piece is clean.
+3. **Passage-level proof of work**: Cite the ranges, questions and evidence examined. Missing coverage blocks clearance; a supported zero-defect result does not. Never equate a defect count with proof that a check ran.
 4. **Subtraction reviewed as a set**: Per-edit review of cuts always passes. The pattern only appears in aggregate.
 5. **Disclosure in the body, near the claim**: Any inference or reconstruction occupying a structural slot is disclosed within two sentences of itself, in the same typographic register. Endnote-only disclosure is functionally undisclosed. Mark those sentences non-removable; assume any later "tighten this up" pass will strip them.
 6. **Label and disclose, do not delete**: The output of an asymmetry finding is a written justification requirement, not an automatic edit.
