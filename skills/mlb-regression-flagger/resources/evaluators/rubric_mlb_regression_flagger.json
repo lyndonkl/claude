@@ -4,7 +4,7 @@
       "name": "Data Sourcing and Citation",
       "1": "No source URLs cited, stats pulled from memory or without verification, or cited sources unreachable / wrong player / stale (prior season) data",
       "3": "Primary sources (Baseball Savant for expected stats, FanGraphs for surface stats) cited with URLs, data is current season, but 1-2 fields missing citations or minor data mismatches",
-      "5": "Every stat that enters the formula has a live 2026-season URL in source_urls, both Baseball Savant and FanGraphs consulted per player, fallbacks documented if primary source failed, URLs point to player-specific pages (not leaderboard snapshots)"
+      "5": "Every stat that enters the formula has a live configured-season URL in source_urls, both Baseball Savant and FanGraphs consulted per player, fallbacks documented if primary source failed, URLs point to player-specific pages (not leaderboard snapshots)"
     },
     {
       "name": "Sample-Size Discipline",

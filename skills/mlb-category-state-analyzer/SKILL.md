@@ -99,7 +99,7 @@ MLB Category State Analysis Progress:
 - [ ] Step 1: Pull current matchup scores from Yahoo
 - [ ] Step 2: Count remaining games/PAs/IP for both rosters
 - [ ] Step 3: Build per-cat projection dicts ({mean, stddev}) for both rosters
-- [ ] Step 4: Delegate to matchup-win-probability-sim (pass cat_list, projections, threshold=6, inverse=[ERA,WHIP])
+- [ ] Step 4: Delegate to matchup-win-probability-sim (pass cat_list, projections, configured threshold, inverse categories, and tie rule)
 - [ ] Step 5: Derive cat_position (from state), cat_pressure, cat_reachability, cat_punt_score from sim output
 - [ ] Step 6: Rank cats and emit push/maintain/punt plan
 - [ ] Step 7: Write signal file with YAML frontmatter (include matchup_win_probability from sim)
@@ -143,15 +143,15 @@ Invoke the sibling skill with a well-formed input payload:
 
 ```
 inputs to matchup-win-probability-sim:
-  cat_list:           [R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV]
-  cat_inverse_list:   [ERA, WHIP]
-  cat_win_threshold:  6
+  cat_list:           <verified compatible configured categories>
+  cat_inverse_list:   <configured inverse categories>
+  cat_win_threshold:  <configured threshold>
   our_per_cat_projection:  <dict from Step 3>
   opp_per_cat_projection:  <dict from Step 3>
   sim_mode:           "monte_carlo"
   n_simulations:      10000
   random_seed:        42
-  tie_rule:           "half"
+  tie_rule:           <configured tie rule>
 
 outputs consumed:
   matchup_win_probability  (float in [0,1])
@@ -161,8 +161,8 @@ outputs consumed:
 ```
 
 - [ ] All 10 cats present in both projection dicts
-- [ ] `cat_inverse_list = [ERA, WHIP]` (lower-is-better)
-- [ ] `cat_win_threshold = 6` (Yahoo 10-cat majority)
+- [ ] Inverse-category directions match the supplied rules
+- [ ] Threshold and tie rule match the supplied scoring contract
 - [ ] Seed passed for reproducibility
 - [ ] Sim output fields captured and stored for Step 5
 
@@ -179,11 +179,11 @@ Apply the formulas in [resources/methodology.md](resources/methodology.md#signal
 
 Rank all 10 cats by `cat_pressure × cat_reachability / 100`:
 
-- [ ] **Top 6**: push — mark these as priority for waivers, streams, starts
-- [ ] **Middle 2**: maintain — hold position, don't overspend
-- [ ] **Bottom 2**: evaluate punt — if `cat_punt_score > 60`, confirm punt; otherwise hold
+- [ ] **Top `cat_win_threshold`**: candidate pushes — mark these as priority for waivers, streams, starts
+- [ ] **Other viable categories**: maintain — hold position, don't overspend
+- [ ] **Lowest remaining categories**: evaluate punt — if `cat_punt_score > 60`, confirm punt; otherwise hold
 
-Goal in H2H Cats is 6-of-10. A defensible plan is "push 6, concede up to 4." See [resources/template.md](resources/template.md#per-cat-signal-table) for the output signal format.
+Use the supplied win threshold and actual category count; do not force six pushes or two punts when the state/rules differ. See [resources/template.md](resources/template.md#per-cat-signal-table) for the output signal format.
 
 **Step 7: Write signal file**
 
@@ -237,7 +237,7 @@ Validate output using [resources/evaluators/rubric_mlb_category_state_analyzer.j
 
 6. **Locked-in cats get pressure adjustments, not zero.** A locked-in win still has `cat_pressure ≈ 40` (it's banked). A locked-in loss still has `cat_pressure ≈ 20` (stop investing). Don't set them to zero — downstream agents use non-zero values to decide bench vs. drop.
 
-7. **Ratio cats need the minimum-IP/PA rule.** Yahoo enforces minimums for pitcher ratio cats (usually 20 IP for the week). If either roster is tracking below the minimum late in the week, the ratio cat may auto-loss. Encode this in the projection dict (stddev → 0, mean → punitive) before calling the sim, AND add +20 `below_min_threshold` to `cat_punt_score`.
+7. **Ratio cats need the minimum-IP/PA rule.** Read the supplied minimum-IP/PA rules and their actual penalty; missing rules block that projection. If either roster is tracking below the minimum late in the week, the ratio cat may auto-loss. Encode this in the projection dict (stddev → 0, mean → punitive) before calling the sim, AND add +20 `below_min_threshold` to `cat_punt_score`.
 
 8. **Never re-derive upstream signals.** `qs_probability`, `sb_opportunity`, `obp_contribution`, `save_role_certainty` come from `mlb-player-analyzer`. Read them from the signal directory; do not recompute.
 
@@ -253,7 +253,7 @@ Validate output using [resources/evaluators/rubric_mlb_category_state_analyzer.j
 | `cat_pressure` | this skill | baseline 50 + 20 × close + 15 × vol-edge − 10 × locked_win − 30 × locked_loss |
 | `cat_reachability` | **delegated to `matchup-win-probability-sim`** | = round(100 × `per_cat_win_probability[cat]`) |
 | `cat_punt_score` | this skill (uses sim output) | (100 × (1 − p_cat)) × 0.6 + 30 × volatile + 20 × below_min − 10 × spillover |
-| `matchup_win_probability` | **delegated to `matchup-win-probability-sim`** | Monte Carlo P(cats_won ≥ 6) |
+| `matchup_win_probability` | **delegated to `matchup-win-probability-sim`** | Monte Carlo P(cats_won ≥ configured threshold) |
 
 ```
 cat_pressure =
@@ -274,14 +274,14 @@ cat_punt_score =
   clamp(0, 100)
 ```
 
-**League constants (from `context/league-config.md`):**
+**Supported baseline (verify against supplied config; mismatches require a compatible method):**
 
 - 10 cats: **R, HR, RBI, SB, OBP, K, ERA, WHIP, QS, SV**
 - Inverse cats: **ERA, WHIP** (lower-is-better — passed as `cat_inverse_list` to the sim)
 - OBP (not AVG) — walks matter
 - QS (not W) — 6+ IP with ≤3 ER
-- H2H Cats, goal = win 6+ of 10 each week (`cat_win_threshold = 6`)
-- Daily lineup lock; weekly matchup rolls Mon-Sun
+- H2H categories with explicit cat_win_threshold and tie_rule from config
+- Lineup lock and period boundaries come from the current config
 
 **Signal file output schema (from `context/frameworks/signal-framework.md`):**
 
@@ -327,7 +327,7 @@ Body: per-cat table + overall push/maintain/punt recommendation + red-team findi
 
 - Current matchup scores (10 cats, both teams, with volume for ratio cats)
 - Roster IDs for both teams
-- Remaining MLB schedule through Sunday
+- Remaining MLB schedule through the configured period end
 - Upstream signals: `qs_probability`, `save_role_certainty`, `obp_contribution`, `sb_opportunity`, `daily_quality`
 - League config (cats list, min-IP/PA thresholds, `cat_win_threshold`)
 
@@ -335,5 +335,5 @@ Body: per-cat table + overall push/maintain/punt recommendation + red-team findi
 
 - `signals/YYYY-MM-DD-cat-state.md` — signal file with 10-cat table, overall plan, `matchup_win_probability`, confidence, source URLs
 - `cat_position`, `cat_pressure`, `cat_reachability`, `cat_punt_score` per cat
-- Overall "push N, maintain M, punt P" recommendation (N + M + P = 10, target N ≥ 6)
+- Overall "push N, maintain M, punt P" recommendation (N + M + P = 10, coverage assessed against the configured win threshold)
 - `matchup_win_probability` (from sim delegate) for lineup-optimizer variance decisions

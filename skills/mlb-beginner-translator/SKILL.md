@@ -172,7 +172,7 @@ Score the translated output against [resources/evaluators/rubric_mlb_beginner_tr
 
 5. **Action verbs are not optional.** The user cannot interpret "consider starting Caminero if the weather holds" -- the user has no model of what "if the weather holds" means. Collapse to a primary action plus an explicit fallback: "START Caminero; if the game is postponed, swap in Hayes." No "consider," "think about," "might want to," "could try," "lean toward," "leaning," "in play."
 
-6. **Dollars, not percentages, for FAAB.** The user has a $100 budget. Say "bid $12" not "bid 12% of remaining FAAB." If the context requires a percentage, translate to dollars explicitly.
+6. **Dollars, not percentages, for FAAB.** Use the supplied initial and remaining budget. Say the verified dollar bid; if converting a percentage, name its supplied denominator and compute the dollars. If that denominator is absent, return the missing budget instead of assuming $100.
 
 7. **Category codes get spelled out on first use.** "HR" is not a baseball term to a beginner -- it is two letters. Write "home runs (HR)" the first time, then "HR" thereafter. Same for R, RBI, SB, K, SV, QS, and even OBP / ERA / WHIP which look familiar but are not.
 

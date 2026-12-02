@@ -28,13 +28,13 @@
       "name": "Velocity Trend Analysis",
       "1": "Velocity not checked for any closer, or checked without comparing to baseline",
       "3": "Velocity checked for closers below 80 certainty, baseline comparison present for most of them",
-      "5": "Velocity checked for every closer scoring below 80, 3-outing rolling average compared to 2026 season baseline on Baseball Savant, -1 mph sustained drop triggers score penalty, closer who has not thrown in 7+ days flagged explicitly"
+      "5": "Velocity checked for every closer scoring below 80, 3-outing rolling average compared to supplied season baseline on Baseball Savant, -1 mph sustained drop triggers score penalty, closer who has not thrown in 7+ days flagged explicitly"
     },
     {
       "name": "Speculation Target Identification and Bid Sizing",
-      "1": "No speculation targets identified, or targets include clearly-owned handcuffs behind elite locked closers, or FAAB bids exceed $10 without category-strategist concurrence",
+      "1": "No speculation targets identified, or targets include clearly-owned handcuffs behind elite locked closers, or FAAB bids exceed the configured handcuff ceiling without category-strategist concurrence",
       "3": "Speculation targets correctly restricted to 30-60 certainty range with volatility on incumbent, FAAB bands applied mostly correctly",
-      "5": "Speculation targets filtered on both save_role_certainty band AND incumbent volatility flags, ranked by speculation_score, Yahoo availability cross-referenced, FAAB bid bands applied per the guidance table, ceiling rule enforced ($10 max without category-strategist concurrence), floor rule enforced (min $1 on anything stash-worthy), platoon handcuff preferred in committees"
+      "5": "Speculation targets filtered on both save_role_certainty band AND incumbent volatility flags, ranked by speculation_score, Yahoo availability cross-referenced, FAAB bid bands applied per the guidance table, ceiling rule enforced (configured maximum without category-strategist concurrence), floor rule enforced (configured legal minimum within balance and computed ceiling), platoon handcuff preferred in committees"
     },
     {
       "name": "Punt-SV Decision Logic",
@@ -96,7 +96,7 @@
       "key_requirements": [
         "Closers on eliminated teams may be shut down for workload management — treat as injury-flag (velocity check mandatory)",
         "Contenders may ride hot hands in high-leverage even over named closer — score volatility +5-10 points if the team is in a tight playoff race",
-        "This is our fantasy playoff window (weeks 21-23) — every save_role_certainty directly affects playoff outcomes",
+        "The supplied calendar identifies the current playoff window — every save_role_certainty directly affects playoff outcomes",
         "Punt-SV trigger gets re-evaluated weekly at this stage"
       ],
       "common_pitfalls": [
@@ -120,9 +120,9 @@
     },
     {
       "failure": "FAAB ceiling violation",
-      "symptom": "Speculation bid recommended above $10 without documented category-strategist concurrence",
-      "detection": "Every speculation target with a bid >$10 should have a concurrence note referencing the category-state signal",
-      "fix": "Lower the bid to $10 ceiling or attach the category-strategist concurrence. If neither works, flag for user review."
+      "symptom": "Speculation bid recommended above the configured handcuff ceiling without documented category-strategist concurrence",
+      "detection": "Every speculation target with a bid above the configured handcuff ceiling should have a concurrence note referencing the category-state signal",
+      "fix": "Lower the bid to the configured ceiling or attach the category-strategist concurrence. If neither works, flag for user review."
     },
     {
       "failure": "Ignoring platoon in committees",

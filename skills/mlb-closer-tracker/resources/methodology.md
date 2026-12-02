@@ -284,7 +284,7 @@ Top 5 uncontested speculation targets head to the waiver-analyst.
 
 ## FAAB Bid Sizing for Handcuffs
 
-This league has $100 FAAB. Budget rationally. Use these bid bands:
+Historical $100-budget illustration only: the bands below are not runtime dollar defaults. Use the configured handcuff ceiling and mlb-faab-sizer with actual budget/balance and bid rules for recommendations; missing policy blocks dollar advice but not the role report.
 
 | save_role_certainty of handcuff | Base band | Incumbent super-volatile (2+ flags) |
 |---|---|---|
@@ -295,17 +295,17 @@ This league has $100 FAAB. Budget rationally. Use these bid bands:
 
 ### Ceiling rule
 
-Never bid above $10 on a single handcuff without `mlb-category-strategist` concurrence. The justification:
+Apply the configured handcuff ceiling and concurrence requirement. The original $10 illustration below explains the policy motivation, not a current cap:
 
 - SV is this league's most volatile pitcher cat (high weekly variance)
 - Speculation closers bust roughly 50% within 30 days (they don't get the role, or they blow it back quickly)
 - $10 is ~10% of the season FAAB budget — a 50/50 shot for one cat's marginal benefit is a poor trade
 
-If the category-strategist confirms SV is a must-win this week, the ceiling can rise to $20.
+A higher ceiling requires the actual strategist concurrence and an explicit affordable amount; do not infer $20 from this historical illustration.
 
 ### Floor rule
 
-Never bid $0 on a speculation target you believe is above 50 save_role_certainty — someone else in the league will snag for $1. Minimum $1 bid for anything worth stashing.
+Use the configured minimum, bid increment, and zero-bid rules. If no legal affordable bid fits the computed ceiling, return PASS; do not invent a $1 floor.
 
 ---
 
@@ -314,7 +314,7 @@ Never bid $0 on a speculation target you believe is above 50 save_role_certainty
 The punt-SV recommendation fires when:
 
 1. User currently owns zero RPs with `save_role_certainty` >= 75, AND
-2. To compete in SV this week, 4 or more of the user's 5 flex RP slots would need to be speculation closers (save_role_certainty 30-60 range), AND
+2. To compete in SV this week, at least 80% of the user's configured eligible RP/flex slots would need to be speculation closers (save_role_certainty 30-60 range), AND
 3. `mlb-category-state-analyzer` has SV in "losing" or "tied with low reachability" status
 
 When the trigger fires:

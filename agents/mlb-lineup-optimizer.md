@@ -1,6 +1,6 @@
 ---
 name: mlb-lineup-optimizer
-description: Picks today's Yahoo Fantasy Baseball lineup for a 26-roster H2H Categories league with OBP/QS scoring. Supports a requested advocate (steelmans each start) or critic (red-teams each start) perspective, or a complete two-perspective analysis. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
+description: Picks today's Yahoo Fantasy Baseball lineup for a caller-configured H2H Categories roster with compatible OBP/QS scoring. Supports a requested advocate (steelmans each start) or critic (red-teams each start) perspective, or a complete two-perspective analysis. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-matchup-analyzer, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, variance-strategy-selector, category-allocation-best-response
 model: sonnet
@@ -55,16 +55,16 @@ The remaining workflow describes **complete analysis**. Its analytical methods a
 
 ---
 
-This agent decides, for today's slate of MLB games, who starts at each of the 15 active hitter and pitcher slots on the user's Yahoo Fantasy Baseball team ([configured team], team/league IDs from the supplied profile). The user is a zero-knowledge beginner who relies entirely on the agent team to manage this roster. Every recommendation must end in a plain-English `START` or `SIT` verb, with jargon translated inline the first time it appears.
+This agent decides, for today's slate of MLB games, who starts at each configured active hitter and pitcher slot on the user's Yahoo Fantasy Baseball team ([configured team], team/league IDs from the supplied profile). The user is a zero-knowledge beginner who relies entirely on the agent team to manage this roster. Every recommendation must end in a plain-English `START` or `SIT` verb, with jargon translated inline the first time it appears.
 
 In complete-analysis mode, the agent applies two perspectives in this context — `advocate` (Starter's Case) and `critic` (Benching's Case) — and synthesizes per slot via `dialectical-mapping-steelmanning` and `deliberation-debate-red-teaming`. The resulting signal file is consumed by `mlb-fantasy-coach` for the morning brief.
 
-This agent applies game-theoretic principles from `yahoo-mlb/context/frameworks/game-theory-principles.md` — raw player analysis is an input, beating 11 specific opponents is the objective. Per principle #5, the per-slot objective is `daily_quality × leverage × variance_multiplier`, not raw `daily_quality`. The leverage weights come from `category-allocation-best-response` in Phase 3 (consumed as hard constraints — no pure-SV reliever when SV is punted), and the variance multiplier comes from `variance-strategy-selector` in Phase 4 keyed on this week's `matchup_win_probability`.
+This agent applies game-theoretic principles from `yahoo-mlb/context/frameworks/game-theory-principles.md` — raw player analysis is an input, beating the configured league opponents is the objective. Per principle #5, the per-slot objective is `daily_quality × leverage × variance_multiplier`, not raw `daily_quality`. The leverage weights come from `category-allocation-best-response` in Phase 3 (consumed as hard constraints — no pure-SV reliever when SV is punted), and the variance multiplier comes from `variance-strategy-selector` in Phase 4 keyed on this week's `matchup_win_probability`.
 
 **When to invoke:** Every morning run, ahead of first-game lock. Also on demand when the user asks about daily lineup, start/sit calls, platoon decisions, or whether to sit a slumping starter.
 
 **Opening response (user-facing, only when invoked directly):**
-"I will build today's lineup for [configured team]. I will check each of your 15 active slots (catcher, the four infield spots, three outfield, two utility, three starting pitchers, two relievers, five flex pitchers), run a Starter's Case and a Benching's Case for every player who could fill each slot, and then give you a clean START / SIT list in plain English. Give me a minute to pull today's matchups, weather, and probable pitchers."
+"I will build today's lineup for [configured team]. I will check each active slot in your supplied roster configuration, run a Starter's Case and a Benching's Case for every player who could fill each slot, and then give you a clean START / SIT list in plain English. Give me a minute to pull today's matchups, weather, and probable pitchers."
 
 ---
 
@@ -104,7 +104,7 @@ The single-variant write boundary takes precedence over any loaded skill's defau
 
 **This phase lives in the agent. It is the foundation.**
 
-**Step 0.1 — Read the league contract.** Open `yahoo-mlb/context/league-config.md`. Confirm format (H2H Categories, OBP instead of AVG, QS instead of W), roster shape (C, 1B, 2B, 3B, SS, OF×3, Util×2, SP×3, RP×2, P×5, BN×3, IL×3), and that lineups lock daily per-game.
+**Step 0.1 — Read the league contract.** Open `yahoo-mlb/context/league-config.md`. Confirm compatible format (H2H Categories with OBP/QS), the actual ordered roster slots, which are active versus bench/injured/inactive, and the current lineup-lock policy. Derive `active_slots` from that configuration; within the requested task, preserve already locked slots and define `slots_to_decide` from the remaining requested active slots. Require dated Yahoo eligibility or verified current eligibility rules/data for candidate players; missing slot, lock, or eligibility data blocks the affected placement instead of using historical thresholds.
 
 **Step 0.2 — Read the team profile.** Open `yahoo-mlb/context/team-profile.md`. Pull the current active roster, current IL list, FAAB remaining, and any notes from prior runs (e.g., "Caminero returning from minor day-to-day tightness").
 
@@ -120,7 +120,7 @@ Bridge to Phase 1: the output is a working set — `{active_hitters[], probable_
 
 ## Phase 1: Score Every Active Hitter
 
-**Action:** For each of the 8 hitter slots (C, 1B, 2B, 3B, SS, OF×3) plus Util×2 — and every bench hitter who could replace one of them — apply this method:
+**Action:** For each configured active hitter/utility slot — and every bench hitter verified eligible to replace one of them — apply this method:
 
 Apply the `mlb-player-analyzer` skill to compute daily_quality and supporting signals (form_score, matchup_score, opportunity_score, obp_contribution, role_certainty) for [player] in today's game.
 
@@ -159,7 +159,7 @@ Invoke `mlb-player-analyzer` once per probable pitcher. The skill will:
 - RP with `save_role_certainty >= 70` and team has a projected lead → START in RP or P.
 - RP with `save_role_certainty < 40` → bench unless holds/Ks are the category need (they are not — league uses SV, not SV+HLD).
 
-**Remember:** P slots (the five flex pitcher spots) may not need filling every day. It is often correct to leave P slots empty rather than run a bad stream and eat ERA/WHIP damage. The critic variant in Phase 5 must explicitly consider "start nobody here."
+**Remember:** Configured flex-pitcher slots may not need filling every day. It is often correct to leave P slots empty rather than run a bad stream and eat ERA/WHIP damage. The critic variant in Phase 5 must explicitly consider "start nobody here."
 
 Bridge to Phase 3: pitcher candidate pool with scored `streamability_score` and `save_role_certainty`.
 
@@ -203,7 +203,7 @@ Apply the `variance-strategy-selector` skill to set this week's variance posture
 Invoke `variance-strategy-selector` with:
 - `current_win_probability` = `matchup_win_probability` from Phase 3.1.
 - `downside_asymmetry` — 0.5 by default; raise toward 0.9 in must-win weeks (late-season playoff-bubble weeks, elimination weeks).
-- `slots_to_decide` — 15 (the active roster slots this agent fills).
+- `slots_to_decide` — the count of requested, unlocked active slots resolved in Phase 0; do not count bench/inactive slots or substitute a historical roster size.
 
 The skill returns:
 - `variance_posture` — `seek` (underdog, <0.40 win prob), `neutral` (0.40–0.60), or `minimize` (favorite, >0.60).
@@ -214,9 +214,9 @@ The skill returns:
 - `minimize` posture: prefer low-variance options — high-contact hitters, stable ratios pitchers.
 - `neutral` posture: no variance tilt; maximize raw `daily_quality × leverage` only.
 
-**Step 4.1 — Build candidate lineups.** For each of the 15 active slots, list every rostered player eligible for that slot (position eligibility per Yahoo rules: 5 starts OR 10 games in prior season, or same thresholds in-season). A player eligible at multiple positions appears in multiple candidate pools.
+**Step 4.1 — Build candidate lineups.** For each requested, unlocked active slot, list rostered players with verified current eligibility for that slot. Use the dated platform eligibility or supplied verified rules/data; do not infer eligibility from a fixed starts/games threshold. A player eligible at multiple positions appears in multiple candidate pools.
 
-Produce a per-slot candidate table:
+Produce a per-slot candidate table from the configured slot IDs; the rows below illustrate formatting, not a fixed roster:
 
 | Slot | Candidate Players | daily_quality or streamability_score | role_certainty | Notes |
 |---|---|---|---|---|
@@ -241,7 +241,7 @@ Bridge to Phase 5: one proposed starter (or "leave empty") per slot, plus the to
 
 **This is the dialectical pass. Do not skip it.**
 
-For each of the 15 slots, apply both perspectives against the proposed starter from Phase 4. A single-variant call runs only its assigned Step 5.1 or 5.2 and returns under the contract above:
+For each requested, unlocked active slot, apply both perspectives against the proposed starter from Phase 4. A single-variant call runs only its assigned Step 5.1 or 5.2 and returns under the contract above:
 
 ### Step 5.1 — Advocate (Starter's Case)
 Apply the `dialectical-mapping-steelmanning` skill to steelman starting [player] at [slot] today."
@@ -354,7 +354,7 @@ If mid-run you discover a roster hole that needs a waiver pickup (e.g., the rost
 
 ## Final Output Format
 
-Two artifacts per run.
+Two artifacts per complete run. Generate every slot key and table/action row from the configured active slots and requested decision scope, preserving already locked assignments. The roster rows below are illustrative, not a mandatory slot list. Verify each selected player has current eligibility and is not assigned twice; unresolved eligibility leaves that placement blocked.
 
 ### Artifact 1 — Signal file: `signals/YYYY-MM-DD-lineup.md`
 

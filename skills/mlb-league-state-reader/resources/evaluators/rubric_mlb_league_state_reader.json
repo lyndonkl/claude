@@ -2,14 +2,14 @@
   "criteria": [
     {
       "name": "Roster Completeness",
-      "1": "Fewer than 20 of 26 slots populated, or slots emitted out of canonical order, or status/opp_today fields missing for most players",
-      "3": "All 26 slots populated in canonical order, player names and MLB teams correct, but some status or opp_today fields missing or inconsistently formatted",
-      "5": "All 26 slots populated in canonical order (C, 1B, 2B, 3B, SS, OF x3, UTIL x2, SP x3, RP x2, P x5, BN x3, IL x3), every entry has slot, player, mlb_team, opp_today, and normalized status enum. Empty slots emitted explicitly with player: null."
+      "1": "Required configured slots missing, or slots emitted out of canonical order, or status/opp_today fields missing for most players",
+      "3": "All configured slots represented in canonical order, player names and MLB teams correct, but some status or opp_today fields missing or inconsistently formatted",
+      "5": "All configured slots represented in canonical order from supplied roster rules, every entry has slot, player, mlb_team, opp_today, and normalized status enum. Empty slots emitted explicitly with player: null."
     },
     {
       "name": "FAAB Accuracy",
       "1": "FAAB remaining not computed, or reported as a guess, or copied from a UI number without ledger reconstruction",
-      "3": "FAAB remaining computed from transactions page with correct formula ($100 - sum of bids), minor ledger items possibly missed (commissioner adjustments, trade-related swaps)",
+      "3": "FAAB remaining computed from transactions page with correct formula (configured initial budget + credits - debits - winning bids), minor ledger items possibly missed (commissioner adjustments, trade-related swaps)",
       "5": "FAAB remaining reconstructed from full season transactions ledger: every winning bid captured with date, player added, amount; edge cases (commish adjustments, failed-bid exclusion) handled; discrepancy with Yahoo's visible FAAB header investigated and flagged if present; ledger included in signal body"
     },
     {
@@ -53,7 +53,7 @@
     "Clean run (all 5 pages fetched)": {
       "target_score": 4.5,
       "key_requirements": [
-        "All 26 roster slots populated with full field set",
+        "All configured roster slots populated with full field set",
         "FAAB reconstructed from transactions ledger and cross-checked against Yahoo header",
         "Matchup scoreline computed from first principles with correct direction for OBP/ERA/WHIP",
         "confidence: 0.9 in frontmatter",
@@ -113,14 +113,14 @@
   "common_failure_modes": [
     {
       "failure": "Roster slot miscount",
-      "symptom": "roster YAML has 25 or 27 entries instead of exactly 26, or slots appear out of canonical order",
-      "detection": "Assert len(roster) == 26 and verify slot sequence matches canonical order before writing",
+      "symptom": "roster YAML count differs from the supplied roster-slot count, or slots appear out of canonical order",
+      "detection": "Assert len(roster) equals the configured slot count and verify slot sequence matches canonical order before writing",
       "fix": "Re-parse from the team page; Yahoo renders slots in canonical order, so a miscount usually means a missed or duplicated row. Fall back to read_page (accessibility tree) if get_page_text mangled the structure."
     },
     {
       "failure": "Wrong FAAB direction (bid amount counted twice or as credit)",
-      "symptom": "FAAB remaining > $100 or implausibly low given known bid history",
-      "detection": "Sanity check: 0 <= FAAB remaining <= $100; spent = $100 - remaining should match sum of documented bids",
+      "symptom": "FAAB remaining exceeds the initial allocation plus net documented adjustments or implausibly low given known bid history",
+      "detection": "Sanity check: balance is nonnegative and reconciles to initial allocation plus signed adjustments minus documented winning bids",
       "fix": "Re-parse transactions page. Include only winning add bids; exclude trade FAAB swaps unless the league allows them; exclude drops and IL moves."
     },
     {

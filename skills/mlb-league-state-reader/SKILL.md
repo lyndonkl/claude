@@ -88,10 +88,10 @@ Verify that an authenticated browser connection is available and permitted, or u
 
 Extract structured data from each page. See [resources/methodology.md](resources/methodology.md#parsing-patterns) for row-level parsing logic, and [resources/methodology.md](resources/methodology.md#faab-remaining-computation) for how to reconstruct FAAB remaining from the transactions log.
 
-- [ ] Roster: for each of 26 slots, capture `{slot, player, mlb_team, opp_today, status: active|IL|DTD|NA|BN}`
+- [ ] Roster: for each configured roster slot, capture `{slot, player, mlb_team, opp_today, status: active|IL|DTD|NA|BN}`
 - [ ] Standings: W-L-T record, rank, per-category rank (10 cats)
 - [ ] Matchup: opponent name, live scoreline by category (W-L-T across the 10 cats so far this week)
-- [ ] FAAB: sum all `-$N` entries from transactions history this season; remaining = $100 - total spent
+- [ ] FAAB: use the configured initial budget plus signed credits/adjustments minus winning bids; report incomplete ledger coverage
 - [ ] Free agents: capture top 25 by rostered% — enough for waiver-analyst to start ranking
 
 **Step 4: Prepare the team-profile update**
@@ -100,7 +100,7 @@ See [resources/template.md](resources/template.md#team-profile-output-format). P
 
 - [ ] Header: `## As of YYYY-MM-DD`
 - [ ] State table: record, rank, FAAB remaining, current opponent, acquisitions used, IL slots used
-- [ ] Roster snapshot: full 26-slot YAML block
+- [ ] Roster snapshot: full configured-slot YAML block
 - [ ] Open questions: empty unless a page failed
 
 **Step 5: Emit signal file**
@@ -136,7 +136,7 @@ Parse the pasted text with the same regex/row patterns as the live page. See [re
 
 1. **Never assume the roster is still what it was yesterday.** Waivers clear daily and trades can fire any time. Require a current compatible source/handoff for this task; refresh missing or stale fields through the permitted connection or caller export.
 
-2. **FAAB remaining is derived, not displayed.** Yahoo's UI sometimes shows "FAAB Balance" and sometimes doesn't. The authoritative computation is: `$100 minus sum of all winning bids on the transactions page this season`. Do not trust a single visible number over the ledger.
+2. **FAAB remaining is derived, not displayed.** Yahoo's UI sometimes shows "FAAB Balance" and sometimes doesn't. The authoritative computation is: `configured initial budget + credits − debits − winning bids`. Reconcile a complete ledger against the dated visible balance; incomplete or conflicting evidence remains unverified.
 
 3. **Cite every URL.** The signal file's `source_urls:` list must contain every Yahoo page actually visited. If a page was skipped because of degradation, note it in the signal body, not silently.
 
@@ -171,11 +171,7 @@ Free agents:  https://baseball.fantasysports.yahoo.com/b1/{league_id}/players?st
 4. mcp__claude-in-chrome__read_page           (structured read if text fails)
 ```
 
-**Roster slot order (for team-profile YAML; matches `league-config.md`):**
-
-```
-C, 1B, 2B, 3B, SS, OF, OF, OF, UTIL, UTIL, SP, SP, SP, RP, RP, P, P, P, P, P, BN, BN, BN, IL, IL, IL
-```
+**Roster slot order:** read the ordered `roster_slots` from the supplied config and match the current page/export. Emit an explicit null player for a genuinely empty slot; missing/unreadable rows are not empty slots.
 
 **Status enum mapping:**
 

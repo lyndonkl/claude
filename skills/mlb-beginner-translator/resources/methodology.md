@@ -46,7 +46,7 @@ First mention of OBP carries the gloss. The second mention in the next sentence 
 **Edge cases:**
 
 - **Two terms in one sentence on first mention:** gloss both, but do not stack two parentheticals inside one phrase -- split into two sentences if needed.
-- **A term buried in an action verb tail:** if "ADD via FAAB" is the first FAAB mention in the document, the gloss belongs inline with that bullet: "ADD via FAAB (the $100 season-long waiver budget)."
+- **A term buried in an action verb tail:** if "ADD via FAAB" is the first FAAB mention in the document, the gloss belongs inline with that bullet: "ADD via FAAB (your configured season-long waiver budget)."
 - **Player names with team/position:** the team + position spelling-out is a first-mention rule too, and runs in parallel to the jargon gloss rule. "Junior Caminero (Tampa Bay, third base)" on first mention; "Caminero" thereafter.
 
 ### Action-verb rule

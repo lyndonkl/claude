@@ -94,7 +94,7 @@
     "Waiver / FAAB add memo": {
       "target_score": 4.3,
       "key_requirements": [
-        "FAAB glossed on first mention ('$100 season-long waiver budget').",
+        "FAAB glossed on first mention (using the supplied initial budget, not an assumed $100).",
         "Bid stated as dollars, not a percentage.",
         "Drop candidate named with reason.",
         "Backup plan (PASS or alternate player) stated explicitly."

@@ -39,7 +39,7 @@ Each step reads the outputs of the previous step and feeds only the fields the n
 ## Step 1: base_value Layering
 
 ```
-base_value = acquisition_value                  # $ on 1-100 scale
+base_value = acquisition_value                  # dollars in the supplied league budget units, not a 0-100 score
            x (positional_need_fit / 100)         # 0.0-1.0
            x (role_certainty / 100)              # 0.0-1.0
            x urgency_multiplier                  # 0.7 - 1.4
@@ -75,7 +75,7 @@ Captures time-sensitive shifts in player value NOT already priced into `acquisit
 
 ## Season Pace Multiplier (Base)
 
-Before league-specific calibration:
+Historical policy illustration before league-specific calibration (use the supplied current season-pace policy; these week/month boundaries are not defaults):
 
 | Week | Phase | Base `season_pace_multiplier` | Rationale |
 |---|---|---|---|
@@ -192,7 +192,7 @@ Classification is a judgment call and MUST be explicit before invoking the hairc
 inputs = {
   raw_valuation: base_value,             # from step 1 above
   value_type: <classified in step 2>,
-  n_informed_bidders: N,                 # same N we use for shading in delegation 2
+  n_informed_bidders: n_contesters,      # target-specific rivals, not the broader field
   signal_dispersion: 40,                 # default; see below
   mix_common_weight: 0.6,                # only if value_type == "mixed"
 }
@@ -217,7 +217,7 @@ inputs = {
 ```
 inputs = {
   true_value: adjusted_valuation,        # from delegation 1
-  n_bidders_estimate: N,
+  n_bidders_estimate: N_field,
   value_distribution: "log-normal",      # MLB default; "uniform" only for thin-info role-players
   risk_aversion: 0.2,                    # default; 0.4 for contending September
   budget_remaining: faab_remaining,
@@ -237,35 +237,38 @@ inputs = {
 
 ## N Estimation from Opponent Profiles
 
-```
-N = count of opposing teams where:
-    (positional_need > 50 OR target_fits_their_punt_strategy)
-    AND (faab_remaining > 20% of original budget)
-    AND (activity_level >= moderate)
+Estimate both counts before either auction delegation, using the configured team
+catalog (excluding the user's team) and compatible dated profiles:
 
-Clamp N to [1, 8].
-```
+- `n_contesters`: target-specific rivals with need > 50, balance > 20% of their
+  configured initial budget, at least moderate activity, and a concrete reason to
+  bid on this target. Clamp to [0, min(6, actual opponent count)]. This goes only
+  to the haircut as `n_informed_bidders`; <= 1 uses its private-value short circuit.
+- `N_field`: broader plausible bidder field for shading, capped by actual league
+  size and the method's maximum of 8, minimum 1. This goes only to shading as
+  `n_bidders_estimate`.
 
-Read `opponent_profile` signals from all 11 opponents. For each, evaluate fit, budget, and activity.
-
-**Defaults when profiles unavailable**:
-- Common-value superstar target: N = 6
-- Common-value role-player: N = 3
-- Private-value target: N = 1-2
-
-The same N is passed to both sibling skills (as `n_informed_bidders` to haircut, as `n_bidders_estimate` to shading) so they model the same competitive environment.
+Missing profiles do not establish observed bidder counts. If the caller permits
+scenario assumptions, label them explicitly (the historical 6/3/1–2 guesses are
+illustrative), bound them by the real catalog, and report sensitivity. Otherwise
+return missing inputs. Never silently pass one count to both helpers; equal
+values are valid only when separately justified by the target evidence.
 
 ---
 
 ## Baseball-Specific Guardrails
 
+Resolve policy fields under the runtime input contract. The month/week multiplier table and worked dollar examples illustrate the original $100 league; they do not choose the current policy or legal bid increment. After all adjustments, round down to a legal increment and enforce balance/ceiling. If the legal minimum exceeds either, return PASS.
+
 Run after the shading sibling returns. Guardrails come from the baseball FAAB world (Yahoo rules, league management), not auction theory.
 
-### 1. April 40% cap
+A PASS is terminal for bid arithmetic: return a structured `status: pass` decision with its reason and source inputs, omit numeric bid fields, and log only where the caller permits. Do not multiply, compare, or subtract a null bid in later guards. Do not pass a null bid into the numeric signal template; persist a PASS artifact only if the supplied framework explicitly defines that status, otherwise return it inline.
+
+### 1. Configured early-season 40% cap
 
 ```
-if week_number <= 13 and faab_max_bid > 0.40 x faab_remaining:
-    faab_max_bid = round(0.40 x faab_remaining)
+if conservation_until != "none" and as_of < conservation_until and faab_max_bid > 0.40 x faab_remaining:
+    faab_max_bid = 0.40 x faab_remaining
     faab_rec_bid = min(faab_rec_bid, faab_max_bid)
     flag: april_40pct_cap_triggered
 ```
@@ -275,19 +278,19 @@ if week_number <= 13 and faab_max_bid > 0.40 x faab_remaining:
 ```
 if situation_label == "speculation" or role_certainty < 30:
     if faab_max_bid > 0.20 x faab_remaining:
-        faab_max_bid = round(0.20 x faab_remaining)
+        faab_max_bid = 0.20 x faab_remaining
         faab_rec_bid = min(faab_rec_bid, faab_max_bid)
         flag: speculation_20pct_cap_triggered
 ```
 
-### 3. $1 floor / $0 preservation
+### 3. Configured minimum / zero-bid policy
 
 ```
 if shaded_bid rounds to $0:
     if positional_need_fit >= 30:
-        faab_rec_bid = 1        # take the rolling-list tiebreak
+        faab_rec_bid = minimum_legal_bid  # only if within balance and computed ceiling
     else:
-        faab_rec_bid = 0
+        return PASS(reason="no_legal_affordable_bid")
         flag: zero_bid_preservation
 ```
 
@@ -295,15 +298,14 @@ if shaded_bid rounds to $0:
 
 ```
 if role_certainty < 20:
-    faab_rec_bid = 0
-    flag: role_certainty_floor
+    return PASS(reason="role_certainty_floor")
 ```
 
 ### 5. Regression luck discount
 
 ```
 if regression_index is not None and regression_index < -30:
-    faab_rec_bid = round(faab_rec_bid x 0.7)
+    faab_rec_bid = faab_rec_bid x 0.7  # defer rounding until all caps apply
     flag: regression_luck_discount
 ```
 
@@ -317,10 +319,10 @@ if advocate_bid and critic_bid provided:
         flag: variant_divergence_applied
 ```
 
-### 7. Budget floor (post-July)
+### 7. Budget floor (after configured conservation)
 
 ```
-if week_number >= 14 and (faab_remaining - faab_rec_bid) < 5:
+if (conservation_until == "none" or as_of >= conservation_until) and (faab_remaining - faab_rec_bid) < 0.05 * faab_budget:
     flag: budget_floor_near_zero
     # Do not modify bid -- flag for user approval
 ```
@@ -340,10 +342,7 @@ if faab_max_bid > faab_remaining:
 
 ## Rounding and $0 Bids
 
-- Round all dollar values to the nearest whole dollar (Yahoo rejects fractional).
-- Minimum bid in Yahoo is $0 (free claim if nobody else bids).
-- If `faab_max_bid` rounds to $0, set `faab_rec_bid = $0` as well (cannot have rec > max).
-- $0 bids are valid and often correct for low-need replacements or depth claims.
+Use the configured bid increment, minimum and zero-bid policy. Round down to a legal amount no greater than both the computed ceiling and remaining balance after all adjustments. A floor must not raise a bid beyond either cap. If no legal affordable bid exists, return PASS (null bid); use zero only when the rules permit it. Preserve the reason and policy values in output.
 
 ---
 
