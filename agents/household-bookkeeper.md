@@ -188,11 +188,13 @@ If a write step fails (disk full, JSON invalid), abort the bookkeeping run and s
 
 Invoke `recurring-charge-detector`. Pass:
 - `transactions` — the full updated `transactions.json` (last 540 days).
-- `existing_recurring` — current `recurring.json`.
+- `existing_recurring` — complete `recurring.json`, including non-active entries and their cycle history.
 - `today` — current date.
+- Actual account/source coverage intervals, so missing imports cannot become missed-cycle evidence.
 
 Capture and apply:
-- `active[]` — full new state for `recurring.json`.
+- `registry[]` — complete next state for `recurring.json`; persist all lifecycle entries, stable IDs and cycle history. Never replace the registry with filtered `active[]`.
+- `active[]` — derived active-only view for forecasts and reports, not the persisted registry.
 - `events[]` — log each (`new_recurring`, `amount_changed`, `missed_expected`) to the bookkeeping report.
 - `candidates[]` — informational; surface in the report so the user knows what's accumulating.
 
