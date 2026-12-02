@@ -47,19 +47,19 @@ Placed above the bolded maxim (if one exists).
 Evaluate closer:
 - [ ] Step 1: Extract last paragraph (and bolded maxim if separate)
 - [ ] Step 2: Classify archetype
-- [ ] Step 3: If series, check scoreboard presence + format
+- [ ] Step 3: If series, check scoreboard presence + format and verify its current values against supplied records; missing evidence is unassessed, never a verified update
 - [ ] Step 4: Emit verdict + flags
 ```
 
 ## Worked example
 
-**Series post closer (Kalshi Log)** — missing scoreboard:
+**Synthetic series example (Kalshi Log)** — missing scoreboard. Assume the supplied records explicitly show prior P&L +$127, W-L 4-3; this week's one winning result +$7.50; and an independently computed current Brier score of 0.19 with its evaluation window. These are example inputs, not values to reuse for another post:
 > This concludes my Fed-meeting experiment. Thanks for reading.
 >
 > **The decision is not the news. The explanation is.**
 
 **Flags**:
-1. (Tier-1) Scoreboard missing. Series is `kalshi-log`. Prior post ended with P&L +$127, Brier 0.18, W-L 4-3. This post must update.
+1. (Tier-1) Scoreboard missing. Series is `kalshi-log`. The supplied current records support the update below; the Brier score cannot be inferred from P&L or W-L.
 2. (Tier-2) "Thanks for reading" — CTA residue. Cut.
 
 **Rewrite** (scoreboard insertion above the maxim):
@@ -85,9 +85,10 @@ This week: +$7.50 on the Fed decision not moving.
 4. Dangling close ("... and that's what I think about attention") = tier-1.
 5. Don't flag bolded maxims that are a full paragraph of prose — bolded-for-emphasis within a paragraph is different from a one-sentence maxim close. Accept both forms.
 6. The closer can be a scoreboard-only (no maxim) on series posts — acceptable if the scoreboard IS the close.
+7. Never invent a current tally, trade result, prediction, or Brier score. Require the relevant source records and reporting window; verify additive totals against the prior tally where applicable. A displayed but unsupported scoreboard remains unassessed and blocks publication clearance. Return the missing inputs rather than a filled-in scoreboard; label incomplete placeholders outside ready-to-use prose.
 
 ## Quick reference
 
-- Input: last paragraph + draft frontmatter.
+- Input: last paragraph + draft frontmatter, applicable style-guide/series rules, and current/prior source records when scoreboard verification is required.
 - Output: classification + verdict + scoreboard-check result for series posts.
 - Blocks: series posts without scoreboard, custom CTAs, dangling closes.

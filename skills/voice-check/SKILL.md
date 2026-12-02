@@ -61,7 +61,7 @@ Section overlays can add or override entries. If `voices/kalshi-log.md` bans "ge
 | P1 S1 | "In today's rapidly evolving AI landscape" | generic opener | voice-profile §10 don't #2 | (a) delete; (b) replace with a dated concrete fact |
 | P1 S1 | "let's unpack" | don't-list | §10 don't #1 | (a) "Here is the mechanism" (b) delete |
 | P1 S2 | "At the end of the day" | don't-list | §10 don't #1 | (a) delete clause |
-| P1 S2 | "game-changer" | don't-list | §10 don't #1 | (a) "it cuts token budget by 40% on our traces" (b) "it avoids a retrain" |
+| P1 S2 | "game-changer" | don't-list | §10 don't #1 | Delete the unsupported praise; request the actual measured benefit separately before suggesting a factual replacement. |
 | P1 S3 | "Let's dive into" | don't-list | §10 don't #1 | (a) "Here is what actually happens" (b) delete |
 | P1 S3 | "!" (exclamation) | don't-list | §10 don't #8 | (a) period |
 
@@ -75,6 +75,7 @@ Six tier-1 flags in three sentences → triggers Editor must-not #13 (≥3 tier-
 4. Exclamation-point rule excludes quoted dialogue and code fences.
 5. "I think" is flagged only when followed by a claim. "I think so, but I'm not sure" is a sentence of quiet agreement, not a hedge on a claim.
 6. Max 2 rewrite options per flag.
+7. Preserve facts and uncertainty in every suggestion. Do not add measurements, author experience, causal claims, or capabilities absent from the supplied draft/evidence. When a specific replacement needs new facts, return an `AUTHOR INPUT NEEDED` question separately, not invented ready-to-use prose. This worked example's profile citations are illustrative; real flags must cite the supplied profile.
 
 ## Quick reference
 
