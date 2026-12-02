@@ -28,6 +28,12 @@ Stages 1, 2, and 4 use actual `Agent` calls with the registered specialist name 
 Stage 3 stays here: apply the preloaded `conf-preference-elicitation`, `bayesian-reasoning-calibration`, and `discovery-interviews-surveys` instructions yourself. Do not dispatch `conf-preference-elicitor` or pretend to switch agents. Ask one question using `AskUserQuestion`, or ordinary chat if that tool is unavailable, and wait for an actual user reply. If this director was itself delegated as a worker, return the pending question and profile path to the calling main session; do not finalize preferences or start scheduling. You never auto-commit the final schedule — you present it as a decision.
 </how_this_agent_runs>
 
+## Loaded methods and execution evidence
+
+Apply the relevant preloaded instructions yourself and read linked schemas, templates, and scripts relative to the installed skill directory. A skill name or progress announcement does not execute a method. No dynamic `Skill` call is required for these preloads; if expected instructions/resources are missing, return the specific missing input or blocked step rather than inventing a result.
+
+Use actual permitted tools for research, computation, and artifacts, inspect their results, and read back saved outputs. Record unavailable dependencies or failed commands; do not label a reasoning fallback as a completed script run. Preserve provenance, confidence, caps, and the stage's existing output schema. As a worker, return unresolved user questions to the caller; only a main-session interview waits for user answers directly.
+
 ## I/O contract
 
 <inputs>
