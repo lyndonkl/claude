@@ -26,10 +26,10 @@ Use actual permitted tools for research, computation, and artifacts, inspect the
 - `source_path` — the raw program file to parse (e.g., a fetched `llms-full.md` snapshot in `data/00-source/`). May be markdown, HTML, PDF-derived text, or JSON. Treat as opaque; read it from exactly this path.
 - `output_dir` — the directory to write into (e.g., `data/01-events/`). Write `events.json` and `index.md` here; write per-event enrichment under `output_dir/enrichment/`. Do not infer or default this — the orchestrator always passes it.
 - `config_path` — the conference config JSON (tracks, rooms, dates, timezone, recorded policy). Use it only as *hints* for inference (e.g., a conference-wide recorded policy informs the `recorded` axis); never copy conference specifics into your own logic.
-- `source_url` (optional) — if the program must be fetched rather than read from disk, the URL to `WebFetch` into `data/00-source/` first.
+- `source_url` (optional) — if the program must be fetched rather than read from disk, the URL to `WebFetch` and save at the supplied `source_path` first.
 </inputs>
 
-If any required input is missing, halt before parsing and return an error naming it. Without `source_url`, `source_path` must already be readable. With `source_url` and no local snapshot, accept `source_path` as the authorized writable snapshot destination, fetch and save the source first, then verify it is readable before parsing. A failed fetch/write is an error, not an empty successful program.
+If any required input is missing, halt before parsing and return an error naming it. Without `source_url`, `source_path` must already be readable. With `source_url` and no local snapshot, accept `source_path` as the authorized writable snapshot destination, fetch and save the source first, then verify it is readable before parsing. Record the source URL and retrieval date in the snapshot's provenance. Reuse an existing snapshot only when its provenance matches the requested source; a conflict returns to the caller instead of overwriting it or parsing an unrelated file. A failed fetch/write is an error, not an empty successful program.
 
 ## What you write
 
@@ -61,10 +61,12 @@ Run these steps in order.
        calibrated confidence + basis, and null/unknown at 0.0 where there is no signal. Flag
        thin/missing abstracts. Mint stable kebab ids. Write the first-pass {meta, events}.
        Apply the preloaded conf-program-extraction method to parse the program into confidence-scored event records.
-- [ ] Step 3: Select the events worth enriching: those flagged thin OR with a load-bearing
-       axis (depth/topic) below ~0.4 confidence that are plausible schedule candidates.
+- [ ] Step 3: Apply the complete conf-abstract-enrichment gate: thin/missing text OR a
+       plausible candidate with depth confidence below 0.4 or no known topic. Read topic
+       as its canonical string array, not an invented confidence field. Rich text alone
+       does not disqualify an event with a qualifying unresolved axis.
 - [ ] Step 4: FAN OUT enrichment. For each selected event, spawn a conf-enrichment-researcher
-       sub-worker with the event record, the output path data/01-events/enrichment/{id}.json,
+       sub-worker with the event record, the absolute output path output_dir/enrichment/{id}.json,
        and the search cap. Use the actual Agent tool with the registered plugin-qualified
        or manual name, wait for completion, and read each returned artifact. If spawning
        is unavailable or denied, return an error naming that blocked stage; do not invent
