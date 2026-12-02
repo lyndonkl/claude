@@ -23,7 +23,7 @@ A "cluster" here is not a topic label — it's an argument. "Diffusion models fo
 **Step 1 — Read inputs**
 
 The caller selects one input form:
-- `records`: the KEEP set with `id`, `title`, `abstract` (nullable), and optional `matched_keywords`.
+- `records`: the caller joins KEEP decisions back to original records by `id`, supplying `id`, `title`, `abstract` (nullable), and optional `matched_keywords`. A decision object alone is not a paper. Include keyed extraction evidence that supported relevance when an abstract is absent; preserve its provenance and limitations instead of inventing abstract text.
 - `summaries`: the Mode A outputs from `paper-synthesizer`, with `paper_id`, title, Headline, Summary, Specifics, source URL and evidence limitations. Map `paper_id` to the output ID and use the supplied prose; do not invent absent abstracts or keyword matches.
 
 Missing substantive content limits a paper to an explicitly unassessed/outlier entry. Reject missing or duplicate IDs before assigning. Every input ID must occur exactly once across cluster members and outliers. Empty input returns empty arrays and zero counts; one paper or an ungrouped thin batch can use one `Notable single papers` collection without implying a shared research conclusion.
@@ -33,13 +33,13 @@ Missing substantive content limits a paper to an explicitly unassessed/outlier e
 Two signals to use, in order:
 
 1. **Matched-keyword groupings** (when supplied): if half the kept papers all share one keyword, that's a strong candidate cluster. Group by the most common matched keyword first; treat this only as a candidate, not proof of a shared argument.
-2. **Supplied abstract/summary semantics** (qualitative): for papers grouped by the same keyword but doing different *kinds* of work (e.g., review vs benchmark vs new method), split into sub-clusters. Conversely, for papers in different keyword groups that read like the same argument (e.g., a methods paper and an application paper extending it), merge.
+2. **Supplied abstract/extraction/summary semantics** (qualitative): for papers grouped by the same keyword but doing different *kinds* of work (e.g., review vs benchmark vs new method), split into sub-clusters. Conversely, for papers in different keyword groups that read like the same argument (e.g., a methods paper and an application paper extending it), merge.
 
 Aim for 2-5 clusters. Hard cap at 5 — beyond that, the synthesis layer cannot say anything coherent about each. If you have only 2-3 papers total and they don't form a theme, return one cluster called "Notable single papers" — do not force 3 clusters of 1.
 
 **Step 3 — Assign papers**
 
-Each paper goes to exactly one cluster (or outliers). When a paper plausibly fits two, choose the cluster where the paper's *contribution* (supported by the supplied abstract or summary) is the better fit — not just where its keywords match. Note the alternative in `also_fits`.
+Each paper goes to exactly one cluster (or outliers). When a paper plausibly fits two, choose the cluster where the paper's *contribution* (supported by the supplied abstract, extraction evidence or summary) is the better fit — not just where its keywords match. Note the alternative in `also_fits`.
 
 **Outliers**: a paper with no supported cluster fit. More than four is a signal to reconsider themes, not permission to force a fit. If the papers remain heterogeneous or evidence-limited, retain all outliers and report that limitation.
 

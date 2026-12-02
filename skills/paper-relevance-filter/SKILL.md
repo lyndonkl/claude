@@ -24,7 +24,8 @@ The caller hands the skill:
 - `extractions` (optional): available extraction text keyed by paper ID, supplied by the caller after extraction; use it as evidence for criteria fit and preserve its stated limitations
 - `watchlist`: list of keywords/phrases (with optional weights — default weight 1.0)
 - `criteria`: text from `relevance-criteria.md` describing what fits and what doesn't
-- `prior_ids`: set of `id` values that appeared as KEEP in any of the last 4 digests (used for novelty)
+- `prior_ids`: set of `id` values that appeared as KEEP in any of the last 4 digests (used for exact-identity checks)
+- `prior_records`: prior kept records with `id`, `title`, digest date/ID, and any known version/publication links with evidence. The caller owns this history and cross-source identity resolution. An explicitly empty history is valid for a first run; missing history is not evidence of novelty. If prior IDs exist but their required title/version metadata is unavailable, report the gap and REVIEW affected identity-uncertain papers rather than inventing matches.
 - `max_kept`: target ceiling, e.g. 25 (the digest will not exceed this)
 
 **Step 2 — Three-axis scoring**
@@ -37,7 +38,7 @@ For each paper, compute three sub-scores in [0, 1]:
 - 0.7 if a keyword appears in the abstract more than once OR in title once
 - 1.0 if a keyword appears in the title AND abstract, or multiple distinct keywords match
 
-If keywords carry weights (some matter more than others), use the max weight among matched keywords as a multiplier capped at 1.0.
+If keywords carry weights (some matter more than others), require finite nonnegative weights and multiply by the maximum matched weight, capping the resulting axis score at 1.0. Missing weights default to 1.0.
 
 **Axis 2 — Criteria fit (0-1)**
 This is the qualitative axis. Read the abstract against the relevance-criteria document. The criteria typically state:
@@ -56,11 +57,11 @@ If the criteria document is silent on a paper's territory, default to 0.7 and fl
 A null abstract is valid. Match keywords against the title and any available abstract; use supplied extraction evidence for criteria fit. If the available evidence cannot establish a required criterion, return REVIEW with an evidence-gap rationale (unless the already-covered override forces DROP). Do not invent an abstract or treat an unknown method/result as established.
 
 **Axis 3 — Novelty (0-1)**
-- 1.0 if `id` is not in `prior_ids` and the title doesn't fuzzy-match any prior title
-- 0.5 if a prior preprint version exists in `prior_ids` (e.g., same DOI prefix `10.1101/...` matched, this is a journal version) — KEEP-worthy but tag as "journal version of preprint covered YYYY-WW"
-- 0.0 if exact `id` match in `prior_ids` (already covered)
+- 0.0 for the same already-covered record/version (exact ID/version or caller-established duplicate identity); force DROP.
+- 0.5 for a distinct journal publication or materially revised version linked by the caller to a covered preprint/version; cite the established link and prior digest. A shared DOI prefix such as `10.1101/` never establishes identity.
+- 1.0 when the supplied history establishes no prior coverage or version match.
 
-Use normalized title (lowercase, strip punctuation, collapse whitespace) for fuzzy matching. A Levenshtein ratio > 0.9 against any prior title counts as a match.
+Use normalized titles (lowercase, strip punctuation, collapse whitespace) and Levenshtein ratio >0.9 to **flag a possible identity match**, not prove a duplicate or journal/preprint relationship. Unresolved identity/history gaps force REVIEW (unless a definite exclusion or already-covered override forces DROP); report novelty as unassessed and the combined score as unavailable instead of fabricating it. The caller resolves cross-source identity and returns the evidence for a rerun.
 
 **Step 3 — Combine and threshold**
 
@@ -74,18 +75,18 @@ Decision thresholds (default; the calling agent may override):
 
 | Score    | Decision | Notes                                                          |
 | -------- | -------- | -------------------------------------------------------------- |
-| 70-100   | KEEP     | Goes into the digest                                           |
-| 50-69    | REVIEW   | Boundary cases — caller decides whether to escalate to user    |
-| 0-49     | DROP     | Filtered out, reason logged in the dropped-papers section      |
+| `70 ≤ score ≤ 100` | KEEP     | Goes into the digest                                           |
+| `50 ≤ score < 70` | REVIEW   | Boundary cases — caller decides whether to escalate to user    |
+| `0 ≤ score < 50` | DROP     | Filtered out, reason logged in the dropped-papers section      |
 
-Special-case override: if `novelty == 0.0` (already in a prior digest), force DROP regardless of score. The papers section may still list it as "already covered" for traceability.
+Override order: an explicit criteria exclusion or definite already-covered identity forces DROP regardless of score; uncertain required evidence, silent criteria or unresolved identity forces REVIEW. Apply numeric thresholds only after those guards. A known score may still accompany a REVIEW, but an unassessed axis makes `score: null`. The papers section may list already-covered items for traceability.
 
 **Step 4 — Tie-breakers when KEEP > max_kept**
 
 When more papers score ≥ 70 than `max_kept`:
 
-1. Re-score with stricter axis-2 thresholds (review articles drop from 0.7 to 0.4; partial-fit drops from 0.4 to 0.2). This is the cleanest tightening.
-2. If still over, sort KEEPs by score descending, take the top `max_kept`, and demote the rest to REVIEW (not DROP — they were good enough; just couldn't fit). Surface this in the calibration summary.
+1. Preserve the evidence-based scores and overrides; a space constraint does not change criteria fit.
+2. Sort eligible KEEPs by score descending, using canonical ID as a stable tie-breaker; keep at most the nonnegative integer `max_kept` and demote the rest to REVIEW. Surface the capacity reason in the calibration summary. Never promote a guarded REVIEW to fill an empty slot.
 
 Never demote to DROP what scored ≥ 70 unless explicitly forced.
 
@@ -97,15 +98,15 @@ Never demote to DROP what scored ≥ 70 unless explicitly forced.
     {
       "id": "10.1101/2026.05.07.123456",
       "decision": "KEEP",
-      "score": 84,
+      "score": 95.5,
       "axes": {"match": 0.9, "criteria": 1.0, "novelty": 1.0},
-      "rationale": "Title + abstract hit 'protein language model' twice; in-scope (primary methods paper, empirical); novel.",
+      "rationale": "Title + abstract match, with supplied keyword weight 0.9; in-scope (primary methods paper, empirical); novel in supplied history.",
       "tags": []
     },
     {
       "id": "PMID:39000000",
       "decision": "KEEP",
-      "score": 72,
+      "score": 81.5,
       "axes": {"match": 1.0, "criteria": 0.7, "novelty": 0.5},
       "rationale": "Strong keyword match; review article (criteria penalty); journal version of preprint covered 2026-15.",
       "tags": ["journal-version-of:2026-15"]
@@ -113,17 +114,17 @@ Never demote to DROP what scored ≥ 70 unless explicitly forced.
     {
       "id": "PMID:39111111",
       "decision": "DROP",
-      "score": 31,
+      "score": 32.5,
       "axes": {"match": 0.5, "criteria": 0.0, "novelty": 1.0},
       "rationale": "'protein language model' appears once in abstract but the paper is a clinical trial enrollment report — out of scope.",
       "tags": ["look-alike-trap"]
     }
   ],
   "calibration": {
-    "kept": 17,
-    "review": 3,
-    "dropped": 84,
-    "force_dropped_already_covered": 2,
+    "kept": 2,
+    "review": 0,
+    "dropped": 1,
+    "force_dropped_already_covered": 0,
     "demoted_for_cap": 0,
     "stricter_pass_applied": false
   }
@@ -134,16 +135,16 @@ Never demote to DROP what scored ≥ 70 unless explicitly forced.
 
 **Pattern A — Strict weekly digest**: defaults above. Tight thresholds; max_kept=25.
 
-**Pattern B — Catch-up over multiple weeks**: run per-week with the same prior_ids growing each iteration. Don't pool all 3 weeks of papers and filter once — you'll lose the historical-context signal.
+**Pattern B — Catch-up over multiple weeks**: run per-week with `prior_ids` and `prior_records` growing together each iteration. Don't pool all 3 weeks of papers and filter once — you'll lose the historical-context signal.
 
 **Pattern C — Topic deep-dive (user wants more, not less)**: relax max_kept to a high number (e.g. 100), keep thresholds, return the full ranked list. Only do this on explicit user request.
 
-**Pattern D — Sanity-check the watchlist itself**: run with `prior_ids = []` and look at calibration.dropped. If the same theme keeps getting dropped for criteria reasons, the watchlist may be drifting away from intent.
+**Pattern D — Sanity-check the watchlist itself**: run with explicitly empty `prior_ids = []` and `prior_records = []` and look at calibration.dropped. If the same theme keeps getting dropped for criteria reasons, the watchlist may be drifting away from intent.
 
 ## Guardrails
 
 1. **Never decide based on title alone if the abstract is available.** Titles overstate; abstracts qualify.
-2. **Never KEEP a paper whose abstract isn't returned.** Tag it REVIEW so the user can decide; an empty abstract is a signal something went wrong upstream, not a green light.
+2. **Missing abstracts do not establish or erase relevance.** Use supplied extraction evidence with its provenance/limitations; KEEP only when it establishes every required criterion and the other gates pass. Otherwise REVIEW the evidence gap. Preserve `abstract: null` and upstream warnings; never manufacture abstract text.
 3. **Always explain the DROP.** A one-line rationale per dropped paper is non-negotiable — without it the user cannot audit the filter or notice systematic blind spots.
 4. **Don't conflate "out of scope" with "low quality".** This skill judges fit, not quality. A high-quality paper outside scope is a DROP; a low-quality paper inside scope is a KEEP with a rationale flag.
 5. **Don't auto-update the watchlist.** If you notice the criteria are pulling in a class of papers the watchlist doesn't anticipate, surface it in the calibration summary; the user owns the watchlist edit.
@@ -155,8 +156,8 @@ Never demote to DROP what scored ≥ 70 unless explicitly forced.
 | Decision | Score | Action by caller                                     |
 | -------- | ----- | ---------------------------------------------------- |
 | KEEP     | 70+   | Include in digest, cluster, synthesize                |
-| REVIEW   | 50-69 | Surface in a "boundary cases" section, ask user       |
-| DROP     | 0-49  | Log in dropped-papers list with rationale             |
+| REVIEW   | 50 to <70, or a guarded evidence/identity gap | Surface in a "boundary cases" section, ask user       |
+| DROP     | 0 to <50, or a definite exclusion/duplicate | Log in dropped-papers list with rationale             |
 
 | Axis     | Default weight | What it measures                                    |
 | -------- | -------------- | --------------------------------------------------- |
