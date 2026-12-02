@@ -23,15 +23,15 @@ Symmetry Validation Progress:
 
 **Step 1: List symmetry hypotheses to test**
 
-Gather candidate symmetries from previous discovery work. For each, document: the transformation type, whether invariance or equivariance is expected, and confidence level. Prioritize testing low-confidence hypotheses. If no hypotheses exist, work with user through domain analysis to identify candidate symmetries first.
+Gather candidate symmetries from previous discovery work. For each, document the valid input domain, target meaning/units, input and output actions driven by the same group element, and the task evidence available (trusted simulator, domain argument or independently labeled transformed pairs). Separately list any runnable model/checkpoint to audit. Missing task evidence is NOT_RUN for task validation; a constant model can pass invariance while the task violates it. Prioritize testing low-confidence hypotheses. If no hypotheses exist, work with user through domain analysis to identify candidate symmetries first.
 
 **Step 2: Design transformation test sets**
 
-For each symmetry, create test protocol: Sample representative inputs from data distribution. Define transformation sampling strategy (random rotations, all permutations, etc.). Determine appropriate sample sizes for statistical significance. Consider edge cases and boundary conditions. See [Transformation Sampling](#transformation-sampling) for guidance. For detailed methodology, consult [Methodology Details](./resources/methodology.md).
+For each symmetry, create test protocol: Sample representative inputs from data distribution. Define transformation sampling strategy (random rotations, all permutations, etc.). Choose sample sizes for the intended domain and error tolerance; no fixed count guarantees statistical significance. Record seeds, versions, dtype/device and held-out sampling units. Consider edge cases and boundary conditions. See [Transformation Sampling](#transformation-sampling) for guidance. For detailed methodology, consult [Methodology Details](./resources/methodology.md).
 
 **Step 3: Run invariance/equivariance tests**
 
-For invariance testing: Apply transformation T to input x, compute outputs f(x) and f(T(x)), measure error ||f(T(x)) - f(x)||. For equivariance testing: Compute f(T(x)) and T'(f(x)) where T' is the output transformation, measure error ||f(T(x)) - T'(f(x))||. Use [Testing Protocols](#testing-protocols) for implementation details. Aggregate across samples and compute statistics. For complete code examples, see [Test Implementation Examples](./resources/test-examples.md).
+Run **task consistency** against independent transformed targets or a trusted oracle, and **model consistency** against the provided model as separate tracks. For invariance compare f(Tx) with f(x); for equivariance compare f(Tx) with ρ_out(T)f(x), using the identical T on both sides. A model result cannot fill a missing task result. Use the [Testing Protocols](#testing-protocols) and [runnable adapters](./resources/test-examples.md). Preserve every planned test as PASS, FAIL, ERROR or NOT_RUN; failures or missing checks cannot disappear in averages.
 
 **Step 4: Verify group structure**
 
@@ -39,79 +39,37 @@ Check that claimed transformations form a valid group: Test closure (composition
 
 **Step 5: Analyze data distribution under transforms**
 
-Check if transformed data stays in-distribution: Apply transforms to training data. Compare statistics of original vs transformed data. Check for distributional shift that might break assumptions. Identify transformation ranges that maintain validity. This catches "approximate symmetry" cases where symmetry holds only within bounds.
+Check if transformed data stays in-distribution: Apply transforms to training data. Compare statistics of original vs transformed data. Check for distributional shift that might break assumptions. Identify transformation ranges that maintain validity. Distribution agreement is a separate diagnostic, not proof of the target relation. A valid task symmetry may transform examples outside the observed training distribution. Record unsupported ranges and boundary effects.
 
 **Step 6: Document validation results**
 
-Create validation report using [Output Template](#output-template). For each symmetry: state hypothesis, test methodology, quantitative results, pass/fail decision. Recommend whether to use hard equivariance constraint, soft constraint (regularization), data augmentation, or no symmetry at all. Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_validation.json).
+Create validation report using [Output Template](#output-template). For each symmetry: state hypothesis, test methodology, quantitative results, separate task and model statuses with observed errors and missing evidence. Recommend whether to use hard equivariance constraint, soft constraint (regularization), data augmentation, or no symmetry at all. Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_validation.json).
 
 ## Testing Protocols
 
-### Invariance Test Protocol
+### Shared action and execution contract
 
-```python
-def test_invariance(model, data_samples, transform_fn, n_transforms=100):
-    """
-    Test if model output is invariant to transformations.
+Use the canonical [model-auditor helpers](../model-equivariance-auditor/resources/test-templates.md) for real floating-point tensor models; save their runnable block as `equivariance_audit.py` in the consumer project before importing the adapters. They define absolute/relative errors, same-shaped finite outputs, dtype/device handling, restored eval mode and explicit result statuses. Supply representation-aware wrappers for other outputs.
 
-    Returns:
-        mean_error: Average ||f(T(x)) - f(x)||
-        max_error: Maximum error observed
-        pass_rate: Fraction with error < threshold
-    """
-    errors = []
-    for x in data_samples:
-        y_orig = model(x)
-        for _ in range(n_transforms):
-            x_transformed = transform_fn(x)
-            y_transformed = model(x_transformed)
-            error = norm(y_transformed - y_orig)
-            errors.append(error)
+For independently labeled pairs, compare the observed target at T(x) with the specified output action on the original label. For a trusted executable oracle, run the same paired-action protocol on the oracle and label the result **task evidence**, recording its provenance and limitations. Categorical labels need an exact label comparison or a justified task metric, not an arbitrary tensor cast. If no oracle/pairs are available, report task evidence as NOT_RUN and give a conditional design only.
 
-    return {
-        'mean_error': mean(errors),
-        'max_error': max(errors),
-        'std_error': std(errors),
-        'pass_rate': sum(e < threshold for e in errors) / len(errors)
-    }
+Protocol (pseudocode, not a standalone Python implementation):
+
+```text
+For each planned sample and group element T:
+  Obtain original and transformed inputs within the stated domain.
+  Compare independent target(Tx) with output_action(target(x), T), if available.
+  Separately compare model(Tx) with output_action(model(x), T), if runnable.
+  Record outcome, observed error, sample ID and T; retain execution errors.
+Report counts requested/completed and all omitted tracks.
 ```
 
-### Equivariance Test Protocol
+### Statistical interpretation
 
-```python
-def test_equivariance(model, data_samples, input_transform, output_transform):
-    """
-    Test if f(T(x)) = T'(f(x)) for equivariance.
-
-    Returns:
-        mean_error: Average ||f(T(x)) - T'(f(x))||
-        relative_error: Error normalized by output magnitude
-    """
-    errors = []
-    for x in data_samples:
-        # Method 1: Transform then model
-        x_T = input_transform(x)
-        y1 = model(x_T)
-
-        # Method 2: Model then transform
-        y = model(x)
-        y2 = output_transform(y)
-
-        error = norm(y1 - y2)
-        relative = error / (norm(y2) + eps)
-        errors.append({'absolute': error, 'relative': relative})
-
-    return aggregate_stats(errors)
-```
-
-### Statistical Significance
-
-For reliable results:
-- Use at least 100 data samples
-- Test at least 50 random transformations per sample
-- Report mean, std, and percentiles (95th, 99th)
-- Set threshold based on numerical precision expectations
-- Use hypothesis testing if comparing methods
+- Predeclare tolerances using units, scale, dtype, numerical controls and task requirements. Use absolute plus relative tolerances near zero; undefined relative error is null.
+- Report coverage, counts, worst-case observed error and summary statistics. Transformations of the same example are dependent; account for that dependence in intervals.
+- A finite passing sample is evidence for that scope, not proof of an exact symmetry. Do not interpret a generic p < 0.05 as proof of equivariance; an equivalence test requires a specified margin, sampling model and test.
+- Use passing and deliberately violating controls. Preserve FAIL if a later execution errors, and keep incomplete counts/error details visible.
 
 ## Transformation Sampling
 
@@ -120,8 +78,8 @@ For reliable results:
 | Group | Sampling Strategy |
 |-------|-------------------|
 | SO(2) | Uniform random angles θ ∈ [0, 2π) |
-| SO(3) | Uniform random quaternions or axis-angle |
-| SE(3) | Combine SO(3) rotation + uniform translation |
+| SO(3) | Normalize an isotropic Gaussian quaternion for Haar-uniform rotations; uniform axis/angle separately is not Haar-uniform |
+| SE(3) | Haar-uniform rotation plus a declared bounded translation distribution; no uniform probability over all translations |
 | Translations | Uniform within expected data range |
 
 ### Discrete Groups
@@ -161,24 +119,16 @@ For random g ∈ G:
 
 ## Interpretation Guide
 
-### Error Thresholds
+### Evidence and decisions
 
-| Error Level | Interpretation |
-|-------------|----------------|
-| < 1e-6 | Exact symmetry (numerical precision) |
-| 1e-6 to 1e-3 | Strong approximate symmetry |
-| 1e-3 to 0.01 | Weak approximate symmetry |
-| > 0.01 | Symmetry likely doesn't hold |
-
-### Decision Matrix
-
-| Validation Result | Recommendation |
-|-------------------|----------------|
-| Exact symmetry confirmed | Use hard equivariant constraint |
-| Strong approximate | Use equivariant architecture |
-| Weak approximate | Consider soft constraint or augmentation |
-| Symmetry broken | Don't enforce this symmetry |
-| Partial symmetry | Use conditional/local equivariance |
+| Observed result | Interpretation and next step |
+|-----------------|------------------------------|
+| Task relation supported; model PASS | Consider hard equivariance only within justified task assumptions; sampled tests are not universal proof |
+| Task relation supported; model FAIL | Debug implementation, preprocessing and actions |
+| Task relation violated | Do not impose that exact task symmetry; consider a justified restricted domain |
+| Approximate task relation within a declared tolerance | Compare soft constraints or augmentation on held-out task performance |
+| Task NOT_RUN; model PASS | Model is consistent on tested pairs; task assumption remains unverified |
+| ERROR or missing required check | Needs attention; no successful validation claim |
 
 ## Output Template
 
@@ -189,27 +139,30 @@ SYMMETRY VALIDATION REPORT
 Tested Symmetries:
 
 1. [Transformation]: [Invariance/Equivariance]
+   - Track: [Task evidence / Model consistency / Group action / Distribution]
+   - Evidence and actions: [Provenance, input action, output action, shared parameter]
    - Sample size: [N samples × M transforms]
    - Mean error: [value]
    - Max error: [value]
    - Pass rate: [%] at threshold [value]
-   - RESULT: [PASS/FAIL/PARTIAL]
+   - RESULT: [PASS/FAIL/ERROR/NOT_RUN]
    - Recommendation: [Hard constraint/Soft/Augmentation/None]
 
 2. [Transformation]: [Invariance/Equivariance]
    ...
 
 Group Structure:
-- Closure: [PASS/FAIL]
-- Associativity: [PASS/FAIL]
-- Identity/Inverse: [PASS/FAIL]
+- Closure: [PASS/FAIL/ERROR/NOT_RUN]
+- Associativity: [PASS/FAIL/ERROR/NOT_RUN]
+- Identity/Inverse: [PASS/FAIL/ERROR/NOT_RUN]
 
 Distribution Analysis:
 - Transform range where symmetry holds: [bounds]
 - Detected breaking factors: [list]
 
 SUMMARY:
-- Confirmed symmetries: [list]
+- Supported task relations: [list, tested scope and assumptions]
+- Unknown/unassessed: [missing evidence, failed execution or omitted tracks]
 - Rejected symmetries: [list]
-- Proceed to architecture design with: [group specification]
+- Architecture recommendation: [Conditional if evidence missing; group specification and limitations]
 ```

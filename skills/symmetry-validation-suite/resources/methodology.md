@@ -11,35 +11,25 @@ Empirical validation catches these issues before architecture commitment.
 
 ## Validation Philosophy
 
-### Exact vs Approximate Symmetry
+### Task symmetry versus model consistency
 
-**Exact symmetry**: f(T(x)) = f(x) exactly (up to numerical precision)
-- Use hard equivariant constraints
-- Examples: Physical laws, mathematical structures
+Define input action T and output representation ρ_out(T). The task relation is target(Tx) = ρ_out(T)target(x), established by independently labeled pairs, a trusted simulator or an explicit domain argument. A model consistency check replaces target by model; it cannot establish the task relation. A constant predictor is a useful negative control for this mistaken inference.
 
-**Approximate symmetry**: f(T(x)) ≈ f(x) within tolerance
-- Consider soft constraints or augmentation
-- Examples: Natural images (gravity breaks rotation), noisy measurements
+Exact symmetry is a mathematical specification. Finite numeric tests can only support consistency within their tested scope and tolerance. Approximate task relations require justified units, scale, ranges and task-performance evaluation before choosing regularization or augmentation.
 
-### Statistical Testing Framework
+### Statistical testing framework
 
-For rigorous validation:
-1. **Null hypothesis**: Model is NOT equivariant
-2. **Test statistic**: Mean equivariance error
-3. **Significance**: p-value < 0.05 indicates equivariance
+Record the sampling unit, requested and completed counts, transformation distribution, seed and tolerances. Repeated transformations of one sample are correlated; use an appropriate clustered interval or state that uncertainty was not estimated. No universal 100 × 50 count guarantees reliability. A p-value below 0.05 does not establish equivariance without a specified equivalence margin, test and sampling model. Report observed maxima alongside average errors; a mean can hide a violation.
 
-Sample size recommendations:
-- At least 100 data samples
-- At least 50 transformations per sample
-- Report confidence intervals, not just point estimates
+Missing oracle/labels → task NOT_RUN, even if model consistency PASS. Missing model → model NOT_RUN, even if task evidence is supported. Execution problems → ERROR. Measured violations → FAIL, retained if later execution errors. Unsupported ranges and approximate relations are qualifications, not replacements for execution statuses.
 
 ## Test Design Principles
 
 ### Transformation Sampling
 
 **Continuous groups** (SO(3), SE(3)):
-- Sample uniformly from group (Haar measure)
-- Use enough samples to cover the group well
+- SO(3): normalized isotropic Gaussian quaternion gives Haar-uniform rotations. SE(3) has no finite uniform probability over all translations; declare a bounded translation distribution.
+- Sample the relevant domain and add boundary/identity cases; no finite sample exhausts a continuous group.
 
 **Discrete groups** (Cₙ, Dₙ, Sₙ):
 - Test ALL elements if |G| < 1000
@@ -54,14 +44,11 @@ Sample size recommendations:
 
 ## Interpreting Results
 
-### Error Thresholds
+### Error thresholds
 
-| Relative Error | Interpretation |
-|----------------|----------------|
-| < 1e-6 | Numerical precision (float32) |
-| 1e-6 to 1e-4 | Excellent - use hard constraints |
-| 1e-4 to 1e-2 | Good - consider soft constraints |
-| > 1e-2 | Questionable - investigate further |
+Use `abs(actual - expected) <= atol + rtol * abs(expected)` or a stated task-appropriate metric, not universal raw thresholds such as 1e-6. Validate scales against positive/negative controls and relevant dtype. Relative norm error at zero reference norm is undefined/null. Error summaries from no completed tests are null, never zero.
+
+Task evidence, model consistency, group-action checks and distribution checks remain separately identified in the report. Group-axiom samples test an implementation; they do not prove a proposed mathematical structure is a group.
 
 ### When Tests Fail
 
