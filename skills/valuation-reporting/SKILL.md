@@ -39,6 +39,25 @@ Two method files support every template:
 - [resources/disclosure-and-vintage.md](resources/disclosure-and-vintage.md) — the pivotal
   assumption ledger, unresolved findings, data gaps, source vintages.
 
+## Project mode contract
+
+A project report answers whether the incremental investment creates value. Read the sourced
+brief and `investment.json.project` (context, preflight, hurdle-rate basis, actual script
+results, NPV and sensitivity/break-evens), plus the critic's findings. For a declared
+standalone project, `mandate.project` supplies identity, brief path and sourced constraints;
+company-backed projects retain the company classification and capital inputs they used.
+Do not require a company market price, share count or DCF to report a standalone NPV.
+Missing required project evidence blocks the report instead of being replaced by a guess.
+
+Use accept/reject/marginal, NPV low/base/high in currency, standalone versus synergy value,
+and break-even levels. The project template replaces the company equity bridge and
+value-versus-market-price sections. In `verdict.json`, keep company-only `price`, `gap`,
+`margin_of_safety` and `implied_input` null, with reasons in `inapplicable`; `project` carries
+the identity, context, counterfactual, hurdle-rate basis, outlay and break-even rows copied
+from the investment artifact. The company consistency validator does not validate project
+NPV; report the critic's actual project recomputation and any limited company checks
+separately. Sources and vintages cover the inputs actually used.
+
 ## Six disciplines, every mode
 
 ### 1. Lead with the answer
@@ -54,7 +73,8 @@ A report that opens with company history has buried its own finding.
 A single value per share tells nobody where the value came from. The bridge does. In an
 intrinsic valuation it is the ladder from operating assets to value per share. In a
 restructuring or acquisition it is the value stack: status quo, plus control, plus
-synergy. Both are laid out in `resources/value-bridge-and-range.md`.
+synergy. In project mode show the incremental stream and standalone/with-synergy NPV
+instead of an equity ladder. The company bridges are in `resources/value-bridge-and-range.md`.
 
 Show the line items with their bases. Most disputes between competent analysts happen in
 the bridge, not in the growth forecast, and a bridge on the page is what lets a reader
@@ -63,7 +83,7 @@ find the line they disagree with.
 ### 3. Name the two or three assumptions the answer turns on
 
 Every valuation has dozens of inputs and two or three that decide it. Find them in the
-sensitivity block of `dcf-result.json`: they are the inputs whose plausible range moves
+sensitivity block of `dcf-result.json`, or `investment.json.project` in project mode: they are the inputs whose plausible range moves
 value enough to change the recommendation. Name them, give each a value, a source and a
 range, and say which way the answer flips.
 
@@ -152,8 +172,10 @@ report ships.
 ## What the verdict carries
 
 `verdict.json` is the machine-readable half of the same deliverable, and `G8_reconciled`
-passes only when it states value against price with a margin of safety. Full schemas live
-in `contracts/`. The fields the gate and the report both need:
+passes when it states the mode-specific decision: company value against price and margin
+of safety, or project NPV, range and break-evens. The operational output shape is defined in
+`investment-reconciler`; no separate `contracts/` schema package is shipped. The common
+fields the gate and the report need, subject to the project contract above:
 
 - `mode`, `company`, `currency`, `valuation_date` — copied from `mandate.json`.
 - `recommendation` — the call, in the vocabulary of the mode.

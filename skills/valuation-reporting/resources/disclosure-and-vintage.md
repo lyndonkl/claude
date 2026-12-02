@@ -11,7 +11,8 @@ those two or three in the executive summary and tabulates the rest in an appendi
 
 ### Finding them
 
-Do not guess. The `sensitivity` block of `dcf-result.json` already contains the answer. An
+Do not guess. Use the `sensitivity` block of `dcf-result.json` for a company DCF, or the
+sensitivity and break-even rows in `investment.json.project` for a project. An
 assumption is pivotal when moving it across its plausible range moves value enough to
 change the recommendation. Everything else is detail.
 
@@ -31,7 +32,7 @@ One row per pivotal assumption, with these columns.
 | Value used | the number, with unit and currency |
 | Source | the peer percentile, the industry average, the narrative claim, or the management target |
 | Range tested | the low and high used in the sensitivity |
-| Value effect | value per share at each end |
+| Value effect | value per share, or project NPV in currency, at each end |
 | Flips the call at | the level at which the recommendation changes, where one exists |
 
 Below the table, one sentence per row saying which claim in the narrative supports it. A
@@ -60,8 +61,8 @@ entry or a parenthesis.
 - The `claim`, in the critic's own terms rather than paraphrased into something softer.
 - The `evidence` the critic gave.
 - What was attempted across the reruns, and why it did not resolve.
-- The value effect if the critic is right: value per share under the critic's assumption,
-  beside the base case.
+- The value effect if the critic is right: value per share or project NPV under the critic's
+  assumption beside the base case; state when it was not quantified.
 - Whether it changes the recommendation.
 
 That last line is the one the reader wants. A high-severity finding that does not change
@@ -89,7 +90,10 @@ domain. One table, listing each input, its source, its `as_of` date, and the val
 
 Cover, at minimum: the riskfree rate, the mature equity risk premium, the country risk
 premium table, the default spread table, the synthetic rating table, industry averages,
-the tax rates, the market price and the share count.
+the tax rates, the market price and the share count, where used. For project mode, cover the
+actual brief/cash-flow inputs and hurdle-rate derivation; unused company inputs are
+inapplicable, not missing requirements. Use the project artifact's source/gap record when
+the company data-collection stage was not required.
 
 The reference tables bundled with `cost-of-capital-toolkit` each carry an explicit `as_of`
 field. Read it from the file rather than assuming, and quote it.

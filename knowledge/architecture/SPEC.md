@@ -19,9 +19,11 @@ so the pieces fit. Terminology, file names, JSON keys and gate names here are bi
    when inputs are missing or inconsistent, returning a `blocked` status naming what it needs.
 5. **State is on disk, not in conversation.** Agent-to-agent handoff is always a file with a
    declared schema. This survives context loss and makes reruns cheap.
-6. **Classification precedes everything.** Company type determines which methods are valid.
+6. **Classification precedes company analysis.** Company type determines which methods are valid.
    Running standard machinery on a bank, a distressed firm, or a pre-revenue company produces
-   confident nonsense — the most expensive failure mode in this domain.
+   confident nonsense — the most expensive failure mode in this domain. A standalone project
+   instead requires its explicit project mandate, sourced brief and documented hurdle rate;
+   it does not invent company artifacts to satisfy a company-only gate.
 
 ## 2. Analysis modes
 
@@ -36,8 +38,18 @@ The orchestrator resolves the user request into exactly one mode:
 | `ipo` | What is this private company worth going public? | offer price range |
 | `restructuring` | What is this company worth run differently? | status quo vs optimal + value of control |
 
-Modes share the same substrate: every mode except `project` needs cleaned financials and a
-cost of capital, so those stages are common and mode selects what runs after.
+Modes share the company substrate where it applies. `project` explicitly distinguishes
+`standalone` from `company-backed` in `mandate.project.context`. A standalone project uses a
+sourced brief and documented project hurdle rate. Company-backed projects retain diagnosis,
+statement repair and the capital build when company inputs are needed. Neither route may
+invent missing inputs or silently substitute the firm's average rate for project risk.
+
+The project mandate records `project.name`, absolute `project.brief_path`, `project.context`
+and `project.constraints[]` (rule, reason, source). Standalone constraints include the two
+universal rules and explicit mandate restrictions. The brief records counterfactual, life,
+perspective and incremental cash-flow inputs; its standalone `hurdle_rate` carries value,
+currency, claimholder, business, geography, derivation, source and as-of date. Company-backed
+work additionally honors the diagnostician's compiled constraints.
 
 ## 3. Workspace layout (orchestrator-owned)
 
@@ -112,6 +124,17 @@ dispatching the stages that depend on it.
 | `G7_challenged` | Critic ran; every high-severity finding resolved or explicitly disclosed | verdict |
 | `G8_reconciled` | Verdict written with value vs price and margin of safety | report |
 
+**Project gate predicates.** `G0` accepts project identity in place of a company; `G1`
+requires sourced project inputs. For declared standalone work, `G2` and `G3` are
+`not_applicable` with recorded reasons; company-backed work must pass them normally. `G4`
+requires a documented project rate matching currency, claimholder, business and geography.
+`G5` is the investment analyst's recorded stream preflight before NPV: counterfactual,
+perspective, timing, incremental adjustments and terminal closure. `G6` requires actual
+project script results, NPV, rate basis and sensitivity/break-evens in `investment.json`.
+It does not require shares or an equity bridge. `G7` still requires the critic; `G8` requires
+accept/reject/marginal, NPV/range, break-evens and findings disclosure. The company validator
+has no project-NPV input; its skipped checks cannot certify those gates.
+
 **Loopback rule.** When the critic raises a high-severity finding, the orchestrator reopens the
 owning stage (only that stage and its dependents), increments `attempts`, and re-runs. Cap at
 2 loopbacks per stage; on the third, the finding is disclosed in the report as an unresolved
@@ -119,7 +142,9 @@ risk rather than looping forever.
 
 ## 5. Contracts (abridged schemas)
 
-Full schemas live in `contracts/`. Key shapes every builder must honor:
+No separate `contracts/` schema package is shipped. The owning agents and skill resources
+specify the operational shapes; these abridged shapes are a cross-stage reference. Read the
+actual producer and consumer contracts before constructing an artifact.
 
 **classification.json**
 ```json

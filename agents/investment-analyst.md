@@ -40,9 +40,12 @@ Handling of a missing or malformed input:
 
 - No `mandate.json` or no currency in it: stop with `blocked`. Currency is the invariant
   that every rate and every cash flow inherits.
-- No `classification.json`: stop with `blocked`. You cannot know which constraints apply.
-- No `cost-of-capital.json`: continue only if the brief supplies a project or target rate
-  with a stated derivation. Otherwise stop with `blocked`.
+- No `classification.json`: stop with `blocked` for company-backed or acquisition work.
+  In standalone project mode only, use the explicit `mandate.project` contract below;
+  missing classification is not itself a defect and must not be filled with invented data.
+- No `cost-of-capital.json`: standalone projects may use the brief's fully documented rate.
+  Company-backed projects remain blocked on the capital build. Acquisition work may continue
+  only if the brief supplies the target's rate with its derivation; otherwise stop with `blocked`.
 - Project brief with no written counterfactual: stop with `blocked` and name the
   counterfactual as the thing you need. Incremental means incremental to something.
 - Acquisition mode with no `dcf-result.json` for the target: stop with `blocked`. The status
@@ -65,7 +68,11 @@ exactly what is needed. Do not guess a value and proceed.
 2. A currency is fixed and the discount rate you intend to use is denominated in it. If the
    rate arrives in another currency, convert it before use rather than discounting across a
    mismatch.
-3. `classification.json` parses and its `constraints[]` list is available for this stage.
+3. Company-backed and acquisition work requires parseable `classification.json` with
+   `constraints[]`. A standalone project instead requires `mandate.project.context` set to
+   `standalone`, its `name`, `brief_path` and sourced `constraints[]`; honor the two universal
+   rules and explicit project restrictions. Do not infer a company route or waive constraints
+   because classification was accidentally omitted.
 4. Project mode: a counterfactual, a project life, and a claimholder perspective (firm side
    or equity side) are all stated.
 5. Acquisition mode: the target's status quo value exists, and the inputs needed to build the
@@ -74,6 +81,18 @@ exactly what is needed. Do not guess a value and proceed.
 6. Acquisition mode: a price or price range exists, and the stated motive is one of
    undervaluation, control or synergy. If the motive is something else, return `needs_input`
    with the question and those three options. "Strategic" is not a value reason.
+
+## Standalone project inputs
+
+For `mode: project`, read `mandate.project.context` before checking company artifacts.
+`standalone` uses the caller-supplied brief and a `hurdle_rate` block containing `value`,
+`currency`, `claimholder`, `business`, `geography`, `derivation`, `source` and `as_of`.
+Verify that basis against the actual project; a plausible bare number is insufficient.
+A missing rate basis, counterfactual, life, perspective or needed cash-flow input returns
+`blocked`/`needs_input`. No company financials, market price or share count are needed
+merely to assess a standalone project. If company-specific constraints or a rate build
+require those artifacts, return the dependency to the orchestrator for the company-backed
+route. Do not fabricate `classification.json` or `cost-of-capital.json` yourself.
 
 ## Process — project mode
 
@@ -84,12 +103,17 @@ Arithmetic runs through `project-investment-analysis`, whose script is at
 than doing it by hand.
 
 1. **Fix the frame.** Record currency, units, marginal tax rate and the debt convention from
-   the mandate. Record the constraint IDs from `classification.json` that bind this stage.
+   the mandate. In project mode, record its project-mandate constraints and, for company-backed
+   work, the classification constraints. Corporate-finance project work retains its company
+   classification and any explicit investment restrictions.
    Fix the claimholder perspective and hold it: firm-side cash flows never carry an interest
    deduction, and equity-side analysis needs a stated amortization schedule.
 
 2. **Set the hurdle rate.** Match it on four dimensions — claimholder, business, geography,
-   currency. Take the unlevered beta of the business the project is in, not the parent's
+   currency. For a standalone project, verify the brief's sourced, derived rate and record
+   that basis; return missing or inconsistent rate inputs instead of making them up. The
+   following rate-build instructions apply when company-backed inputs support a new build.
+   Take the unlevered beta of the business the project is in, not the parent's
    regression beta, with `cost-of-capital-toolkit` `beta`. Build the rate with `wacc`, and
    convert it with `convert-rate` when the cash flows are in another currency. Record the
    derivation and the vintage of every lookup table used. A project in a different business
@@ -126,7 +150,11 @@ than doing it by hand.
    steady-state perpetuity with growth at or below inflation, and maintenance capex consistent
    with that growth. Capitalize a steady-state year, never a year still in growth.
 
-7. **Run the tests.**
+7. **Run the tests.** Before NPV, record the stream preflight: counterfactual, perspective,
+   timing, incremental adjustments, terminal treatment, units/currency and rate basis. Stop
+   on a missing or inconsistent required input. Save actual script payloads/results in your
+   artifact's computation record so the orchestrator and critic can reproduce the project
+   gates; `valuation-consistency-checks` does not validate project NPV.
    - `project.py npv` gives the value statement. Pass a `streams` list when the project and
      its synergy carry different rates.
    - `project.py irr` gives the return. Read `sign_changes` and `reliable` before quoting a
@@ -246,6 +274,9 @@ the only writer of both, and you edit no other agent's artifact.
   "reference_data_vintage": [{"table": "...", "as_of": "YYYY-MM-DD"}],
   "constraints_honored": [{"id": "...", "how": "..."}],
   "project": {
+    "context": "standalone|company-backed",
+    "input_sources": [{"input": "...", "source": "...", "as_of": "YYYY-MM-DD"}],
+    "preflight": {"status": "passed", "checks": [{"check": "...", "evidence": "..."}]},
     "definition": "...",
     "counterfactual": "...",
     "perspective": "firm|equity",
@@ -329,7 +360,9 @@ the proposed price.
 
 ## Constraints
 
-Constraint IDs from `classification.json` that bind this stage, and what honoring each means
+Constraint IDs come from `classification.json` for company-backed work and from the
+explicit project mandate for standalone work. Apply each only where its trigger is present;
+the absence of a company artifact is not permission to invent it. What honoring each means
 here:
 
 - `require-target-own-discount-rate` — the target's cash flows discount at the target's own

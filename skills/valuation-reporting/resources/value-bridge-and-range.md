@@ -4,6 +4,11 @@ Three presentation problems recur in every mode. How to show where the value cam
 How to show how uncertain it is. How to compare it with a market price without claiming
 more than the analysis supports.
 
+For project mode, follow `template-project.md`: the incremental cash-flow stream and
+standalone/with-synergy NPV explain value creation. There is no company equity ladder or
+market-price comparison unless the mandate separately includes that analysis. Apply the
+range guidance to project NPV, with break-evens replacing the market-price gap.
+
 ## The two bridges
 
 The word covers two different tables. Both are called bridges and both belong in a report,

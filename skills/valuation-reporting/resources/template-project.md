@@ -34,7 +34,10 @@ flows never deduct interest.
 
 ### 3. The hurdle rate
 
-From `05-capital/`. The rate used, and the argument that it matches this project's business
+From `investment.json.project.hurdle_rate`, with its recorded derivation and source.
+For standalone projects this traces to the supplied brief; for company-backed projects it
+also traces to the supplied capital build. Do not require `05-capital/` for a standalone
+brief with a complete rate basis. State the rate used and why it matches this project's business
 risk rather than the company average. A single company-wide rate lets safe divisions
 subsidize risky ones and tilts the firm toward its riskiest businesses.
 
@@ -75,8 +78,9 @@ growth requires more.
 ### 6. The tests
 
 Net present value first, because it is the decision rule. Then the internal rate of return
-with the count of sign changes noted, because more than one sign change means more than
-one rate and the reader should know the number is unusable.
+with the sign-change count, roots and reliability flag. More than one sign change can
+produce multiple roots; it does not guarantee them. Treat an unreliable IRR as descriptive
+and decide on NPV at the actual hurdle rate.
 
 Where projects are being compared, name the ranking rule and why it applies: different
 scale means net present value; different lives means equivalent annuities or replication;
@@ -121,7 +125,9 @@ with this forecast.
 
 ### 10. Unresolved findings, sources and vintages
 
-See `disclosure-and-vintage.md`.
+See `disclosure-and-vintage.md`. Use the actual project/brief sources and rate dates;
+company market prices, share counts and unused company reference tables are inapplicable.
+Missing project sources or an unreviewed NPV are gaps to resolve, not zero-valued inputs.
 
 ## What the reader will check
 
