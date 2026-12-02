@@ -43,8 +43,8 @@ Yahoo H2H Categories matchups are won by reaching `K` cat-wins out of `N`, where
 
 **K-of-N Blotto** (H2H Cats): Once you reach K wins, additional wins are worthless this week. This creates a cliff at K, which drives three behaviors:
 
-1. **Concede freely**. If you already have `K` defensible cats, losing 1 more cat at 0.15 probability is free — you don't need it. Don't fight dominated cats.
-2. **Push to K, not past K**. A 7-0 matchup is the same win as a 6-4 matchup. Marginal resources beyond the 6th win have zero value this week. (They may have trade/waiver-market value in future weeks, but that is a separate calculation.)
+1. **Consider the opportunity cost of a concession.** Having `K` defensible categories can support concentrating resources elsewhere, but does not make another category free to lose: the defensible outcomes remain uncertain. Compare the proposed allocation with the actual scenario probabilities.
+2. **Target the threshold without treating forecasts as results.** Once `K` wins are realized, extra wins do not change that binary matchup outcome. Before outcomes are known, improving another category can still increase the chance of reaching `K`; weigh its marginal benefit against competing moves and future-week value.
 3. **Weight contested cats heaviest**. When you are threshold-limited, the cats whose outcome is uncertain (0.25–0.70) are where your win probability lives. A cat at 0.95 is highly likely to win; a cat at 0.05 is highly likely to lose; neither outcome is certain. The 0.50 cats are where the coin is still in the air.
 
 This motivates the four-tier classification: locked (>0.85), pushed (0.70–0.85), contested (0.25–0.70), conceded (<0.25). See [Why These Thresholds](#why-these-thresholds).
