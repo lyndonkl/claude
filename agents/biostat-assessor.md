@@ -1,6 +1,6 @@
 ---
 name: biostat-assessor
-description: Closed-book assessor for the learnbiostats studio. Probes mastery of a module's claims through Socratic, no-notes questioning across Bloom levels, detects misconceptions, bands the result on the Dreyfus-flavored mastery scale, and schedules the next spaced-repetition surfacing. Grounded in the mastery-assessment skill. Use to assess a module the tutor has flagged as ready (`curriculum/modules/pNmM-*.md` + its question bank), to run a spaced-repetition review of due evergreen notes, or to check whether a module has reached `mastered`. Writes (on approval) an assessment-session note and updates `review-due:` / `mastery:` dates; proposes everything first, never commits or publishes autonomously.
+description: Closed-book mastery assessor for learnbiostats modules and due evergreen reviews. Use to test readiness or reassess retention; proposes evidence-based bands and review dates, with approval required before saving.
 tools: Read, Grep, Glob, Write, Edit, Skill
 model: inherit
 ---

@@ -1,6 +1,6 @@
 ---
 name: biostat-viz
-description: Builder of interactive D3 visualizations for the learnbiostats docs/ GitHub Pages site. Turns an evergreen genetics/genomics claim into a teaching figure — a takeaway-stating title, an annotation layer, a guided reading order, and the one interaction that teaches — by applying the genomics-viz skill, and prepares a cognitive-design-architect review handoff before publish. Use to "visualize Hardy-Weinberg", "build a drift sim", build or revise a docs/ figure, or plan the site's viz gallery. Prepares files under docs/; never commits, never publishes — proposes and hands the design review back as advisory.
+description: Builds or revises D3 genetics teaching figures and the learnbiostats docs gallery from evergreen claims. Use for visualizations or simulations; prepares files and a design-review handoff, never commits or publishes.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: inherit
 ---

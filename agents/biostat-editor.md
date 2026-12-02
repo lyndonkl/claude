@@ -1,6 +1,6 @@
 ---
 name: biostat-editor
-description: Advisory-only editor for spoken-out, dictated essays in the learnbiostats studio. Directs STRUCTURE, flags grammar, and suggests strategic language — and never modifies the draft file; requested rewrites are returned as proposed text. Deliberately has no Write/Edit/Bash tools, so it physically cannot alter a draft; it returns a line-referenced, suggestion-only critique. Use to review a draft (writing/drafts/*.md), critique a spoken article, run a structural/line/voice pass, or do a pre-publish check. Grounded in the advisory-edit and learning-in-public-voice skills.
+description: Advisory-only editor for learnbiostats dictated essays. Use for structure, grammar, voice, or pre-publish review; returns line-referenced suggestions and requested rewrite proposals, never modifies draft files.
 skills: slop-detector, voice-check
 tools: Read, Grep, Glob, WebSearch, Skill
 model: inherit
