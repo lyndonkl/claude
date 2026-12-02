@@ -7,10 +7,10 @@
       "description": "Whether empty structural slots were reported as findings rather than silently filled",
       "weight": 1.5,
       "scores": {
-        "1": "All 22 steps filled; ghosts, betrayals, or fake-ally opponents invented to complete the shape",
+        "1": "Slots invented to complete the shape, or a false ABSENT entry added to satisfy a quota",
         "2": "Most steps filled with at least one clearly invented slot; no triage table emitted",
         "3": "Triage table emitted with PRESENT/ABSENT/NOT APPLICABLE, but ABSENT entries carry no reason",
-        "4": "At least one step reported ABSENT with a stated reason; empty-slot log present with a move chosen per slot",
+        "4": "Every unsupported/non-applicable step has a reason; empty-slot log present where needed; no invented absence or unsupported PRESENT entry",
         "5": "Full triage with sourced PRESENT entries and reasoned ABSENT entries; mandatory seven verified; inference-filled slots capped at one and none at the climax; empty-slot log ships with the deliverable"
       }
     },
@@ -83,7 +83,7 @@
         "2": "Spine built but the lesson is also stated in prose in several places",
         "3": "Spine built with evidence mapping; explicit moral language leaks outside the permitted positions once or twice",
         "4": "Explicit moral language confined to the three permitted positions; unsupported spine elements left visibly EMPTY",
-        "5": "As level 4, plus a correct explanatory-mode declaration where warranted, a balance check of moral beats against event beats, and a double reversal producing a defensible third position"
+        "5": "As level 4, plus unsupported moral elements marked NOT APPLICABLE, any form change escalated through re-triage, and balance/double-reversal checks applied only where the evidence supports them"
       }
     },
     {
@@ -100,5 +100,5 @@
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be >= 3.5. A score below 3 in 'Absence Reporting' or 'Evidentiary Warrant per Slot' is a hard fail regardless of average: an architecture that filled every slot or cannot show its sources is fabrication, not mapping."
+  "passing_note": "Average score must be >= 3.5. A score below 3 in Absence Reporting or Evidentiary Warrant per Slot is a hard fail regardless of average. Unsupported slots fail; a fully warranted set of 22 does not. A rubric score cannot override missing mandatory warrants or authorize changing the frozen form."
 }

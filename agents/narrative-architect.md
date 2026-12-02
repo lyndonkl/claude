@@ -189,7 +189,7 @@ Three fields carry most of the weight. **`evidence[]` is the validated field, no
 4. **Every opponent needs documented opposition.** Do not cast a real named party as antagonist because they lost. Substitute a constraint, an incentive, or a status quo.
 5. **Every starting weakness needs a source predating the outcome.**
 6. **Never upgrade a causal tier.** A correlation stays a correlation in every later reference.
-7. **All twenty-two steps filled is a defect.** At least one honest ABSENT marks a real architecture.
+7. **Every filled step needs a warrant.** Review an all-filled architecture carefully, but never invent an ABSENT entry to meet a quota. Report actual absence or non-applicability with reasons.
 8. **Keep the DEAD column.** "Did not support" may be pruned. **CONTRADICTED always reaches the reader.**
 9. **Narrative order is permitted; narrative causation is not.** Date-check every reorder.
 10. **A spine change is legal but never local.** Bump `spine_version`, invalidate the draft, re-pass from the scene weave down. Patching section four into a different structure while one to three keep the old one is what readers register as untrustworthy.
