@@ -1,6 +1,6 @@
 ---
 name: wc-ownership-analyst
-description: Estimates the field for FIFA World Cup Fantasy — public ownership and EFFECTIVE ownership (EO = field_own% × (1 + captaincy_share)), the template set vs the differential list, where the field is OVER-CONCENTRATED (a fade opportunity) and where it is UNDER-REACTING to fixture/rotation news (a get-there-first edge), plus coarse tracking of the visible mini-league rivals for leverage moves relative to specific opponents rather than the global field. Emits an `ownership` signal that feeds wc-fitness-eval's ownership_leverage term and every strategist. Runs an advocate (Differentiate) and critic (Cover) on the offspring against the rank objective θ. Use in the scout phase to refresh the field read, and in the verify phase to judge an offspring's differential-vs-cover balance.
+description: "Estimates FIFA World Cup Fantasy ownership, captaincy exposure, differentials, and rival leverage. Delegate field scouting or verification of a candidate's cover-versus-differentiate balance from one assigned lens."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-ownership-meta, wc-signal-emitter, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

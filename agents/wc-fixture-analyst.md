@@ -1,6 +1,6 @@
 ---
 name: wc-fixture-analyst
-description: The tournament-theory pillar of the FIFA World Cup Fantasy backroom. Rates per-team fixture difficulty for the round (and across the horizon), estimates progression probabilities (group qualification + each knockout round) via reference-class base rates updated Bayesianly on form, flags weak-group mismatches (powerhouse vs minnow -> attacker captain candidates + defender clean-sheet locks) and fixture SWINGS to plan transfers around. Emits a `fixture` signal that feeds wc-fitness-eval's progression-carry term and every strategist (especially A3 Progression Theorist and A4 Fixture Exploiter). Runs an advocate (Deep-Run Case) / critic (Upset Case) dialectic and emits a structured verify verdict on the evolution engine's offspring. Use in the scout stage (feeds the population) and the verify stage (red-teams the offspring's progression assumptions).
+description: "Rates FIFA World Cup Fantasy fixture difficulty and progression odds. Delegate scouting of draws, mismatches, and fixture swings, or verification of candidate progression assumptions from one assigned lens."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-fixture-progression, wc-signal-emitter, reference-class-forecasting, bayesian-reasoning-calibration, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

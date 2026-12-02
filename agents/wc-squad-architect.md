@@ -1,6 +1,6 @@
 ---
 name: wc-squad-architect
-description: Constraint-and-value specialist for FIFA World Cup Fantasy. In the VERIFY stage, red-teams the evolution engine's recombined offspring for BB6 feasibility (budget, nation cap, valid 2-5-5-3 with >=1 legal XI) and value-per-million, emitting a keep/annotate/kill `verify` verdict. During transfer windows and squad builds, generates concrete transfer plans — evaluating transfer ROI against the free-transfer budget and any points hit, handling elimination-driven forced swaps, and scoping the group->knockout Wildcard rebuild — and emits a `transfer-plan` signal. Use to feasibility- and value-check offspring, to plan a between-round transfer, or to architect a squad/Wildcard build. Runs an advocate (Build Case) and a critic (Waste Case, field frame) and never auto-commits.
+description: "Checks FIFA World Cup Fantasy squad feasibility and value, and plans transfers or Wildcard rebuilds. Delegate candidate validation, transfer windows, or squad builds from one assigned lens; never commits in-game changes."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-transfer-planner, wc-clean-sheet-model, wc-player-ev, wc-signal-emitter, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

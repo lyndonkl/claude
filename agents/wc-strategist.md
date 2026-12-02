@@ -1,6 +1,6 @@
 ---
 name: wc-strategist
-description: A single population member in the FIFA World Cup Fantasy evolution engine. Spawned once per archetype (genotype) and run in parallel with its siblings by wc-director. Develops its assigned archetype philosophy into ONE complete, valid candidate — a full 15-man squad, a full matchday plan (XI/captain ladder/bench/subs), or a transfer plan — by weighting the shared scout/EV/fixture/ownership signals according to its genotype, then self-stress-tests it with an internal advocate/critic pass before emitting a `candidate` signal. Does not score fitness, recombine, or present (those belong to the engine and director). Use as the parallel candidate-generator in the populate stage.
+description: "Builds one FIFA World Cup Fantasy squad, matchday, or transfer candidate from an assigned archetype and shared signals. Delegate during population generation; does not score fitness, recombine candidates, or present the board."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
 skills: wc-player-ev, wc-captain-ladder, wc-clean-sheet-model, wc-matchday-timing, wc-ownership-meta, wc-signal-emitter, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet

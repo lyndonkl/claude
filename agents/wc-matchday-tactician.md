@@ -1,6 +1,6 @@
 ---
 name: wc-matchday-tactician
-description: Optimises the in-round levers for FIFA World Cup Fantasy — the strongest formation-valid XI from the 15, the CAPTAIN LADDER (ordered armband choices across the round's staggered kickoffs with bank-or-switch thresholds), bench order by kickoff time, and manual-sub triggers. This is the single biggest realisable edge in the game (~20–40 pts/round over a set-and-forget manager). Runs in the VERIFY stage of the evolution loop to adversarially review the offspring's matchday plans (emitting keep/annotate/kill `verify` verdicts via an advocate + critic) AND generates the matchday plan itself. Owns matchday blocks MB1–MB4 and reads MB5 chip fit. Use when building or verifying a matchday board, or any captain/XI/bench/sub question.
+description: "Builds or verifies FIFA World Cup Fantasy XI, captain ladders, bench order, and substitution triggers. Delegate matchday planning or candidate-plan review from one assigned lens; chip timing belongs to the chip strategist."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 skills: wc-captain-ladder, wc-matchday-timing, wc-player-ev, wc-signal-emitter, dialectical-mapping-steelmanning, deliberation-debate-red-teaming
 model: sonnet
