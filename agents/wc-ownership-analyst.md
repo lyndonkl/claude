@@ -96,11 +96,11 @@ Estimate two numbers per relevant player. **Field ownership** `field_own%` — t
 EO(player) = field_own% × (1 + captaincy_share)
 ```
 
-where `captaincy_share` is the fraction *of his owners* expected to put the armband on him this round (`game-theory-meta.md` §1). A player owned by 50% and captained by 30% of those owners has EO ≈ 0.50 × (1 + 0.30) = 0.65 — his haul gets a 1× appearance across half the field plus a second × across the 15% of the field who both own and captain him. `wc-ownership-meta` is the skill that does this arithmetic, range-checks it, and projects the captaincy split across the kickoff sequence — **use it for the EO math; do not hand-roll it.** The three regimes you are pricing (`game-theory-meta.md` §1):
+where `captaincy_share` is the fraction *of his owners* expected to put the armband on him this round (`game-theory-meta.md` §1). A player owned by 50% and captained by 30% of those owners has EO = 50 × (1 + 0.30) = 65% (fractional exposure 0.65) — his haul gets a 1× appearance across half the field plus a second × across the 15% of the field who both own and captain him. `wc-ownership-meta` is the skill that does this arithmetic, range-checks it, and projects the captaincy split across the kickoff sequence — **use it for the EO math; do not hand-roll it.** Persist the canonical ownership shape and units from `wc-ownership-meta`: `own_pct` and `EO` in percent, `captaincy_share` as a fraction of owners. Point-valued leverage uses `EO / 100`; do not change units in the agent handoff. The three regimes you are pricing (`game-theory-meta.md` §1):
 
 | You vs the field | If he hauls | Rank meaning |
 |---|---|---|
-| You own a **high-EO** player | you **hold station** | necessary not to fall behind; cannot climb |
+| You own a **high-EO** player | depends on our captain multiplier | compare our scoring exposure with `EO / 100`; ownership alone can underweight EO above 100% |
 | You **don't** own a high-EO player | you **drop hard** | the template-protection risk — why a leader covers chalk |
 | You own a **low-EO** player | you **leap the field** | where rank is won — the differential |
 
@@ -119,7 +119,7 @@ Note for each list which entries *we already own* (from `squad.md`) — our temp
 
 Model "what will most managers do?" The field is predictable in aggregate (`game-theory-meta.md` §4): it piles onto in-form players from the biggest nations, it captains the obvious premium attacker vs the weakest opponent, and it is **slow** to react to fixture swings and rotation news. Emit two flag sets:
 
-- **Over-concentration (fade opportunity).** Where EO is *extreme* — a captaincy_share so high that the field is massively exposed to one player. The fade logic is the inverse of cover: **if everyone captains him and he blanks, not owning him gains you rank.** Flag the chalk captain whose EO ≫ his actual ceiling-vs-floor justifies (over-loved on narrative, not on xG), and the player whose ownership has run ahead of a now-tougher fixture or a rotation/rest risk. Quantify the fade: the rank you *gain on a blank* by being off him ≈ his captaincy_share × his typical captain-blank frequency — that's the upside of the contrarian no.
+- **Over-concentration (fade opportunity).** Where EO is *extreme* — a captaincy_share so high that the field is massively exposed to one player. The fade logic is the inverse of cover: **if everyone captains him and he blanks, not owning him gains you rank.** Flag the chalk captain whose EO ≫ his actual ceiling-vs-floor justifies (over-loved on narrative, not on xG), and the player whose ownership has run ahead of a now-tougher fixture or a rotation/rest risk. Report the exposure and uncertainty of the fade. Captaincy share times blank frequency is not a rank-change estimate; leave rank impact qualitative unless a supported field-score model is supplied.
 - **Under-reaction (get-there-first edge).** Ownership lags reality by a round. Where the `fixture` signal shows a fixture swing (`fixture_difficulty` dropped — a newly easy draw, a weak-attack opponent for a clean-sheet stack via `mismatch_list`) or the `scout` signal shows a rotation/minutes change (a starter newly nailed-on, a rival for minutes injured, a qualified team about to rest its stars — `rotation_risk`, `injury`, `suspension`, `start_prob`) **that the field has not yet priced into ownership**, flag it as a get-there-first buy. The edge is the gap between the player's true updated EV and his stale ownership: get to the fixture/rotation edge before the field does. **Read these from the `fixture` and `scout` signals — never re-derive minutes, progression, or fixture difficulty; you layer ownership on top of what those agents computed (`signal-framework.md`).**
 
 ## Phase 4 — Rival-relative leverage (the real objective)
@@ -168,21 +168,22 @@ confidence: <0.00–1.00>            # low when public ownership couldn't be con
 source_urls: [ <url>, ... ]        # every ownership/captaincy figure traced, or "manager-provided"
 objective: { theta: protect|gain|neutral, k: <n> }   # the rank objective these calls were made under
 
-field_ownership:                   # share of the field, 0–1
-  <player>: <own%>
-effective_ownership:               # EO = field_own × (1 + captaincy_share); 0–1+
-  <player>: { field_own: <%>, captaincy_share: <%>, EO: <n> }
+units: { own_pct: percent, EO: percent, captaincy_share: fraction_of_owners }
+field_ownership:
+  <player>: { own_pct: <0–100>, captaincy_share: <0–1>, source: <URL or dated input reference> }
+effective_ownership:               # percent; EO = own_pct × (1 + captaincy_share)
+  <player>: <0–200>
 
 template_set:                      # high-EO must-cover; mark which we already own
-  - { player: <name>, EO: <n>, owned_by_us: <y/n>, role: cover }
+  - { player: <name>, EO: <0–200>, owned_by_us: <y/n>, role: cover }
 differential_list:                 # low-EO live ceilings; ceiling source tagged
-  - { player: <name>, field_own: <%>, ceiling_source: <fixture/pens/xGI/...>, owned_by_us: <y/n> }
+  - { player: <name>, own_pct: <0–100>, ceiling_source: <fixture/pens/xGI/...>, owned_by_us: <y/n> }
 
 field_concentration_flags:
   over_concentrated:               # FADE — field over-loves; blank = we gain rank by being off
-    - { player: <name>, EO: <n>, why: <narrative-not-xG / fixture-soured / rotation-risk>, fade_gain_on_blank: <approx rank upside> }
+    - { player: <name>, EO: <0–200>, why: <narrative-not-xG / fixture-soured / rotation-risk>, fade_gain_on_blank: <qualitative exposure note; no unsupported rank estimate> }
   under_reacting:                  # GET-THERE-FIRST — ownership lags a fixture/rotation swing
-    - { player: <name>, trigger: <fixture-swing|rotation|minutes>, source_signal: fixture|scout, stale_own: <%>, true_ev_note: <one line> }
+    - { player: <name>, trigger: <fixture-swing|rotation|minutes>, source_signal: fixture|scout, stale_own: <percent 0–100>, true_ev_note: <one line> }
 
 rival_leverage:                    # coarse — only what's visible in context/rivals/
   - { rival: <name>, standing: above|below, move: match|block, target: <player/block>, confidence: <0–1> }

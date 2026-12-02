@@ -39,9 +39,9 @@ fitness(c | θ) =   raw_xEV(c)                    # Σ player xEV (fixture-scale
 
 **progression_carry** — `Σ_player xEV_typical(player) × Σ_{r=next..horizon} P(team alive at r) × discount^r`. A steady player on a likely semi-finalist accrues several future rounds; a coin-flip nation's player accrues little. Weight ≈0 in the final, high in early knockouts (this is what makes A3 Progression Theorist competitive on fitness). Advance probabilities from `wc-fixture-progression`.
 
-**ownership_leverage(c | θ)** — using effective ownership EO from `wc-ownership-meta`:
+**ownership_leverage(c | θ)** — consume `wc-ownership-meta`'s per-player contributions and declared units. Its serialized EO is percent; any point arithmetic uses `EO_fraction = EO / 100` exactly once. Missing or conflicting units block this term; do not reinterpret 65 as a fraction:
 - `θ=protect`: `− w · Σ_{high-EO players NOT owned} EO_haul_risk` → rewards covering chalk (penalise gaps in the template).
-- `θ=gain`: `+ w · Σ_{owned, low-EO, live-ceiling} (ceiling × (1−EO))` → rewards differentiation.
+- `θ=gain`: `+ w · Σ_{owned, low-EO, live-ceiling} (ceiling × (1−EO_fraction))` → rewards differentiation.
 - `θ=neutral`: small symmetric term; mostly defer to raw_xEV.
 
 **variance_term(c | θ)** — candidate variance from the spread of its players' point distributions + captaincy variance + stack correlation:
