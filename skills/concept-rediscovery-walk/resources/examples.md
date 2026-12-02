@@ -100,7 +100,7 @@ One full walked dialogue per pattern. Use these as both examples and templates �
 
 **Verification rung:** What does softmax of (10, 0, 0) look like? What about (1, 0, 0)? What's that telling you?
 
-**Learner:** (10, 0, 0) gives almost (1, 0, 0). (1, 0, 0) gives something like (0.58, 0.21, 0.21). It's like… the bigger the gap between scores, the more confident the distribution.
+**Learner:** (10, 0, 0) gives almost (1, 0, 0). (1, 0, 0) gives something like (0.58, 0.21, 0.21). It's like… the larger the score gap, the more concentrated the output distribution; that does not by itself establish calibrated confidence.
 
 **Coach:** Exactly. Softmax is a *soft* argmax — sharper at high contrast, flatter at low contrast. That's the intuition the formula encodes.
 
@@ -126,7 +126,7 @@ This is three single-concept walks fused at the end.
 
 **Learner:** Dot product?
 
-**Coach:** Yes — high dot product = good match. So for each pair of tokens (i, j), we compute Qᵢ · Kⱼ. Stack these into a matrix; you get QKᵀ — every query meeting every key. Now we have a similarity score for every pair. But these scores aren't yet probabilities — what would we apply to make them mixing weights?
+**Coach:** For this learned matching rule, larger dot products get larger weights. Standard scaled attention divides Qᵢ · Kⱼ by √dₖ and may add a mask; take scale 1 and no mask for this small example. Stack these into a matrix; you get QKᵀ — every query meeting every key. Now we have a similarity score for every pair. But these scores aren't yet probabilities — what would we apply to make them mixing weights?
 
 **Learner:** Softmax, row-wise.
 
@@ -138,9 +138,9 @@ This is three single-concept walks fused at the end.
 
 **Verification rung:** If token i's query Qᵢ is exactly aligned with token j's key Kⱼ and orthogonal to all the others, what's token i's output?
 
-**Learner:** Just Vⱼ. Token i pulls only from token j.
+**Learner:** Just Vⱼ?
 
-**Coach:** Right — perfect content-based addressing. The whole mechanism is a soft, learned database lookup.
+**Coach:** Test that: scores (1, 0, 0) give weights about (0.576, 0.212, 0.212), so the other values still contribute. Alignment alone is not enough. Only a sufficiently large score gap relative to the other keys makes the output approximately Vⱼ; finite unmasked scores do not produce exact hard selection.
 
 ---
 
@@ -208,7 +208,7 @@ PCA is just: take the covariance matrix, find its eigenvectors, project onto the
 
 **Learner:** Should be 0 if q = p. Bigger if q is far from p. ...non-negative?
 
-**Coach:** Good. And it should especially punish q for putting low probability on the *true* class. If the true class is class 3 and q says P(class 3) = 0.001, that should hurt a lot.
+**Coach:** Zero at p = q describes a divergence; cross-entropy instead has minimum H(p), which is zero only for one-hot p. For a one-hot label, consider log loss: it should especially punish q for putting low probability on the *true* class. If the true class is class 3 and q says P(class 3) = 0.001, that should hurt a lot.
 
 **Learner:** So we want something that blows up as q(true class) → 0?
 
@@ -216,13 +216,13 @@ PCA is just: take the covariance matrix, find its eigenvectors, project onto the
 
 **Learner:** −log? log(0) = −∞, so −log(0) = +∞.
 
-**Coach:** Yes. So for a one-hot true label, the loss is just −log q(true class). For a general distribution p, weight each class by how true it is: −Σᵢ pᵢ log qᵢ. That's cross-entropy. You derived it from "punish low probability on truth."
+**Coach:** Yes. So for a one-hot true label, the loss is just −log q(true class). For a general distribution p, weight each class by how true it is: −Σᵢ pᵢ log qᵢ. That is cross-entropy, obtained by choosing log loss and averaging under p. Other proper scoring rules exist; the informal preference alone does not uniquely derive log loss.
 
 **Verification rung:** If p and q are identical, what's the cross-entropy? Will it be zero?
 
 **Learner:** ...let me check. If p = q = (0.5, 0.5), it's −0.5 log 0.5 − 0.5 log 0.5 = log 2. Not zero.
 
-**Coach:** Right — cross-entropy of p with itself is the *entropy* of p, which is non-zero unless p is one-hot. The thing that's zero when p = q is *KL divergence*: KL(p‖q) = cross-entropy − entropy. Cross-entropy is "loss"; KL is "distance" (sort of — it's not symmetric). That asymmetry is its own walk.
+**Coach:** Right — cross-entropy of p with itself is the *entropy* of p, which is non-zero unless p is one-hot. The thing that's zero when p = q is *KL divergence*: KL(p‖q) = cross-entropy − entropy. Cross-entropy is "loss"; KL is a divergence, not a metric. That asymmetry is its own walk.
 
 ---
 

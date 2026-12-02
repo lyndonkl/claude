@@ -66,11 +66,11 @@ One filled-in template per major concept. Each shows the four blocks (geometric,
 
 ## Softmax
 
-**Geometric view.** Softmax takes a vector of arbitrary real "scores" and bends it onto the *simplex* — the surface of all valid probability distributions over the same number of outcomes. At low contrast (scores close together), it lands near the center of the simplex (uniform). At high contrast (one score much bigger), it lands near a corner (concentrated on one outcome). It's a *soft* version of argmax.
+**Geometric view.** Softmax takes a vector of arbitrary real "scores" and bends it onto the *simplex* — the set of all valid probability distributions over the same number of outcomes. At low contrast (scores close together), it lands near the center of the simplex (uniform). At high contrast (one score much bigger), it lands near a corner (concentrated on one outcome). It's a *soft* version of argmax.
 
 **Algebraic view.** softmax(x)ᵢ = exp(xᵢ) / Σⱼ exp(xⱼ). Exponential ensures positivity; normalization ensures sum-to-1.
 
-**Bridge.** The exp-then-normalize formula *is* the projection onto the simplex with sharpening, because exp amplifies score differences (more contrast → more extreme distribution) and the normalization places the result on the simplex.
+**Bridge.** Exponentiation gives positive entries and normalization makes them sum to one, placing finite-score outputs in the simplex interior. This is not Euclidean projection onto the simplex: already-normalized probabilities generally change under softmax. Increasing all score gaps with a positive scale sharpens toward maxima; it does not demonstrate calibration.
 
 **Verify on a tiny example.** x = (10, 0, 0). exp gives (e¹⁰, 1, 1) ≈ (22026, 1, 1). Normalize: ≈ (1.000, 0, 0). Almost a corner of the simplex. Now x = (1, 0, 0): (e, 1, 1) ≈ (2.72, 1, 1). Normalize: ≈ (0.58, 0.21, 0.21). Center-ish of the simplex. Confirms the "sharper at high contrast" picture.
 
