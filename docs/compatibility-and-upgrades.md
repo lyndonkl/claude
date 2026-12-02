@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.5` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `3.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.5`, then start a fresh Claude session. Refreshing
+Check the reported version is `3.0.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,44 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 3.0.0: caller contract migration
+
+This release keeps all 85 agents and 270 skills, including their names. It corrects
+workflow dependencies, evidence/approval gates, numerical examples and executable
+helpers. The major version reflects changed handoff requirements: custom callers
+must read the updated contracts instead of reusing old artifacts unchanged.
+
+- **Valuation:** pass the required stage inputs and preserve separate named
+  scenario paths for policy/investor comparisons. Supply the project mandate's
+  context for project analysis. Missing, malformed or unsupported inputs block
+  the affected calculation; skipped checks are not proof of a complete valuation.
+- **World Cup:** discovery produces personnel inputs before team clean-sheet
+  modeling and player evaluation. Supply numerical `p_play` and unconditional
+  `p60` with `0 ≤ p60 ≤ p_play ≤ 1`; convert a conditional 60-minute probability
+  once. Keep expected-point penalties signed, eligibility explicit, and the
+  clean-sheet/conceding distribution coherent. Update external workspace schemas
+  and consumers together; do not treat missing distributions or scores as zero.
+- **Household imports and forecasts:** provide source identity/coverage for
+  deduplication, signed cash amounts, recurring transaction IDs and calendar
+  recurrence rules. Forecast accounts need a reconciled closing date
+  (`balance_as_of`) and covered historical intervals. Preserve repeated legitimate
+  charges; fuzzy matches require review. Rebuild old recurring artifacts against
+  the current contract before forecasting from them.
+- **Publication and literature:** pass the requested clustering mode and its
+  actual records, summaries or extraction evidence. Preserve run status and
+  artifact paths on partial completion. Technical reviews need a real digest
+  receipt bound to the reviewed revision or an explicit incomplete identity
+  check. Proposed section voice rules stay inactive until writer approval.
+- **Symmetry workflows:** keep candidate, supported, refuted and unassessed
+  states distinct. Supply the transformation actions and task/model evidence the
+  selected validation path requires; names of tests are not execution results.
+  Review changed template interfaces before copying them into a project.
+
+Local validation covers repository structure, relevant script/fixture behavior
+and independently checked instruction changes. It does not establish live Claude
+routing or end-to-end acceptance, and supporting-resource review is not exhaustive.
+No output styles or replacement readability feature are included.
 
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
