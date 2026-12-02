@@ -67,10 +67,10 @@ For each file in `inbox/` (excluding `.processed/`), run the full chain via `ing
 1. `normalize-format` — format-specific parse to clean markdown + partial frontmatter
 2. `tag-by-topic` — assign 1–4 topic tags from the controlled vocabulary
 3. `score-intuition-density` — 0–10 score from 8 concrete signals
-4. `dedupe-against-corpus` — fingerprint match + near-match linking
+4. `dedupe-against-corpus` — normalized-body fingerprint match + near-match proposals per chunk; whole-source identity is separate
 5. Write the seed file + frontmatter + changelog line
 6. `update-topic-ledger` — per topic tag
-7. After verifying the seed, ledger, state, and changelog writes, move the intact inbox file to `.processed/` using Bash. A failed write leaves the source in the inbox for recovery; never claim the move without checking both paths.
+7. Follow `ingest-inbox-item`'s recovery sequence: verify every chunk's seed/duplicate target, permitted backlinks, ledger, changelog and ready-to-archive state before moving the intact source to an unused `.processed/` path. Verify both paths and the archived fingerprint, then mark the source completed. A failed final state write may occur after a successful move; report the actual state and reconcile on retry, never blindly reingest or increment counts twice.
 
 ### Step 2: Stale sweep
 
@@ -109,7 +109,8 @@ source:
   type: inbox-note | claude-conversation | claude-code-session | readwise-highlight | transcript | link-capture | draft-scrap
   original_path: inbox/...
   ingested_at: ISO8601-with-offset
-  fingerprint: sha256:...
+  fingerprint: sha256:... # normalized seed body, excluding generated frontmatter
+  source_fingerprint: sha256:... # original source bytes; shared across its chunks
 topics: [tag1, tag2, ...]  # 1-4 from controlled vocabulary
 intuition_density:
   score: 0-10
