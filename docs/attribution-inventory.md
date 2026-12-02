@@ -1,10 +1,18 @@
-# Attribution inventory and licensing decisions
+# Attribution inventory and license scope
+
+The maintainer selected the [MIT License](../LICENSE) on December 1, 2026 for
+the repository's original code, agent and skill definitions, and documentation.
+The standard license text is in the root `LICENSE` file; plugin metadata declares
+the SPDX identifier `MIT`.
+
+This grant covers original material the copyright holders have authority to
+license. It does not relicense third-party source material, override upstream
+terms, or establish permission for unreviewed adaptations. Preserve existing
+source citations and any applicable notices. See GitHub's
+[repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
 This inventory records provenance already named in the repository. It does not
-select a license or establish that every source has been cleared for every form
-of reuse. No repository-wide LICENSE file is present in the audited main tree.
-The maintainer must choose the license and confirm its intended scope before a
-license-file PR is prepared. See GitHub's [repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+establish that every source has been cleared for every form of reuse.
 
 ## Recorded source families
 
@@ -20,20 +28,19 @@ license-file PR is prepared. See GitHub's [repository licensing guidance](https:
 | User workspaces and retrieved content | Corpus, papers, financial statements, fantasy rules, and source documents are supplied externally | Keep private inputs out of commits; retain provenance and the supplied publication/reuse constraints with derived outputs |
 
 This is a source-family inventory, not a claim of a complete file-by-file rights
-review. The existing agent/skill catalog remains intact. No third-party source
-text, financial fixture, or attribution was removed or relicensed in this change.
+review. The existing agent/skill catalog remains intact. The MIT choice does not
+remove or relicense third-party source text, financial fixtures, or attributions.
 
-## Decisions still open
+## Source-specific reviews still open
 
-1. The maintainer's repository license choice and which original materials it covers.
-2. Source-specific terms for curriculum material, tables, examples, or other
+1. Source-specific terms for curriculum material, tables, examples, or other
    adaptations that cannot be inferred from a citation alone.
-3. Any separate notices/exclusions needed for included third-party material.
+2. Any separate notices/exclusions needed for included third-party material.
 
 For each future source review, record: repository paths, author/rightsholder as
 stated by the source, title, original URL, version/date, kind of reuse, license or
 permission evidence, and unresolved questions. Mark unknown terms as unknown.
 Do not invent author permissions or assign a license based on public availability.
 
-Keep an eventual LICENSE/NOTICE change in its own PR after these decisions. This
-inventory and the README status correction can be reviewed independently now.
+Keep any source-specific permission findings, notices, or exclusions in focused
+follow-up PRs. The repository license choice does not close those reviews.
