@@ -79,32 +79,45 @@ The agent has to actually fetch the full text — not just say it tried. WebFetc
     be gitignored so PDFs don't get committed)
 
 2. Ensure the cache directory exists:
-   Bash: `mkdir -p {output_root}/.cache/pdfs`
+   Bash: `mkdir -p "{output_root}/.cache/pdfs"`
+   Resolve placeholders as literal shell-safe arguments; never paste an untrusted
+   path or URL into shell code. Keep the scratch filename PDF-suffixed for Read.
 
-3. Try sources in order. STOP at the first one that succeeds.
+3. Try applicable sources in order. Stop only after the downloaded/fetched content
+   is verified as readable full text for this paper; HTTP success alone is not success.
 
    Source 1 (preferred) — direct PDF download via Bash + curl:
-     `curl -L --max-time 60 --fail -sS -o {pdf_cache} "{pdf_url}"`
-     Non-zero exit code → curl failed (404, network, redirect loop). Move on.
-     Zero exit → continue to step 4.
+     Skip with a recorded reason when no verified PDF URL exists.
+     Download to a temporary file beside the cache, quoting both the path and URL:
+     `curl -L --max-time 60 --fail -sS -o "{pdf_cache}.part.pdf" "{pdf_url}"`
+     A nonzero exit, empty/non-PDF response, HTML login page, or unreadable PDF
+     is a failed attempt: record it and continue to Source 2. Check the PDF
+     signature and use Read to confirm identity and substantive paper content.
+     Only promote the verified file to pdf_cache after successful reading;
+     never replace an existing verified cache with an error page.
 
    Source 2 (HTML fallback) — WebFetch on the abstract page URL:
-     WebFetch returns markdown. Accept only if length > ~5K chars and the
-     result clearly contains methods + results sections (not just the abstract).
-     Otherwise treat as "abstract page only" and move on.
+     WebFetch returns markdown. Confirm this is the requested paper and contains
+     its substantive body (for example, methods/results for an empirical paper,
+     or argument/proofs/system design for other paper types), not merely an
+     abstract, navigation or a login page. A character count is only a hint,
+     not proof of completeness. If verification fails, continue to Source 3.
 
    Source 3 (PubMed PMC OA fallback):
      Only attempts when source == "pubmed" and a PMC id is present in the
-     paper_record. Apply Source 1's curl recipe to the PMC PDF URL:
-       https://www.ncbi.nlm.nih.gov/pmc/articles/PMC{pmc_id}/pdf/
+     paper_record. Normalize an identifier supplied as either digits or
+     PMC-prefixed digits to exactly one PMC prefix; reject other shapes.
+     Apply Source 1's download, identity and readable-content checks to the
+     verified PMC PDF destination, or accept verified full article HTML.
+     If no PMC ID exists or source is not pubmed, record not-applicable.
 
 4. Read the full text:
-   For PDF cache files, use Read({file_path: pdf_cache, pages: "1-20"}).
+   For verified PDF files, use Read({file_path: pdf_cache, pages: "1-20"}).
      Continue with pages "21-40", "41-60" etc. until you reach the references
      or the file ends. Most papers fit in one call.
    For Source 2 HTML, use the WebFetch result directly.
 
-5. Failure mode — if all three sources fail:
+5. Failure mode — if every applicable source fails content verification:
    Mark full_text_available=false and proceed in reduced-confidence mode.
    Pass 2 still runs on abstract + (when accessible) intro paragraphs, but
    each affected answer is tagged "(abstract-only; full text unavailable)"
@@ -173,7 +186,7 @@ Two papers claim contradictory results. Pass 2 on both with explicit attention t
 ## Related skills
 
 - [`layered-reasoning`](../layered-reasoning/SKILL.md) — the three passes are themselves a layered structure (inspectional / content / deep). Apply layered-reasoning's consistency checks across passes.
-- [`scientific-clarity-checker`](../scientific-clarity-checker/SKILL.md) — directly applicable to Pass 1's Clarity assessment and Pass 2's main-argument-vs-evidence check.
+- [`scientific-clarity-checker`](../scientific-clarity-checker/SKILL.md) — the full claim-evidence audit belongs in Pass 2 (and Pass 3); Pass 1's Clarity is only its lightweight first-glance signal.
 - [`research-claim-map`](../research-claim-map/SKILL.md) — applicable to Pass 2's reference triage (load-bearing vs background) and Pass 3's source grading.
 - [`hypotheticals-counterfactuals`](../hypotheticals-counterfactuals/SKILL.md) — drives Pass 3's falsifiability question.
 - [`negative-contrastive-framing`](../negative-contrastive-framing/SKILL.md) — drives Pass 3's "what is *not* said."
