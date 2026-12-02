@@ -19,35 +19,19 @@ description: Applies Bayesian reasoning to systematically update probability est
 
 **Core formula:** P(H|E) = P(E|H) x P(H) / P(E), where P(H) = prior, P(E|H) = likelihood, P(H|E) = posterior.
 
-**Quick Example:**
+**Quick Example (synthetic assumptions, not an inference from a beta count):**
 
 ```markdown
-# Should we launch Feature X?
-
-## Prior Belief
-Before beta testing: 60% chance of adoption >20%
-- Base rate: Similar features get 15-25% adoption
-- Our feature seems stronger than average
-- Prior: 60%
-
-## New Evidence
-Beta test: 35% of users adopted (70 of 200 users)
-
-## Likelihoods
-If true adoption is >20%:
-- P(seeing 35% in beta | adoption >20%) = 75% (likely to see high beta if true)
-
-If true adoption is ≤20%:
-- P(seeing 35% in beta | adoption ≤20%) = 15% (unlikely to see high beta if false)
-
-## Bayesian Update
-Posterior = (75% × 60%) / [(75% × 60%) + (15% × 40%)]
-Posterior = 45% / (45% + 6%) = 88%
-
-## Conclusion
-Updated belief: 88% confident adoption will exceed 20%
-Evidence strongly supports launch, but not certain.
+# Adoption forecast
+H: Production adoption exceeds 20% after 3 months.
+E: A pre-specified beta signal is positive.
+Assume P(H)=0.60, P(E|H)=0.75 and P(E|¬H)=0.15.
+Posterior = (0.75×0.60) / (0.75×0.60 + 0.15×0.40) = 0.8824.
+This conditional result is 88.2%; the assumptions still need validation.
+A launch decision also needs costs, benefits and the decision threshold.
 ```
+
+A count such as 70 adopters out of 200 does not by itself supply those likelihoods. Define whether E is an exact count, a range or a threshold, and use a justified sampling/selection model. For composite hypotheses such as adoption >20%, account for the distribution of adoption rates within each hypothesis. If the prior or likelihoods are unavailable, return the missing inputs or clearly labeled sensitivity scenarios; do not invent a posterior.
 
 ## Workflow
 
@@ -72,7 +56,7 @@ Set initial probability using base rates (general frequency), reference class (s
 
 **Step 3: Identify evidence and likelihoods**
 
-Assess evidence (specific observation/data), diagnostic power (does it distinguish hypotheses?), P(E|H) (probability if hypothesis TRUE), P(E|¬H) (probability if FALSE), and calculate likelihood ratio = P(E|H) / P(E|¬H). LR > 10 = very strong evidence, 3-10 = moderate, 1-3 = weak, ≈1 = not diagnostic, <1 = evidence against.
+Assess evidence (specific observation/data), diagnostic power (does it distinguish hypotheses?), P(E|H) (probability if hypothesis TRUE), P(E|¬H) (probability if FALSE), and calculate likelihood ratio = P(E|H) / P(E|¬H). LR > 1 favors H, LR < 1 favors ¬H, and LR = 1 is nondiagnostic. Report direction and magnitude; descriptive strength bands are conventions, not quality scores. Use the probability form for zero likelihoods and verify P(E) > 0; an impossible observation under every hypothesis requires revising the model, not division by zero.
 
 **Step 4: Calculate posterior**
 
@@ -80,7 +64,7 @@ Apply Bayes' Theorem: P(H|E) = [P(E|H) × P(H)] / P(E), or use odds form: Poster
 
 **Step 5: Calibrate and document**
 
-Check calibration (over/underconfident?), validate assumptions (are likelihoods reasonable?), perform sensitivity analysis, create `bayesian-reasoning-calibration.md`, and note limitations. Self-check using `resources/evaluators/rubric_bayesian_reasoning_calibration.json`: verify prior based on base rates, likelihoods justified, evidence diagnostic (LR ≠ 1), calculation correct, posterior calibrated, assumptions stated, sensitivity noted. Minimum standard: Score ≥ 3.5.
+Assess calibration only from a recorded set of resolved forecasts; otherwise report it unassessed and plan follow-up. Validate assumptions (are likelihoods reasonable?), perform sensitivity analysis, create `bayesian-reasoning-calibration.md`, and note limitations. Self-check using `resources/evaluators/rubric_bayesian_reasoning_calibration.json`: verify prior based on base rates, likelihoods justified, diagnosticity correctly assessed (LR = 1 legitimately leaves the prior unchanged), calculation correct, calibration status supported by resolved forecasts, assumptions stated, sensitivity noted. Minimum standard: Score ≥ 3.5.
 
 ## Common Patterns
 
@@ -94,7 +78,7 @@ Check calibration (over/underconfident?), validate assumptions (are likelihoods 
 - State competing hypotheses explicitly
 - Calculate likelihood ratio for evidence
 - Update belief proportionally to evidence strength
-- Don't claim certainty unless LR is extreme
+- An extreme LR alone does not establish certainty; the prior, likelihood model and model limitations still matter
 
 **For risk assessment:**
 - Consider multiple scenarios (not just binary)
@@ -105,7 +89,7 @@ Check calibration (over/underconfident?), validate assumptions (are likelihoods 
 **For avoiding bias:**
 - Force explicit priors (prevents anchoring to evidence)
 - Use reference classes (prevents ignoring base rates)
-- Calculate mathematically (prevents motivated reasoning)
+- Calculate transparently (exposes arithmetic; does not eliminate motivated input choices)
 - Document before seeing outcome (enables calibration)
 
 ## Guardrails
@@ -134,7 +118,7 @@ Check calibration (over/underconfident?), validate assumptions (are likelihoods 
 
 - **Standard template**: `resources/template.md`
 - **Multiple hypotheses**: `resources/methodology.md`
-- **Examples**: `resources/examples/product-launch.md`, `resources/examples/medical-diagnosis.md`
+- **Examples**: [product-launch.md](resources/examples/product-launch.md); the synthetic medical-test calculation is in [template.md](resources/template.md)
 - **Quality rubric**: `resources/evaluators/rubric_bayesian_reasoning_calibration.json`
 
 **Bayesian Formula (Odds Form)**:

@@ -255,42 +255,11 @@ Common patterns:
 3. Group by confidence level
 4. Compare stated probability to actual frequency
 
-**Example calibration check:**
-
-| Your Confidence | # Predictions | # Correct | Actual % | Calibration |
-|-----------------|---------------|-----------|----------|-------------|
-| 90-100% | 20 | 16 | 80% | Overconfident |
-| 70-89% | 30 | 24 | 80% | Good |
-| 50-69% | 25 | 14 | 56% | Good |
-| 30-49% | 15 | 5 | 33% | Good |
-| 0-29% | 10 | 2 | 20% | Good |
-
-**Interpretation**: Overconfident at high confidence levels (saying 90% but only 80% correct).
+**Calibration record:** for each bin, report its mean forecast probability, number of resolved events, number that occurred, observed event frequency and sampling uncertainty. Count event occurrence, not whether a hard yes/no classification was correct. Broad probability ranges without their mean are insufficient for precise comparisons; sparse or dependent samples limit conclusions.
 
 ### Calibration Curve
 
-Plot stated probability vs actual frequency:
-
-```
-Actual %
-    100 ┤                                    ●
-        │                              ●
-     80 ┤                        ●          (overconfident)
-        │                  ●
-     60 ┤            ●
-        │      ●
-     40 ┤ ●
-        │
-     20 ┤
-        │
-      0 └─────────────────────────────────
-        0    20   40   60   80   100
-              Stated probability %
-
-Perfect calibration = diagonal line
-Above line = overconfident
-Below line = underconfident
-```
+Plot mean stated probability on the x-axis and observed event frequency on the y-axis. The diagonal represents agreement in the population. Above it, the event occurred more often than predicted (underprediction); below it, less often (overprediction). A finite sample does not establish perfect calibration.
 
 ### Debiasing Techniques
 
@@ -298,41 +267,18 @@ Below line = underconfident
 - Consider alternative explanations (how could I be wrong?)
 - Base rate check (what's the typical success rate?)
 - Pre-mortem: "It's 6 months from now and we failed. Why?"
-- Confidence intervals: State range, not point estimate
+- Distinguish sensitivity ranges from confidence/credible/prediction intervals; supply a method before assigning interval coverage
 
 **For underconfidence:**
 - Review past successes (build evidence for confidence)
 - Test predictions: Am I systematically too cautious?
 - Cost of inaction: What's the cost of waiting for certainty?
 
-### Brier Score (Calibration Metric)
+### Brier Score (Overall Probability Forecast Score)
 
-**Formula**:
-```
-Brier Score = (1/n) × Σ (pi - oi)²
+For resolved binary events, Brier = mean((pᵢ − yᵢ)²), where yᵢ is 1 when the defined event occurred and 0 otherwise. For (0.8,1), (0.6,0), (0.9,1), the score is (0.04 + 0.36 + 0.01)/3 = 0.1367.
 
-pi = stated probability for outcome i
-oi = actual outcome (1 if happened, 0 if not)
-```
-
-**Example:**
-```
-Prediction 1: P=0.8, Outcome=1 → (0.8-1)² = 0.04
-Prediction 2: P=0.6, Outcome=0 → (0.6-0)² = 0.36
-Prediction 3: P=0.9, Outcome=1 → (0.9-1)² = 0.01
-
-Brier Score = (0.04 + 0.36 + 0.01) / 3 = 0.137
-```
-
-**Interpretation:**
-- 0.00 = perfect calibration
-- 0.25 = random guessing
-- Lower is better
-
-**Typical scores:**
-- Expert forecasters: 0.10-0.15
-- Average people: 0.20-0.25
-- Aim for: <0.15
+Zero means every forecast was exactly correct at probability 0 or 1; it is stronger than calibration alone. Predicting 0.5 for every event scores 0.25, while a constant 0.1 forecast with a 10% event rate has expected score 0.09. Scores depend on the event mix: compare with an appropriate baseline on the same cases, not a universal expert-score cutoff. Brier combines calibration, discrimination and outcome uncertainty; a lower score alone does not prove better calibration. See the [probability calibration reference](https://scikit-learn.org/stable/modules/calibration.html).
 
 ---
 
@@ -405,7 +351,7 @@ Week 0: Launch → Actual success: Yes ✓
 Forecast evolution: 60% → 70% → 55% → 75% → (Outcome: Yes)
 ```
 
-**Calibration**: 75% final forecast, outcome=Yes. Good calibration if 7-8 out of 10 forecasts at 75% are correct.
+**Calibration**: One resolved event cannot establish calibration. Across a suitable set of forecasts near 75%, compare mean probability with event frequency and report finite-sample uncertainty; do not require exactly 7–8 successes out of ten.
 
 ---
 
@@ -428,10 +374,10 @@ Forecast evolution: 60% → 70% → 55% → 75% → (Outcome: Yes)
 **Calibration**:
 - [ ] Considered alternative explanations (not overconfident?)
 - [ ] Checked against base rates (not ignoring priors?)
-- [ ] Stated confidence interval or range (not just point estimate)
+- [ ] Uncertainty is typed and its assumptions/method stated; a sensitivity range is not a confidence interval
 - [ ] Identified assumptions that could make forecast wrong
 - [ ] Planned follow-up to track calibration (compare forecast to outcome)
 
 **Minimum Standard for Complex Cases**:
 - Multiple hypotheses: Score ≥ 4.0 on rubric
-- High-stakes forecasts: Track calibration over 10+ predictions
+- High-stakes forecasts: Plan validation appropriate to the event, sampling uncertainty and dependence; a fixed count such as ten does not certify calibration
