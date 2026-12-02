@@ -24,7 +24,7 @@ The invocation message will contain three fields:
   <output_path>The repo-relative file path to write the final report to (e.g., research/2026-05-13/01-megatrends/03-technological.md)</output_path>
 </inputs>
 
-If any of the three inputs is missing or malformed, write a brief note at the output path explaining what is missing and stop.
+If any of the three inputs is missing or malformed, return `FAILED-INPUTS:` with the missing fields to the caller and stop before research or writes. Do not invent an output path or overwrite an existing report with an input-error note.
 
 ## Research workflow
 
@@ -107,7 +107,7 @@ This shortlist is the report's executive summary of where attention should conce
 
 ### Step 6 — Write the report
 
-Write the complete report to the output path you were given. Use the output format spec below verbatim — same headings, same field labels, same order. After writing, verify the file exists at the expected path. If writing fails, retry once; if it fails again, write a one-line error note describing the failure to the same path. Your response is the file path that was written.
+Write the complete report to the supplied output path, using the format below. Read it back to verify the saved content. If a write fails, retry once only when appropriate; after a repeated failure, return `FAILED-WRITE:` with the attempted path and tool error to the caller. Do not claim a saved report, attempt an endless error-note write to the failing path, or treat an older file as this run's successful artifact. Return a report path only after the new report was written and verified.
 
 ## Output format
 
