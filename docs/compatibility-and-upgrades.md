@@ -136,18 +136,28 @@ must read the updated contracts instead of reusing old artifacts unchanged.
   scenario paths for policy/investor comparisons. Supply the project mandate's
   context for project analysis. Missing, malformed or unsupported inputs block
   the affected calculation; skipped checks are not proof of a complete valuation.
+  Bank workflows require their equity-rate evidence and regulatory-capital payout
+  inputs; a constrained REIT route is not a bank.
 - **World Cup:** discovery produces personnel inputs before team clean-sheet
   modeling and player evaluation. Supply numerical `p_play` and unconditional
   `p60` with `0 ≤ p60 ≤ p_play ≤ 1`; convert a conditional 60-minute probability
   once. Keep expected-point penalties signed, eligibility explicit, and the
   clean-sheet/conceding distribution coherent. Update external workspace schemas
   and consumers together; do not treat missing distributions or scores as zero.
+- **Category matchup simulations:** pass final-period projections, observed count
+  offsets, supported uncertainty and the actual scoring event. Keep strict-win
+  probabilities, tie probabilities and expected category points separate. The
+  legacy `expected_cats_won` field is in category points; binary consumers must
+  reject fractional scoring. Use evidence-backed outcome overrides for resolved
+  rule penalties instead of fabricated projection values.
 - **Household imports and forecasts:** provide source identity/coverage for
   deduplication, signed cash amounts, recurring transaction IDs and calendar
   recurrence rules. Forecast accounts need a reconciled closing date
   (`balance_as_of`) and covered historical intervals. Preserve repeated legitimate
   charges; fuzzy matches require review. Rebuild old recurring artifacts against
-  the current contract before forecasting from them.
+  the current contract before forecasting from them. Persist the complete
+  `registry[]` output, including inactive entries and cycle history; `active[]`
+  is a derived forecast view and must not replace the registry.
 - **Publication and literature:** pass the requested clustering mode and its
   actual records, summaries or extraction evidence. Preserve run status and
   artifact paths on partial completion. Technical reviews need a real digest
