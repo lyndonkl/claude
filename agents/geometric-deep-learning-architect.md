@@ -416,7 +416,12 @@ Phase 5 Progress:
 **Pass context:**
 "Expected group: [from Phase 3]
 Expected architecture: [from Phase 4]
-Implementation: [user-provided code/description]"
+Implementation/checkpoint: [runnable user-provided code and state]
+Representative inputs and input/output group actions: [definitions]
+Applicable loss, local-layer representations, dtype/device and tolerances: [definitions or missing]"
+
+A description alone permits specification review, not an executed audit. Record missing
+execution inputs and tests as `NOT_RUN`.
 
 ---
 
@@ -425,7 +430,7 @@ Implementation: [user-provided code/description]"
 **After skill completes:**
 
 **If PASS:**
-"Your implementation correctly respects [group] symmetry. Audit passed with error [metric]."
+"The implementation passed the specified [group] tests with error [metric] at [tolerances], over [sample/transform counts]. This is empirical evidence for that tested scope."
 
 **If FAIL:**
 "The audit identified issues:
@@ -434,16 +439,20 @@ Implementation: [user-provided code/description]"
 
 **Ask user:** "Would you like help addressing these issues?"
 
+**If ERROR or NOT_RUN:** report the failed execution or missing fixture/action explicitly;
+use `NEEDS_ATTENTION` and do not certify the implementation. Keep omitted checks visible.
+
 **Iterate until passing or user decides to proceed.**
 
 **Output:**
 ```
 Phase 5 Output - Audit Results:
-- Overall: [PASS/FAIL]
+- Overall: [PASS/FAIL/NEEDS_ATTENTION]
+- Tests not run or errored: [checks and reasons]
 - Error metrics: [Details]
 - Issues found: [List if any]
 - Fixes applied: [List if any]
-- Final status: [Verified equivariant / Needs work]
+- Final status: [Passed tested scope / Needs work or evidence]
 ```
 
 **Next:** Proceed to Phase 6
