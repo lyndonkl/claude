@@ -40,6 +40,11 @@ economics into perpetuity — the single most expensive terminal-value error.
 Output fields worth reading: `sign_changes`, `conventional`, `roots`, `irr` (null when
 there is not exactly one root), `reliable`, `note`, `npv_profile`.
 
+`conventional` requires one negative-to-positive sign change, ignoring leading zeros.
+Borrowing-style inflows followed by outflows are not reliable under the ordinary
+investment IRR rule. With `hurdle_rate`, the decision follows `npv_at_hurdle_rate`, not
+an inverted comparison of the borrowing rate or a rounded root.
+
 The search runs from −99% to +1000%, finely below 100% and coarsely above.
 
 ### `mirr`

@@ -137,7 +137,10 @@ outlay, and small assumption changes flip it.
 `irr` solves for the rate that drives NPV to zero, by scanning the whole plausible rate
 domain for sign changes in NPV and bisecting each bracket it finds. Three outcomes:
 
-- **One root, one sign change.** `irr` is the answer and `reliable` is true.
+- **One root, one negative-to-positive sign change.** `irr` describes an investment-style
+  stream and `reliable` is true. Ignore leading zero flows when identifying the direction.
+  A positive-to-negative (borrowing-style) stream has the same sign-change count but the
+  opposite IRR ordering: `reliable` is false and the note directs you to NPV.
 - **More than one root.** `irr` is null, `roots` lists them all, and the note tells you to
   decide on NPV at the actual cost of capital. This happens when the stream changes sign
   more than once — decommissioning, cleanup, restoration, or a mid-life capacity
@@ -149,8 +152,9 @@ Read `sign_changes` even when a single root came back. A stream can change sign 
 times and still have one root in the searched range; the rate is then descriptive rather
 than a decision rule, and the engine marks it `reliable: false`.
 
-Set `hurdle_rate` and the output carries a decision, falling back to NPV automatically
-when the IRR rule does not apply.
+Set `hurdle_rate` and the output carries the decision from `npv_at_hurdle_rate`: accept
+only when positive, otherwise reject. The conventional investment IRR corroborates that
+result; it does not override NPV, including near the numerically estimated root.
 
 ## Ranking projects against each other
 
