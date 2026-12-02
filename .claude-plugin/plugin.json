@@ -4,5 +4,6 @@
   "version": "2.0.2",
   "author": {
     "name": "Kushal D'Souza"
-  }
+  },
+  "license": "MIT"
 }
