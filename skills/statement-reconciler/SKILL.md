@@ -16,7 +16,7 @@ description: Verifies that an extracted statement is internally consistent by ch
 
 ## Overview
 
-A statement that doesn't reconcile is a statement that hasn't been parsed correctly. This skill enforces the only check that catches every failure mode of the parser at once: opening + Σ(transactions) = closing. When it fails, it diagnoses *why* — missing transaction, sign flip, double-counted row, rounding from a foreign-currency conversion — so the bookkeeper can fix or escalate before committing dirty data.
+A statement that doesn't reconcile needs investigation before commitment. This skill checks opening + Σ(transactions) = closing and diagnoses possible missing rows, sign flips, duplicates, or rounding differences. A passing total is necessary but does not prove every row is correct: offsetting errors can cancel. Retain source-level completeness and identity checks as well.
 
 ## Input contract
 
@@ -27,6 +27,7 @@ The caller provides the parser output:
 - `transactions` — array of `{id, date, amount_cents, description_raw}`.
 - `tolerance_cents` (default `100` = $1.00).
 - `account_type` — affects sign convention (see below).
+- `balance_convention: "household_ledger"` — confirms that both balances and transactions use the convention below. If absent or ambiguous, stop and request the parser's normalization evidence; do not guess or flip a second time.
 
 ## The reconciliation identity
 
@@ -44,15 +45,15 @@ Sign conventions:
 | `credit_card` (household-ledger view) | negative purchase | positive card payment |
 | `credit_card` (issuer's balance view) | positive (balance grows) | negative (balance shrinks) |
 
-This skill expects the **household-ledger view** for cash and credit cards: outflows are negative, inflows are positive. If the parser used the issuer view for a credit card, flip signs before reconciling.
+This skill expects the **household-ledger view** for cash and credit cards: outflows are negative, inflows are positive. Cash assets are positive (overdrafts negative); credit-card amounts owed are negative and credit balances positive. If the parser supplies an explicitly identified issuer view, return it for normalization of both balances and rows before reconciling. Do not flip only transaction signs or use the separately labeled positive amount due as the closing ledger balance.
 
-For brokerage / 401k / HSA holdings statements, this skill does not apply (those are point-in-time, not flow). Skip.
+For brokerage / 401k / HSA holdings statements and mortgage statements, this identity does not apply. Skip with an explicit not-applicable result, never `ok: true`. Mortgage payment totals include interest and escrow, which do not reduce principal; the bookkeeper must use a separate, source-supported principal/payment consistency check.
 
 ## Workflow
 
 ```
 Reconciliation Progress:
-- [ ] Step 1: Confirm account_type is in {checking, savings, credit_card, mortgage}
+- [ ] Step 1: Confirm account_type is in {checking, savings, credit_card}, both balance markers and all amounts are integer cents, and balance_convention is household_ledger
 - [ ] Step 2: Sum signed amount_cents
 - [ ] Step 3: Compute computed_closing = opening + sum
 - [ ] Step 4: Compute diff = closing − computed_closing
@@ -63,7 +64,7 @@ Reconciliation Progress:
 
 ### Steps 1–5
 
-Trivial. Most statements pass step 5 immediately.
+If a required value, period, or sign convention is missing, return `ok: false` with a missing-input diagnostic instead of computing a partial sum. For supported complete inputs, perform the arithmetic and report the exact diff even when within tolerance.
 
 ### Step 6 — Diagnostics
 
@@ -73,7 +74,7 @@ Walk these checks in order; the first that explains the diff wins.
 
 **Diagnostic B — missing transaction.** If `|diff|` matches a "Fees" or "Interest" line summary on the statement but no matching individual transaction was extracted, the parser missed the row. Report: `missing_transaction_suspect: <amount> <description>`.
 
-**Diagnostic C — double-counted transaction.** If the same `(date, amount, description)` triple appears twice in the input, and `|diff|` matches that amount, drop one and re-check. Report: `double_counted: tx_id_X`.
+**Diagnostic C — double-counted transaction suspect.** If the same `(date, amount, description)` triple appears twice and `|diff|` matches that amount, report a candidate duplicate and re-read the source rows. Identical purchases can be legitimate. Remove a row only when source evidence confirms that one printed occurrence was extracted twice, then re-run the full reconciliation and retain the correction evidence; arithmetic agreement alone does not authorize dropping it.
 
 **Diagnostic D — fee/charge omission.** If `diff` is small (≤ $50) and consistent with a typical fee, look for "Service Charge" / "Monthly Fee" / "Foreign Transaction Fee" lines that may have been missed.
 
@@ -138,6 +139,6 @@ Failed example:
 
 - **Never silently widen the tolerance.** If the diff exceeds tolerance, the reconciler must fail the check — the bookkeeper agent decides whether to escalate or re-parse.
 - **Never commit a non-reconciling statement.** The bookkeeper agent must hold the data until reconciliation succeeds. Failing reconciliation creates a `reports/alerts/` entry, never a silent drop.
-- **Brokerage / 401k / HSA / tax forms are out of scope.** Holdings statements and tax forms do not have a single closing-balance identity; they have other consistency checks owned by their respective agents.
+- **Brokerage / 401k / HSA holdings, mortgage statements, and tax forms are out of scope.** They require their own source-supported consistency checks, not this cash/credit closing-balance identity.
 - **Idempotency.** Calling the reconciler twice on the same input produces the same output.
-- **Useful diff sign.** A negative `diff_cents` means the computed closing is *higher* than reported (i.e., we have transactions explaining more cash than the statement says exists) — usually a missing inflow or a wrong-signed outflow.
+- **Useful diff sign.** A negative `diff_cents` means the computed closing is *higher* than reported: look for a missing negative outflow, an extra positive inflow, or an outflow incorrectly made positive. A positive diff suggests the reverse. These are hypotheses to check against the source, not automatic corrections.

@@ -17,7 +17,7 @@ description: Parses a single financial statement PDF (checking, savings, credit 
 
 ## Overview
 
-Bank, brokerage, retirement, HSA, and mortgage statements arrive as PDFs in many house-styles. This skill is the prompt-driven extraction methodology: identify the document type, locate the canonical fields by their labels (not position), pull every transaction or holding row, and emit a strict JSON record. All monetary values become **integer cents**, all dates become **ISO 8601 (YYYY-MM-DD)**.
+Bank, brokerage, retirement, HSA, and mortgage statements arrive as PDFs in many house-styles. This skill is the prompt-driven extraction methodology: identify the document type, locate the canonical fields by their labels (not position), pull every transaction or holding row, and emit a strict JSON record. Monetary balances, transaction amounts, and holding values become **integer cents**, all dates become **ISO 8601 (YYYY-MM-DD)**. Preserve printed precision for fractional shares and per-unit prices; those quantities, rates, and confidence scores are not integer monetary totals.
 
 Use directly with Claude's PDF reading: `Read` the PDF, then run this skill's workflow on the visible content. No external library needed.
 
@@ -85,6 +85,8 @@ If only a closing date is present, set `period_end = closing_date` and `period_s
 
 For cash/credit accounts: `opening_balance_cents`, `closing_balance_cents`, `available_balance_cents` (if present). For credit cards, also `statement_balance_cents`, `minimum_payment_cents`, `payment_due_date`.
 
+Normalize cash/credit opening and closing balances to the **household-ledger** convention used by the transaction rows. For credit cards, an amount owed is negative and a credit balance owed to the cardholder is positive. Convert the issuer's balance signs and transaction signs exactly once; record `balance_convention: "household_ledger"` and the printed sign/label evidence in the output. Example: $1,000 owed + $100 purchase − $200 payment becomes `-100000 + (-10000) + 20000 = -90000` cents. If debit/credit labels are ambiguous, return null plus a warning and hold reconciliation for review. Keep `statement_balance_cents` as the issuer's separately labeled amount due (positive when owed, negative for a credit), and `minimum_payment_cents` as the nonnegative required payment; neither is an additional ledger balance. Available credit is a borrowing limit, not a cash asset: record it separately as `available_credit_cents`, never as `available_balance_cents`.
+
 For brokerage / 401k / HSA: `total_value_cents`, `cash_cents`, `invested_cents`. Skip opening/closing transaction balances — these are holdings statements.
 
 For mortgages: `current_principal_cents`, `monthly_pi_cents`, `monthly_escrow_cents`, `next_payment_due`, `extra_principal_ytd_cents`.
@@ -105,7 +107,7 @@ Three modes:
 
 - Money: `$1,247.50` → `124750` cents. Negative outflow: `-$87.42` → `-8742`.
 - Dates: `01/15/26` → `2026-01-15`. Two-digit years assume current century unless context says otherwise.
-- Trim whitespace from descriptions; preserve case.
+- Preserve `description_raw` as extracted, including case and whitespace. Any cleaned copy must use a separate field.
 
 ### Step 8 — Confidence scoring
 
@@ -125,7 +127,7 @@ Required: institution, mask, period_start, period_end, opening_balance_cents, cl
 
 ### credit_card_statement
 
-Required: institution, mask, period_start, period_end, opening_balance_cents, closing_balance_cents, statement_balance_cents, minimum_payment_cents, payment_due_date, transactions[]. Note: credit-card outflows from the cardholder's perspective are *purchases* (positive on the card balance) — but for the unified household ledger, treat purchases as **negative** (money leaving the household) and payments to the card as **positive** (or as internal transfers). Document the sign convention you used.
+Required: institution, mask, period_start, period_end, opening_balance_cents, closing_balance_cents, statement_balance_cents, minimum_payment_cents, payment_due_date, transactions[]. Purchases and fees are negative, card payments and refunds positive. Opening/closing debt balances are negative under the same household-ledger convention (Step 5); do not combine positive issuer debt balances with negative purchase rows. Tag payments as internal transfers downstream without removing them from this statement's reconciliation.
 
 ### brokerage_statement
 
@@ -180,9 +182,10 @@ Emit a single JSON object:
   },
   "balances": {
     "opening_cents": 1124300,
-    "closing_cents": 1247500,
-    "available_cents": 1247500
+    "closing_cents": 1115558,
+    "available_cents": 1115558
   },
+  "balance_convention": "household_ledger",
   "transactions": [
     {
       "date": "2025-12-16",
@@ -193,8 +196,8 @@ Emit a single JSON object:
     }
   ],
   "reconciliation": {
-    "expected_closing_cents": 1247500,
-    "computed_closing_cents": 1247500,
+    "expected_closing_cents": 1115558,
+    "computed_closing_cents": 1115558,
     "diff_cents": 0,
     "ok": true
   },
@@ -205,6 +208,8 @@ Emit a single JSON object:
 ```
 
 For brokerage/401k/HSA replace `transactions` with `holdings` and balance fields per playbook.
+
+The cash/credit example above contains its complete one-transaction period. When handing this nested output to `statement-reconciler`, map `account.type` to `account_type`, `period.start/end` to `period_start/end`, and `balances.opening_cents/closing_cents` to `opening_balance_cents/closing_balance_cents`; retain `balance_convention` and the matched account ID. The separate example below describes a different, 30-transaction statement.
 
 ## Confidence scoring
 
