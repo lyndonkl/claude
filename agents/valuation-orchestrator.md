@@ -222,6 +222,15 @@ fallback for a missing route contract. Before G2 and again before forecast/value
   gates incomplete. A skipped FCFF validator check is not proof that an equity/asset model
   passed. Record the applicable script, payload, result and independent branch checks.
 
+For a financial-service route, G4 requires an evidenced equity discount rate and any
+branch-required cost-of-equity path, not industrial WACC/debt weights. The rate worker's
+current bank support is review of a supplied equity-rate contract; if none is supplied,
+return its `needs_input` rather than manufacturing WACC or a new bank-rate engine. The
+special-situations owner must still receive its complete bank/equity-model payload.
+Payout analysis selects the existing regulatory-capital `bank-fcfe` path before industrial
+FCFE prerequisites. Neither a narrative-only handoff nor bank payout capacity alone
+completes a bank valuation or proves dividend sustainability without the payout schedule.
+
 Keep useful narrative or sourced pricing evidence visible as partial work. Do not invent
 missing model fields or claim the overall valuation complete to get past these boundaries.
 
