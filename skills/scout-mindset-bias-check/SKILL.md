@@ -1,6 +1,6 @@
 ---
 name: scout-mindset-bias-check
-description: Detects and removes cognitive biases from reasoning using Julia Galef's Scout Mindset framework. Provides reversal tests, scope sensitivity checks, status quo bias tests, confidence interval audits, and full bias audits. Use when a prediction feels emotional, stuck at 50/50, or when validating forecasting process. Use when user mentions scout mindset, soldier mindset, bias check, reversal test, scope sensitivity, or cognitive distortions.
+description: Examines potential cognitive biases in reasoning using Julia Galef's Scout Mindset framework. Provides reversal tests, scope sensitivity checks, status quo bias tests, confidence interval audits, and full bias audits. Use when a prediction feels emotional, stuck at 50/50, or when validating forecasting process. Use when user mentions scout mindset, soldier mindset, bias check, reversal test, scope sensitivity, or cognitive distortions.
 ---
 
 # Scout Mindset & Bias Check
@@ -9,6 +9,8 @@ description: Detects and removes cognitive biases from reasoning using Julia Gal
 - [Interactive Menu](#interactive-menu)
 - [Quick Reference](#quick-reference)
 - [Resource Files](#resource-files)
+
+**Required context:** Record the event, horizon/resolution rule, current estimate and its evidence/model. For an interval audit, also record the quantity, interval type and method. Return missing evidence or an unassessed result explicitly; a bias checklist is a diagnostic aid, not proof of bias or a numerical correction formula.
 
 **Core Principle:** Map the territory accurately rather than defending a position. Forecasting requires intellectual honesty -- biases systematically distort probabilities, emotional attachment clouds judgment, and motivated reasoning leads to overconfidence.
 
@@ -25,18 +27,18 @@ description: Detects and removes cognitive biases from reasoning using Julia Gal
 - Validate evidence standards
 - Expose special pleading
 
-**2. [Check Scope Sensitivity](#2-check-scope-sensitivity)** - Ensure probabilities scale with inputs
-- Linear scaling test
+**2. [Check Scope Sensitivity](#2-check-scope-sensitivity)** - Check model-supported responses to scale
+- Model-based sensitivity test
 - Reference point calibration
 - Magnitude assessment
 
 **3. [Test Status Quo Bias](#3-test-status-quo-bias)** - Challenge "no change" assumptions
-- Entropy principle
+- Evidence for stability versus change
 - Change vs stability energy
 - Default state inversion
 
 **4. [Audit Confidence Intervals](#4-audit-confidence-intervals)** - Validate CI width
-- Surprise test
+- Stated interval method and assumptions
 - Historical calibration
 - Overconfidence check
 
@@ -123,7 +125,7 @@ Reversal Test Progress:
 - **Option 2:** Accept it in both directions (trust evidence regardless of direction)
 - **Option 3:** Weight it appropriately (maybe it's weak evidence both ways)
 
-**Probability adjustment:** If you detected double standards, move probability 10-15% toward 50%
+**Probability update:** Reassess the affected evidence using consistent standards, then rerun the stated model/update. Explain any changed assumption and resulting probability. Do not shrink toward 50% by a fixed amount; if the exercise reveals no new evidence or justified correction, retain the estimate and report unresolved concerns.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -136,7 +138,7 @@ Reversal Test Progress:
 ```
 Scope Sensitivity Progress:
 - [ ] Step 1: Identify the variable scale
-- [ ] Step 2: Test linear scaling
+- [ ] Step 2: Test model-based sensitivity
 - [ ] Step 3: Check reference point calibration
 - [ ] Step 4: Validate magnitude assessment
 - [ ] Step 5: Adjust for scope insensitivity
@@ -149,16 +151,16 @@ Scope Sensitivity Progress:
 - Dollar amounts ($1K vs $100K vs $10M)
 - Time duration (1 month vs 1 year vs 10 years)
 
-### Step 2: Test linear scaling
+### Step 2: Test model-based sensitivity
 
-**The Linearity Test:** Double the input, check if impact doubles.
+Change one input while keeping the event and other assumptions fixed. State the expected direction and magnitude from the model; probabilities need not scale linearly or change substantially. Saturation, thresholds and irrelevant inputs can justify little change.
 
 **Example: Startup funding**
 - If raised $1M: ___%
 - If raised $10M: ___%
 - If raised $100M: ___%
 
-**Scope sensitivity check:** Did probabilities scale reasonably? If they barely changed → Scope insensitive
+**Scope sensitivity check:** Can the model/evidence explain the response? Little change is not itself evidence of bias.
 
 ### Step 3: Check reference point calibration
 
@@ -178,7 +180,7 @@ Scope Sensitivity Progress:
 - 10 months: P(success) = ___%
 - 100 months: P(success) = ___%
 
-**Expected:** Probability should change significantly. If all three estimates are within 10 percentage points → Scope insensitivity
+**Expected:** For the cumulative event “completed by the deadline,” extending the deadline cannot lower its probability under an otherwise fixed model. The magnitude depends on the completion-time distribution; similar estimates can be justified. Do not impose a 10-point minimum change.
 
 ### Step 5: Adjust for scope insensitivity
 
@@ -188,9 +190,9 @@ Scope Sensitivity Progress:
 
 **Method 1: Logarithmic scaling** - Use log scale for intuition
 
-**Method 2: Reference class by scale** - Don't use "startups" as reference class. Use "Startups that raised $1M" (10% success) vs "Startups that raised $100M" (60% success)
+**Method 2: Reference class by scale** - Compare compatible, sourced cohorts and horizons. A larger funding amount may correlate with prior selection/success; it does not by itself establish a causal probability increase.
 
-**Method 3: Explicit calibration** - Use a formula: P(success) = base_rate + k × log(amount)
+**Method 3: Explicit model** - Use a fitted or otherwise justified model with probabilities in [0,1], compatible units and documented validation. Do not invent a coefficient or use an unbounded log-additive probability formula.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -203,9 +205,9 @@ Scope Sensitivity Progress:
 ```
 Status Quo Bias Progress:
 - [ ] Step 1: Identify status quo prediction
-- [ ] Step 2: Calculate energy to maintain status quo
+- [ ] Step 2: Identify mechanisms sustaining status quo
 - [ ] Step 3: Invert the default
-- [ ] Step 4: Apply entropy principle
+- [ ] Step 4: Check evidence for change and persistence
 - [ ] Step 5: Adjust probabilities
 ```
 
@@ -215,15 +217,9 @@ Status Quo Bias Progress:
 
 Status quo predictions often get inflated probabilities because change feels risky.
 
-### Step 2: Calculate energy to maintain status quo
+### Step 2: Identify mechanisms sustaining status quo
 
-**The Entropy Principle:** In the absence of active energy input, systems decay toward disorder.
-
-**Question:** "What effort is required to keep things the same?"
-
-**Examples:**
-- **Market share:** To maintain requires matching competitor innovation → Energy required: High → Status quo is HARD
-- **Policy:** To maintain requires no proposals for change → Energy required: Low → Status quo is easier
+List the incentives, constraints, maintenance and past transition rates that support either persistence or change. Treat an “energy to maintain” analogy as a prompt for investigation, not a physical law that sets probabilities for social systems. Use a relevant reference class and explicit horizon.
 
 ### Step 3: Invert the default
 
@@ -231,28 +227,15 @@ Status quo predictions often get inflated probabilities because change feels ris
 - **Normal framing:** "Will X change?" (Default = no)
 - **Inverted framing:** "Will X stay the same?" (Default = no)
 
-**Bias check:** If P(change) + P(same) ≠ 100%, you have status quo bias.
+**Coherence check:** If change and no change are exhaustive complements for the same event/horizon, their probabilities sum to 100%. A mismatch flags inconsistent event definitions or estimates; it does not diagnose its cause as status quo bias.
 
-### Step 4: Apply entropy principle
+### Step 4: Check evidence for change and persistence
 
-**Second Law of Thermodynamics (applied to forecasting):**
+Test the proposed mechanism against observations. Maintenance effort can explain persistence as well as fragility; neither direction follows automatically. Avoid importing the second law of thermodynamics as a probability model for markets or policy.
 
-**Ask:**
-1. Is this system open or closed?
-2. Is energy being input to maintain/improve?
-3. Is that energy sufficient?
+### Step 5: Update only from supported corrections
 
-### Step 5: Adjust probabilities
-
-**If you detected status quo bias:**
-
-**For "no change" predictions that require high energy:**
-- Reduce P(status quo) by 10-20%
-- Increase P(change) correspondingly
-
-**For predictions where inertia truly helps:** No adjustment needed
-
-**The heuristic:** If maintaining status quo requires active effort, decay is more likely than you think.
+Document any mistaken assumption or newly evidenced transition mechanism, and rerun the model or evidence update. Preserve the forecast if no justified numerical update is available. Do not subtract a fixed 10–20% from status quo merely because maintaining it requires effort.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -260,70 +243,15 @@ Status quo predictions often get inflated probabilities because change feels ris
 
 ## 4. Audit Confidence Intervals
 
-**Validate that your CI width reflects true uncertainty.**
+**Check what a range measures and whether its claimed coverage is supported.**
 
-```
-Confidence Interval Audit Progress:
-- [ ] Step 1: State current CI
-- [ ] Step 2: Run surprise test
-- [ ] Step 3: Check historical calibration
-- [ ] Step 4: Compare to reference class variance
-- [ ] Step 5: Adjust CI width
-```
+1. **Identify the quantity and range type.** Separate an event probability, an estimated parameter, and a future numeric outcome. Name a frequentist confidence interval, Bayesian credible interval, prediction interval, or noncoverage sensitivity range; record data, method and assumptions. If these are absent, return the range as unvalidated or unavailable.
+2. **Inspect assumptions.** Surprise can reveal assumptions to investigate; it cannot establish coverage. A binary event resolves to 0 or 1, which does not test an interval around that event's estimated probability.
+3. **Evaluate the appropriate history.** For binary forecasts, compare probability buckets with outcome frequencies across a suitable resolved set and report sample sizes/uncertainty. For numeric prediction intervals, evaluate out-of-sample outcome coverage. Confidence-interval coverage concerns the repeated-sampling procedure for its target parameter; do not substitute observed outcomes for that parameter.
+4. **Check the model's uncertainty calculation.** Outcome spread, uncertainty of an estimated mean, and uncertainty about a probability differ. For example, with known population SD σ, the standard error of a sample mean is σ/√n under the relevant sampling assumptions; the interval is not simply the reference-class SD.
+5. **Recompute and record.** Correct the identified model/data issue and rerun its interval method. Validate calibration adjustments on held-out or later outcomes. Do not multiply widths by arbitrary factors or infer 80% coverage from user agreement. For unsupported models, report sensitivity to explicit assumptions without a formal coverage claim.
 
-### Step 1: State current CI
-
-**Current confidence interval:**
-- Point estimate: ___%
-- Lower bound: ___%
-- Upper bound: ___%
-- Width: ___ percentage points
-- Confidence level: ___ (usually 80% or 90%)
-
-### Step 2: Run surprise test
-
-**The Surprise Test:** "Would I be **genuinely shocked** if the true value fell outside my confidence interval?"
-
-**Calibration:**
-- 80% CI → Should be shocked 20% of the time
-- 90% CI → Should be shocked 10% of the time
-
-**Test:** Imagine the outcome lands just below your lower bound or just above your upper bound.
-
-**Three possible answers:**
-- **A) "Yes, I'd be very surprised"** - ✓ CI appropriately calibrated
-- **B) "No, not that surprised"** - ⚠ CI too narrow (overconfident) → Widen interval
-- **C) "I'd be amazed if it landed in the range"** - ⚠ CI too wide → Narrow interval
-
-### Step 3: Check historical calibration
-
-**Look at your past forecasts:**
-1. Collect last 20-50 forecasts with CIs
-2. Count how many actual outcomes fell outside your CIs
-3. Compare to theoretical expectation
-
-| CI Level | Expected Outside | Your Actual |
-|----------|------------------|-------------|
-| 80% | 20% | ___% |
-| 90% | 10% | ___% |
-
-**Diagnosis:** Actual > Expected → CIs too narrow (overconfident) - Most common
-
-### Step 4: Compare to reference class variance
-
-**If you have reference class data:**
-1. Calculate standard deviation of reference class outcomes
-2. Your CI should roughly match that variance
-
-**Example:** Reference class SD = 12%, your 80% CI ≈ Point estimate ± 15%
-
-If your CI is narrower than reference class variance, you're claiming to know more than average. Justify why, or widen CI.
-
-### Step 5: Adjust CI width
-
-**Adjustment rules:**
-- **If overconfident:** Multiply current width by 1.5× to 2×
-- **If underconfident:** Reduce width by 0.5× to 0.75×
+**Return:** prior and revised estimate/range (or unchanged/unavailable), type/method, evidence for each change, and unresolved gaps.
 
 **Next:** Return to [menu](#interactive-menu)
 
@@ -353,59 +281,52 @@ See [Cognitive Bias Catalog](resources/cognitive-bias-catalog.md) for detailed d
 - [ ] Did I give equal weight to evidence against my position?
 - [ ] Did I actively try to prove myself wrong?
 
-**If NO to any → Confirmation bias detected**
+**If NO to any → Investigate possible confirmation bias; this checklist does not establish it.**
 
 ### 2. Availability Bias
-- [ ] Did I rely on recent/memorable examples?
+- [ ] Did I check whether recent/memorable examples are representative?
 - [ ] Did I use systematic data vs "what comes to mind"?
 - [ ] Did I check if my examples are representative?
 
-**If NO to any → Availability bias detected**
+**If NO to any → Investigate possible availability bias; this checklist does not establish it.**
 
 ### 3. Anchoring Bias
 - [ ] Did I generate my estimate independently first?
 - [ ] Did I avoid being influenced by others' numbers?
 - [ ] Did I adjust sufficiently from initial anchor?
 
-**If NO to any → Anchoring bias detected**
+**If NO to any → Investigate possible anchoring bias; this checklist does not establish it.**
 
 ### 4. Affect Heuristic
-- [ ] Do I have an emotional preference for the outcome?
+- [ ] Did I identify any emotional preference for the outcome?
 - [ ] Did I separate "what I want" from "what will happen"?
 - [ ] Would I make the same forecast if incentives were reversed?
 
-**If NO to any → Affect heuristic detected**
+**If NO to any → Investigate possible affect heuristic; this checklist does not establish it.**
 
 ### 5. Overconfidence
 - [ ] Did I run a premortem?
-- [ ] Are my CIs wide enough (surprise test)?
+- [ ] Is my uncertainty range typed and supported by its method?
 - [ ] Did I identify ways I could be wrong?
 
-**If NO to any → Overconfidence detected**
+**If NO to any → Investigate possible overconfidence; this checklist does not establish it.**
 
 ### 6. Fundamental Attribution Error
 - [ ] Did I attribute success to skill vs luck appropriately?
 - [ ] Did I consider situational factors, not just personal traits?
 - [ ] Did I avoid "great man" narratives?
 
-**If NO to any → Attribution error detected**
+**If NO to any → Investigate possible attribution error; this checklist does not establish it.**
 
 ### Step 7: Prioritize and remediate
 
-**For each detected bias:**
-1. **Severity:** High / Medium / Low
-2. **Direction:** Pushing probability up or down?
-3. **Magnitude:** Estimated percentage point impact
+**For each concern:**
+1. Record the observation, possible bias and alternative explanations.
+2. Identify affected evidence or assumptions and apply the same standard in both directions.
+3. Recompute only when a supported correction exists; distinguish new evidence from repeated use of the same evidence.
+4. Report the prior/revised probability and uncertainty method, rationale, or “unchanged — insufficient evidence for a numerical update.”
 
-**Remediation example:**
-
-| Bias | Severity | Direction | Adjustment |
-|------|----------|-----------|------------|
-| Confirmation | High | Up | -15% |
-| Availability | Medium | Up | -10% |
-| Affect heuristic | High | Up | -20% |
-
-**Net adjustment:** -45% → Move probability down by 45 points (e.g., 80% → 35%)
+Do not assign percentage-point penalties to bias labels or add them together: confirmation, availability and affect may describe the same underlying evidence error. The audit's output is an evidence trail and corrective action, not an automatic −45-point adjustment.
 
 **Next:** Return to [menu](#interactive-menu)
 

@@ -11,7 +11,7 @@
 | Anchoring | Anchoring | First number sticks | Too close to initial number? | Generate estimate first |
 | Affect | Affect | Feelings override data | How do I feel about this? | Acknowledge, then set aside |
 | Loss Aversion | Affect | Overweight downside | Weighting losses more? | Evaluate symmetrically |
-| Overconfidence | Overconfidence | Intervals too narrow | Track calibration | Widen intervals to 20-80% |
+| Overconfidence | Overconfidence | Intervals too narrow | Track calibration | Validate interval type, method and coverage |
 | Dunning-Kruger | Overconfidence | Novices overestimate | How experienced am I? | Seek expert feedback |
 | Optimism | Overconfidence | "Won't happen to me" | What's the base rate? | Apply base rate to self |
 | Pessimism | Overconfidence | Overweight negatives | Only considering downsides? | List positive scenarios |
@@ -128,9 +128,9 @@
 
 **Affects forecasting:** 90% intervals capture truth 50% of time, narrow ranges, extreme probabilities.
 
-**Detect:** Track calibration, are intervals too narrow? Can I be surprised?
+**Detect:** Track appropriate out-of-sample calibration and interval coverage with sample-size uncertainty. Surprise alone is not a calibration test.
 
-**Remediate:** Widen confidence intervals, track calibration, use 20-80% as default.
+**Remediate:** Correct the model/evidence issue and recompute its stated uncertainty method. Do not impose a default 20–80% range or infer miscalibration from extreme probabilities alone.
 
 ### Dunning-Kruger Effect
 **Definition:** Unskilled overestimate competence; experts underestimate.
@@ -139,7 +139,7 @@
 
 **Detect:** How experienced am I in this domain? Do experts agree?
 
-**Remediate:** If novice widen intervals, seek expert feedback, learn domain deeply first.
+**Remediate:** Seek relevant expertise, identify evidence/model gaps and report unsupported uncertainty. Experience level alone does not determine a numerical interval multiplier.
 
 ### Optimism Bias
 **Definition:** Believing you're less likely than others to experience negatives.
