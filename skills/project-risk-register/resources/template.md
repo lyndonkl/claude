@@ -48,23 +48,17 @@ Copy this section to create your risk register:
 
 #### Risk Matrix Visualization
 
-```
-Impact →     1         2         3         4         5
-Prob ↓    Minimal   Minor   Moderate  Major   Severe
+| Probability \ Impact | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 5 | 5 (Low) | 10 (Medium) | 15 (High) | 20 (Critical) | 25 (Critical) |
+| 4 | 4 (Low) | 8 (Medium) | 12 (High) | 16 (High) | 20 (Critical) |
+| 3 | 3 (Low) | 6 (Medium) | 9 (Medium) | 12 (High) | 15 (High) |
+| 2 | 2 (Low) | 4 (Low) | 6 (Medium) | 8 (Medium) | 10 (Medium) |
+| 1 | 1 (Low) | 2 (Low) | 3 (Low) | 4 (Low) | 5 (Low) |
 
-5 High   │ Medium │ Medium │  High  │  High  │ Critical│
-         │   5    │   10   │   15   │   20   │   25    │
-4        │  Low   │ Medium │ Medium │  High  │  High   │
-         │   4    │    8   │   12   │   16   │   20    │
-3 Medium │  Low   │  Low   │ Medium │ Medium │  High   │
-         │   3    │    6   │    9   │   12   │   15    │
-2        │  Low   │  Low   │  Low   │ Medium │ Medium  │
-         │   2    │    4   │    6   │    8   │   10    │
-1 Low    │  Low   │  Low   │  Low   │  Low   │ Medium  │
-         │   1    │    2   │    3   │    4   │    5    │
-```
+**Risk Thresholds (default ordinal prioritization policy, not a probability or expected-loss measure):**
+Use the same thresholds in the matrix, examples, response plans, and summaries. If the project owner selects different thresholds, update all four together; do not change labels ad hoc.
 
-**Risk Thresholds:**
 - **Critical (≥20)**: Escalate to exec, immediate mitigation required
 - **High (12-19)**: Active management, weekly review, documented mitigation
 - **Medium (6-11)**: Monitor closely, monthly review, contingency plan
@@ -251,7 +245,7 @@ Copy this section to track risk evolution over time:
 
 **Mitigation** (reduce probability before): Specific, measurable, owned, deadlined, scoped actions.
 **Contingency** (reduce impact if occurs): Backup plans with specific, measurable triggers.
-**Priority**: Critical (≥20): Full plan + weekly review | High (12-19): Full plan + bi-weekly | Medium (6-11): Light plan + monthly | Low (1-5): Accept
+**Priority**: Critical (≥20): Immediate escalation and response, then at least weekly review | High (12-19): Full plan + weekly review | Medium (6-11): Light plan + monthly | Low (1-5): Accept/minimal mitigation + quarterly review. Review sooner if a trigger fires.
 
 ---
 
@@ -302,14 +296,14 @@ Copy this section to track risk evolution over time:
 Before finalizing, verify:
 
 **Risk Identification Quality:**
-- [ ] Identified 15-30 risks (if <10, incomplete; if >50, probably too granular)
-- [ ] Risks span all categories (technical, schedule, resource, external, scope, org - not just one category)
+- [ ] Covered applicable categories at an appropriate granularity; a small project may have fewer than 10 supported risks
+- [ ] Applicable categories reviewed (technical, schedule, resource, external, scope, org), with exclusions explained
 - [ ] Risks are specific (not vague like "things might not work")
 - [ ] Risks describe what could go wrong, not symptoms (root cause level)
 
 **Risk Assessment Quality:**
-- [ ] All risks scored on probability (1-5) and impact (1-5)
-- [ ] Risk scores differentiated (not all 6-9; use full 1-25 range)
+- [ ] Assessed risks scored on probability (1-5) and impact (1-5); unassessed risks carry missing-input reasons and follow-up owners, not invented scores
+- [ ] Risk scores follow evidence; do not stretch them to fill the matrix
 - [ ] Scoring rationale documented for High/Critical risks
 - [ ] Subject matter experts involved in scoring (not solo effort)
 - [ ] Probability and impact assessed independently (not conflated)
@@ -334,8 +328,8 @@ Before finalizing, verify:
 - [ ] Risk profile trend analyzed (improving/stable/deteriorating)
 
 **Common Red Flags:**
-- ❌ <10 risks identified (incomplete risk picture)
-- ❌ All risks scored 6-9 (not differentiated, unclear priorities)
+- ❌ Applicable risk categories omitted without rationale
+- ❌ Scores assigned to produce a desired distribution instead of reflecting evidence
 - ❌ No risk owners assigned (diffused accountability)
 - ❌ Only mitigation, no contingencies (no backup plans)
 - ❌ Contingencies with vague triggers ("when things get bad")

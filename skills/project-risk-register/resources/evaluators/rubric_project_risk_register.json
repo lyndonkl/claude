@@ -6,11 +6,11 @@
       "name": "Risk Identification Completeness",
       "weight": 1.3,
       "scale": {
-        "1": "Minimal risks identified (<10), single category only, vague descriptions",
-        "2": "Some risks (10-15) but gaps in categories, mix of vague and specific",
-        "3": "Good coverage (15-25 risks) across most categories, mostly specific",
-        "4": "Comprehensive (20-30 risks) across all categories (tech/schedule/resource/external/scope/org), all specific",
-        "5": "Exemplary (25-35 risks) with structured brainstorming evidence, specific root-cause level risks, appropriate granularity, both threats and opportunities identified"
+        "1": "Major applicable risks or categories omitted; vague unsupported descriptions",
+        "2": "Partial coverage with unexplained gaps or inappropriate granularity",
+        "3": "Scope-appropriate coverage of most applicable categories with specific risks",
+        "4": "Comprehensive applicable-category coverage with rationale, specific risks and appropriate granularity",
+        "5": "Structured identification evidence, explicit exclusions, specific root-cause risks and relevant opportunities; no minimum count quota"
       }
     },
     {
@@ -18,9 +18,9 @@
       "weight": 1.4,
       "scale": {
         "1": "No scoring or arbitrary scores, no rationale, probability/impact conflated",
-        "2": "Basic scoring but clustered (all 6-9), weak rationale, single-person assessment",
-        "3": "Scores differentiated across range, basic rationale, some expert input",
-        "4": "Well-differentiated scores (use full 1-25 range), clear rationale for High/Critical risks, multi-stakeholder input",
+        "2": "Basic scoring but weak rationale or unexamined calibration",
+        "3": "Evidence-based scores using the agreed scale with basic rationale",
+        "4": "Clear calibration and rationale, including genuine ties or narrow ranges; consistent thresholds",
         "5": "Exemplary scoring with calibration evidence (base rates, reference class), detailed rationale for all High/Critical risks, probability/impact assessed independently, bias mitigation techniques used (silent voting, historical data)"
       }
     },
@@ -94,17 +94,17 @@
   "guidance": {
     "by_project_phase": {
       "kickoff": {
-        "typical_risk_profile": "20-40 risks, many at Medium score (uncertainty high), few Critical (pre-mitigation)",
+        "typical_risk_profile": "Illustrative profile, not a count or score quota: 20-40 risks, many at Medium score (uncertainty high), few Critical (pre-mitigation)",
         "focus": "Comprehensive risk identification across all categories, baseline assessment",
-        "red_flags": ["<10 risks identified (incomplete)", "All risks Critical/High (not calibrated)", "No organizational/external risks (narrow view)"]
+        "red_flags": ["Applicable risk categories omitted without rationale", "High/Critical labels unsupported by the agreed scoring evidence", "No organizational/external risks (narrow view)"]
       },
       "mid_project": {
-        "typical_risk_profile": "15-30 risks, Critical risks mitigated to Medium/Low, new integration/dependency risks emerge",
+        "typical_risk_profile": "Illustrative profile, not a count or score quota: 15-30 risks, Critical risks mitigated to Medium/Low, new integration/dependency risks emerge",
         "focus": "Risk evolution tracking, new risks from integration, mitigation progress",
         "red_flags": ["Risk exposure increasing (mitigation not working)", "Same Critical risks persisting (no progress)", "Risk velocity positive (opening faster than closing)"]
       },
       "near_completion": {
-        "typical_risk_profile": "10-20 risks, mostly Low (resolved), few High (deployment, cutover, training)",
+        "typical_risk_profile": "Illustrative profile, not a count or score quota: 10-20 risks, mostly Low (resolved), few High (deployment, cutover, training)",
         "focus": "Launch risks, rollback contingencies, final acceptance risks",
         "red_flags": ["New Critical risks emerging late (missed earlier)", "No rollback/contingency plans", "Risks not decreasing (stuck)"]
       }
@@ -129,14 +129,14 @@
   },
   "common_failure_modes": {
     "too_few_risks": {
-      "symptom": "<10 risks identified",
+      "symptom": "Applicable risks/categories omitted without rationale",
       "root_cause": "Incomplete brainstorming, single category focus, not enough time spent",
       "fix": "Use structured brainstorming by category (technical, schedule, resource, external, scope, org), involve diverse stakeholders, allocate 1-2 hours for risk workshop"
     },
     "all_medium_scores": {
-      "symptom": "80%+ of risks scored 6-9 (not differentiated)",
-      "root_cause": "Lack of calibration, avoiding hard choices, consensus-seeking without debate",
-      "fix": "Use reference risks for calibration, force ranking for ties, silent voting to avoid groupthink, use full 1-25 range"
+      "symptom": "Scores lack evidence or calibration, regardless of distribution",
+      "root_cause": "Arbitrary scoring, unsupported assumptions, or pressure to fill the matrix",
+      "fix": "Use reference risks and available evidence; preserve genuine ties and narrow ranges"
     },
     "no_owners": {
       "symptom": "Risks assigned to 'team' or no owner",
@@ -161,8 +161,8 @@
   },
   "excellence_indicators": {
     "overall": [
-      "20-30 risks identified across all 6 categories",
-      "Risk scores differentiated (use full 1-25 range, not clustered)",
+      "Scope-appropriate specific risks across all applicable categories",
+      "Risk scores calibrated to evidence, with consistent thresholds and genuine ties retained",
       "All High/Critical risks have named owners, mitigation, contingency, triggers",
       "Scoring rationale documented with base rates or historical data",
       "Risk matrix plotted with priority thresholds explicit",
