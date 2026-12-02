@@ -1,146 +1,105 @@
 # Equivariant Architecture Code Templates
 
-Ready-to-use code templates for common equivariant architectures.
+Implementation skeletons for common equivariant architectures. Each requires its named library and domain-specific data preparation; verify the configured representation, graph/grid action, dtype, and boundary conditions numerically before use.
+
+## Contents
+- [E(3) graph network](#template-1-e3-equivariant-gnn-e3nn)
+- [Discrete group CNN](#template-2-discrete-group-cnn-escnn)
+- [Permutation-invariant set network](#template-3-permutation-invariant-set-network)
+- [Permutation-equivariant graph network](#template-4-graph-neural-network-permutation-equivariant)
+- [Usage notes](#usage-notes)
 
 ## Template 1: E(3) Equivariant GNN (e3nn)
 
 For molecular property prediction with E(3) symmetry.
 
+Inputs: floating node features in `irreps_in`, finite positions `[N,3]`, integer directed edges `[2,E]`, and contiguous graph IDs `[N]`. Graphs must be nonempty; edges must connect nodes within the same graph, exclude coincident endpoints, and be constructed from symmetry-preserving criteria (e.g., distance). Node features transform by their declared irreps; absolute coordinates belong in `pos`, not scalar feature channels. Apply the same node permutation to features, positions, edges, and graph IDs.
+
+The default 0e head is invariant under O(3), translations, and node permutations. A nontrivial `irreps_out` instead gives a graph-level equivariant output. This is a minimal skeleton, not a calibrated molecular potential or a claim about prediction quality. It requires PyTorch and e3nn; aggregation uses PyTorch directly.
+
 ```python
 import torch
 import torch.nn as nn
 from e3nn import o3
-from e3nn.nn import FullyConnectedNet, Gate
-from e3nn.o3 import FullyConnectedTensorProduct
+from e3nn.nn import FullyConnectedNet
+
 
 class E3EquivariantGNN(nn.Module):
-    """
-    E(3) equivariant graph neural network for molecular modeling.
+    """Relative-position GNN; E(3) = R^3 semidirect O(3)."""
 
-    Symmetry: E(3) = O(3) x R^3 (rotations, translations, reflections)
-    """
-
-    def __init__(
-        self,
-        irreps_in="1x0e",           # Input: scalar features
-        irreps_hidden="32x0e + 8x1o + 4x2e",  # Hidden representations
-        irreps_out="1x0e",           # Output: scalar (invariant)
-        num_layers=3,
-        max_radius=5.0,
-        num_basis=8,
-    ):
+    def __init__(self, irreps_in="1x0e",
+                 irreps_hidden="32x0e + 8x1o + 4x2e",
+                 irreps_out="1x0e", num_layers=3,
+                 max_radius=5.0, num_basis=8):
         super().__init__()
-
+        if num_layers < 1 or max_radius <= 0 or num_basis < 1:
+            raise ValueError("Require positive layers, radius, and basis count")
         self.irreps_in = o3.Irreps(irreps_in)
         self.irreps_hidden = o3.Irreps(irreps_hidden)
         self.irreps_out = o3.Irreps(irreps_out)
-
-        # Embedding layer
-        self.embedding = nn.Linear(
-            self.irreps_in.dim,
-            self.irreps_hidden.dim
-        )
-
-        # Message passing layers
-        self.convolutions = nn.ModuleList()
-        for _ in range(num_layers):
-            self.convolutions.append(
-                E3ConvLayer(
-                    self.irreps_hidden,
-                    self.irreps_hidden,
-                    max_radius=max_radius,
-                    num_basis=num_basis,
-                )
-            )
-
-        # Output layer (invariant)
-        self.output = nn.Linear(
-            self.irreps_hidden.dim,
-            self.irreps_out.dim
-        )
+        # Only allowed irrep-to-irrep paths; bias only in even scalars.
+        self.embedding = o3.Linear(self.irreps_in, self.irreps_hidden, biases=True)
+        self.convolutions = nn.ModuleList([
+            E3ConvLayer(self.irreps_hidden, self.irreps_hidden,
+                        max_radius, num_basis) for _ in range(num_layers)
+        ])
+        self.output = o3.Linear(self.irreps_hidden, self.irreps_out, biases=True)
 
     def forward(self, node_features, pos, edge_index, batch):
-        """
-        Args:
-            node_features: [N, F] node features
-            pos: [N, 3] atom positions
-            edge_index: [2, E] edge connectivity
-            batch: [N] batch assignment
-
-        Returns:
-            [B, output_dim] graph-level predictions
-        """
-        # Embed input features
+        if pos.shape[0] == 0 or batch.numel() != pos.shape[0]:
+            raise ValueError("Require nonempty graphs and one graph ID per node")
+        src, dst = edge_index
+        if torch.any(batch[src] != batch[dst]):
+            raise ValueError("Edges must stay within a graph")
         h = self.embedding(node_features)
-
-        # Message passing
         for conv in self.convolutions:
-            h = conv(h, pos, edge_index)
-
-        # Global pooling (mean for invariance)
-        h = scatter_mean(h, batch, dim=0)
-
-        # Output projection
-        return self.output(h)
+            h = h + conv(h, pos, edge_index)
+        h = self.output(h)
+        # Pool removes node ordering; nontrivial output irreps still transform.
+        n_graphs = int(batch.max().item()) + 1
+        counts = torch.bincount(batch, minlength=n_graphs)
+        if torch.any(counts == 0):
+            raise ValueError("Graph IDs must be contiguous and graphs nonempty")
+        pooled = h.new_zeros((n_graphs, h.shape[-1])).index_add(0, batch, h)
+        return pooled / counts.to(dtype=h.dtype).unsqueeze(-1)
 
 
 class E3ConvLayer(nn.Module):
-    """Single E(3) equivariant convolution layer."""
-
     def __init__(self, irreps_in, irreps_out, max_radius, num_basis):
         super().__init__()
-
-        self.irreps_in = o3.Irreps(irreps_in)
         self.irreps_out = o3.Irreps(irreps_out)
-
-        # Spherical harmonics for edge features
         self.irreps_sh = o3.Irreps.spherical_harmonics(lmax=2)
-
-        # Tensor product for message computation
-        self.tp = FullyConnectedTensorProduct(
-            self.irreps_in,
-            self.irreps_sh,
-            self.irreps_out,
-            shared_weights=False,
+        self.tp = o3.FullyConnectedTensorProduct(
+            irreps_in, self.irreps_sh, self.irreps_out, shared_weights=False
         )
-
-        # Radial network
         self.radial_net = FullyConnectedNet(
-            [num_basis, 64, self.tp.weight_numel],
-            act=torch.nn.functional.silu
+            [num_basis, 64, self.tp.weight_numel], act=torch.nn.functional.silu
         )
-
-        # Radial basis functions
         self.num_basis = num_basis
         self.max_radius = max_radius
 
     def forward(self, node_features, pos, edge_index):
         src, dst = edge_index
-
-        # Compute edge vectors
         edge_vec = pos[dst] - pos[src]
         edge_length = edge_vec.norm(dim=-1, keepdim=True)
-
-        # Spherical harmonics
+        if torch.any(edge_length == 0):
+            raise ValueError("Exclude coincident endpoints before normalizing edges")
         edge_sh = o3.spherical_harmonics(
-            self.irreps_sh, edge_vec, normalize=True
+            self.irreps_sh, edge_vec, normalize=True, normalization="component"
         )
-
-        # Radial basis
-        edge_basis = self._radial_basis(edge_length)
-        edge_weight = self.radial_net(edge_basis)
-
-        # Message passing via tensor product
-        messages = self.tp(node_features[src], edge_sh, edge_weight)
-
-        # Aggregate messages
-        return scatter_add(messages, dst, dim=0, dim_size=pos.size(0))
-
-    def _radial_basis(self, r):
-        """Gaussian radial basis functions."""
-        centers = torch.linspace(0, self.max_radius, self.num_basis)
-        return torch.exp(-((r - centers) ** 2))
+        centers = torch.linspace(0, self.max_radius, self.num_basis,
+                                 device=pos.device, dtype=pos.dtype)
+        basis = torch.exp(-((edge_length - centers) ** 2))
+        # Scalar cutoff is zero outside the radius and preserves rotations.
+        cutoff = (1 - edge_length / self.max_radius).clamp(min=0).square()
+        weights = self.radial_net(basis) * cutoff
+        messages = self.tp(node_features[src], edge_sh, weights)
+        return messages.new_zeros(
+            (pos.shape[0], self.irreps_out.dim)
+        ).index_add(0, dst, messages)
 ```
+
+Use the same floating dtype/device for model, features, and positions. Integer edges/graph IDs must be on the input device. The radial construction follows the representation contract in the [e3nn convolution guide](https://docs.e3nn.org/en/stable/guide/convolution.html); this example uses a simple Gaussian basis and scalar cutoff.
 
 ## Template 2: Discrete Group CNN (escnn)
 
@@ -294,7 +253,7 @@ class DeepSets(nn.Module):
 class SetTransformer(nn.Module):
     """
     Attention-based permutation invariant network.
-    More expressive than DeepSets.
+    Attention-based interactions before pooling; capacity depends on configuration.
     """
 
     def __init__(self, input_dim, hidden_dim=64, output_dim=1, num_heads=4):
@@ -422,11 +381,13 @@ class MPLayer(MessagePassing):
         self.ln = nn.LayerNorm(out_dim)
 
     def forward(self, x, edge_index, edge_attr=None):
-        out = self.propagate(edge_index, x=x)
+        out = self.propagate(edge_index, x=x, edge_attr=edge_attr)
         return self.ln(x + out)
 
-    def message(self, x_i, x_j):
-        return self.mlp(torch.cat([x_i, x_j], dim=-1))
+    def message(self, x_i, x_j, edge_attr):
+        # Edge embeddings are aligned with edge_index columns.
+        neighbor = x_j if edge_attr is None else x_j + edge_attr
+        return self.mlp(torch.cat([x_i, neighbor], dim=-1))
 ```
 
 ## Usage Notes
@@ -442,4 +403,4 @@ class MPLayer(MessagePassing):
 - Monitor equivariance error during training to catch bugs
 
 ### Testing
-After implementing, always verify equivariance numerically using the validation suite tests.
+After implementation, use `model-equivariance-auditor` with explicit input/output actions and representative fixtures. Test nontrivial rotations/reflections/translations and node permutations as applicable, including graph batches and edge remapping. A sampled numerical pass is bounded evidence, not a universal proof or a prediction-quality assessment. Missing libraries or fixtures mean NOT_RUN, never PASS. The set/ordinary graph templates promise node-permutation symmetry only. For grid rotations, include padding, interpolation, stride, and pooling alignment in the actual tested action.
