@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `2.0.4` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `2.0.5` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -23,12 +23,18 @@ than silently changing the workflow.
 
 On Claude Code 2.1.270:
 
-- Strict validation of agent components, the plugin manifest, and the marketplace.
+- Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 85 agents and
   270 skills.
-- A fresh manual-copy layout, with agent/skill component validation and existing
-  preload targets. Valuation and World Cup worker allowlists contain matching
-  manual and plugin-qualified names for the same workers.
+- Repository checks of all 85 agent and 270 skill definitions: YAML metadata,
+  declared preload targets, and relative links. Valuation and World Cup worker
+  allowlists contain matching manual and plugin-qualified names for the same workers.
+
+On this CLI version, `claude plugin validate agents --strict --json` and the
+equivalent `skills` command return `manifest: null` and `contents: []`. Their
+successful exit does not establish component validation. Use the repository's
+Python validator for the checks above; it is not a complete Claude schema or
+behavior validator.
 
 The repository also runs structural validation and its unit suite in Linux CI.
 These are configuration/fixture checks. They do not verify live skill injection,
@@ -42,15 +48,17 @@ from its root:
 claude --version
 claude plugin validate --strict .claude-plugin/plugin.json
 claude plugin validate --strict .claude-plugin/marketplace.json
-claude plugin validate --strict agents
-claude plugin validate --strict skills
 claude --plugin-dir . plugin details thinking-frameworks-skills
 ```
 
+For metadata and link checks, install the validation dependencies and run the
+Python commands in [Contributing](../README.md#contributing).
+
 For a manual-copy check, copy both directories into a fresh scratch project's
-`.claude/agents/` and `.claude/skills/`, then validate those directories with the
-same component-validation command. Do not mix manual and plugin copies while
-checking name resolution. For runtime acceptance, use the scenarios in the
+`.claude/agents/` and `.claude/skills/`, then inspect discovery and name resolution
+in that project. Do not treat the commands above as validation of that copied
+layout, or mix manual and plugin copies while checking it. For runtime acceptance,
+use the scenarios in the
 [launch guide](orchestrator-launches.md),
 [literature workflow](literature-workflow.md), and
 [writing workflow](writing-assistant-workflow.md), recording the CLI version and
@@ -73,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `2.0.4`, then start a fresh Claude session. Refreshing
+Check the reported version is `2.0.5`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -111,6 +119,12 @@ and checks portable metadata limits and agent field types in the existing valida
 Static preservation checks do not establish live delegation equivalence. See the
 [instruction-size guidance](context-footprint.md) for measurement limits.
 
+Version 2.0.5 publishes the completed description/frontmatter batch under a new
+version. The 2.0.4 version bump landed before its content PRs, so an installation
+updated during that interval could have cached an incomplete 2.0.4 copy. This
+patch makes the completed content available to those installations and corrects
+the validation instructions above. It adds no agents or skills.
+
 - **Retired readability integration:** remove any separately copied legacy
   `readability-check` skill directory and any user/project hook command that
   invokes `readability_hook.py`. Preserve unrelated hook entries and custom
@@ -134,8 +148,8 @@ Static preservation checks do not establish live delegation equivalence. See the
 
 External workspaces, data, and native dependencies are still workflow-specific.
 Installing or updating the plugin does not create the World Cup project context
-or supply current financial/sports data. Output styles are a later configuration
-decision; this version does not install a replacement readability mechanism.
+or supply current financial/sports data. This version does not install a
+replacement readability mechanism.
 
 ## Version maintenance
 
