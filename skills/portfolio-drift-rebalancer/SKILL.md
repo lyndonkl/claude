@@ -15,7 +15,7 @@ description: Aggregates investment holdings across taxable brokerage, 401k, and 
 
 ## Overview
 
-The household typically holds investments across three account types: a taxable brokerage (e.g., Fidelity), a 401k, and an HSA's invested portion. A target allocation is defined at the household level (e.g., 55/20/20/5 US/intl/bonds/cash). This skill rolls up *current* allocation across all three accounts, computes the drift from target, and proposes specific buys and sells to restore target — preferring trades inside tax-advantaged accounts (401k, HSA) where realized gains have no tax consequence.
+The household may hold multiple investment accounts, including taxable brokerages, retirement accounts, and HSA invested portions. A target allocation is defined at the household level (e.g., 55/20/20/5 US/intl/bonds/cash). This skill rolls up the supplied accounts' holdings, computes drift from target, and proposes specific buys and sells to restore target — preferring eligible tax-advantaged accounts. Account identities and supported investments come from the caller, never from the example below.
 
 **It never executes trades.** It produces a proposal for the user.
 
@@ -28,6 +28,11 @@ The caller provides:
 - `drift_threshold_pct` — default 5 percentage points (5.0). Below threshold, no rebalance proposed.
 - `cash_to_deploy_cents` — optional new cash being added (e.g., a paycheck deposit).
 - `tax_rate_long_term` — for cost-comparison estimates (default 15%).
+- `account_coverage` — the caller's included account IDs, excluded/missing IDs with reasons, snapshot dates, and whether the supplied set covers the requested portfolio. For a standalone call, ask for confirmation of scope when this is absent; do not assume that a three-account example is the household catalog.
+
+Validate inputs before aggregation. IDs must be unique and each account must contain actual holdings objects, not just an ID to look up implicitly. Missing snapshots/values/classes, unknown account treatment, an invalid target (negative weights or sum other than 1.0), or unresolved scope returns `status: needs_input` with the account/field in `missing_inputs`, null unavailable metrics, and no trades. A confirmed empty account may have `holdings: []`; missing holdings cannot be converted to that value. Keep all held asset classes in the calculation; obtain a target for any absent class, including an explicit zero if intended. If total portfolio value is zero, return `status: no_portfolio_value`, null allocation/drift, and no trades instead of dividing by zero. Missing shares/cost basis blocks the relevant trade/tax estimate without invalidating otherwise complete value-based allocation.
+
+Carry `account_coverage` into output. Incomplete coverage may support a labeled subset allocation only, never an unqualified household allocation or rebalance recommendation. For complete coverage, use `status: complete`; a blocked trade estimate makes the result `partial` with its missing inputs. Neither status claims execution of a trade.
 
 ## Workflow
 
@@ -114,6 +119,8 @@ Per-trade output includes: account, symbol, action (buy/sell), shares, dollar am
 - HSA cash balance > investment threshold but not invested → `free_money_alert: idle_hsa_cash`.
 
 ## Output contract
+
+Include `status`, `missing_inputs`, and `account_coverage` with the result. The values and IDs below illustrate a complete synthetic portfolio; replace them with the supplied accounts, never use them as defaults.
 
 ```json
 {

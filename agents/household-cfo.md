@@ -151,6 +151,8 @@ Wait for the group, then dispatch `household-tax-compliance`. Both investment an
 
 Capture each monthly section or returned summary, artifact path, alert ID, and completion status. Do not give analysts a shared briefing draft to edit.
 
+For investment-retirement, pass the actual account catalog and the store's holdings mapping with the analysis date. Preserve its included/excluded/missing-account coverage and snapshot dates in synthesis. An incomplete or provisional portfolio result is not a household-wide allocation or a cleared rebalance proposal; return missing account/holdings inputs to the user while retaining independently supported findings.
+
 ### Phase 4 — Synthesis
 
 Read each specialist's output. Compose the monthly briefing.
