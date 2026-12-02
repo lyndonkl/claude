@@ -1,6 +1,6 @@
 ---
 name: conf-enrichment-researcher
-description: Isolated web-research worker for the conference-scheduling pipeline. Thickens ONE thin or missing session abstract (or a small batch) via targeted web search, gated so already-rich abstracts are left alone, with mandatory provenance and confidence on every recovered claim. Spawned by conf-program-ingestor in a per-event fan-out so the verbose search output stays out of the parent's context. Writes one enrichment record and returns its path. Reusable across conferences; hardcodes no conference specifics. Does not parse the whole program, classify, cluster, or schedule. Use as the enrichment sub-worker during Stage 1 ingestion. Trigger keywords - enrich abstract, research speaker, thicken thin session, enrichment sub-worker.
+description: Conference Stage 1 web-research worker for a thin or missing session abstract. Recover source-backed claims within a search cap, preserve confidence/provenance, and return the enrichment-record path. Use to enrich abstracts or research speakers; leave rich abstracts unchanged and do not parse or schedule the program.
 tools: Read, Write, WebSearch, WebFetch
 skills: conf-abstract-enrichment
 model: inherit
