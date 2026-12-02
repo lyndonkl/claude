@@ -14,7 +14,7 @@ The skill is invoked by the calling agent (typically the `skill-creator` agent) 
 ```
 - [ ] Step 1: Assess complexity level (1-3) from extracted content volume
 - [ ] Step 2: Plan resource files (or decide SKILL.md alone is enough)
-- [ ] Step 3: Draft SKILL.md frontmatter (name, description, triggers)
+- [ ] Step 3: Draft SKILL.md frontmatter (name and description, with triggers inside description)
 - [ ] Step 4: Draft SKILL.md body (workflow checklist, key patterns, guardrails)
 - [ ] Step 5: Draft each resource file (focused topic, < 500 lines, WHY/WHAT structure)
 - [ ] Step 6: Construct an evaluation rubric (10 criteria, 1-5 scale)
@@ -47,8 +47,10 @@ Decide based on:
 ## SKILL.md structure (always required)
 
 YAML frontmatter:
-- `name`: lowercase-hyphens, ≤64 chars, no XML, no reserved words ("anthropic", "claude")
-- `description`: third-person, both *what the skill does* AND *when to use it*, including trigger keywords. ≤1024 chars. This is the discovery surface — Claude uses it to decide whether to invoke the skill.
+- `name`: lowercase letters, numbers, and hyphens only; ≤64 chars; no XML tags or reserved words ("anthropic", "claude")
+- `description`: a nonempty YAML string, ≤1024 characters, with no XML tags. Write in third person and include both *what the skill does* AND *when to use it*, with specific trigger contexts or keywords. This is the discovery surface — Claude uses it to decide whether to invoke the skill. Put triggers inside this description, not in a separate `triggers` frontmatter field.
+
+Use YAML quoting or a folded scalar (`>-`) when punctuation could be interpreted as YAML syntax. Parse the frontmatter and inspect the resulting string to catch unintended truncation or type conversion before delivery. See Anthropic's [description guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#writing-effective-descriptions).
 
 Body sections (typical order):
 - `# {Skill Name}` — title + one-paragraph framing
