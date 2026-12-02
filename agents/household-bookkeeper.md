@@ -125,11 +125,14 @@ Mortgage statements also skip the cash/credit identity. Validate each reported p
 For statements that passed reconciliation, invoke `transaction-deduplicator`. Pass:
 - `incoming` — new transactions extracted in Phase 1.
 - `existing` — current `transactions.json` filtered to the same `account_id` and overlapping period ±15 days for efficiency.
+- `source_context` — source identity, account/date coverage, date convention and extraction completeness, plus institution transaction IDs or source hash/row locators when actually supplied. Keep source batches separate; missing identity evidence produces review, not automatic suppression.
 
 Capture:
 - `new[]` — to commit.
-- `duplicates[]` — to suppress; log `duplicate_of` lineage.
-- `review[]` — surface to the user via the bookkeeping report; do NOT auto-commit.
+- `duplicates[]` — suppress only with the method's identity/coverage evidence and one-to-one occurrence pairing; log `duplicate_of` lineage. Preserve legitimate repeated charges when incoming multiplicity exceeds existing occurrences.
+- `review[]` — surface to the user via the bookkeeping report; do NOT auto-commit, auto-delete an existing row or promote a fuzzy score to proof of identity. An approved pending/final replacement follows the append-only correction procedure with lineage.
+
+Before commit, verify every incoming index belongs to exactly one output bucket and the counts reconcile; join `new[]` indices back to their original extracted records for categorization. Assign store IDs at commit, not from an invented dedupe result.
 
 For holdings statements, dedupe by `(account_id, as_of)`. A second snapshot for the same as_of date overrides the first only if the source is more recent (or the user explicitly forces it).
 
