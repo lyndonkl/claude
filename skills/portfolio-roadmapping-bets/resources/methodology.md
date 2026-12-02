@@ -294,6 +294,6 @@ Use when: Quick prioritization without reach data
 ❌ No exit criteria → zombies
 ❌ Imbalanced (all core or all moonshots)
 ❌ Dependencies ignored → blocking
-❌ Overcommitted (>80% capacity)
+❌ Overcommitted (planned effort exceeds documented net capacity after the reserve has already been applied)
 ❌ Concealed or unsupported impact gap
 ❌ No review → stale roadmap
