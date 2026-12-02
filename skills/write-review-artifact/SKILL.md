@@ -12,7 +12,10 @@ description: Composes the final Technical Reviewer artifact at ops/technical-rev
 agent: technical-reviewer
 version: 1.0
 draft_path: corpus/drafts/{slug}.md
-draft_sha256: {hash}
+draft_sha256: {64 lowercase hex characters or null}
+draft_digest_status: computed | caller-supplied | unavailable
+draft_digest_source: {observed command/result or caller receipt, or null}
+draft_revision: {caller-supplied immutable revision identifier or null}
 reviewed_at: ISO8601
 topic_hint: {string or null}
 total_claims: N
@@ -32,6 +35,14 @@ timebox_used_hours: N.N
 ```
 
 `counts` includes only finalized, source-verified classifications. Preserve provisional buckets in the claim table, but count those claims under `unverified_claims`, not under a final bucket. Check that the five classification counts plus `unverified_claims` equal `total_claims`.
+
+## Draft identity and destination
+
+Use a real digest of the exact reviewed file bytes, including frontmatter, only if it was computed by an available authorized tool or supplied by the caller with a receipt identifying the same draft path and immutable revision/snapshot. Record its provenance; never claim a caller-supplied digest was computed or independently verified here. A valid-looking hex string alone is not a receipt. The Technical Reviewer does not have Bash, so request that receipt from its caller; do not simulate hash computation or add tools implicitly.
+
+If the digest or its binding to the reviewed revision is unavailable, write `draft_sha256: null`, `draft_digest_status: unavailable`, and add `draft identity unverified` to `blocked_checks`. Still deliver the evidence review with NO-GO if a proven blocker exists, otherwise REVIEW-INCOMPLETE. A changed draft requires a new review; a prior GO applies only to its recorded revision.
+
+Resolve the review directory under the caller's workspace mapping. Read existing artifacts before choosing a destination. Use `{date}-{slug}-review.md` if free; otherwise choose the next unused `-vN` suffix (v2, v3, ...), including when identity is unavailable. Reuse an existing path only when the caller explicitly identifies that review for resume/replacement and its recorded draft identity matches. Do not overwrite a previous revision or assume `-v2` is free. Read the written artifact back before returning its actual path.
 
 ## Body sections (exact order, no exceptions)
 
@@ -58,6 +69,6 @@ For example, an annotated false claim backed by a refuting primary source is sti
 1. Never emit a positive verdict with a proven wrong claim, an unverified claim, or a blocked required check. Returning the artifact for writer review does not authorize publishing.
 2. Never omit Could-Not-Verify section, even empty — an empty section is the positive signal.
 3. Never modify the draft. Only write to the review path.
-4. `draft_sha256` recorded to detect re-runs on a changed draft.
+4. Record the actual digest and its provenance, or null plus the blocked identity check; never fabricate a hash.
 5. Body sections in the exact order above. No interleaving.
-6. Overwrite if re-run on the same date for the same slug; append `-v2` suffix if running a second time after a revision.
+6. Preserve prior reviews using the destination policy above; date and slug alone do not establish draft identity or authorize replacement.
