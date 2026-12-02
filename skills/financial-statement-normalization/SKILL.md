@@ -20,6 +20,10 @@ research takes to pay off in this business, are your calls.
 
 Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
 
+For the cross-skill commands below, also set `SKILLS_ROOT` to the absolute installed
+parent containing the named skill directories, as supplied by the loader or caller.
+Confirm each referenced script exists; do not infer this path from the working directory.
+
 ## The script
 
 `resources/normalize.py` — pure standard library, no installation needed. Every subcommand
@@ -181,7 +185,7 @@ Iterate to a fixed point. Two to four passes is normal.
 # Pass 1 — first-guess rate from reported coverage
 echo '{"ebit": 1012, "interest_expense": 120, "riskfree_rate": 0.04,
        "marginal_tax_rate": 0.35, "table": "large_manufacturing"}' \
-  | python3 ../cost-of-capital-toolkit/resources/costofcapital.py rating
+  | python3 "$SKILLS_ROOT/cost-of-capital-toolkit/resources/costofcapital.py" rating
 # read pre_tax_cost_of_debt
 
 # Pass 2 — capitalize at that rate

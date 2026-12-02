@@ -296,11 +296,14 @@ the cross-artifact validator:
 ```bash
 python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --mandate <path> --classification <path> --capital <path> \
-  --forecast <path> --dcf <path> --quiet
+  --forecast <path> --dcf <path> --json
 ```
 
-A non-zero exit means you are not finished. Read the SKIP lines too: a mistyped path looks
-exactly like a clean pass. Every surviving warning needs a written defence in `intrinsic.md`.
+A non-zero exit means you are not finished: supplied unreadable or malformed artifacts
+are errors. Inspect structured SKIP results as well; a required check skipped for missing
+fields is incomplete, even if the process exits zero. Return upstream input errors to their
+owner and fix your own artifacts before rerunning. Every surviving warning needs a written
+defence in `intrinsic.md`.
 
 Record the vintage of every reference table you touched: `as_of` in
 `distress_reference.json` and `illiquidity_reference.json`, and the vintage carried in

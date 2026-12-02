@@ -379,7 +379,7 @@ reproduce statistics-package output in percentage points. Read the `units` field
 | Need | Where it comes from |
 |---|---|
 | Cost of equity, WACC, market value of debt | `cost-of-capital-toolkit` — `wacc`, `mv-debt` |
-| Adjusted EBIT, EBITDA, FCFF, invested capital, ROE, ROIC | `financial-statement-normalization` — `normalize`, `fcff` |
+| Adjusted EBIT, EBITDA, FCFF, invested capital, ROE, ROIC | `financial-statement-normalization` — `full`, or `cashflow`, `invested-capital` and `ratios` as needed |
 | Intrinsic value to compare a pricing verdict against | `dcf-valuation-engine` — `value` |
 | Value of employee options before a per-share multiple | `option-valuation-toolkit` |
 | Divisional costs of capital for the zero-growth rule | `cost-of-capital-toolkit` — `wacc` per division |

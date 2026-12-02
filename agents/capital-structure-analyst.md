@@ -261,8 +261,15 @@ Run at least one, and say which.
   and a cross-sectional prediction. These describe typical behavior, never an optimum.
   Where the intrinsic answer and the peer benchmark disagree, the intrinsic answer wins and
   you explain the gap. Do not average them.
-- **APV.** Unlevered value plus tax benefits minus expected bankruptcy cost. No script
-  exists. Do not attempt it in prose; name it in `needs_script` if the mandate asks for it.
+- **APV.** Run `costofcapital.py apv` from the installed cost-of-capital toolkit.
+  Supply market equity/debt, lease debt separately without double counting, marginal tax,
+  bankruptcy-cost fraction, and either EBIT plus riskfree rate for synthetic ratings or
+  explicit ratings for each candidate debt ratio plus the current rating. Follow the
+  toolkit's `--example` input shape. Record `unlevered_value`, `schedule`, `optimal`,
+  `value_gain_at_optimal` and `default_probabilities_as_of` in the alternate-lens result.
+  Keep the bankruptcy-cost judgment and default-table vintage visible; disagreement with
+  the WACC schedule is a finding to explain, not a reason to average the optima. Missing
+  source inputs return `needs_input`; the APV calculator itself is available.
 
 ### 9. Explain the answer
 
@@ -282,12 +289,14 @@ pipeline. The parts with scripts:
 **Project duration**, when the firm has few, large, independent projects:
 
 ```bash
-python3 "<skills>/project-investment-analysis/resources/project.py" npv --in project.json
+python3 "<skills>/debt-design/resources/macrosensitivity.py" duration --in project.json
 ```
 
-Take the PV-weighted average of the year indices over the returned `present_values` array,
-terminal value included. Omitting the terminal value can halve the answer. Maturity exceeds
-duration for a coupon instrument, so setting maturity equal to asset duration overshoots.
+Supply `discount_rate`, `cash_flows` starting at year 0, and `terminal_value` if it is not
+already in the last cash flow. Read `duration_years` and the returned `schedule`; do not
+recompute duration in prose. Supply `coupon_rate` to obtain `matching_par_bond`, whose
+`maturity_years` can be null when no finite maturity meets the target. Carry that reason
+instead of inventing a maturity. Record the terminal-value treatment and any warnings.
 
 **Macro sensitivity regressions**, when the firm has a long, stable listing history. Eight
 separate univariate regressions, not two multiple regressions: change in firm value and
@@ -295,11 +304,16 @@ change in operating income, each against the ten-year bond rate, real GDP, infla
 the trade-weighted currency index.
 
 ```bash
-python3 "<skills>/relative-valuation-toolkit/resources/multiples.py" regress --in macro.json
+python3 "<skills>/debt-design/resources/macrosensitivity.py" regress --in macro.json
 ```
 
-Rate and inflation changes are absolute; GDP and currency changes are percentages. Mixing
-the conventions is silent and wrong by two orders of magnitude. Asset duration is
+Use the debt-design payload: `dependent`, `macro_variable`, aligned `macro_changes`,
+and either raw `history` (most recent first) or `dependent_changes`. Carry `evidence`,
+`t_statistic`, `observations` and warnings into the regression table. Assemble the supported
+slopes with `macrosensitivity.py debt-profile`; preserve its missing-data refusals and
+judgment-based floating-rate band. Rate and inflation changes are absolute; GDP and currency
+changes are percentages. Mixing the conventions is silent and wrong by two orders of
+magnitude. Asset duration is
 `max(0, −slope of change in firm value on change in the interest rate)`. A slope with
 absolute t below 2 must not drive a financing decision — when that happens, and it happens
 often, switch to bottom-up sector coefficients value-weighted across the firm's businesses.
@@ -361,7 +375,7 @@ number travel back in your return as findings, never as edits.
                  "safety_buffer": 0.0,
                  "rating_constraint": {"minimum_rating": "", "constrained_ratio": 0.0,
                                        "cost": 0.0, "motive": ""}},
-  "alternate_lens": {"method": "enhanced|peer_regression|none", "result": {}, "not_computed": []},
+  "alternate_lens": {"method": "enhanced|peer_regression|apv|none", "result": {}, "not_computed": []},
   "drivers": {"marginal_tax_rate": 0.0, "ebitda_to_ev": 0.0, "ebit_to_ev": 0.0,
               "operating_risk": "", "erp_to_baa_spread": 0.0},
   "recommendation": {"direction": "under_levered|at_the_mix|over_levered",
