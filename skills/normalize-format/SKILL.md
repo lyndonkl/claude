@@ -96,7 +96,7 @@ With `partial_frontmatter = {id: 2026-04-21-bnn-variational, title: "BNN variati
 1. Readwise CSV with malformed rows: skip the row, log `WARN | malformed CSV row in <file> line N` to changelog.
 2. Claude.ai JSON schema drift: if `messages` key missing, fall back to recursive text extraction; mark `confidence: paraphrased` regardless.
 3. Transcript that is actually an email thread: reclassify rather than keep as transcript.
-4. Never OCR images. Image-only inbox items get a seed body of `[image: awaiting user annotation]` and `status: dead` with reason `image-only`.
+4. Never OCR images. An image-only item returns `needs-input: image-annotation` with its original path and no seed/status change. The original stays in the inbox for the writer's annotation; this method cannot kill a source or create a dead seed.
 5. Files >50k words: refuse and log. User splits manually.
 6. Never lose the original. Even if parsing fails, the inbox file stays intact (caller moves to `.processed/` only on success).
 

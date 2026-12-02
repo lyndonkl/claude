@@ -1,6 +1,6 @@
 ---
 name: dedupe-against-corpus
-description: Checks a candidate seed against the existing substacker corpus (seeds, drafts, published) for exact duplicates (sha256 fingerprint) and near-duplicates (title Jaccard, first-200-word Jaccard, shared topic cluster). Exact match exits as SKIPPED. Near-match links via related_seeds rather than creating a duplicate. Use after topic tagging and density scoring, before writing the seed. Trigger keywords — dedupe, duplicate, already thought, near-match, related seed, fingerprint.
+description: Checks a normalized seed against the existing Substack corpus using body fingerprints and title/content similarity. Returns SKIPPED for an exact match or LINK/CREATE for a distinct seed; related-seed backlinks are applied only after its save is verified. Use during ingestion or duplicate review.
 ---
 
 # Dedupe Against Corpus
@@ -32,14 +32,17 @@ Dedupe one candidate seed:
 - [ ] Step 4: For seeds sharing ≥2 topic tags, first-200-word Jaccard
 - [ ] Step 5: Union tier-2 and tier-3 candidates, cap at 3
 - [ ] Step 6: If any LINK candidates, return LINK with related_seeds list; else CREATE
-- [ ] Step 7: For LINK, Edit matched seeds' related_seeds to add this candidate's id
+- [ ] Step 7: Return backlink proposals; apply them only after the caller verifies the new seed was saved and authorizes the permitted seed metadata edits
 ```
 
 ### Step 7: Backlink safely
 
-The matched seeds get their `related_seeds` field extended (append, never replace) ONLY IF:
-- `manual_edits: false` on the matched seed, OR
-- The edit is strictly additive (appending an id to a list is always safe).
+The matched seeds get their `links.related_seeds` field extended only after the
+new seed exists and its content has been verified. Append only an absent ID and
+only to existing `status: seed`, `manual_edits: false` files within the caller's
+allowed seed directory. `manual_edits: true`, missing/ambiguous protection state,
+drafts and published files remain untouched; return a backlink proposal instead.
+Additive edits do not override a manual-edit protection or read-only caller.
 
 Do not touch any other field on the matched seed.
 
@@ -53,7 +56,9 @@ Do not touch any other field on the matched seed.
 
 **Output**: `{action: LINK, related_seeds: [2026-02-08-bagging-in-deep-nets]}`.
 
-Side effect: `corpus/seeds/2026-02-08-bagging-in-deep-nets.md` gets its `related_seeds` appended with the new seed's id.
+After the caller verifies the new seed and the matched seed is unprotected, its
+`links.related_seeds` receives the new ID once. A failed new-seed save leaves the
+matched seed unchanged.
 
 ## Guardrails
 
