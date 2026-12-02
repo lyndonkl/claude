@@ -13,7 +13,9 @@ Two disciplines keep it honest. **Conflict-surfacing**: when two talks overlap a
 
 ## Script location
 
-Resolve `SKILL_DIR` to this installed skill directory before executing `schedule.py`. Run `python3 "$SKILL_DIR/resources/schedule.py" --help` to confirm its interface, then pass absolute paths for the caller’s inputs and outputs. Use the interpreter with NumPy installed. Keep generated files in the consumer project, outside the plugin cache. Missing paths or dependencies block that execution step; do not infer a maintainer-specific checkout.
+Resolve `SKILL_DIR` to this installed skill directory before executing `schedule.py`. Run `python3 "$SKILL_DIR/resources/schedule.py" --help` to confirm its interface, then pass absolute paths for the caller’s inputs and outputs. The script uses the Python standard library. Keep generated files in the consumer project, outside the plugin cache. Missing paths or an unavailable interpreter block that execution step; do not infer a maintainer-specific checkout.
+
+Supply `config.dates` and `config.day_bounds` keyed by date, each with `start` and `end` in `HH:MM`. Every non-blacked-out event needs a unique ID, a configured day, and complete same-day start/end times; never invent a duration. The profile's `forced_in` and `blacked_out` must be explicit event-ID lists (empty when none). Unknown or contradictory IDs, required events outside day bounds, and mutually infeasible must-attends stop the script before writing a schedule. Return those conflicts to the attendee instead of relaxing their constraints. Non-required events outside day bounds are excluded. Travel durations are non-negative integer minutes; a directional `A|B` override takes precedence, then `B|A`, then the configured default (5 minutes if absent).
 
 ## The output (schedule contract)
 
@@ -77,7 +79,7 @@ When two (or more) talks overlap, both score within an epsilon of each other, an
 
 ### Pattern 5: Solve with greedy + local search by default, ILP when available
 
-- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. `resources/schedule.py` requires NumPy and otherwise uses the standard library; install its [requirements](resources/requirements.txt) in the consumer environment. Missing NumPy blocks this script; no pure-standard-library fallback is implemented.
+- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. `resources/schedule.py` uses only the Python standard library; its [requirements](resources/requirements.txt) documents that no package installation is needed.
 - **Exact (optional)**: formulate as an ILP and solve with `pulp`/`ortools` when installed and an optimum is wanted. Document the upgrade; do not require it.
 
 Record which ran in `method`.

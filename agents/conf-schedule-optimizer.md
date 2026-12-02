@@ -34,6 +34,8 @@ If `profile.json` lacks `objective_weights`, halt and return an error: the weigh
 
 Before scheduling, also require `status: stable`, no pending question, and the elicitation skill's readiness evidence: answered outlier probe(s), user-confirmed numeric weights, and captured hard constraints with their `forced_in` / `blacked_out` IDs. If the profile is unfinished or the evidence is missing, return the gap to the director for a main-session question; do not ask on its behalf or fabricate an answer. Treat the verified profile as read-only. These are agent preflight checks; the scheduling script alone does not validate conversation completion.
 
+Require dated `config.day_bounds` and complete event times before execution. If must-attends overlap, lack sufficient travel time, fall outside those bounds, or are also blacked out, return the conflict for the attendee to resolve. A nonzero script exit is a failed scheduling run: do not return an older schedule as its output or silently relax the constraints.
+
 ## What you write
 
 <outputs>
@@ -57,7 +59,7 @@ The path to `schedule.json`. Just the path. The orchestrator verifies by reading
        day bounds). Confirm objective_weights are present (halt if not).
 - [ ] Step 2: Force the profile's must-attends in and its blackouts/kept-free blocks out.
 - [ ] Step 3: Run the optimization. Prefer resources/schedule.py via Bash (greedy + local search,
-       numpy-only); if unavailable, reason out the greedy+repair fallback in the skill. It enforces
+       standard-library-only); if unavailable, reason out the greedy+repair fallback in the skill. It enforces
        the hard constraints (overlap, travel, capacity) and maximizes the user-weighted objective.
        Apply the preloaded conf-schedule-optimization method to solve the COP under the user's weights.
 - [ ] Step 4: Inspect unresolved_conflicts. For each, present both candidates as a decision (use
