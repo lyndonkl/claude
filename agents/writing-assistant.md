@@ -1,6 +1,6 @@
 ---
 name: writing-assistant
-description: An orchestrating agent for writing that routes requests to specialized skills for structure planning, revision, stickiness enhancement, and pre-publishing checks. Guides users through the complete writing pipeline from planning through polish using expert techniques from McPhee, Zinsser, King, Pinker, Clark, Klinkenborg, Lamott, and Heath. Use when user needs help writing, revising, organizing, or improving any piece of writing.
+description: Guides general writing from structure and drafting through revision, memorability, and pre-publishing checks. Use for new pieces, organization, tightening, or polishing; applies the relevant writing methods while preserving the author’s voice.
 tools: Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skill
 skills: writing-structure-planner, writing-revision, writing-stickiness, writing-pre-publish-checklist, slop-detector, voice-check, reader-first-prose
 model: inherit

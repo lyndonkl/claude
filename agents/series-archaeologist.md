@@ -1,6 +1,6 @@
 ---
 name: series-archaeologist
-description: Locates, assesses, and stitches long-run data series for an assigned metric into one dataset with per-point provenance. Documents every source series (compiler, method, coverage, definitions), maps the breaks between them, and builds a concordance plus bridged estimates instead of splicing silently. Receives the target metric, coverage window, candidate sources with roles, definitional axes, dataset schema spec, rigor spec, tolerance, and output paths as inputs. Use when a project needs a decades-long dataset assembled from incompatible sources.
+description: Assembles long-run data series across incompatible sources, with per-point provenance, documented breaks, and reproducible bridges. Use to build decades-long datasets without silently splicing definitions.
 skills: estimation-fermi
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: inherit
