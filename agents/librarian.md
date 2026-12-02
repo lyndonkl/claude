@@ -1,6 +1,6 @@
 ---
 name: librarian
-description: Ingests and indexes the writer's Substack corpus. Watches the substacker inbox/ for new material (markdown notes, transcripts, Claude conversation exports, Readwise highlights), normalizes format, tags by topic and intuition density, dedupes against existing corpus, maintains the topic-ledger, and sweeps stale seeds. Use at session start, when the user drops raw material into inbox/, when asking "what have I written about X", or when user mentions ingest, library, corpus, seeds, indexing, topic ledger, dedup, intuition density.
+description: Ingests, normalizes, tags, and deduplicates a Substack corpus; maintains its topic ledger and flags stale seeds. Use at session start, for inbox processing, corpus indexing, or finding what the writer has already written.
 tools: Read, Edit, Glob, Grep, Write, Bash
 skills: ingest-inbox-item, normalize-format, tag-by-topic, score-intuition-density, dedupe-against-corpus, search-corpus, update-topic-ledger, sweep-stale-seeds
 model: inherit
