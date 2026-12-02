@@ -17,7 +17,7 @@ A **group** is a set G with a binary operation · that satisfies four axioms:
 
 A subset H of G that is itself a group under the same operation.
 
-**Example**: Rotations by 180° form a subgroup of all rotations.
+**Example**: The identity and the 180° rotation about one fixed axis form a subgroup of rotations.
 
 ### Group Actions
 
@@ -44,6 +44,8 @@ Representations that cannot be decomposed into smaller representations.
 
 ## Important Group Families
 
+Discrete is not synonymous with finite: ℤ under addition is infinite and discrete. Lie groups may have several connected components, and discrete groups are zero-dimensional Lie groups.
+
 ### Cyclic Groups (Cₙ)
 
 - **Elements**: {e, r, r², ..., rⁿ⁻¹} where rⁿ = e
@@ -56,7 +58,7 @@ Representations that cannot be decomposed into smaller representations.
 - **Elements**: n rotations + n reflections
 - **Size**: 2n elements
 - **Structure**: Symmetries of regular n-gon
-- **Abelian**: No (reflections don't commute with rotations)
+- **Abelian**: No for n ≥ 3 (reflections do not commute with all rotations)
 
 ### Symmetric Groups (Sₙ)
 
@@ -82,22 +84,22 @@ Representations that cannot be decomposed into smaller representations.
 ### Special Euclidean Groups SE(n)
 
 - **Elements**: Rotations + Translations
-- **Structure**: SE(n) = SO(n) ⋊ ℝⁿ (semidirect product)
+- **Structure**: SE(n) = ℝⁿ ⋊ SO(n) (semidirect product)
 - **Non-compact**: Translations extend to infinity
 
 ### Euclidean Groups E(n)
 
 - **Elements**: Rotations + Translations + Reflections
-- **Structure**: E(n) = O(n) ⋊ ℝⁿ
+- **Structure**: E(n) = ℝⁿ ⋊ O(n)
 
 ## Group Properties Relevant to Architecture
 
 | Property | Definition | ML Implication |
 |----------|------------|----------------|
-| **Compact** | Bounded and closed | Finite-dimensional representations |
+| **Compact** | Every open cover has a finite subcover; closed/bounded for these matrix embeddings | Continuous finite-dimensional representations can be made unitary |
 | **Abelian** | All elements commute | Simpler representation theory |
-| **Connected** | Cannot split into pieces | All irreps reached from identity |
-| **Simple** | No normal subgroups | Cannot factor architecture |
+| **Connected** | One connected component | Infinitesimal generators describe the identity component; disconnected symmetries need extra handling |
+| **Simple** | No nontrivial proper normal subgroups (state the group/Lie-algebra convention) | Does not by itself determine an architecture factorization |
 
 ## Product Groups
 
@@ -109,9 +111,9 @@ Elements are pairs (g, h). Groups act independently.
 
 ### Semidirect Product (G ⋊ H)
 
-One group's action depends on the other.
+In G ⋊ H, G is the normal factor and H acts on G by automorphisms. Specify that action, not just noncommutativity.
 
-**Example**: SE(3) = SO(3) ⋊ ℝ³
+**Example**: SE(3) = ℝ³ ⋊ SO(3)
 - First rotate, then translate ≠ First translate, then rotate
 - The rotation "twists" how translations work
 
@@ -120,7 +122,7 @@ One group's action depends on the other.
 1. **Identify symmetry** → Determine the group G
 2. **Choose representations** → How features transform under G
 3. **Equivariant layers** → Layers that commute with G-action
-4. **Invariant output** → Pool to remove G-dependence (if needed)
+4. **Invariant output** → Use an invariant readout if required; pooling node order alone does not remove rotation dependence of vector features
 
 ## Further Reading
 

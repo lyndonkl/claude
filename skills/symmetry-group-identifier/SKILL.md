@@ -23,11 +23,11 @@ Group Identification Progress:
 
 **Step 1: List symmetries from discovery phase**
 
-Gather the identified symmetries from the discovery phase. List each identified transformation and whether it requires invariance or equivariance. Note confidence levels. If symmetries haven't been discovered yet, work with user to identify them through domain analysis first.
+Gather the identified symmetries from the discovery phase. List each identified transformation and whether it requires invariance or equivariance. Note confidence levels, the valid domain and the input/output actions. Do not promote an uncertain task symmetry to confirmed merely by naming a group. If closure or invertibility fails (cropping, subset removal), record a non-group transformation family instead of forcing a group name. If symmetries haven't been discovered yet, work with user to identify them through domain analysis first.
 
 **Step 2: Classify each as discrete or continuous**
 
-For each symmetry, determine: Is the transformation set finite (discrete) or infinite (continuous)? Discrete examples: 90° rotations (4 elements), permutations of n items (n! elements). Continuous examples: rotation by any angle, translation by any distance. Use [Group Taxonomy](#group-taxonomy) to guide classification. For mathematical foundations, see [Group Theory Primer](./resources/group-theory-primer.md).
+For each symmetry, determine: Are group elements isolated in the specified topology, or do they vary continuously? Record cardinality separately: discrete groups can be finite or infinite (integer translations ℤ or lattice translations ℤ²). Discrete examples: 90° rotations (4 elements), permutations of n items (n! elements). Continuous examples: rotation by any angle, translation by any distance. Use [Group Taxonomy](#group-taxonomy) to guide classification. For mathematical foundations, see [Group Theory Primer](./resources/group-theory-primer.md).
 
 **Step 3: Match to specific groups using taxonomy**
 
@@ -35,7 +35,7 @@ Use the [Discrete Groups](#discrete-groups) and [Continuous Groups](#continuous-
 
 **Step 4: Determine how groups combine**
 
-If multiple symmetries are present, determine how they combine. Direct product (G × H): symmetries act independently. Semidirect product (G ⋊ H): one symmetry "twists" the other (e.g., SE(3) = SO(3) ⋊ ℝ³). Use [Combining Groups](#combining-groups) reference.
+If multiple symmetries are present, determine how they combine. Direct product (G × H): symmetries act independently. Semidirect product (G ⋊ H): G is the normal factor and H acts on it by a specified homomorphism (e.g., SE(3) = ℝ³ ⋊ SO(3)). Use [Combining Groups](#combining-groups) reference.
 
 **Step 5: Verify group properties**
 
@@ -44,6 +44,8 @@ Check that identified structure satisfies group axioms: closure, associativity, 
 **Step 6: Document final group specification**
 
 Create specification using [Output Template](#output-template). Include: group name/notation, dimension/size, key properties, invariance vs equivariance requirements, and recommended architecture family. This specification provides the foundation for architecture design. Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_group_identification.json).
+
+Use the convention N ⋊ H with N the normal factor throughout. For Euclidean actions x ↦ Rx + t, write elements as (t, R) and compose (t₁, R₁)(t₂, R₂) = (t₁ + R₁t₂, R₁R₂). Noncommutativity alone does not establish a semidirect-product decomposition.
 
 ## Group Taxonomy
 
@@ -63,6 +65,8 @@ Create specification using [Output Template](#output-template). Include: group n
    Cₙ     Dₙ      Sₙ         rotations rigid   Euclidean
                               only    motions  (w/ reflect)
 ```
+
+The diagram lists examples, not a cardinality dichotomy: ℤ and ℤ² are infinite discrete groups. Discrete groups can also be viewed as zero-dimensional Lie groups; “continuous” below refers to the positive-dimensional examples.
 
 ### Quick Reference Table
 
@@ -100,7 +104,7 @@ Create specification using [Output Template](#output-template). Include: group n
 
 | Group | Elements | Example |
 |-------|----------|---------|
-| D₄ | 8 | Square with diagonals (p4m group) |
+| D₄ | 8 | Point symmetries of a square; p4m also includes an infinite translation lattice |
 | D₆ | 12 | Regular hexagon |
 
 **Use when**: Both rotation AND reflection symmetry present.
@@ -135,7 +139,7 @@ Create specification using [Output Template](#output-template). Include: group n
 
 **Elements**: Rotations + Translations in 3D
 
-**Structure**: SE(3) = SO(3) ⋊ ℝ³ (semidirect product)
+**Structure**: SE(3) = ℝ³ ⋊ SO(3) (semidirect product)
 
 **Use when**: Objects can be anywhere and in any orientation, handedness matters.
 
@@ -143,17 +147,17 @@ Create specification using [Output Template](#output-template). Include: group n
 
 **Elements**: SE(3) + Reflections
 
-**Structure**: E(3) = O(3) ⋊ ℝ³
+**Structure**: E(3) = ℝ³ ⋊ O(3)
 
-**Use when**: SE(3) symmetry PLUS reflection symmetry (most molecules).
+**Use when**: SE(3) symmetry PLUS reflection symmetry when supported by the target and environment, such as isolated molecular energy under parity-symmetric interactions.
 
 ### Group Hierarchy
 
 ```
-E(3) = O(3) ⋊ ℝ³
+E(3) = ℝ³ ⋊ O(3)
     │ exclude reflections
     ▼
-SE(3) = SO(3) ⋊ ℝ³
+SE(3) = ℝ³ ⋊ SO(3)
     │ exclude translations
     ▼
 SO(3)
@@ -168,17 +172,17 @@ SO(2)
 
 **When to use**: Symmetries act independently (neither affects the other).
 
-**Example**: Image with separate translation and color permutation → SE(2) × S₃
+**Example**: Continuous planar translation with independent color permutation → ℝ² × S₃ (only if channel relabeling preserves the task); SE(2) additionally requires rotations
 
 **Property**: (g₁, h₁) · (g₂, h₂) = (g₁g₂, h₁h₂)
 
 ### Semidirect Product (G ⋊ H)
 
-**When to use**: One symmetry "twists" the other (don't commute).
+**When to use**: A normal factor G and a factor H acting on G have been specified; mere noncommutativity is insufficient.
 
-**Example**: SE(3) = SO(3) ⋊ ℝ³ (rotating then translating ≠ translating then rotating)
+**Example**: SE(3) = ℝ³ ⋊ SO(3) (rotating then translating ≠ translating then rotating)
 
-**Common cases**: SE(n) = SO(n) ⋊ ℝⁿ, E(n) = O(n) ⋊ ℝⁿ, Dₙ = Cₙ ⋊ C₂
+**Common cases**: SE(n) = ℝⁿ ⋊ SO(n), E(n) = ℝⁿ ⋊ O(n), Dₙ = Cₙ ⋊ C₂
 
 ## Group Properties Checklist
 
@@ -186,17 +190,17 @@ For your identified group, verify:
 
 | Property | Question | Why It Matters |
 |----------|----------|----------------|
-| Compact | Is the group "bounded"? | Affects representation theory |
+| Compact | Is the topological group compact (closed and bounded for these matrix-group embeddings)? | Affects representation theory |
 | Abelian | Does order matter? (g₁g₂ = g₂g₁?) | Simplifies architecture |
 | Connected | Is group in one piece? | Affects irreducible representations |
-| Finite | Finite number of elements? | Discrete vs continuous architecture |
+| Finite | Finite number of elements? | Finite enumeration versus infinite-domain methods; separate from discreteness |
 
 ## Group Selection by Domain
 
 | Domain | Typical Group | Notes |
 |--------|--------------|-------|
-| 2D Image Classification | C₄ or D₄ | p4 or p4m groups |
-| 3D Molecular Energy | E(3) × Sₙ | Full Euclidean + atom permutation |
+| 2D images | C₄ or D₄ point actions | With square-lattice translations: p4 = ℤ² ⋊ C₄ or p4m = ℤ² ⋊ D₄; infinite unless a finite wrapped domain is specified |
+| 3D Molecular Energy | E(3) × Sₙ | Conditional on parity-symmetric isolated interactions; jointly permute atom features and coordinates |
 | 3D Molecular Chirality | SE(3) × Sₙ | No reflections |
 | Point Cloud Classification | SO(3) × Sₙ | Rotation + permutation |
 | Graph Classification | Sₙ | Permutation invariant |
@@ -214,7 +218,10 @@ Identified Symmetries:
 
 Combined Group Structure:
 - Full group: [G₁ × G₂] or [G₁ ⋊ G₂]
-- Size: [# elements] or [continuous]
+- Cardinality: [Finite count / infinite]
+- Topology and dimension: [Discrete / continuous parameters; dimension]
+- Product convention and action: [Normal factor, acting factor, composition]
+- Uncertainty or non-group transformations: [Explicit limitations]
 
 Group Properties:
 - Compact: [Yes/No]
