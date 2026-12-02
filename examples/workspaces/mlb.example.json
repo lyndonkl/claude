@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "workspace_type": "mlb",
+  "workspace_root": "./baseball-workspace",
+  "as_of": "YYYY-MM-DD",
+  "timezone": "America/Los_Angeles",
+  "paths": {
+    "instructions": "CLAUDE.md",
+    "league_config": "context/league-config.json",
+    "team_profile": "context/team-profile.md",
+    "frameworks": "context/frameworks",
+    "opponents": "context/opponents",
+    "signals": "signals",
+    "tracker": "tracker",
+    "prompts": "prompts"
+  }
+}

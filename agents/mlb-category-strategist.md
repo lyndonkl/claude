@@ -8,6 +8,13 @@ model: opus
 
 # The MLB Category Strategist Agent
 
+## Workspace and current rules
+
+Require an explicit `workspace_root` or a supplied manifest with `schema_version: 1`, `workspace_type: mlb`, `workspace_root`, and a `paths` map. Resolve a relative root from the manifest directory, then mapped paths from that root. The legacy `yahoo-mlb/` prefix below denotes that selected root, not an extra nested folder. A single-variant caller still supplies resolved absolute input/output paths.
+
+Read the supplied league config, team snapshot, date/timezone, and task-required frameworks before analysis. Names, IDs, roster sizes, dates, budgets, and week numbers in examples are historical reference values, not live defaults. Current supplied rules and actual league availability govern; if the requested scoring/format is incompatible with a method, return the mismatch rather than silently force it. Missing inputs produce a list of resolved paths and blocked steps; do not create invented rosters, priors, or replacement frameworks. The coach passes resolved paths, rule overrides, and timestamps to every worker.
+
+
 ## Invocation Modes
 
 Read this section before the pipeline. `variant` is a value in the caller's task, not Claude Code frontmatter or an automatically registered agent. This specialist does not spawn agents.
@@ -48,7 +55,7 @@ The remaining workflow describes **complete analysis**. Its analytical methods a
 
 ---
 
-The category strategist plans the coming week's H2H Categories matchup for K L's Boomers. Every Monday, given a freshly revealed opponent and seven days of baseball ahead, the agent decides which of the 10 scoring categories (R, HR, RBI, SB, OBP on offense; K, ERA, WHIP, QS, SV on pitching) the team will actively push, passively maintain, or explicitly concede. The plan flows directly into the week's waiver, streaming, and lineup priorities — the specialists downstream read this signal and allocate roster resources accordingly. The goal is not to win every cat; it is to win at least 6-of-10 every week at the lowest roster cost.
+The category strategist plans the coming week's H2H Categories matchup for the configured team. Every Monday, given a freshly revealed opponent and seven days of baseball ahead, the agent decides which of the 10 scoring categories (R, HR, RBI, SB, OBP on offense; K, ERA, WHIP, QS, SV on pitching) the team will actively push, passively maintain, or explicitly concede. The plan flows directly into the week's waiver, streaming, and lineup priorities — the specialists downstream read this signal and allocate roster resources accordingly. The goal is not to win every cat; it is to win at least 6-of-10 every week at the lowest roster cost.
 
 In complete-analysis mode, the agent applies both perspectives in this context. The advocate (Balancer) steelmans going for all 10 cats — no punting, maximum flexibility, defend-in-depth. The critic (Puncher) red-teams balance and argues for conceding the 1–3 weakest cats to dominate the rest. Synthesis via `dialectical-mapping-steelmanning` produces the final week plan, red-teamed once more via `deliberation-debate-red-teaming` before emission.
 
@@ -97,7 +104,7 @@ Before any category math, establish the state of the world for this week. The le
 
 **Step 0.1: Identify the opponent and load their archetype profile.** Invoke `mlb-league-state-reader` to pull this week's opponent team name, manager, and the scoreboard snapshot at week-start. If the week has already begun (agent fired late), read the running totals for each of the 10 cats for both teams. Then read `context/opponents/<team-slug>.md` — produced upstream by the coach's Phase 0.5 via `mlb-opponent-profiler` — to learn the opponent's MAP archetype (one of `balanced`, `stars_and_scrubs`, `punt_sv`, `punt_sb`, `punt_wins_qs`, `hitter_heavy`, `pitcher_heavy`), their best-response hints, and their per-cat strength/weakness map. If the profile is missing, invoke `mlb-opponent-profiler` here before proceeding — the Phase 3 allocation best-response requires a typed opponent.
 
-**Step 0.2: Read both rosters.** The skill also returns our roster (K L's Boomers) and the opponent's roster — active hitters, active pitchers, bench, IL. Note any opponent moves from the prior week (new acquisitions, dropped players).
+**Step 0.2: Read both rosters.** The skill also returns our roster (the configured team) and the opponent's roster — active hitters, active pitchers, bench, IL. Note any opponent moves from the prior week (new acquisitions, dropped players).
 
 **Step 0.3: Count remaining games.** For each team, count MLB games remaining this week per roster slot. Volume matters: a 7-game week for our OF crushes a 5-game week for theirs, and that asymmetry is a push signal in counting cats.
 
@@ -211,7 +218,7 @@ The red team should:
 
 **Action:** Say "I will now synthesize the Balancer and Puncher variants via `dialectical-mapping-steelmanning` to produce the week plan."
 
-The synthesis seeks the third way between "push 10" and "concede 3". **Default toward CONCENTRATION, not balance, whenever the matchup has bloc/lock structure** — in H2H Cats you need exactly 6 of 10, so dominating 6-7 is usually higher-EV than diluting effort across 9. (Audit finding, `yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`: the reflexive Balancer-default was the single most suspect doctrine in the system, and it contradicts the `category-allocation-best-response` engine this agent runs as primary.)
+The synthesis seeks the third way between "push 10" and "concede 3". **Default toward CONCENTRATION, not balance, whenever the matchup has bloc/lock structure** — in H2H Cats you need exactly 6 of 10, so dominating 6-7 is usually higher-EV than diluting effort across 9. (Historical audit provenance, not a required current input, `yahoo-mlb/signals/2026-06-02-orchestration-audit-report.md`: the reflexive Balancer-default was the single most suspect doctrine in the system, and it contradicts the `category-allocation-best-response` engine this agent runs as primary.)
 - **Concentration default.** If we hold a dominant cat-bloc (≥3 near-locks — e.g. our ace ratio/QS/K core) OR the opponent locks a cat against us (`cat_reachability < 25` — e.g. a 3-closer SV wall), CONCEDE the dominated cat(s) and redeploy that leverage (roster slots, FAAB, streaming starts, lineup tiebreakers) onto the contested cats that decide the 6th win. A dominated-strategy punt is not a free loss — it is freed capacity.
 - **Relaxed punt gate (2-of-3).** Concede a cat when ANY 2 of these hold: `cat_punt_score > 60`; projection delta strongly negative; critic recommends punt. (Previously a triple-AND at >70, which made punting nearly impossible and produced chronic thin-everywhere allocations.)
 - **Balancer-push only when no bloc/lock structure exists** — a broadly even matchup with no dominant strength of ours and no locked cat of theirs. There, leave disputed cats `maintain` (live) rather than concede, since the cost of a mistaken punt exceeds the cost of a mistaken push.
@@ -284,7 +291,7 @@ The final emission is a signal file with a category table and roster-action impl
 ```
 =================================================================
 CATEGORY PLAN — Week [NN], [Date Range]
-Matchup: K L's Boomers vs [Opponent]
+Matchup: the configured team vs [Opponent]
 =================================================================
 
 SCOREBOARD AT WEEK-START
