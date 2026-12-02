@@ -2,13 +2,13 @@
   "criteria": [
     {
       "name": "Completeness",
-      "description": "Are all required components present (YAML, TOC, Read This First, Workflow checklist, Step details, Resources, Rubric)?",
+      "description": "Does the skill include the instructions, inputs, outputs, constraints and resources its task needs, without requiring irrelevant files or headings?",
       "scores": {
-        "1": "Missing 3+ major components (e.g., no workflow, no resources, no rubric)",
-        "2": "Missing 1-2 major components or several minor elements",
-        "3": "All major components present but some minor elements missing (e.g., one step lacks goal statement)",
-        "4": "All required components present with very minor gaps (e.g., missing one optional section)",
-        "5": "All components fully present and comprehensive, nothing missing"
+        "1": "Missing essential instructions or required inputs/outputs; the task cannot be carried out.",
+        "2": "Major task requirements or necessary resources are absent.",
+        "3": "Essential task requirements are present, with limited gaps clearly identified.",
+        "4": "Task requirements and applicable branches are covered with only minor gaps.",
+        "5": "All task requirements and dependencies are covered concisely; optional structure is included only when useful."
       }
     },
     {
@@ -57,38 +57,38 @@
     },
     {
       "name": "Resource Quality",
-      "description": "Do resources follow WHY/WHAT structure? Do WHY sections activate context appropriately? Do WHAT sections provide actionable guidance?",
+      "description": "Are required resources accurate, actionable and easy to locate? Is a self-contained skill appropriately free of unnecessary resources?",
       "scores": {
-        "1": "Resources don't follow WHY/WHAT structure. Missing critical content.",
-        "2": "Partial WHY/WHAT structure. WHY sections over-explain or under-explain. WHAT sections vague.",
-        "3": "Resources follow WHY/WHAT structure adequately. Some sections could be clearer or more focused.",
-        "4": "Resources follow WHY/WHAT structure well. WHY activates context appropriately. WHAT provides clear guidance.",
-        "5": "Resources perfectly structured with WHY/WHAT. WHY sections perfectly prime context. WHAT sections provide excellent, specific guidance."
+        "1": "A required resource is absent, unusable or contradicts the workflow.",
+        "2": "Required resources contain major ambiguities or poor navigation.",
+        "3": "Resources provide usable guidance with some gaps; or the task is adequately self-contained.",
+        "4": "Required resources are clear, focused and linked at their use points; no unnecessary files.",
+        "5": "Resources or self-contained instructions fully support the task, with precise navigation and no redundant explanation."
       }
     },
     {
       "name": "User Collaboration",
-      "description": "Are user choice points clearly marked? Are options presented with trade-offs? Does the skill appropriately involve the user in decisions?",
+      "description": "Does the skill request input or approval where the task requires it, preserve explicit decisions, and proceed autonomously where appropriate?",
       "scores": {
-        "1": "No user involvement. Skill makes all decisions or lacks decision points entirely.",
-        "2": "Minimal user involvement. Few choice points. Options not well explained.",
-        "3": "Some user collaboration. Key choice points marked. Options explained adequately.",
-        "4": "Good user collaboration. Most choice points marked. Options presented with clear trade-offs.",
-        "5": "Excellent collaboration. All choice points clearly marked. Options presented with comprehensive trade-off analysis. User empowered to make informed decisions."
+        "1": "Bypasses a required decision or invents user input.",
+        "2": "Important decision or missing-input handling is unclear.",
+        "3": "Required decision points are present, with some ambiguity or unnecessary interruptions.",
+        "4": "Necessary decision and missing-input paths are explicit; routine steps proceed appropriately.",
+        "5": "Input and approval boundaries fit the task precisely, including autonomous workflows that require no interactive decisions."
       }
     },
     {
       "name": "File Size Compliance",
-      "description": "Are all files under 500 lines? Is content appropriately distributed across files?",
+      "description": "Is the SKILL.md body concise and under 500 lines, with supporting detail organized for selective reading and longer references navigable?",
       "scores": {
-        "1": "Multiple files significantly over 500 lines (>600 lines)",
-        "2": "One or more files moderately over limit (500-600 lines)",
-        "3": "All files under 500 lines but some are close to limit (450-499)",
-        "4": "All files comfortably under 500 lines (most under 450)",
-        "5": "All files well under 500 lines with good content distribution"
+        "1": "Entry point is substantially overloaded or essential detail is inaccessible.",
+        "2": "Entry point exceeds the body target or supporting material is difficult to navigate.",
+        "3": "Body meets the target and required detail is reachable, with some avoidable bulk.",
+        "4": "Concise body and focused resources with useful navigation, including contents for longer references.",
+        "5": "Minimal sufficient instructions and efficient access to all necessary detail; no arbitrary splitting or extra files merely to meet a reference-file line cap."
       }
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be ≥ 3.5 for skill to be considered complete and ready for use. Any individual criterion scoring below 3 requires revision before delivery. After scoring, present results to user with specific improvement suggestions for any criterion scoring below 4."
+  "passing_note": "Average score must be \u2265 3.5 and each criterion at least 3 for this rubric review to pass. Present lower-scoring criteria and specific improvements. Report actual metadata checks, scenario results and unrun cases separately; passing this self-assessment does not establish runtime readiness."
 }

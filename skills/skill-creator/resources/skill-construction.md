@@ -63,8 +63,8 @@ Under-engineering (too little structure for complex content): bloated files, poo
 Resource files should be:
 - **Focused:** Each file covers one cohesive topic
 - **Referenced:** Linked from SKILL.md workflow steps
-- **Sized appropriately:** Under 500 lines each
-- **WHY/WHAT structured:** Follows standard format
+- **Sized appropriately:** Split by cohesive topic and add a table of contents to references over 100 lines
+- **Useful structure:** Context and actions are clear; WHY/WHAT headings are optional
 
 **Mental model:** Resource files are like appendices - referenced when needed, not read linearly.
 
@@ -94,7 +94,7 @@ Poor planning: overlapping content, unclear purpose, navigation difficulty, file
 
 #### Resource File Template
 
-**Each resource file should include:**
+**Optional template when rationale and action need separate explanation:**
 
 ```markdown
 # [Resource Name]
@@ -173,16 +173,15 @@ This resource supports **Step X** of the [Skill Name] workflow.
 
 ### WHY Standard Structure Matters
 
-SKILL.md must follow conventions:
-- **YAML frontmatter:** For skill system identification and invocation
-- **Table of Contents:** For navigation
-- **Read This First:** For context and overview
-- **Workflow with checklist:** For execution
-- **Step details:** With resource links where needed
+Use structure that fits the task:
+- **YAML frontmatter:** For skill identification and discovery
+- **Purpose and context:** Explain what the task needs without a mandatory heading
+- **Workflow:** Clear actions in the order needed; a checklist helps complex tasks
+- **Navigation and resources:** Add links and a table of contents when they help readers find detail
 
 **Mental model:** SKILL.md is the "main" file - everything starts here.
 
-Without standard structure: skill won't be invoked correctly, users confused about how to start, poor usability.
+Discovery depends on metadata; the body should make execution clear. No universal set of body headings is required for invocation.
 
 ### WHAT to Include
 
@@ -212,15 +211,15 @@ Follow Anthropic's [skill structure and description guidance](https://platform.c
 
 #### 2. Title and Table of Contents
 
-Standard TOC linking to Read This First, Workflow, and each step.
+Use a clear title. Add a table of contents when it improves navigation; reference files over 100 lines should have one. Short, simple skills do not need a redundant contents section.
 
 #### 3. Read This First
 
-Includes: What skill does (1-2 sentences), Process overview, Why it works, Collaborative nature.
+Supply necessary purpose, inputs and context, either in an opening paragraph or a section. A literal "Read This First" heading and a collaborative interaction pattern are not required for every skill.
 
 #### 4. Workflow Section
 
-Must have: **"COPY THIS CHECKLIST"** instruction, followed by checklist with steps and sub-tasks.
+Use ordered steps when sequence matters. For complex workflows, a copyable checklist can help; the literal phrase "COPY THIS CHECKLIST" is not required.
 
 #### 5. Step Details
 
@@ -233,12 +232,12 @@ Format: Step heading, Goal statement, Sub-tasks with resource links or inline in
 **Check:**
 - ✅ YAML frontmatter parses; name and description satisfy the limits above
 - ✅ Description states what the skill does and when to use it, in third person
-- ✅ Table of contents complete
-- ✅ Read This First section provides context
-- ✅ Workflow has explicit copy instruction
+- ✅ Navigation is sufficient for the file length and task
+- ✅ Necessary inputs and context are available
+- ✅ Workflow actions and ordering are clear
 - ✅ All steps have goals and sub-tasks
-- ✅ Resource links are correct and use anchors
-- ✅ File is under 500 lines
+- ✅ Required resources have correct links and clear read/run guidance
+- ✅ SKILL.md body is under 500 lines
 
 ---
 
@@ -246,14 +245,13 @@ Format: Step heading, Goal statement, Sub-tasks with resource links or inline in
 
 ### WHY WHY/WHAT Format Matters
 
-Resource files follow standard format:
+One useful resource pattern is:
 - **WHY sections:** Activate relevant context, explain importance
 - **WHAT sections:** Provide specific instructions, present options
 
 **Mental model:** WHY primes the LLM's activation space; WHAT provides execution guidance.
 
-Without WHY: LLM may not activate relevant knowledge, shallow understanding
-Without WHAT: Clear intent but unclear execution, user stuck on "now what?"
+Include rationale when it resolves ambiguity; omit explanations the model already knows. Include concrete execution guidance wherever the task needs it. Templates, schemas and code may use their native structure.
 
 ### WHAT to Include in Resources
 
@@ -270,12 +268,12 @@ Specific instructions in clear steps. If options exist, present each with: when 
 ### WHAT to Validate
 
 **For each resource file, check:**
-- ✅ Each major section has WHY and WHAT subsections
+- ✅ Each section provides the context or actionable detail needed for its purpose
 - ✅ WHY explains importance without over-explaining
 - ✅ WHAT provides concrete, actionable guidance
 - ✅ Options presented with trade-offs when applicable
 - ✅ User choice points clearly marked
-- ✅ File is under 500 lines
+- ✅ Longer references have useful navigation and focused topics
 
 ---
 
@@ -284,14 +282,14 @@ Specific instructions in clear steps. If options exist, present each with: when 
 ### WHY Rubric Matters
 
 The rubric enables:
-- **Self-assessment:** LLM can objectively score its work
+- **Self-assessment:** The author can compare work against stated criteria
 - **Quality standards:** Clear criteria for success
 - **Improvement identification:** Know what needs fixing
 - **User transparency:** User sees quality assessment
 
 **Mental model:** Rubric is like a grading rubric for an assignment - objective criteria for evaluation.
 
-Without rubric: no quality control, subjective assessment, missed improvements.
+This construction workflow includes a rubric for review. Its scores are self-assessment, not proof of runtime behavior; actual validation and scenario results remain separate evidence.
 
 ### WHAT to Include
 
@@ -313,7 +311,7 @@ Without rubric: no quality control, subjective assessment, missed improvements.
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be ≥ 3.5 for skill to be considered complete. Scores below 3 in any category require revision."
+  "passing_note": "Average score must be ≥ 3.5 for this rubric review to pass. Scores below 3 require revision. Report executed checks and unrun scenarios separately; the score alone does not establish runtime readiness."
 }
 ```
 
@@ -350,7 +348,7 @@ Without rubric: no quality control, subjective assessment, missed improvements.
 ### WHAT to Validate
 
 **Check rubric:**
-- ✅ 4-7 criteria (not too few or too many)
+- ✅ Criteria are distinct and appropriate to the task; report their actual count
 - ✅ Each criterion has clear descriptions for scores 1-5
 - ✅ Criteria are measurable (not subjective)
 - ✅ Threshold is specified
@@ -390,17 +388,17 @@ N. resources/evaluation-rubric.json - Quality scoring
 
 **Line counts:**
 - ✅ SKILL.md: [X]/500 lines
-- ✅ [file1].md: [X]/500 lines
-- ✅ [file2].md: [X]/500 lines
+- [file1].md: [X] lines; [navigation/topic-splitting assessment]
+- [file2].md: [X] lines; [navigation/topic-splitting assessment]
 ...
 
 **Structure checks:**
 - ✅ YAML frontmatter parses; name and description satisfy the documented limits
 - ✅ Description states what the skill does and when to use it, in third person
-- ✅ Table of contents complete
-- ✅ Workflow has copy instruction
+- ✅ Navigation is sufficient for the file length and task
+- ✅ Workflow steps and necessary decision points are clear
 - ✅ All resource links valid
-- ✅ WHY/WHAT structure followed
+- ✅ Resource structure fits the content and supports selective reading
 - ✅ Rubric JSON valid
 
 ## User Validation
@@ -420,7 +418,8 @@ cat >> "$SESSION_DIR/global-context.md" << 'EOF'
 
 **Skill created at:** [path]
 **Files:** [count]
-**All files under 500 lines:** Yes
+**SKILL.md body under 500 lines:** [Yes/No]
+**Reference navigation reviewed:** [Result]
 **Ready for validation:** Yes
 
 EOF
