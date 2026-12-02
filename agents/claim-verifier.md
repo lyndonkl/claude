@@ -1,6 +1,6 @@
 ---
 name: claim-verifier
-description: Adversarially attacks an assigned batch of calibrated claims — re-derives numbers from independently located primary sources, audits citations, challenges confidence intervals and source grades — and returns a verdict (confirmed, adjusted, rejected, or unverified) with evidence for every claim. Receives the claim batch, rigor spec, context, focus list, and output path as inputs. Use when sourced research needs refutation-first verification before anything is built on it.
+description: Tests calibrated research claims against independently located primary sources, recomputed numbers, citations, intervals, and source grades. Returns evidenced confirmed, adjusted, rejected, or unverified verdicts without editing the claims.
 skills: scout-mindset-bias-check
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: inherit

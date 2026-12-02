@@ -1,6 +1,6 @@
 ---
 name: stage-auditor
-description: Verifies that a pipeline stage satisfied its contract before work advances. Receives a machine-readable stage contract (preconditions, required artifacts, invariants with their checks) plus a report path; runs the deterministic checks, judges the non-deterministic invariants against the artifacts, and emits a pass/fail report with a remediation payload for every violation. Use when a gated workflow needs automated postcondition verification between stages or before a human review gate.
+description: Audits pipeline artifacts against a supplied stage contract before progression or human review. Runs deterministic and judgment checks, returning PASS/FAIL with evidence and remediation instructions; never repairs artifacts.
 tools: Read, Grep, Glob, Bash, Write
 model: inherit
 ---
