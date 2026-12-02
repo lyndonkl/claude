@@ -192,7 +192,7 @@ Record the event definition, horizon and model inputs now. After resolution, ret
 
 **Uncertainty**:
 
-- **Most uncertain about**: P(E|¬H) = 15% - How often do features with ≤20% production adoption show 35% beta adoption?
+- **Most uncertain about**: P(E|¬H) = 15% - How often do features with ≤20% production adoption produce the pre-specified positive beta event (at least 30%, or 60 of 200 adopters)?
   - This is the key assumption
   - If this is actually 25–30%, posterior falls to approximately 82.3–84.8%
   - Recommendation: Review historical beta-to-production conversion data
