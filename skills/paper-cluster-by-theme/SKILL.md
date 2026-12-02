@@ -1,6 +1,6 @@
 ---
 name: paper-cluster-by-theme
-description: Groups a set of kept papers into 2-5 thematic clusters before synthesis, using abstract semantics + matched-keyword overlap. Names each cluster with a short noun phrase that describes what the cluster argues, not just the topic. Surfaces an "outliers" bucket for single-paper themes that don't fit. Domain-neutral - usable for any literature-scan workflow. Use after relevance filtering and before writing the synthesis report. Trigger keywords - cluster papers, group by theme, thematic clusters, paper themes, organize papers.
+description: Groups a set of kept papers into 2-5 thematic clusters before synthesis, using supplied abstracts/keywords or per-paper summaries. Names each cluster with a short noun phrase that describes what the cluster argues, not just the topic. Surfaces an "outliers" bucket for single-paper themes that don't fit. Domain-neutral - usable for any literature-scan workflow. Use after relevance filtering and before writing the synthesis report. Trigger keywords - cluster papers, group by theme, thematic clusters, paper themes, organize papers.
 ---
 
 # paper-cluster-by-theme
@@ -12,7 +12,7 @@ A "cluster" here is not a topic label — it's an argument. "Diffusion models fo
 ## Workflow
 
 ```
-- [ ] Step 1: Read all kept papers' titles, abstracts, and matched keywords
+- [ ] Step 1: Read the supplied records or per-paper summaries; validate identities and preserve evidence limits
 - [ ] Step 2: Identify 2-5 candidate themes from the abstract content
 - [ ] Step 3: Assign each paper to its best-fit theme (or to outliers)
 - [ ] Step 4: Re-name each theme as an argument-shaped phrase
@@ -22,22 +22,26 @@ A "cluster" here is not a topic label — it's an argument. "Diffusion models fo
 
 **Step 1 — Read inputs**
 
-The skill takes a list of records (the KEEP set from `paper-relevance-filter`). It needs `id`, `title`, `abstract`, and `matched_keywords` for each.
+The caller selects one input form:
+- `records`: the KEEP set with `id`, `title`, `abstract` (nullable), and optional `matched_keywords`.
+- `summaries`: the Mode A outputs from `paper-synthesizer`, with `paper_id`, title, Headline, Summary, Specifics, source URL and evidence limitations. Map `paper_id` to the output ID and use the supplied prose; do not invent absent abstracts or keyword matches.
+
+Missing substantive content limits a paper to an explicitly unassessed/outlier entry. Reject missing or duplicate IDs before assigning. Every input ID must occur exactly once across cluster members and outliers. Empty input returns empty arrays and zero counts; one paper or an ungrouped thin batch can use one `Notable single papers` collection without implying a shared research conclusion.
 
 **Step 2 — Candidate themes**
 
 Two signals to use, in order:
 
-1. **Matched-keyword groupings** (cheap, mechanical): if half the kept papers all share one keyword, that's a strong candidate cluster. Group by the most common matched keyword first; this gets you 70% of the way for a focused watchlist.
-2. **Abstract semantics** (qualitative): for papers grouped by the same keyword but doing different *kinds* of work (e.g., review vs benchmark vs new method), split into sub-clusters. Conversely, for papers in different keyword groups that read like the same argument (e.g., a methods paper and an application paper extending it), merge.
+1. **Matched-keyword groupings** (when supplied): if half the kept papers all share one keyword, that's a strong candidate cluster. Group by the most common matched keyword first; treat this only as a candidate, not proof of a shared argument.
+2. **Supplied abstract/summary semantics** (qualitative): for papers grouped by the same keyword but doing different *kinds* of work (e.g., review vs benchmark vs new method), split into sub-clusters. Conversely, for papers in different keyword groups that read like the same argument (e.g., a methods paper and an application paper extending it), merge.
 
 Aim for 2-5 clusters. Hard cap at 5 — beyond that, the synthesis layer cannot say anything coherent about each. If you have only 2-3 papers total and they don't form a theme, return one cluster called "Notable single papers" — do not force 3 clusters of 1.
 
 **Step 3 — Assign papers**
 
-Each paper goes to exactly one cluster (or outliers). When a paper plausibly fits two, choose the cluster where the paper's *contribution* (read from the abstract's last 1-2 sentences) is the better fit — not just where its keywords match. Note the alternative in `also_fits`.
+Each paper goes to exactly one cluster (or outliers). When a paper plausibly fits two, choose the cluster where the paper's *contribution* (supported by the supplied abstract or summary) is the better fit — not just where its keywords match. Note the alternative in `also_fits`.
 
-**Outliers**: a paper with no good cluster fit. Do not exceed 3-4 outliers; if you have more, your clustering is too narrow — go back to Step 2 and split a cluster.
+**Outliers**: a paper with no supported cluster fit. More than four is a signal to reconsider themes, not permission to force a fit. If the papers remain heterogeneous or evidence-limited, retain all outliers and report that limitation.
 
 **Step 4 — Argument-shaped names**
 
@@ -55,12 +59,11 @@ A good name is a one-line argument the cluster collectively makes. If you can't 
 
 **Step 5 — Validate**
 
-Reject and redo if:
-- Any cluster has 0 papers (delete it)
-- Any cluster has > 70% of papers (split it)
-- Any paper appears in two clusters (force-pick one)
-- Total clusters > 5 (merge nearest two)
-- Outliers > 4 (split a cluster to absorb)
+Validate before returning:
+- No empty cluster, duplicate assignment, omitted ID or invented ID; reconcile the assignment set with the input set.
+- At most five thematic clusters. Combine only where evidence supports a shared argument; otherwise retain ungrouped papers as outliers.
+- A cluster containing >70% of papers or more than four outliers prompts a review, not a mandatory split/merge. A genuinely dominant theme or an ungrouped thin batch is valid; explain it without inventing differences.
+- Compute every summary count from the actual returned assignments. Empty input has largest/smallest size zero.
 
 **Step 6 — Return**
 
@@ -87,11 +90,11 @@ Reject and redo if:
     }
   ],
   "summary": {
-    "input_papers": 17,
-    "cluster_count": 3,
-    "outlier_count": 2,
-    "largest_cluster_size": 6,
-    "smallest_cluster_size": 3
+    "input_papers": 6,
+    "cluster_count": 2,
+    "outlier_count": 1,
+    "largest_cluster_size": 3,
+    "smallest_cluster_size": 2
   }
 }
 ```

@@ -150,8 +150,13 @@ care about.]
 - [ ] Step 4: Read `dropped_records_path` (JSON). Hold the dropped list for the
        papers list file in Step 8.
 - [ ] Step 5: Apply the `paper-cluster-by-theme` skill to group the per-paper
-       summaries into 2-5 argument-shaped themes plus an outliers bucket if
-       needed. Each cluster gets a name (an *argument*, not a topic — e.g.,
+       summaries using its `summaries` input form (paper_id, title, Headline,
+       Summary, Specifics, URL and evidence limits). Prefer 2-5 argument-shaped
+       themes plus an outliers bucket if
+       needed; use zero for empty input or one for a thin/ungrouped batch as the
+       skill specifies. Never invent abstracts or keyword matches. Every kept
+       paper must appear exactly once across themes and outliers.
+       Each cluster gets a name (an *argument*, not a topic — e.g.,
        "Long-context RAG reframes retrieval as compression" rather than
        "Long-context retrieval"), member papers, and an optional tension flag if
        papers in the cluster disagree. Cluster names should be shaped by what
@@ -235,8 +240,8 @@ You never:
 4. Run extraction, fetching, or relevance filtering. Those are upstream agents' jobs.
 5. Promote the paper's hedging upward. If a per-paper summary or extraction says "suggests," the digest says "suggests" — never "shows."
 6. Invent results, numbers, or papers not in the inputs you were given. If a per-paper summary doesn't carry a number, the digest doesn't either.
-7. Cluster fewer than 2 or more than 5 themes in Mode B (an outliers bucket doesn't count toward the cluster count). If you can't form at least 2 argument-shaped clusters, fall back to one cluster + an outliers bucket and flag this in the Headline.
-8. Use topic-shaped cluster names like "Retrieval" or "Single-cell methods." Cluster names must be argument-shaped — they make a claim about what the cluster's papers collectively show.
+7. Invent themes to meet a count. Prefer 2-5 supported themes; empty input has zero, and a thin/ungrouped batch may use one `Notable single papers` collection. Preserve heterogeneous papers as outliers and explain the limitation in the Headline. Never exceed five thematic clusters or silently drop a paper.
+8. Use topic-shaped names for a thematic cluster. Name its supported argument or tension; the explicit `Notable single papers` fallback is a collection, not a claim that unrelated papers agree.
 9. Skip continuity tagging when a current cluster matches a prior cluster. The `continuing_from` tag is what gives the digest its shape memory.
 10. Overwrite a per-paper summary's existing Headline / Summary / Specifics content during Mode B. The only Mode B edit to per-paper summaries is replacing the `<!-- Mode B fills … -->` placeholder line with the cluster-context sentence.
 11. Construct absolute paths. Use whatever `output_path`, `digest_path`, `papers_list_path`, and directory paths the orchestrator gave you.
