@@ -69,12 +69,14 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertEqual(self.errors(), "")
 
     def test_skill_description_tags_and_filename_placeholders(self):
-        for description in ("Emits <signal>data</signal>", "Writes signals/<type>.md", '<x:signal kind="daily"/>'):
+        for description in ("Emits <signal>data</signal>", "Writes signals/<type>.md", '<x:signal kind="daily"/>',
+                            "Processes <évidence>facts</évidence>", "Contains </signal>", '<signal note="x > y"/>'):
             with self.subTest(description=description):
                 self.write(self.skill, f"---\nname: example\ndescription: {json.dumps(description)}\n---\nBody\n")
                 self.assertIn(self.skill + ": skill description must not contain XML", self.errors())
-        self.write(self.skill, "---\nname: example\ndescription: 'Writes signals/{type}.md when p < 0.05'\n---\nBody can use <inputs> and <type>.\n")
-        self.assertEqual(self.errors(), "")
+        for description in ("Writes signals/{type}.md when p < 0.05", "Calculates p <n and n> 0"):
+            self.write(self.skill, f"---\nname: example\ndescription: {json.dumps(description)}\n---\nBody can use <inputs> and <type>.\n")
+            self.assertEqual(self.errors(), "")
 
     def test_reserved_skill_names_are_reported(self):
         for name in ("claude-tools", "anthropic-helper"):

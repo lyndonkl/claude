@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
+from xml.parsers import expat
 
 from markdown_it import MarkdownIt
 import yaml
@@ -16,7 +17,7 @@ import yaml
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---[ \t]*(?:\n|$)", re.S)
 RETIRED = re.compile(r"readability-check|readability_hook|READABILITY_HOOK_", re.I)
-XML_TAG = re.compile(r"</?[A-Za-z_][A-Za-z0-9_.:-]*(?:\s[^<>]*)?/?>")
+XML_MARKUP = re.compile(r'''<(?:[^<>"']|"[^"]*"|'[^']*')*>''')
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 EXCEPTIONS = "scripts/validation-link-exceptions.json"
 
@@ -44,6 +45,28 @@ def metadata(text):
     if not isinstance(value, dict) or not all(isinstance(k, str) for k in value):
         raise ValueError("frontmatter must be a mapping with string keys")
     return value
+
+
+def contains_xml_tag(text):
+    """Recognize tag syntax without treating comparisons as XML."""
+    for match in XML_MARKUP.finditer(text):
+        token = match[0]
+        if token.startswith(("<!", "<?")):
+            continue
+        if token.startswith("</"):
+            token = "<" + token[2:]
+        parser = expat.ParserCreate()
+        names = []
+        parser.StartElementHandler = lambda name, attrs: names.append(name)
+        try:
+            # A complete opening tag fires the handler without a closing tag.
+            # Expat checks Unicode names and attributes; no DTD or file is read.
+            parser.Parse(token, False)
+        except expat.ExpatError:
+            continue
+        if names:
+            return True
+    return False
 
 
 def markdown_links(text):
@@ -125,7 +148,7 @@ def validate(root, tracked):
                     if isinstance(description, str):
                         if len(description) > 1024:
                             errors.append(f"{path}: skill description exceeds 1024 characters")
-                        if XML_TAG.search(description):
+                        if contains_xml_tag(description):
                             errors.append(f"{path}: skill description must not contain XML-style tags; use brace placeholders")
                 else:
                     # https://code.claude.com/docs/en/sub-agents#frontmatter-reference
