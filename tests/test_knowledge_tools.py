@@ -27,7 +27,7 @@ class KnowledgeToolTests(unittest.TestCase):
                                          "--source-root", str(source.parent), "--pdf-only",
                                          "--output", str(target)], capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn("aliases a source", result.stderr)
+                self.assertRegex(result.stderr, "aliases a source|source workbook and output must be different")
                 self.assertEqual(source.read_bytes(), b"source sentinel")
 
     def test_colliding_pdf_slugs_fail_before_reading_or_writing(self):
@@ -68,7 +68,8 @@ class KnowledgeToolTests(unittest.TestCase):
                     self.assertNotIn("COMPLETE", result.stdout)
 
     def test_help_does_not_need_source_corpus_or_optional_libraries(self):
-        for name in ("gen_worklist.py", "verify_coverage.py"):
+        for name in ("gen_worklist.py", "verify_coverage.py", "gen_tables.py", "export_tables.py",
+                     "mk_tables_divginzu.py", "../spreadsheets/gen_tables.py"):
             result = subprocess.run([sys.executable, str(TOOLS / name), "--help"], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -79,6 +80,47 @@ class KnowledgeToolTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("existing directory", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+
+    def test_workbook_source_cannot_be_overwritten(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            workbook = Path(scratch) / "source.xls"
+            workbook.write_text("sentinel")
+            command = [sys.executable, str(TOOLS / "mk_tables_divginzu.py"),
+                       "--input", str(workbook), "--output", str(workbook)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("different paths", result.stderr)
+            self.assertEqual(workbook.read_text(), "sentinel")
+
+    def test_workbook_links_and_directory_export_children_cannot_alias_source(self):
+        cases = [
+            ("gen_tables.py", "--output", None),
+            ("mk_tables_divginzu.py", "--output", None),
+            ("../spreadsheets/gen_tables.py", "--output", None),
+            ("export_tables.py", "--output-dir", "_ind.md"),
+            ("export_tables.py", "--output-dir", "_cty.md"),
+        ]
+        for script, option, child in cases:
+            for link_kind in ("hardlink", "symlink"):
+                with self.subTest(script=script, child=child, link=link_kind), tempfile.TemporaryDirectory() as scratch:
+                    root = Path(scratch)
+                    source = root / "source.xls"
+                    source.write_bytes(b"source sentinel")
+                    target = root / "tables" if child else root / "tables.md"
+                    if child:
+                        target.mkdir()
+                    linked_file = target / child if child else target
+                    if link_kind == "hardlink":
+                        os.link(source, linked_file)
+                    else:
+                        linked_file.symlink_to(source)
+                    result = subprocess.run([sys.executable, str(TOOLS / script), "--input", str(source),
+                                             option, str(target)], capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertRegex(result.stderr, "aliases a source|source workbook and output must be different")
+                    self.assertEqual(source.read_bytes(), b"source sentinel")
+                    if child == "_cty.md":
+                        self.assertFalse((target / "_ind.md").exists(), "must validate all targets before writing any")
 
     def test_coverage_uses_supplied_worklist_and_detects_a_missing_page(self):
         with tempfile.TemporaryDirectory(prefix="knowledge coverage ") as scratch:

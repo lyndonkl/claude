@@ -38,8 +38,38 @@ source corpus can legitimately produce different counts from the historical
 2,424-page description. No original PDFs were fetched or re-extracted for this
 cleanup; synthetic inputs test portability without altering historical notes.
 
+## Workbook tables
+
+The four table extractors now require explicit source and scratch destination
+paths. They preserve their historical sheet names, row ranges, and formatting:
+
+| Helper (relative to `knowledge/`) | Matching workbook | Destination argument |
+|---|---|---|
+| `tools/gen_tables.py` | `fcffsimpleginzu.xlsx` | `--output /scratch/tables.md` |
+| `tools/export_tables.py` | `fcfeginzu.xls` | `--output-dir /scratch/tables` (writes `_ind.md`, `_cty.md`) |
+| `tools/mk_tables_divginzu.py` | `divginzu.xls` | `--output /scratch/divginzu-tables.md` |
+| `spreadsheets/gen_tables.py` | `divginzu.xls` | `--output /scratch/full-tables.md` |
+
+Pass `--input /absolute/source/workbook` to each. For example:
+
+```sh
+/absolute/scratch/knowledge-venv/bin/python /absolute/repo/knowledge/tools/gen_tables.py \
+  --input "/absolute/source/fcffsimpleginzu.xlsx" --output "/absolute/scratch/tables.md"
+```
+
+Source and destination cannot identify the same file, including through a
+symbolic link or hardlink. Directory exporters check every destination filename
+before writing any output. Existing destination files are
+replaced, so use a scratch location and review the result. These are not generic
+spreadsheet parsers: a different workbook vintage may have incompatible sheets
+or row ranges. Formula cells read with `data_only=True` expose stored cached
+values; openpyxl does not recalculate formulas. Record whether the source was
+recalculated and saved by a spreadsheet engine before treating those values as
+complete. A successful extraction is not formula verification. See openpyxl's
+[formula behavior](https://openpyxl.readthedocs.io/en/stable/simple_formulae.html)
+and [loading options](https://openpyxl.readthedocs.io/en/stable/tutorial.html#loading-from-a-file).
+
 `dump_sheet.py` and `xls_formulas.py` already take workbook paths as positional
-arguments. The table-specific generators encode historical sheet names and row
-ranges; they must be used only with the matching workbook vintage. Do not treat
-them as generic spreadsheet parsers. Requirements are direct imports, not a
-locked environment; capture installed versions when reproducing an extraction.
+arguments. Requirements are direct imports, not a locked environment; capture
+installed versions when reproducing an extraction. No source corpus, extracted
+historical tables, or financial fixtures are replaced by the CLI changes.
