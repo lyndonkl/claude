@@ -79,7 +79,9 @@ The agent has to actually fetch the full text — not just say it tried. WebFetc
     be gitignored so PDFs don't get committed)
 
 2. Ensure the cache directory exists:
-   Bash: `mkdir -p {output_root}/.cache/pdfs`
+   Bash: `mkdir -p "{output_root}/.cache/pdfs"`
+   Resolve placeholders as literal shell-safe arguments; never paste an untrusted
+   path or URL into shell code. Keep the scratch filename PDF-suffixed for Read.
 
 3. Try applicable sources in order. Stop only after the downloaded/fetched content
    is verified as readable full text for this paper; HTTP success alone is not success.
@@ -87,7 +89,7 @@ The agent has to actually fetch the full text — not just say it tried. WebFetc
    Source 1 (preferred) — direct PDF download via Bash + curl:
      Skip with a recorded reason when no verified PDF URL exists.
      Download to a temporary file beside the cache, quoting both the path and URL:
-     `curl -L --max-time 60 --fail -sS -o "{pdf_cache}.part" "{pdf_url}"`
+     `curl -L --max-time 60 --fail -sS -o "{pdf_cache}.part.pdf" "{pdf_url}"`
      A nonzero exit, empty/non-PDF response, HTML login page, or unreadable PDF
      is a failed attempt: record it and continue to Source 2. Check the PDF
      signature and use Read to confirm identity and substantive paper content.
