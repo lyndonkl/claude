@@ -21,9 +21,9 @@ One full rebuild per high-dim phenomenon. Each follows the workflow: identify th
 
 **The phenomenon:** Concentration of measure. For a standard Gaussian in d dimensions, almost all samples lie on a thin shell at radius √d. As d grows, the shell becomes proportionally thinner.
 
-**Mechanism:** What you sample is determined by *density × volume*. The density of a standard Gaussian at radius r is proportional to e^(−r²/2). The volume at radius r (a thin spherical shell) is proportional to r^(d−1). The product is r^(d−1)·e^(−r²/2). Take the derivative and set to zero: maximum at r = √(d−1) ≈ √d. In d = 3, that's √3 ≈ 1.7 (close to origin, intuition holds). In d = 1000, that's √1000 ≈ 31.6 (very far from origin).
+**Mechanism:** What you sample is determined by *density × volume*. The density of a standard Gaussian at radius r is proportional to e^(−r²/2). The volume at radius r (a thin spherical shell) is proportional to r^(d−1). The product is r^(d−1)·e^(−r²/2). Take the derivative and set to zero: maximum at r = √(d−1) ≈ √d. In d=3 the radial mode is √2≈1.41; the mean is ≈1.60 and root-mean-square radius is √3≈1.73. In d = 1000, that's √1000 ≈ 31.6 (very far from origin).
 
-The 3D intuition fails because in 3D, the volume term r^(d−1) = r² doesn't grow fast enough to fight the density falloff. In 1000D, r^999 *crushes* the density falloff for any r meaningfully less than √d.
+The radial volume term changes the peak even in 3D. For N(0,I_d), radial standard deviation approaches 1/√2 while the mean grows like √d; the concentration is relative, not a vanishing absolute width.
 
 **Correct picture:** A high-dim Gaussian is a *thin spherical shell* at radius √d, not a blob centered at the origin. The shell gets thinner (relative to its radius) as d grows.
 
@@ -31,7 +31,7 @@ The 3D intuition fails because in 3D, the volume term r^(d−1) = r² doesn't gr
 ```python
 import numpy as np
 for d in [2, 3, 10, 100, 1000]:
-    samples = np.random.randn(10000, d)
+    samples = np.random.randn(1000, d)
     norms = np.linalg.norm(samples, axis=1)
     print(f"d={d:4}: mean radius = {norms.mean():.2f}, std = {norms.std():.2f}, expected √d = {np.sqrt(d):.2f}")
 ```
@@ -45,13 +45,13 @@ d= 100: mean radius = 9.95, std = 0.71, expected √d = 10.00
 d=1000: mean radius = 31.61, std = 0.71, expected √d = 31.62
 ```
 
-The std stays ≈ 0.71 (= 1/√2) regardless of d. So the *relative* shell thickness (std / mean) shrinks like 1/√d — the shell gets sharper.
+The std approaches 1/√2≈0.71 as d grows; finite-dimensional values differ. So the *relative* shell thickness (std / mean) shrinks like 1/√d — the shell gets sharper.
 
 **Generalize:**
 - "Most samples are near the mode" → false in high D.
-- "Latent-space interpolation should follow a straight line" → bad idea; the line goes through the empty interior. Use spherical interpolation.
+- Straight-line interpolation can leave the typical radial region of an isotropic Gaussian prior; compare spherical interpolation and actual decoder results rather than declaring one universally correct.
 - "VAE latents are clustered near zero" → no, they're on a shell at √d.
-- Distance from origin is *not* a useful outlier score in high D — almost everything is at the same distance.
+- Radius can still detect outliers when compared with the correct reference radial distribution; concentration makes deviations meaningful.
 
 ---
 
@@ -61,11 +61,11 @@ The std stays ≈ 0.71 (= 1/√2) regardless of d. So the *relative* shell thick
 
 **The 3D intuition that misled them:** "The nearest neighbor is meaningfully closer than the rest." In 3D, distances are well-spread; the nearest is often 2× closer than the median.
 
-**The phenomenon:** Distance concentration. In high d, the ratio of farthest-distance to nearest-distance approaches 1: every point is approximately the same distance from any query.
+**The phenomenon:** Distance concentration. For isotropic noise with suitable tails and sample-size growth, relative distance contrast can shrink. This is not a theorem for every high-dimensional dataset.
 
-**Mechanism:** Take a query q and N random points in d-D space. Each pairwise distance is the sum of d roughly independent contributions. By the central limit theorem, the *variance* of the distance scales sublinearly with d while the *mean* scales linearly — so the spread shrinks relative to the mean. As d grows, all distances bunch around their common mean.
+**Mechanism:** Take a query q and N random points in d-D space. For independent standardized coordinates with finite fourth moments, the squared Euclidean distance is a sum with mean and variance order d. Its standard deviation is order √d, so relative fluctuations shrink; the Euclidean distance itself has scale√d, not d. As d grows, all distances bunch around their common mean.
 
-**Correct picture:** In high D, "the nearest neighbor" is barely distinguishable from "any other point". Vanilla Euclidean k-NN on raw high-dim vectors gives nearly random results. To make k-NN work, you need *learned* embeddings that impose structure (breaking the concentration), or a different metric like cosine that's less sensitive to this effect, or dimensionality reduction.
+**Correct picture:** In high D, "the nearest neighbor" is barely distinguishable from "any other point". This noise example motivates checking task structure, feature scaling and metric choice. Learned embeddings or dimension reduction may help. For unit vectors, squared Euclidean distance is 2−2cosine, so their rankings coincide; cosine does not escape isotropic concentration.
 
 **Verify (run this):**
 ```python
@@ -78,7 +78,7 @@ for d in [3, 10, 100, 1000, 10000]:
     print(f"d={d:5}: min/max ratio = {dists.min()/dists.max():.3f}, mean = {dists.mean():.2f}")
 ```
 
-Output:
+Representative output (random draws vary; report actual results):
 ```
 d=    3: min/max ratio = 0.121, mean = 2.01
 d=   10: min/max ratio = 0.337, mean = 4.23
@@ -87,12 +87,12 @@ d= 1000: min/max ratio = 0.901, mean = 44.65
 d=10000: min/max ratio = 0.969, mean = 141.40
 ```
 
-In 10000D, the closest point is 97% as far as the farthest one. "Nearest" loses meaning.
+This illustrative isotropic-noise run has little relative distance contrast; structured data can behave differently.
 
 **Generalize:**
-- Vanilla k-NN, vanilla similarity search, vanilla LOF — all degrade in high D.
+- Noise dimensions can reduce distance contrast for k-NN, similarity search and LOF; useful structured data need not exhibit this failure.
 - This is *why* embedding learning matters: it introduces structure that breaks the concentration where the structure exists (semantically similar items get close), while the rest of the space stays concentrated (semantically unrelated items stay far).
-- Cosine similarity often works better than Euclidean for high-D learned embeddings — partly because magnitude is meaningless, and partly because cosine tracks the angle structure that learning imposes.
+- Use the embedding model's intended metric and validate it on the task. Norm may carry information; cosine is not inherently superior.
 
 ---
 
@@ -102,7 +102,7 @@ In 10000D, the closest point is 97% as far as the farthest one. "Nearest" loses 
 
 **The 3D intuition that misled them:** "Random vectors should have random angles between them, ranging from 0° to 180°." In 2D or 3D, this is roughly true.
 
-**The phenomenon:** Angle concentration. The cosine of the angle between two random unit vectors in d-D has mean 0 and standard deviation ≈ 1/√d.
+**The phenomenon:** Angle concentration. For independent uniform directions on the unit sphere in d dimensions, cosine has mean 0 and standard deviation 1/√d.
 
 **Mechanism:** Cosine similarity = (v · w) / (|v||w|). For two random Gaussian vectors, v · w is a sum of d products of independent N(0,1) variables. By the central limit theorem, this sum has mean 0 and variance d. After dividing by |v||w| ≈ √d × √d = d, the std of cos θ is 1/√d. As d grows, cos θ concentrates ever more tightly around 0 — meaning angles concentrate around 90°.
 
@@ -112,13 +112,13 @@ In 10000D, the closest point is 97% as far as the farthest one. "Nearest" loses 
 ```python
 import numpy as np
 for d in [2, 3, 10, 100, 1000, 10000]:
-    v = np.random.randn(10000, d)
-    w = np.random.randn(10000, d)
+    v = np.random.randn(1000, d)
+    w = np.random.randn(1000, d)
     cos = (v * w).sum(axis=1) / (np.linalg.norm(v, axis=1) * np.linalg.norm(w, axis=1))
     print(f"d={d:5}: cos mean = {cos.mean():+.4f}, cos std = {cos.std():.4f}, 1/√d = {1/np.sqrt(d):.4f}")
 ```
 
-Output:
+Representative output (random draws vary; report actual results):
 ```
 d=    2: cos mean = +0.0008, cos std = 0.7081, 1/√d = 0.7071
 d=    3: cos mean = +0.0007, cos std = 0.5784, 1/√d = 0.5774
@@ -128,12 +128,12 @@ d= 1000: cos mean = -0.0003, cos std = 0.0316, 1/√d = 0.0316
 d=10000: cos mean = +0.0000, cos std = 0.0100, 1/√d = 0.0100
 ```
 
-The std matches 1/√d perfectly. In 10000D, random cosines fall in roughly [−0.03, +0.03].
+The measured standard deviation approximates the population value 1/√d. In 10000D, random cosines fall in roughly [−0.03, +0.03].
 
 **Generalize:**
-- The *baseline* cosine similarity in high D is near 0. Anything meaningfully above 0 (e.g., 0.3 for two embedded words) is very strong signal.
-- Learned embeddings *break* angle concentration along the directions the loss cares about — semantically similar words land in cones of their own, with cos > 0.5; everything else stays at cos ≈ 0.
-- This is the *foundation* of why cosine similarity works for embeddings: there's no chance of false matches from random alignment, because random alignment is essentially impossible in high D.
+- For independent uniform directions, the baseline cosine is near 0. Learned anisotropic embeddings need their own baseline, and many comparisons increase false-match risk.
+- Learned embeddings can encode semantic structure, but no universal 0.5 threshold or zero unrelated-pair baseline follows from dimension alone.
+- Validate thresholds against relevant positives/negatives and search-set size; false matches remain possible.
 
 ---
 
@@ -143,22 +143,22 @@ The std matches 1/√d perfectly. In 10000D, random cosines fall in roughly [−
 
 **The 3D intuition that misled them:** "A ball fills most of its bounding box." In 3D, the unit ball is 52% of the unit cube — the corners are a small leftover.
 
-**The phenomenon:** Cube-corner dominance. As d → ∞, the ratio Vol(ball) / Vol(cube) → 0. Almost all the volume of a hypercube is in its corners.
+**The phenomenon:** Cube-corner dominance. As d → ∞, the ratio Vol(ball) / Vol(cube) → 0. Most volume lies outside the inscribed ball; this does not mean samples lie close to vertices.
 
 **Mechanism:** Vol(unit cube in d-D) = 2^d. Vol(unit ball in d-D) = π^(d/2) / Γ(d/2 + 1). The ratio is π^(d/2) / (Γ(d/2 + 1) · 2^d). For d = 1, ratio = 1 (ball *is* cube). For d = 2, ratio = π/4 ≈ 0.79. For d = 3, ratio ≈ 0.52. For d = 10, ratio ≈ 0.0025. For d = 100, ratio ≈ 10^(-70). The factorial in the denominator crushes the exponential numerator.
 
-**Correct picture:** In high D, the ball is a tiny speck inside the cube. The cube's volume is overwhelmingly concentrated in its 2^d corners — each corner is far from the center.
+**Correct picture:** In high D, the ball is a tiny speck inside the cube. For a uniform point in [-1,1]^d, squared distance from the origin has mean d/3. Distance to the nearest vertex also has squared mean d/3, so typical points are not close to a vertex.
 
 **Verify (run this):**
 ```python
 import numpy as np
 for d in [2, 3, 10, 100, 1000]:
-    samples = np.random.uniform(-1, 1, size=(100000, d))
+    samples = np.random.uniform(-1, 1, size=(10000, d))
     in_ball = (np.linalg.norm(samples, axis=1) < 1).mean()
     print(f"d={d:5}: fraction in unit ball = {in_ball:.5f}")
 ```
 
-Output:
+Representative output (random draws vary; report actual results):
 ```
 d=    2: fraction in unit ball = 0.78519
 d=    3: fraction in unit ball = 0.52280
@@ -172,7 +172,7 @@ Past d = 10, you essentially never sample inside the ball.
 **Generalize:**
 - "Sampling uniformly in a bounding box" is a terrible way to sample inside a high-dim convex region.
 - The notion of "the unit cube has corners that are 'far' from the center" gets more extreme: in d-D, a corner is at distance √d from the center, while the inscribed ball has radius 1.
-- Beware: if you grid-search a parameter space by the bounding box, you're spending almost all your samples in the corners.
+- A bounding-box sampler is inefficient for rejection-sampling the inscribed ball; do not infer corner proximity or optimization quality from that fact alone.
 
 ---
 
@@ -182,11 +182,11 @@ Past d = 10, you essentially never sample inside the ball.
 
 **The 3D intuition that misled them:** "If a vector has d dimensions, it has d degrees of freedom." For a *random* vector, that's true. For *real-world data*, it's wildly false.
 
-**The phenomenon:** Manifold hypothesis. Real-world high-dim data (natural images, language embeddings, speech, sensor data) almost always lies on a low-dimensional *manifold* embedded in the high-dim ambient space. The intrinsic dimension is typically 1-3 orders of magnitude smaller than the ambient dimension.
+**The phenomenon:** Manifold hypothesis. Some datasets concentrate near lower-dimensional structure. Its dimension depends on the data, scale, noise and estimator; the manifold hypothesis is an approximation to test.
 
-**Mechanism:** Most of the 150,528-dim space corresponds to *noise images* — uniform random pixel values. Natural images form an extremely small subset, parameterized by a much smaller number of latent factors (object identity, pose, lighting, texture, etc.). The set of "natural images" is a low-dim curved surface (a manifold) inside the huge ambient pixel space.
+**Mechanism:** Most of the 150,528-dim space corresponds to *noise images* — uniform random pixel values. Natural images form an extremely small subset, parameterized by a much smaller number of latent factors (object identity, pose, lighting, texture, etc.). A lower-dimensional manifold can approximate some image collections at a chosen resolution and noise scale; this is a modeling hypothesis, not an identity for all natural images.
 
-**Correct picture:** A 150,528-dim image vector has only ~50-200 effective degrees of freedom (estimates vary by dataset). ML works on natural data because the model only needs to learn the manifold, not the ambient space.
+**Correct picture:** A high-dimensional image collection may admit a lower-dimensional approximation; do not assign 50–200 degrees of freedom without an applicable measurement. Lower-dimensional structure is one possible inductive bias, not a necessary condition for all learning.
 
 **Verify (run this on a real dataset):**
 ```python
@@ -215,13 +215,13 @@ first 200 components explain 97.0% of variance
 first 500 components explain 99.9% of variance
 ```
 
-MNIST lives mostly in a ~50-100 dim subspace inside the ambient 784-dim space.
+This PCA example measures variance retained by a linear subspace on a particular sample. It neither proves a nonlinear manifold dimension nor guarantees preservation of task-relevant features.
 
 **Generalize:**
-- *All* of ML's tractability on high-dim data comes down to the manifold hypothesis. If real images filled the ambient space uniformly, no model could learn them.
-- Generative models (VAEs, diffusion, GANs) explicitly learn the manifold; their latent space *is* an approximation of the manifold's intrinsic coordinates.
+- Learnability also depends on targets, structure, sample size and inductive bias; a simple target can be learnable even on full-dimensional data.
+- Generative models can represent useful structure, but their latent coordinates need not equal intrinsic manifold coordinates.
 - Self-supervised learning, contrastive learning, dimensionality reduction — all are manifold-discovery tools.
-- The manifold hypothesis is *empirical*, not proven. Some data really does fill its ambient space (random noise, white noise images). But for *natural* data, the hypothesis is overwhelmingly supported.
+- The manifold hypothesis is *empirical*, not proven. Some data really does fill its ambient space (random noise, white noise images). Assess its suitability for the actual dataset instead of assuming it universally.
 
 ---
 
@@ -231,32 +231,36 @@ MNIST lives mostly in a ~50-100 dim subspace inside the ambient 784-dim space.
 
 **The 3D intuition that misled them:** "Compression destroys structure. Of course you lose information when you go from 100K to 1K dims."
 
-**The phenomenon:** Johnson–Lindenstrauss lemma. A random linear projection from d to k dimensions preserves all pairwise distances to within a factor of (1 ± ε), as long as k = O(log(N)/ε²), *regardless* of d. For N = 1 million points and ε = 0.1, you need only k ≈ 1400 dimensions. The original d = 100,000 doesn't enter the bound.
+**The phenomenon:** Johnson–Lindenstrauss lemma. A random linear projection from d to k dimensions preserves all pairwise distances to within a factor of (1 ± ε), as long as k = O(log(N)/ε²), *regardless* of d. The hidden constants and failure probability matter: the conservative bound used by scikit-learn gives 11841 dimensions for N=1 million and ε=.1, not 1400. The original d = 100,000 doesn't enter the bound.
 
-**Mechanism:** A random projection acts on each pairwise difference vector. The squared length of a random projection of a vector concentrates tightly around d/k times the original squared length. So distances scale by a known factor with very small variance — and that variance shrinks exponentially in k. The bound is purely a function of N (the number of pairs you need to preserve) and ε (how tight the preservation), not of d.
+**Mechanism:** A random projection acts on each pairwise difference vector. With Gaussian projection entries N(0,1/k), projected squared length has expectation equal to the original squared length. Distortion concentrates as k grows ; the probability of a fixed relative deviation decreases exponentially in k under the Gaussian construction. The all-pairs bound depends on N (the number of points), distortion and the desired failure probability, not the original d.
 
-**Correct picture:** High-dim data is "thinner" than its dimensionality suggests. You can shed most of the dimensions with a *random* projection (no learning required) and keep all distances nearly intact. The price is logarithmic in the number of points.
+**Correct picture:** A fixed finite point set can admit a lower-dimensional distance-preserving embedding with high probability under the specified bound; this does not prove a low-dimensional data manifold. You can shed most of the dimensions with a *random* projection (no learning required) and keep all distances nearly intact. The price is logarithmic in the number of points.
 
 **Verify (run this):**
 ```python
 import numpy as np
-N, d, k = 500, 10000, 200
+def pair_distances(a):
+    squared = np.sum(a * a, axis=1)
+    return np.sqrt(np.maximum(squared[:, None] + squared[None, :] - 2 * (a @ a.T), 0))
+N, d, k = 200, 2000, 200
 X = np.random.randn(N, d) / np.sqrt(d)
 P = np.random.randn(d, k) / np.sqrt(k)
 Y = X @ P
 # pairwise distances in original
-D_orig = np.linalg.norm(X[:, None] - X[None, :], axis=2)
-D_proj = np.linalg.norm(Y[:, None] - Y[None, :], axis=2)
-ratio = (D_proj / D_orig)[D_orig > 0]
-print(f"projection distance / original: mean = {ratio.mean():.3f}, std = {ratio.std():.3f}")
+D_orig = pair_distances(X)
+D_proj = pair_distances(Y)
+mask = np.triu(np.ones(D_orig.shape, dtype=bool), 1) & (D_orig > 0)
+ratio = D_proj[mask] / D_orig[mask]
+print(f"projection distance / original: mean = {ratio.mean():.3f}, std = {ratio.std():.3f}, max absolute distortion = {np.max(np.abs(ratio - 1)):.3f}")
 ```
 
-Output: ratio mean ≈ 1.00, std ≈ 0.05. Distances preserved to a few percent, with no learning.
+Illustrative output: ratio mean near 1 and standard deviation around.05. Report the actual maximum distortion as well; a mean/std does not certify every pair within a chosen tolerance.
 
 **Generalize:**
-- High-D data is *thin* in a measurable sense. JL is one of the cleanest formal statements of this.
-- Random projections are a free lunch: no learning required, and distance structure preserved.
-- This is why approximate nearest neighbor methods (LSH, FAISS random rotation, etc.) work — they're all variations on JL-style projections.
+- JL concerns a finite set and a specified distortion/probability bound, not a guarantee for every future point or a learned manifold.
+- Random projection trades dimensions against distortion and failure probability; validate the actual retrieval task.
+- Some nearest-neighbor methods use random projections; ANN algorithms do not all implement the JL construction.
 
 ---
 
@@ -266,13 +270,12 @@ Output: ratio mean ≈ 1.00, std ≈ 0.05. Distances preserved to a few percent,
 
 **The 3D intuition that misled them:** Loss landscapes are like 3D bowls; you slide down and possibly get stuck in a side-bowl that's a local minimum.
 
-**The phenomenon:** In high-dim loss landscapes, *almost all* critical points (places where the gradient is zero) are saddle points, not local minima. Becoming a local minimum requires *all d* eigenvalues of the Hessian to be positive — extremely unlikely by chance. Saddle points have a mix of positive and negative curvature directions, and gradient descent escapes them via the negative directions.
+**The phenomenon:** Nonconvex objectives can have saddle points, flat regions and local minima. Their proportions depend on the objective or random-landscape model, not dimension alone.
 
-**Mechanism:** A critical point has Hessian with d eigenvalues. By a heuristic argument (treat eigenvalue signs as roughly independent), the probability of *all* being positive scales like 2^(-d). For d = 1000, that's negligibly small. So almost every critical point a deep network's gradient descent encounters is a saddle.
+**Mechanism:** At a twice-differentiable critical point, a positive-definite Hessian is sufficient for a strict local minimum, an indefinite Hessian indicates a saddle, and a singular positive-semidefinite Hessian needs higher-order analysis. Eigenvalue signs are generally dependent; a 2^(−d) heuristic is not a theorem about neural networks. The simple objective f(x)=||x||² has one minimum in every dimension.
 
-**Correct picture:** The loss landscape is mostly saddle points, with a few minima (probably all near the same loss value). SGD gets temporarily stuck on saddles but eventually escapes via random noise. Local minima are rare and not the dominant problem.
+**Correct picture:** Inspect curvature and the actual training dynamics. Noise can help escape some saddles, but neither automatic escape nor equal-quality minima is guaranteed.
 
-**Generalize:**
-- "SGD escaping local minima" is more accurately "SGD escaping saddle points."
-- High-quality training is less about avoiding local minima and more about navigating the saddle landscape efficiently.
-- Adaptive optimizers (Adam) help by treating different directions differently — useful when saddles have very different scales of curvature in different directions.
+**Generalize:** Compare a quadratic minimum and an indefinite quadratic saddle numerically. Distinguish observations from assumptions about a model family; do not infer optimizer superiority from dimensionality alone.
+
+For projection scaling and conservative bounds, see [scikit-learn random projection](https://scikit-learn.org/stable/modules/random_projection.html).

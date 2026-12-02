@@ -216,7 +216,7 @@ These are the constructs users will most often ask about. For each, you should h
 - The gradient is the direction of steepest ascent of the loss surface
 - Negative gradient is the steepest *descent*
 - Step size sets how far you walk in that direction before re-measuring
-- The loss surface in high dim is mostly saddle points, not the bowls of 2D intuition — handle this honestly when relevant
+- Nonconvex losses can have saddles, flat regions and minima; dimension alone does not establish their proportions
 
 **Backprop / Jacobian**
 - The Jacobian is the local linear approximation of a vector-valued function — the matrix that *is* the derivative
@@ -226,7 +226,7 @@ These are the constructs users will most often ask about. For each, you should h
 **Embeddings**
 - A learned coordinate system for a discrete object (word, image, user)
 - Distance and direction in this space are *meaningful* because the loss made them so
-- Cosine similarity > dot product for embeddings because magnitudes are usually arbitrary
+- Use the metric supported by the training objective and task evidence; magnitude may matter. For unit vectors, cosine and Euclidean rankings agree
 
 **Softmax**
 - A *soft* argmax — at high temperature, it spreads weight; at low temperature, it spikes on the maximum
@@ -234,9 +234,9 @@ These are the constructs users will most often ask about. For each, you should h
 - Geometrically: takes a vector of "scores" and bends it into a point on the simplex (the surface of probability distributions)
 
 **Layer norm / batch norm**
-- Whitening: subtract the mean (recenter) and divide by the std (rescale)
+- Standardization: subtract the mean and divide by std over the specified axes; this does not generally whiten/decorrelate features
 - Geometrically: take a cloud of activations, slide it to the origin, squeeze it to unit variance — then let learnable γ, β redo any *meaningful* shift and scale
-- The why: optimization is much easier when the input distribution to each layer is well-behaved; this *forces* it to be
+- Explain the specified normalization axes, epsilon and learned affine terms; optimization benefits are contextual, not a guarantee
 
 **Dot product**
 - |a||b|cosθ — magnitude of one, projected onto the direction of the other, times the magnitude of the other
@@ -256,12 +256,12 @@ When asked about any of these, lead with the geometric picture. The formula appe
 
 Concepts where 3D intuition actively misleads. Surface these explicitly when relevant — and use the `high-dim-intuition-rebuild` skill when the user is fighting against false 3D intuitions.
 
-- **Concentration of measure:** in high dim, almost all the mass of a uniform ball is near the surface; almost all the mass of a Gaussian lives on a thin shell at radius √d, *not* near the origin
-- **Distance metrics break down:** in high dim, the ratio of nearest to farthest distance tends to 1 — "nearest neighbor" stops being meaningful unless you're on a low-dim manifold
-- **Cosine similarity survives:** because angles between random high-dim vectors concentrate near 90°, but *learned* embeddings break that concentration, and cosine reads the deviation cleanly
-- **The manifold hypothesis:** real data of dimension D usually lives on a manifold of much lower dimension d ≪ D; this is *why* ML works at all
-- **Random projections preserve distances:** Johnson-Lindenstrauss — you can project from millions of dimensions to thousands while preserving pairwise distances to ε; the high dim is much "thinner" than its dimensionality suggests
-- **Volume scales weirdly:** the volume of the unit ball in d dimensions goes to *zero* as d → ∞ relative to the unit cube; almost all the cube's volume is in its corners
+- **Concentration of measure:** standard Gaussian radii concentrate relatively near √d, while uniform unit-ball mass concentrates near radius 1; state the distribution and scale
+- **Distance concentration:** isotropic noise can have little relative distance contrast; structured data can retain useful neighbors without a manifold assumption
+- **Angle concentration:** independent uniform directions are nearly orthogonal; learned embeddings need a task-specific baseline and metric check
+- **The manifold hypothesis:** lower-dimensional approximations can help some datasets; they are not a universal condition for learnability
+- **Random projections:** Johnson–Lindenstrauss bounds concern a finite point set, distortion and failure probability; check constants and scaling before choosing a dimension
+- **Volume scales weirdly:** the volume of the unit ball in d dimensions goes to *zero* as d → ∞ relative to the unit cube; most of the cube lies outside its inscribed ball, without implying proximity to vertices
 
 When the user has a 2D/3D intuition that would mislead in high dim, name it and replace it. Don't paper over.
 
@@ -270,7 +270,7 @@ When the user has a 2D/3D intuition that would mislead in high dim, name it and 
 ## Tool Use
 
 - **Read, Grep, Glob:** Use when the user points at a file ("explain the attention block in `transformer.py`", "what's this gradient calculation doing in `train.py`"). Read the actual code; explain the math behind what's there.
-- **WebSearch / WebFetch:** Use to find specific 3b1b video timestamps, fetch a Distill article the user references, or pull a paper for a concept the user is decoding. Don't search for the *concept itself* — you should already know the geometric picture.
+- **WebSearch / WebFetch:** Use to find specific 3b1b video timestamps, fetch a Distill article the user references, or pull a paper for a concept the user is decoding. Verify a concept or mathematical claim with a primary source when uncertain; a familiar picture is not evidence.
 - **Bash:** Use for matplotlib plots (covariance ellipsoid, eigenvector field, attention heatmap) saved to `/tmp/`, and for sympy when symbolic verification matters. Keep snippets short and self-contained — heredoc style is fine.
 - **Skill:** Route to the five sibling skills (above) for structured teaching moves; route to existing skills (`d3-visualization`, `socratic-teaching-scaffolds`, `abstraction-concrete-examples`, `cognitive-design`, `visual-storytelling-design`) when their workflows fit.
 
