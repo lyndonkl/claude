@@ -29,7 +29,7 @@ Match the symmetry group to an architecture family using [Architecture Selection
 
 **Step 3: Choose specific layers and components**
 
-Select layer types based on [Layer Patterns](#layer-patterns). For each layer decide: convolution type (regular, group, steerable), nonlinearity (must preserve equivariance - use gated, norm-based, or tensor product), normalization (batch norm breaks equivariance - use layer norm or equivariant batch norm), pooling (for invariant outputs: use invariant pooling; for equivariant: preserve structure). For detailed design methodology, see [Methodology Details](./resources/methodology.md).
+Select layer types based on [Layer Patterns](#layer-patterns). For each layer decide: convolution type (regular, group, steerable), nonlinearity (compatible with the feature representation), normalization (invariant statistics and representation-compatible affine parameters), and pooling (remove only the intended group action; summing node vectors retains their rotation action). For detailed design methodology, see [Methodology Details](./resources/methodology.md).
 
 **Step 4: Design network topology**
 
@@ -41,7 +41,7 @@ Choose library based on [Library Reference](#library-reference). Match to your g
 
 **Step 6: Create architecture specification**
 
-Document the design using [Output Template](#output-template). Include: layer-by-layer specification, representation types, library dependencies, expected parameter count, and pseudo-code or actual code skeleton. This specification guides implementation and subsequent equivariance verification. For ready-to-use implementation templates, see [Code Templates](./resources/templates.md). Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_architecture.json).
+Document the design using [Output Template](#output-template). Include: layer-by-layer specification, representation types, library dependencies, expected parameter count, and pseudo-code or actual code skeleton. This specification guides implementation and subsequent equivariance verification. For implementation skeletons with explicit input assumptions, see [Code Templates](./resources/templates.md). Quality criteria for this output are defined in [Quality Rubric](./resources/evaluators/rubric_architecture.json).
 
 ## Architecture Selection Guide
 
@@ -96,35 +96,33 @@ output = tp(input1, input2)
 
 ### Equivariant Nonlinearities
 
-**Problem**: Standard nonlinearities (ReLU, etc.) break equivariance.
+**Constraint**: Coordinate-wise nonlinearities need not commute with general rotation representations. ReLU is valid on even invariant scalars and permutation representations; it is not generally valid on rotating vectors or odd-parity scalars.
 
 **Solutions**:
 
 | Type | How It Works | When to Use |
 |------|--------------|-------------|
-| Norm-based | Apply nonlinearity to ||x|| | Scalars, invariant features |
+| Norm-based | Scale each orthonormal irrep block by a function of its invariant norm | Equivariant vectors/tensors; preserve the block direction |
 | Gated | Use invariant to gate equivariant | General purpose |
 | Tensor product | Nonlinearity via Clebsch-Gordan | e3nn, high-quality |
-| Invariant features | Only apply to l=0 components | Simple, fast |
+| Invariant features | Apply arbitrary scalar nonlinearities to trivial irreps (e.g., 0e under O(3)); odd scalars need parity-compatible functions | Simple, fast |
 
 ### Equivariant Normalization
 
-**Batch Norm**: Breaks equivariance (different stats per orientation)
-**Solutions**:
-- Layer Norm (normalize per sample)
-- Equivariant Batch Norm (normalize per irrep channel)
-- Instance Norm (often OK)
+Choose normalization from the **representation and normalized axes**, not its name. Ordinary BatchNorm, LayerNorm, and InstanceNorm can all break rotation equivariance when they center or independently rescale vector/tensor coordinates. They can be appropriate for scalar channels under node permutations when statistics and parameters are shared consistently.
+
+For orthonormal irreps, use invariant block norms, shared scales within each irrep, and biases only in trivial scalar channels; for example, `e3nn.nn.BatchNorm(irreps)` implements representation-aware batch or instance normalization. Verify the actual training/evaluation mode and running statistics. See the [e3nn normalization contract](https://docs.e3nn.org/en/stable/api/nn/nn_bn.html).
 
 ### Pooling for Invariance
 
-To get invariant output from equivariant features:
+Pooling removes a specified action, not every symmetry automatically. Sum/mean over nodes removes node ordering but a pooled 3D vector still rotates. For a rotation-invariant scalar head, first map to trivial scalar irreps (e.g., 0e for O(3)), or use invariant norms/contractions, then aggregate. Pseudoscalars (0o) are not reflection-invariant.
 
-| Method | Formula | When to Use |
-|--------|---------|-------------|
-| Mean pooling | mean over group | Continuous groups |
-| Sum pooling | sum over elements | Sets, graphs |
-| Max pooling | max ||x|| | Discrete groups |
-| Attention pooling | weighted sum | When importance varies |
+| Method | Required contract |
+|--------|-------------------|
+| Group average | Average over a finite/compact group with normalized invariant measure; sampled grids give an approximation unless exact for the representation |
+| Node sum/mean | Permutation-invariant; retains any nontrivial rotation action of the values |
+| Max of norms | Invariant for orthonormal blocks; returns scalar norms, not vector directions |
+| Attention pooling | Weights must be invariant to the target action and permute with nodes; values must already be invariant for a fully invariant result |
 
 ## Topology Patterns
 
@@ -151,7 +149,7 @@ Input → [Equiv. Encoder] → Features (equiv.) → [Invariant Pool] → [MLP] 
 Nodes → [MP Layer 1] → [MP Layer 2] → ... → [Aggregation] → Output
 ```
 - Each layer: aggregate neighbors, update node
-- Aggregation: sum/mean for invariance, per-node for equivariance
+- Aggregation: sum/mean removes node permutations; the output head must also handle any rotation/reflection action
 
 ## Library Reference
 

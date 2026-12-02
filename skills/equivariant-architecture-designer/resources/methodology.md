@@ -12,9 +12,7 @@ where ρ_in and ρ_out are representations of group G on input and output spaces
 
 ### Layer Building Blocks
 
-**Theorem (Kondor & Trivedi)**: For compact groups, equivariant linear maps are convolutions.
-
-This means all equivariant architectures use some form of convolution - the key is choosing the right parameterization.
+Convolution characterizations apply to linear maps between appropriate group/homogeneous-space feature functions, under their stated assumptions. For finite-dimensional irrep features, use representation-compatible linear maps (intertwiners); arbitrary dense mixing between scalar, vector, and tensor coordinates need not be equivariant.
 
 ## Architecture Patterns
 
@@ -60,29 +58,15 @@ Used by: e3nn, NequIP, MACE
 
 ### Nonlinearity Selection
 
-**Problem**: Standard nonlinearities break equivariance.
-
-**Solutions**:
-1. **Gated**: g(||x||) · x where g is any function
-2. **Norm-based**: Apply nonlinearity to ||x||
-3. **S²-activation**: For SO(3), nonlinearity on sphere
-4. **Tensor product**: Use ⊗ with itself
+Coordinate-wise ReLU is compatible with even invariant scalars or permutation representations, but not general rotating vector/tensor coordinates. Odd-parity scalars require parity-compatible functions. Options include invariant gates multiplying equivariant blocks, norm-based rescaling, and equivariant tensor products. Computing a norm alone returns an invariant scalar and changes the representation.
 
 ### Normalization
 
-**BatchNorm breaks equivariance** (different statistics for rotated inputs).
+Ordinary BatchNorm, LayerNorm, and InstanceNorm are not universal rotation-equivariant replacements for each other. For orthonormal irreps, compute invariant block statistics, tie affine scales within the block, and restrict bias/centering to trivial scalar channels. Use a representation-aware implementation such as [e3nn BatchNorm](https://docs.e3nn.org/en/stable/api/nn/nn_bn.html); check both training and evaluation behavior. For scalar-channel set/graph models, per-node LayerNorm may preserve node-permutation equivariance without implying rotation equivariance of those channels.
 
-**Solutions**:
-- LayerNorm (per-sample)
-- Instance Norm
-- Equivariant BatchNorm (normalize per irrep channel)
+### Pooling and output type
 
-### Pooling
-
-For **invariant outputs** from **equivariant features**:
-- Sum/mean pooling (permutation invariant)
-- Max-norm pooling (rotation invariant)
-- Attention pooling (weighted, learnable)
+Sum/mean over nodes removes node permutations but retains the value representation: summed vectors still rotate. To obtain an O(3)-invariant graph output, project or contract to even scalars (0e), then pool. Norm-based scalar outputs are invariant for orthonormal representations. Attention weights must transform consistently with nodes and be invariant under other target actions; weighted vector sums remain vectors. Group averaging requires a finite/compact group and invariant measure; arbitrary sampling need not give exact invariance.
 
 ## Implementation Checklist
 
