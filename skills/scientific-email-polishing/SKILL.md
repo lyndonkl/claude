@@ -47,7 +47,7 @@ Email Polishing Progress:
 
 **Step 1: Identify Purpose and Outcome**
 
-What action do you want the recipient to take? What decision do you need? By when? If you can't state this clearly, the email isn't ready to send.
+Identify the purpose and any requested action. For informational updates or thanks, explicitly allow no action required and no response deadline. For requests, use the caller's actual timing constraints; do not invent urgency. Collect the facts needed for the selected correspondence type. For submissions, author approval, conflicts/disclosures, prior publication, concurrent submission, attachments, and reviewer identities require caller confirmation or supplied records. For reviewer responses, require the comments and actual revision/experiment status. Unknown facts remain placeholders or questions, never completed attestations.
 
 **Step 2: Draft Subject Line**
 
@@ -95,10 +95,10 @@ We believe this work will interest readers of [Journal] because [fit with
 journal scope].
 
 [PARAGRAPH 3: Practicalities]
-The manuscript is [X] words with [Y] figures. All authors have approved
-the submission and there are no conflicts of interest to declare. This
-work has not been published elsewhere and is not under consideration
-at another journal.
+The manuscript is [verified X] words with [verified Y] figures.
+[Confirmed author-approval statement, or AUTHOR CONFIRMATION NEEDED.]
+[Actual conflict/disclosure statement, or DISCLOSURES NEEDED.]
+[Confirmed prior-publication and concurrent-submission status.]
 
 [OPTIONAL: Reviewer suggestions]
 We suggest the following potential reviewers: [Names with institutions
@@ -133,8 +133,9 @@ REVIEWER 1
 
 *Comment 1: [Quote reviewer comment]*
 
-Response: [Your response]. We have [action taken]. This change appears
-on page X, lines Y-Z.
+Response: [Your response]. [Completed action verified in the supplied revision,
+or clearly labeled proposed action still awaiting completion.]
+[Verified page/line location; otherwise LOCATION PENDING.]
 
 *Comment 2: [Quote reviewer comment]*
 
@@ -233,10 +234,12 @@ Best regards,
 4. **Proofread**: Errors undermine credibility
 5. **Appropriate length**: Respect recipients' time
 6. **Complete information**: Include everything needed to respond
+7. **Evidence before attestations**: Do not assert approvals, absence of conflicts, completed experiments/revisions, attachments, or submission status without supporting input. Return unresolved items alongside the draft; it is not ready to send while required facts remain unknown.
+8. **Drafting scope**: Return a draft for caller review. Drafting permission does not authorize sending, submission, or certifications.
 
 **Common pitfalls:**
 - ❌ **Buried ask**: Request hidden in paragraph 4
-- ❌ **No deadline**: "When you get a chance" = never
+- ❌ **Invented or unclear deadline**: use an actual deadline when the request needs one; informational messages may need none
 - ❌ **Wall of text**: Long unbroken paragraphs
 - ❌ **Too casual**: "Hey" to journal editor
 - ❌ **Too formal**: Stilted language to close colleague
@@ -277,4 +280,5 @@ Best regards,
 
 **Outputs produced:**
 - Polished email draft
+- Required facts awaiting confirmation and proposed actions not yet completed
 - (Optional) Commentary on tone/structure

@@ -30,7 +30,7 @@ This resource supports the Scientific Email Polishing skill with detailed method
 - You can't state the purpose in one sentence
 - You have multiple unrelated asks
 - You're not sure what you want them to do
-- There's no timeline for response
+- A time-sensitive request lacks its actual deadline (no deadline is needed for an informational update or thanks)
 
 ---
 
@@ -86,13 +86,13 @@ Sign-off: "Best," or "Thanks,"
 Even for harsh criticism: "We thank the reviewer for this thoughtful comment."
 
 **2. Address Everything**
-Every comment needs a response. Even minor comments: "Done."
+Every comment needs a response. Say "Done" only for a verified completed change; otherwise identify the pending action or explain why no change is proposed.
 
 **3. Quote Then Respond**
 Format reviewer comment clearly, then your response. Never paraphrase in a way that changes meaning.
 
 **4. Show Your Work**
-Describe what you changed AND where (page, line numbers in revised manuscript).
+Describe verified changes AND their actual locations in the revised manuscript. Distinguish completed, proposed, declined, and unresolved actions; do not invent new results or page/line numbers.
 
 **5. Disagree Respectfully**
 When you must: "We appreciate this perspective. However, we respectfully maintain X because [evidence/reason]."
@@ -103,8 +103,9 @@ When you must: "We appreciate this perspective. However, we respectfully maintai
 "Thank you for noting this lack of clarity. We have revised [section] to explicitly state [point]. The revised text now reads: '[new text]' (page X, lines Y-Z)."
 
 **Additional experiment request:**
-If doing it: "We agree this strengthens the manuscript. We have performed [experiment] and added the results as [Figure/text]. See page X."
-If not: "We appreciate this suggestion. While this would be interesting, we believe it is beyond the scope of the current study because [reason]. However, we have added this as a future direction in the Discussion (page X, line Y)."
+If completed and supported by supplied results: "We have performed [experiment] and added the results as [verified Figure/text and location]."
+If planned but not completed: label the response draft pending and request the results before claiming completion.
+If not: "We appreciate this suggestion. While this would be interesting, we believe it is beyond the scope of the current study because [reason]. [If verified in the revision: We have added this as a future direction in the Discussion (actual page/line). Otherwise, mark the proposed addition pending.]"
 
 **Disagreement with interpretation:**
 "We thank the reviewer for raising this alternative interpretation. While we understand this perspective, our interpretation is supported by [specific evidence]. To clarify, we have added text explaining [reasoning] on page X."
@@ -232,11 +233,12 @@ Thanks,
 
 - [ ] **Purpose clear?** Can you state it in one sentence?
 - [ ] **Ask explicit?** Recipient knows what you need?
-- [ ] **Timeline stated?** When do you need response?
+- [ ] **Timeline stated when needed?** Use the actual deadline; no fabricated urgency.
 - [ ] **Context provided?** They can respond without hunting for info?
 - [ ] **Tone appropriate?** Matches relationship and situation?
 - [ ] **Length reasonable?** Can be read in 2 minutes?
 - [ ] **Subject line informative?** Previews content?
 - [ ] **Proofread?** No embarrassing errors?
-- [ ] **Attachments attached?** If mentioned, actually attached?
+- [ ] **Facts confirmed?** Approvals, disclosures, submission status, and completed revisions/experiments are supported; unresolved claims remain marked.
+- [ ] **Attachments attached?** If drafting only, list the intended attachments for the caller to verify; do not claim they were actually attached.
 - [ ] **Right recipients?** To, CC, BCC appropriate?

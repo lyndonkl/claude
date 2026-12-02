@@ -16,14 +16,14 @@
     },
     {
       "name": "Explicit Ask/Action",
-      "description": "Quality of the request or desired action",
+      "description": "Clarity of the requested action and actual timing, or explicit no-action-needed purpose for informational messages",
       "weight": 1.2,
       "scores": {
         "1": "No clear ask; recipient doesn't know what to do",
         "2": "Vague ask ('let me know'); unclear what's needed",
         "3": "Ask present but timeline or specifics unclear",
-        "4": "Clear ask with timeline; recipient knows what's needed and when",
-        "5": "Specific, actionable ask with timeline; easy to respond/act"
+        "4": "Clear action with relevant timing, or clear informational/thank-you purpose requiring no action",
+        "5": "Specific, actionable request with necessary timing, or explicit no-action-needed message appropriate to its purpose"
       }
     },
     {
@@ -76,5 +76,5 @@
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be ≥ 3.5 for email to be considered polished. Scores below 3 in 'Purpose Clarity' or 'Explicit Ask' require revision."
+  "passing_note": "Average score must be \u2265 3.5 for email to be considered polished. Scores below 3 in 'Purpose Clarity' or 'Explicit Ask/Action' require revision. A strong craft score does not override unresolved factual attestations or pending actions; report those separately and do not mark the draft ready to send."
 }
