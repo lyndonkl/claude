@@ -55,12 +55,14 @@ with the exact file and field. Do not substitute a plausible number for a missin
 ## Financial-service rate boundary
 
 Read classification before applying the non-financial input list or preconditions below.
-For `sector_type: financial-service` or `no-fcff-valuation`, do not require industrial EBIT,
+For `sector_type: financial-service` with a consistent B5 identity, do not require industrial EBIT,
 lease-adjusted coverage, debt market weights or WACC to construct an equity discount rate.
 The six-step workflow below does not define a complete bank-specific equity-rate build.
 Return `needs_input` for either a sourced, currency/date-matched cost-of-equity artifact
 with its beta/premium basis and required rate path, or an explicit supported equity-rate
 method and inputs. Do not silently reuse industrial unlever/relever or coverage rules.
+
+A nonbank `no-fcff-valuation` or `no-optimal-debt-ratio` constraint alone does not select this bank route. Require its actual branch-specific rate method, or return `needs_input`; resolve conflicting sector/branch labels with the diagnostician.
 
 A supplied equity-rate artifact may be checked for the declared source, date, currency,
 risk treatment and path against its documented method; identify that work as review of a

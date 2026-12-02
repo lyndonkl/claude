@@ -29,7 +29,7 @@ The table lists the non-financial default. The bank branch below selects its own
 |---|---|
 | `cleaned-financials.json` | Per-year net income, depreciation, capex including acquisitions, change in non-cash working capital, net debt issued, dividends, buybacks, equity issuance, book equity, revenues, cash balance. Lease and R&D capitalization must already be applied. |
 | `cost-of-capital.json` | Cost of equity, beta, WACC, market value of debt and equity, the currency field, and the reference-data vintage. |
-| `classification.json` | `sector_type`, `life_cycle_stage`, `earnings_status`, and the `constraints` array. Read the constraints before any computation. |
+| `classification.json` | `sector_type`, `engine_branch`, `life_cycle_stage`, `earnings_status`, and the `constraints` array. Read the constraints before any computation. |
 | `capital-structure.json` (when supplied) | The recommended debt ratio, used only if the mandate is to move the firm to a target. |
 | `market-data.json` (when supplied) | Annual stock returns, riskfree rates, market returns, market capitalization, peer payout data. |
 
@@ -82,9 +82,13 @@ python3 "<skills>/payout-policy-analysis/resources/payout.py" <subcommand> --in 
 
 Write each payload to a file first so the run is reproducible.
 
-1. **Read the constraints.** Load `classification.json`. If `sector_type` is
-   `financial-service`, or `no-fcff-valuation` or `no-optimal-debt-ratio` is present, switch
-   to the bank route at step 8 before steps 2–7; do not fall through the ordinary route. Record every constraint that binds this stage.
+1. **Read the constraints.** Load `classification.json`. Select the bank route only for
+   `sector_type: financial-service` / a consistent B5 bank or insurer identity, before
+   steps 2–7. `no-optimal-debt-ratio` alone does not identify a bank: B5b REITs also carry
+   it. For a nonbank constrained route such as a REIT, use an explicitly supplied supported
+   payout method or return `needs_input` for that method and its inputs; do not substitute
+   bank regulatory-capital FCFE or a prohibited target-debt-ratio method. Conflicting
+   sector/branch/constraints return to the diagnostician. Record every binding constraint.
 
 2. **Set the window and the debt ratio.** Five years is the default. Use the current market
    debt-to-capital ratio unless the mandate is to move the firm to the S7 target. State
@@ -267,7 +271,7 @@ State the reference-data vintage at the foot.
 
 ## Constraints
 
-- `no-fcff-valuation` and `no-optimal-debt-ratio` (financial-service firms). Do not run the
+- For a classified financial-service firm, `no-fcff-valuation` and `no-optimal-debt-ratio` prohibit the ordinary route. Do not run the
   standard capex-and-working-capital FCFE formula, and do not use a target debt ratio from a
   WACC-minimizing schedule. Use `bank-fcfe`, where reinvestment is the increase in regulatory
   capital. Say why in the artifact and name the substitute.
