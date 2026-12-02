@@ -28,7 +28,7 @@ Choose based on document characteristics identified in Steps 1-2:
 
 **Three strategies:**
 
-1. **Section-Based:** Document has clear sections < 50 pages. Read one section, extract, write notes, clear, repeat.
+1. **Section-Based:** Document has clear sections < 50 pages. Read one section, extract, save notes with source locations, then repeat.
 2. **Windowing:** Long document > 50 pages without clear breaks. Read 200-line chunks with 20-line overlap.
 3. **Targeted:** Hybrid content. Based on Step 2, read only high-value sections identified.
 
@@ -65,7 +65,7 @@ Reading entire document into context:
 - Makes it hard to focus on one section at a time
 - Risk of losing extracted content before writing it down
 
-**Solution:** Read one section, extract components, write to intermediate file, clear from context, repeat.
+**Approach:** Read one section, extract components, save notes with source locations, then continue. File writes create checkpoints; they do not clear prior conversation messages or create isolated contexts. Keep reads bounded and preserve a section index so work can resume after runtime compaction. Revisit source passages when verifying evidence.
 
 ### WHAT to Do
 
@@ -136,8 +136,8 @@ EOF
 # Mark section as complete
 echo "- [x] Section [X]: [Name]" >> "$SESSION_DIR/step-3-extraction-workspace.md"
 
-# Clear this section from context (it's now in the file)
-# Move to next section
+# Preserve source locations and the completed-section index in the notes.
+# Move to the next section; saving did not clear earlier conversation context.
 ```
 
 **Repeat for all sections.**
