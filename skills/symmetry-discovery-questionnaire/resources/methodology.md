@@ -4,13 +4,7 @@
 
 ### The Core Insight
 
-Neural networks that respect data symmetries have:
-- **Reduced parameter count** through weight sharing
-- **Better sample efficiency** - learn once, generalize everywhere
-- **Improved generalization** - guaranteed consistent behavior under transformations
-- **Faster convergence** - constrained hypothesis space
-
-**Theorem**: For any prediction task where equivariance is correctly specified, there exists an equivariant predictor with strictly lower test risk than any non-equivariant predictor.
+Correctly specified symmetry can reduce parameters through weight sharing and can improve sample efficiency. Architectural equivariance guarantees only the stated transformation behavior within implementation assumptions; it does not guarantee strictly lower test risk or faster convergence. A non-equivariant model may tie an equivariant model's predictions, and an incorrect symmetry can harm the task.
 
 ### The Discovery Challenge
 
@@ -82,6 +76,7 @@ For each coordinate system property, ask: "Would a different choice change the u
 - **Shearing**: Non-uniform stretch
 
 #### Structural Transformations
+Subset selection, duplication and atom substitution below are candidate robustness or task relations, not automatically invertible group actions. Keep them separate from symmetries to be handed to group identification.
 - **Permutation**: Reorder elements
 - **Subset selection**: Remove elements
 - **Duplication**: Add identical elements
@@ -106,13 +101,14 @@ For each coordinate system property, ask: "Would a different choice change the u
 |---------------------|-----------------|---------------|
 | T(x) | y unchanged | Invariance |
 | T(x) | T'(y) for related T' | Equivariance |
-| T(x) | Unpredictable | No symmetry |
+| T(x) | Known target rule contradicts candidate | Candidate rejected |
+| T(x) | Target rule or evidence unavailable | Uncertain; request context |
 
 **Examples by Task Type**:
 
 | Task | Input Transform | Output Behavior |
 |------|-----------------|-----------------|
-| Image Classification | Rotation | Label unchanged (invariant) |
+| Image Classification | Label-preserving rotation | Label unchanged (invariant); not valid for every task |
 | Object Detection | Rotation | Boxes rotate (equivariant) |
 | Molecular Energy | 3D Rotation | Energy unchanged (invariant) |
 | Force Prediction | 3D Rotation | Forces rotate (equivariant) |
@@ -128,9 +124,9 @@ For each coordinate system property, ask: "Would a different choice change the u
 Real data often has **approximate** rather than exact symmetries.
 
 **Detection Strategies**:
-1. Check if augmentation with T improves validation performance
-2. Measure sensitivity of model outputs to transformation T
-3. Look for consistent patterns across training examples
+1. Establish a target transformation rule using domain knowledge, a trusted simulator or independently labeled pairs.
+2. Quantify task-level discrepancies on a stated valid domain and held-out examples.
+3. Separately measure model consistency or augmentation performance; neither alone establishes task symmetry (a constant model is invariant to everything).
 
 **Design Choices**:
 - **Hard constraint**: Build exact equivariance into architecture
@@ -156,8 +152,8 @@ Some symmetries are **broken** by external factors:
 The **same data** may have different symmetries for **different tasks**:
 
 **Example - Molecule Data**:
-- Energy prediction: Full E(3) invariance
-- Force prediction: E(3) equivariance
+- Isolated molecular energy under parity-symmetric interactions: E(3) invariance; external fields or a different target require a separate analysis
+- Forces in that same setting: E(3) equivariance
 - Chirality classification: Only SE(3), not reflection
 
 **Strategy**: Always analyze symmetries relative to the specific task.
@@ -168,7 +164,7 @@ The **same data** may have different symmetries for **different tasks**:
 
 ### Pitfall 1: Assuming Symmetries Without Verification
 - **Problem**: Building equivariant model for non-existent symmetry
-- **Solution**: Always validate empirically before committing
+- **Solution**: Seek task-level evidence and counterexamples before committing; finite testing supports but does not prove a universal symmetry
 
 ### Pitfall 2: Missing Broken Symmetries
 - **Problem**: Assuming full symmetry when partial applies
