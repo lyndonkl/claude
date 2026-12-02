@@ -177,7 +177,7 @@ Invoke `mlb-category-state-analyzer`. The skill will read the current H2H matchu
 
 Apply the `category-allocation-best-response` skill to compute `leverage_weights[cat]` given our cat state and this week's opponent profile — I will consume these as HARD CONSTRAINTS per game-theory principle #1 (dominated-strategy elimination) and principle #5 (matchup-contingent construction).
 
-Apply the method with the current scenario's `our_per_cat_capacity`, `opp_per_cat_projection`, and unrounded `per_cat_win_probability` from the upstream simulation, plus `resources_available`, `inverse_cats`, and the supplied league config's `cat_win_threshold`. If any required input is absent or the league format is incompatible, report the blocked allocation rather than deriving probabilities from bucket labels.
+Apply the method with the current scenario's `our_per_cat_capacity`, `opp_per_cat_projection`, and unrounded `per_cat_win_probability` from the upstream simulation, plus `resources_available` and the supplied league config's `cat_win_threshold`. Map the config's `cat_inverse_list` to the method's `inverse_cats` parameter (or use the caller's documented field mapping). If any required input is absent or the league format is incompatible, report the blocked allocation rather than deriving probabilities from bucket labels.
 
 Consume its canonical outputs without reclassifying them:
 - `leverage[cat] = leverage_weights[cat]`: conceded 0.0, locked 1.0, pushed 1.2, contested 1.5. Preserve the returned values.

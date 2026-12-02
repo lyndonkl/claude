@@ -159,7 +159,7 @@ Optionally, if the matchup is heavy on specific parks or weather risks, also inv
 Provide the skill with the current scenario's required inputs:
 - `our_per_cat_capacity` and `opp_per_cat_projection` for the same matchup window.
 - The upstream simulator's unrounded `per_cat_win_probability`, `matchup_win_probability`, seed, and assumptions from Phase 1; do not reconstruct probabilities from `cat_reachability` or labels.
-- The supplied league config's `cat_win_threshold` and `inverse_cats`.
+- The supplied league config's `cat_win_threshold`; map its `cat_inverse_list` to the method's `inverse_cats` parameter (or use the caller's documented field mapping).
 - `resources_available` from the actual roster, remaining acquisition/streaming allowances, and budget.
 
 If an input is missing or the scoring format is incompatible, return the affected allocation as blocked. Opponent profiles and projection deltas can inform proposed scenarios, but cannot substitute for the required probabilities.
