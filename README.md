@@ -722,6 +722,8 @@ For valuation and World Cup orchestration, launch the coordinator as the main se
 
 The writing assistant applies its preloaded methods and uses the `Skill` tool for additional methods. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
 
+The scientific writing editor follows the same loading pattern, preserves supplied evidence, and reports checks it could not perform. See its [workflow and acceptance scenarios](docs/scientific-writing-workflow.md).
+
 Typical requests and their catalog entry points:
 
 ```
