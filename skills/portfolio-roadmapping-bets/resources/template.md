@@ -97,7 +97,8 @@ Complete [Portfolio Balance Summary](#6-portfolio-balance-summary). Check risk d
 For each horizon, fill out:
 
 **Theme for H[X]**: [Focus for this horizon]
-**Capacity Available**: [Person-months by function]
+**Capacity Basis**: [Gross person-months by function − known commitments; reserve and whether already deducted]
+**Capacity Available for Bets**: [Net person-months by function after one reserve deduction]
 
 **Bets**: Use [Bet Template](#bet-template) below for each bet
 
@@ -134,16 +135,19 @@ For each horizon, fill out:
 **Assessment**: ✓ Balanced / ⚠ Too short-term / ⚠ Too long-term
 
 **Capacity Feasibility:**
-- **H1**: [Total effort] / [Capacity] = [X%] utilization (target: ≤80% for 20% slack)
-- **H2**: [Total effort] / [Capacity] = [X%] utilization
-- **H3**: [Total effort] / [Capacity] = [X%] utilization (rough estimate)
+- **H1**: [Total person-month effort] ≤ [Net capacity after known commitments and one chosen reserve deduction]
+- **H2**: [Total effort] ≤ [Net capacity on the same basis]
+- **H3**: [Total effort] ≤ [Net capacity on the same basis; approximate range]
 
 **Assessment**: ✓ Feasible / ⚠ Overcommitted / ⚠ Underutilized
 
 **Impact Ambition:**
 - **Strategic Theme Goal**: [e.g., "3x revenue = $300M"]
-- **Portfolio Total Impact (all succeed)**: [Sum of all bet impacts, e.g., "4.5x revenue"]
-- **Portfolio Expected Impact (risk-adjusted)**: [Assume 50% success rate, e.g., "2.25x revenue"]
+- **Baseline/units/time window**: [Current metric, covered population and period]
+- **Portfolio Total Impact (all succeed)**: [Baseline plus nonoverlapping increments, or a documented joint scenario; never sum total multipliers]
+- **Portfolio Expected Impact**: [Baseline plus probability-weighted increments/scenario effects; probability source or labeled sensitivity assumption]
+- **Dependencies/overlap and failure effects**: [How modeled, including any negative effects]
+- **Gap to goal / missing evidence**: [Supported shortfall or unassessed; no invented probability]
 
 **Assessment**: ✓ Ambitious enough / ⚠ Below goal / ⚠ Unrealistic
 
@@ -172,7 +176,8 @@ Copy this for each bet:
 **Owner**: [Name/team]
 **Type**: [Core / Adjacent / Transformational]
 **Effort**: [S/M/L/XL] - [Estimate]
-**Impact**: [1x/3x/10x] - [Metric]
+**Impact**: [Metric, baseline, population, period, incremental effect and uncertainty]
+**Probability basis**: [Evidence/elicitation or labeled sensitivity assumption; unassessed if absent]
 **Dependencies**: [Prerequisites]
 **Rationale**: [Why this? Why now?]
 **Exit Criteria**: [Kill if...]
@@ -186,12 +191,12 @@ Copy this for each bet:
 
 ### Portfolio Context
 - **Theme**: Specific, measurable, time-bound (e.g., "Grow revenue 3x in 18mo")
-- **Horizons**: H1 >80% confidence, H2 ~60%, H3 ~40%
+- **Horizons**: Record planning maturity; horizon labels do not imply calibrated success probabilities.
 - **Constraints**: Realistic capacity, account for unknowns
 
 ### Sizing Bets
 **Effort**: S (1-2wk), M (1-3mo), L (3-6mo), XL (6-12+mo)
-**Impact**: 1x (10-50% lift), 3x (2-5x lift), 10x (breakthrough)
+**Impact**: Incremental/substantial/breakthrough are sizing labels. Quantitative multipliers require an explicit baseline; a total 1x multiplier is zero lift, not 10–50% lift.
 
 ### Exit & Scale Criteria
 **Exit**: Time ("90 days"), Metric ("<5%"), Cost (">$100K"), Strategic ("market shifts")
@@ -258,7 +263,7 @@ Before finalizing your portfolio roadmap, verify:
 **Bets**:
 - [ ] Each bet has owner, type, effort, impact, dependencies
 - [ ] Effort sized as S/M/L/XL with rough estimates
-- [ ] Impact quantified (1x/3x/10x) with metric examples
+- [ ] Impact specified with baseline, units/population/period, incremental versus total distinction
 - [ ] Exit criteria defined (metric + timeline to kill)
 - [ ] Scale criteria defined (metric + timeline to double-down)
 - [ ] Rationale explains why this bet, why now, why this horizon
@@ -272,8 +277,8 @@ Before finalizing your portfolio roadmap, verify:
 **Balance**:
 - [ ] Risk distribution checked (core/adjacent/transformational)
 - [ ] Horizon distribution checked (H1/H2/H3)
-- [ ] Capacity feasibility validated (effort ≤ capacity × 0.8)
-- [ ] Impact ambition validated (portfolio total ≥ strategic goal with risk adjustment)
+- [ ] Capacity feasibility validated using compatible effort units and net capacity; reserve applied once
+- [ ] Impact compared with strategic goal using supported aggregation/probabilities; shortfalls or unassessed effects disclosed
 
 **Review Plan**:
 - [ ] Review cadence defined (monthly, quarterly)
@@ -284,5 +289,5 @@ Before finalizing your portfolio roadmap, verify:
 **Overall**:
 - [ ] Portfolio ladders up to strategic theme
 - [ ] No overcommitment (realistic about capacity)
-- [ ] No under-ambition (portfolio impact < strategic goal)
+- [ ] Any shortfall addressed through feasible options or a proposed goal revision, not inflated estimates
 - [ ] Stakeholders aligned on priorities and trade-offs

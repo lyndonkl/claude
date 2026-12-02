@@ -11,6 +11,8 @@
 
 ---
 
+Percentages, win rates and return ranges below are illustrative planning heuristics, not calibrated empirical guarantees. Choose and justify targets for the actual organization. A horizon or RICE/ICE confidence score is not automatically a success probability. For numerical aggregation and reserve accounting, follow the SKILL.md quantitative contract and record the inputs in template.md.
+
 ## 1. Horizon Planning Frameworks
 
 ### McKinsey Three Horizons
@@ -90,7 +92,7 @@ Use when: Quick prioritization without reach data
 - **20% Adjacent**: Extend to new (medium risk, substantial return)
 - **10% Transformational**: Create new (high risk, breakthrough potential)
 
-**Measure by**: Bet count or effort. **Red flags**: >80% core (too safe), >30% transformational (too risky)
+**Measure by**: State bet count, budget or effort explicitly; these denominators are not interchangeable. **Red flags**: >80% core (too safe), >30% transformational (too risky)
 
 ### Risk-Return Diversification
 
@@ -244,7 +246,7 @@ Use when: Quick prioritization without reach data
 ### #9: Over-Optimistic Impact
 
 **Symptom**: Every bet "10x potential"
-**Fix**: Use baselines, benchmark, risk-adjust (assume 50% success)
+**Fix**: Define baseline and incremental effects, remove overlap, and use justified probabilities or explicitly labeled scenarios; do not assume 50% success by default.
 
 ### #10: No Portfolio Balance
 
@@ -281,8 +283,8 @@ Use when: Quick prioritization without reach data
 ✓ Sequenced across H1/H2/H3 with dependencies mapped
 ✓ Exit & scale criteria defined per bet
 ✓ Portfolio balanced (risk, horizon, size)
-✓ Capacity feasible (effort ≤ capacity × 0.8)
-✓ Impact ladders to theme (risk-adjusted)
+✓ Capacity feasible in person-months by function/horizon, with known commitments and one reserve deduction
+✓ Supported incremental/scenario impact compared with the theme; gaps and uncertainty disclosed
 ✓ Review cadence established
 
 ### Red Flags
@@ -292,6 +294,6 @@ Use when: Quick prioritization without reach data
 ❌ No exit criteria → zombies
 ❌ Imbalanced (all core or all moonshots)
 ❌ Dependencies ignored → blocking
-❌ Overcommitted (>80% capacity)
-❌ Impact below goal
+❌ Overcommitted (planned effort exceeds documented net capacity after the reserve has already been applied)
+❌ Concealed or unsupported impact gap
 ❌ No review → stale roadmap
