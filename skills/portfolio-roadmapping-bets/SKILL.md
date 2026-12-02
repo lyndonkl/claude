@@ -39,6 +39,14 @@ For each bet, define what success looks like (scale criteria: double down, expan
 
 Check portfolio balance (are we too conservative or too aggressive?), validate resource feasibility (can we actually staff this?), and self-assess using [resources/evaluators/rubric_portfolio_roadmapping_bets.json](resources/evaluators/rubric_portfolio_roadmapping_bets.json). Minimum standard: ≥3.5 average score. See [Portfolio Balance Checks](#portfolio-balance-checks).
 
+## Quantitative contract
+
+Keep effort sizing labels separate from additive estimates. Map S/M/L/XL to estimated person-month ranges by function and horizon before testing capacity; elapsed months are not person-months. Record gross capacity, known operational/leave commitments, and the chosen reserve separately. Apply the reserve once to the remaining capacity. If an available-capacity figure already includes it, do not multiply by 0.8 again. The 20% reserve and allocation percentages below are illustrative planning choices, not universal requirements.
+
+Define every impact with a metric, baseline, population and time window. “1x/3x/10x” shorthand is not additive. A resulting revenue multiplier of 1.5x means an incremental 0.5x over its baseline. Sum only compatible nonoverlapping incremental effects; use joint scenarios for overlapping customers, funnel interactions, dependencies or shared constraints. Preserve the baseline when weighting uncertain increments. Use sourced/elicited probabilities or clearly labeled sensitivity assumptions, never a default 50% success probability or a prioritization confidence score as though calibrated. If inputs are missing, report portfolio impact as unassessed and identify what is needed.
+
+A quantified gap below the strategic goal is a valid finding. Discuss scope, resources, timing or goal changes; do not inflate estimates or add bets beyond capacity to pass a rubric.
+
 ## Common Patterns
 
 ### By Portfolio Type
@@ -144,8 +152,8 @@ Define the strategic anchor for your portfolio:
 
 **Risk**: ✓ ~70% core, ~20% adjacent, ~10% transformational | ❌ >80% core (too safe) or >30% transformational (too risky)
 **Horizon**: ✓ ~50-60% H1, ~25-30% H2, ~15-20% H3 | ❌ >70% H1 (no future) or >40% H3 (no near-term)
-**Capacity**: Effort ≤ capacity × 0.8 (20% slack) | Example: 10 eng → 48 EM/6mo → max 38 EM in H1
-**Impact**: Portfolio ladders to theme (risk-adjusted) | Example: "3x revenue" → bets sum to 4.7x potential → 50% fail = 2.35x expected → add more bets
+**Capacity**: 10 engineers × 6 months = 60 gross engineer-months; with no other commitments and a chosen 20% reserve, plan at most 48 engineer-months. Capacity already stated as 48 net must not receive the same reserve again.
+**Impact**: Illustrative baseline revenue $100M; nonoverlapping success increments $50M and $100M give $250M if both succeed. Assuming each increment has a separately stated 50% chance and zero increment otherwise, expected revenue is $100M + $25M + $50M = $175M. A $300M target therefore has a $125M expected shortfall; disclose it and evaluate feasible changes.
 
 ## Guardrails
 
@@ -171,8 +179,8 @@ Define the strategic anchor for your portfolio:
 
 **Portfolio Balance**:
 - ❌ All core (too safe) or all transformational (too risky) → ✓ Balanced risk distribution
-- ❌ Sum of efforts exceeds capacity → ✓ Effort ≤ capacity × 0.8 (20% slack for unknowns)
-- ❌ Expected impact below strategic goal → ✓ Portfolio ladders up to theme with risk adjustment
+- ❌ Sum of efforts exceeds capacity → ✓ Effort ≤ net capacity after known commitments and one chosen reserve deduction
+- ❌ Hiding a shortfall → ✓ Compare supported impact with the goal and state feasible responses
 
 ## Quick Reference
 
@@ -187,8 +195,8 @@ Define the strategic anchor for your portfolio:
 - ✓ Bets sequenced across H1/H2/H3 with dependency rationale
 - ✓ Exit and scale criteria defined for each bet
 - ✓ Portfolio balanced across risk profiles and horizons
-- ✓ Total effort ≤ team capacity (with 20% slack)
-- ✓ Expected portfolio impact ≥ strategic goal (risk-adjusted)
+- ✓ Total effort ≤ net team capacity, with the chosen reserve applied once
+- ✓ Expected portfolio impact compared with the strategic goal, with any supported shortfall disclosed
 
 **Common Mistakes**:
 - ❌ No strategic theme → roadmap becomes random wish list
@@ -197,4 +205,4 @@ Define the strategic anchor for your portfolio:
 - ❌ Portfolio imbalanced → all quick wins (no future) or all moonshots (no near-term value)
 - ❌ Dependencies ignored → H1 bets blocked by H2 infrastructure
 - ❌ Over-capacity → team burns out, quality suffers
-- ❌ Under-ambitious → portfolio impact below strategic goal even if everything succeeds
+- ❌ Unacknowledged shortfall → revise scope/resources/timing or discuss the goal using supported estimates

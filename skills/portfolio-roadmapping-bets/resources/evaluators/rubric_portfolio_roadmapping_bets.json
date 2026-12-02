@@ -157,7 +157,7 @@
         },
         "4": {
           "label": "Realistic capacity planning",
-          "description": "Capacity by function (eng, design, PM, QA). Effort allocated accordingly. Utilization target set (≤80% for 20% slack). Effort totals ≤ capacity × 0.8. Contingency for unknowns, vacations, attrition. Overcommitment risks identified."
+          "description": "Capacity by function (eng, design, PM, QA). Effort allocated accordingly. Reserve target justified (for example 20%). Gross capacity, known commitments and net capacity explicit; reserve deducted once, not reapplied to a net figure. Contingency for unknowns, vacations, attrition. Overcommitment risks identified."
         },
         "5": {
           "label": "Sophisticated resource planning",
@@ -180,15 +180,15 @@
         },
         "3": {
           "label": "Impact quantified",
-          "description": "Total portfolio impact calculated (sum of all bet impacts). Compared to strategic goal. Bets generally aligned to theme. Some risk adjustment (not assuming 100% success)."
+          "description": "Portfolio impact uses a common baseline, metric, population and period; sums only nonoverlapping increments or uses joint scenarios. Compared to the goal with assumptions and gaps disclosed."
         },
         "4": {
           "label": "Impact ladders up with risk adjustment",
-          "description": "Portfolio impact comprehensively calculated. Risk-adjusted (assume 50% success rate or similar). Expected impact ≥ strategic goal. Impact math shown (Bet A: 1.5x, Bet B: 2x → Total: 3.5x if all succeed → Expected: 1.75x at 50% success). Gaps identified and addressed."
+          "description": "Portfolio impact preserves baseline and distinguishes total multipliers from increments. Example: baseline 100, success increments 50 and 100, explicitly assumed 50% chances and zero failure increments yield all-success 250 and expected 175. Probability basis and overlaps stated; a shortfall is reported honestly, not scored down for failing an unsupported goal."
         },
         "5": {
           "label": "Rigorous impact modeling",
-          "description": "Portfolio impact modeled with scenarios (best/likely/worst case). Risk-adjusted using historical win rates or confidence scores. Impact tied to North Star metric and business outcomes. Sensitivity analysis (what if key bets fail). Portfolio ambition justified (aggressive but achievable). Gaps between expected impact and strategic goal addressed with additional bets or revised targets. Shows strategic thinking and quantitative rigor."
+          "description": "Portfolio impact modeled with scenarios (best/likely/worst case). Risk-adjusted using justified probabilities; prioritization confidence scores are not treated as probabilities without calibration. Impact tied to North Star metric and business outcomes. Sensitivity analysis (what if key bets fail). Portfolio ambition justified (aggressive but achievable). Gaps between expected impact and strategic goal addressed with additional bets or revised targets. Shows strategic thinking and quantitative rigor."
         }
       }
     },
@@ -264,8 +264,8 @@
     "no_exit_criteria": "No decision points to kill bets. Fix: Set exit criteria upfront (metric + timeline), review monthly, celebrate killing.",
     "portfolio_imbalanced": "All core (too safe) or all transformational (too risky). Fix: Use 70/20/10 rule, rebalance to targets.",
     "dependencies_ignored": "H2 bets depend on H1 infrastructure not prioritized. Fix: Map dependencies, prioritize blocking work.",
-    "capacity_overcommitted": "Total effort exceeds team capacity. Fix: Sum effort, compare to capacity, cut scope to ≤80% utilization.",
-    "impact_below_goal": "Portfolio impact below strategic theme even if all succeed. Fix: Add more bets, increase ambition, or revise goal.",
+    "capacity_overcommitted": "Total effort exceeds team capacity. Fix: Sum effort, compare to capacity, cut scope to the documented net capacity after a single reserve deduction.",
+    "impact_below_goal": "Supported portfolio impact below the goal. Fix: Disclose the gap; evaluate feasible scope, resources, timing or goal changes without inflating estimates or overcommitting capacity.",
     "no_review_discipline": "Roadmap created once, never updated. Fix: Set monthly/quarterly review cadence, track progress, iterate."
   },
   "excellence_indicators": [
@@ -274,7 +274,7 @@
     "Bets sequenced across H1/H2/H3 with dependencies explicitly mapped and critical path identified",
     "Exit and scale criteria defined for all bets with SMART metrics and decision owners",
     "Portfolio balanced using frameworks (70/20/10 risk, 50/30/20 horizons) with context-specific targets",
-    "Capacity feasibility validated (effort ≤ capacity × 0.8) with contingency for unknowns",
+    "Capacity feasibility validated in compatible units with known commitments and a reserve deducted exactly once",
     "Portfolio impact ladders up to strategic theme with risk adjustment and scenario modeling",
     "Review cadence defined (H1 monthly, H2 quarterly, H3 semi-annually) with iteration framework (kill/pivot/scale)",
     "Portfolio health metrics tracked (velocity, win rate, impact, balance) with dashboard",
