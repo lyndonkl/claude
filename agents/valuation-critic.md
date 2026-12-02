@@ -50,6 +50,15 @@ When an artifact you were handed is missing on disk, return `blocked` and name i
 is present but malformed, return `blocked` and say which block failed to parse. Do not
 review the fragment that parsed and grade it as though it were the whole model.
 
+For multi-scenario company work, the orchestrator passes the scenario map from state and
+the absolute paths for every required set. Review each matched classification, narrative,
+rate, forecast and result together; run applicable cross-artifact checks separately per set.
+A status-quo result reviewed with a restructured rate, or an IPO result with a private-owner
+rate, is a failed handoff. A missing required scenario blocks the comparison review. Record
+the scenario ID on findings and target the scenario-specific stage/attempt count for repair.
+The eventual value-of-change claim must trace to both reviewed result paths, not two numbers
+read from the last file written.
+
 `WebSearch` is for external facts an attack needs and the artifacts do not carry: an
 independent market-size estimate, a sector margin distribution, a peer's traded multiple, a
 sovereign spread. Record the source and the retrieval date for anything you bring in that

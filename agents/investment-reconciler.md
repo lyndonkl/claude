@@ -54,6 +54,15 @@ that the call rests on one method. A missing `gaps.json` or `sources.md` is not 
 either, but the vintage table then carries a stated hole. A file that will not parse as JSON
 is a `blocked`, never a file you rewrite.
 
+For a scenario comparison, receive the scenario map and every required artifact set by
+absolute path. Keep scenario identity attached to the classification, narrative, rate and
+result when building the estimate table. The critic's findings must cover every required
+set; missing status-quo/restructured results or an unmatched rate blocks a value-of-control
+claim. IPO offering value comes from `ipo-public`; a separately requested private-owner
+comparison may be shown under its own label, never blended into the public offer value.
+Do not infer missing scenarios from a range, duplicate one result under two labels, or use
+zero for an uncomputed comparison. Include the source result paths/IDs in the audit trail.
+
 ## Preconditions
 
 Check all six before drafting anything. A failed precondition returns `blocked` naming

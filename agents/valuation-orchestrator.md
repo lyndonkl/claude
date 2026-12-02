@@ -122,6 +122,30 @@ interruption and can resume without repeating work.
 Stage status is one of `pending`, `running`, `complete`, `blocked`, `skipped`. Record why
 whenever you skip or block.
 
+**Scenario identity.** When a mode compares policies or investor identities, record a
+`scenarios` map in state, keyed by a stable ID (for example `status-quo`, `recommended`,
+`restructured`, `ipo-public`, or `private-owner`). Each entry records its purpose, required
+or optional status, absolute input/output paths, dependencies, and its own gates and stage
+attempts. Use separate output directories for each scenario; the table above names artifact
+contracts, not permission to overwrite another scenario's files. Shared source statements
+may be read by several scenarios, but scenario-specific narratives, classifications, rates,
+forecasts, and results must stay paired.
+
+Pass the scenario ID, its purpose and complete path map with every dispatch. If a scenario
+changes investor identity or routing assumptions, give the diagnostician a separate
+scenario mandate and separate classification output; never edit or reuse an incompatible
+constraint set. After policy recommendations change operating assumptions, dispatch the
+narrative owner to produce that scenario's narrative/driver set. When rate inputs change,
+the capital owner produces its separate rate artifact. A valuation owner cannot silently
+substitute recommendations for the missing narrative or rate handoff. Unchanged artifacts
+may be explicitly shared by absolute path, with that choice recorded in state.
+
+For a comparison, `G5` and `G6` must pass for every required scenario using its matched
+artifact set. Run the validator separately per set, with its paths substituted for the
+single-scenario example below. The critic receives all required sets and the scenario map.
+Missing required scenarios block the comparison, not just a footnote; an optional scenario
+may be omitted with a reason and no value attributed to it.
+
 ## Gates
 
 Check the gate before dispatching the stages that depend on it. A gate is a claim about
@@ -177,7 +201,15 @@ project gate pass. Record the evidence for each project gate in state.
 
 ## Dispatch
 
-Stages on the same line run in parallel; send them in one message.
+Stages on the same line run in parallel; send them in one message. Before any company
+forecast/value dispatch, verify the narrative owner's applicable outputs exist, along with
+cleaned statements and the matched discount-rate artifact. For an FCFF route this includes
+`drivers.json` and `narrative.md`; for a non-FCFF branch, require the narrative/claim ledger
+and the branch-specific inputs, honoring `payload_applies: false` rather than inventing an
+FCFF payload. A narrative-stage `blocked`/`needs_input` response stops its dependent work.
+Use the valuation owner selected by classification: ordinary intrinsic or special situations.
+The project route below retains its separate brief/preflight and does not create a company
+narrative solely to satisfy a company-only gate.
 
 **valuation**
 ```
@@ -191,14 +223,19 @@ financial-data-collector
               → investment-reconciler
 ```
 
-**corporate-finance** — the collector, diagnostician and statement analyst run as above,
-then:
+**corporate-finance**
 ```
-cost-of-capital-analyst
-  → capital-structure-analyst | payout-policy-analyst | investment-analyst
-    → intrinsic-valuation-analyst   (to price what the recommended changes are worth)
-      → valuation-critic → investment-reconciler
+financial-data-collector → company-diagnostician
+  → business-narrative-analyst | financial-statement-analyst
+    → cost-of-capital-analyst
+      → valuation owner (status-quo scenario)
+        → capital-structure-analyst | payout-policy-analyst | investment-analyst
+          → narrative/rate owners (recommended scenario, changed inputs only)
+            → valuation owner (recommended scenario)
+              → valuation-critic → investment-reconciler
 ```
+Preserve both values when reporting the value of recommended changes; a missing comparison
+keeps that deliverable incomplete rather than supporting an invented value gain.
 Direct the diagnostician to invoke the `corporate-governance-analysis` skill in this mode;
 governance and the marginal investor open the corporate finance sequence.
 
@@ -206,10 +243,11 @@ governance and the marginal investor open the corporate finance sequence.
 ```
 financial-data-collector (target, and the acquirer where synergy needs it)
   → company-diagnostician (of the target)
-    → financial-statement-analyst → cost-of-capital-analyst
-      → intrinsic-valuation-analyst   (standalone value)
-        → investment-analyst          (value of control, then synergy, then price)
-          → valuation-critic → investment-reconciler
+    → business-narrative-analyst | financial-statement-analyst
+      → cost-of-capital-analyst
+        → valuation owner            (target standalone value)
+          → investment-analyst        (value of control, then synergy, then price)
+            → valuation-critic → investment-reconciler
 ```
 
 **project** — select the context in the project mandate contract above.
@@ -228,20 +266,32 @@ those are unavailable, disclose that option value is unassessed, never assume ze
 
 **ipo**
 ```
-financial-data-collector → company-diagnostician → financial-statement-analyst
-  → cost-of-capital-analyst   (twice: the private owner's rate, and a public-market rate)
-    → special-situations-analyst | relative-valuation-analyst
-      → valuation-critic → investment-reconciler
+financial-data-collector → company-diagnostician (IPO/public investor identity)
+  → business-narrative-analyst | financial-statement-analyst
+    → cost-of-capital-analyst (ipo-public scenario)
+      → special-situations-analyst | relative-valuation-analyst
+        → valuation-critic → investment-reconciler
 ```
+The required offering valuation uses the public-investor rate and IPO constraints. A private
+owner comparison is separate and runs only when requested or needed by the mandate: obtain
+its investor identity, have the diagnostician compile that scenario's constraints, and
+produce distinct narrative/rate/value paths. Never pass a total-beta private-owner rate to
+the IPO offering valuation or overwrite the public rate with a later comparison run.
 
 **restructuring**
 ```
-… through cost-of-capital-analyst, then:
-intrinsic-valuation-analyst (status quo)
-  → capital-structure-analyst | payout-policy-analyst | investment-analyst
-    → intrinsic-valuation-analyst (restructured; the gap is the value of control)
-      → valuation-critic → investment-reconciler
+financial-data-collector → company-diagnostician
+  → business-narrative-analyst | financial-statement-analyst
+    → cost-of-capital-analyst
+      → valuation owner (status-quo scenario)
+        → capital-structure-analyst | payout-policy-analyst | investment-analyst
+          → narrative/rate owners (restructured scenario, changed inputs only)
+            → valuation owner (restructured scenario)
+              → valuation-critic → investment-reconciler
 ```
+The two valuation sets are separate, reproducible inputs to the value-of-control comparison.
+A rerun replaces only that scenario's owned outputs and invalidates its downstream gates;
+the other scenario is not silently reused if a shared input changed.
 
 ## Installed methods and script root
 
@@ -262,6 +312,8 @@ Give every agent, every time:
    infer which constraints bind it.
 5. **The mandate currency and valuation date.**
 6. **The absolute installed `skills_root`**, after checking the required scripts exist there.
+7. **Scenario identity and path map**, when comparing policies/investors; list which inputs
+   are shared and which changed. Never infer a scenario from the latest filename.
 
 Do not require specialists to discover unrelated workspace paths beyond this handoff. Never let two agents write the same file.
 

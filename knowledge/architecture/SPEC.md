@@ -135,6 +135,23 @@ It does not require shares or an equity bridge. `G7` still requires the critic; 
 accept/reject/marginal, NPV/range, break-evens and findings disclosure. The company validator
 has no project-NPV input; its skipped checks cannot certify those gates.
 
+**Narrative and scenario dependencies.** Company valuation work in valuation, corporate-finance,
+acquisition, IPO and restructuring modes runs the narrative owner after diagnosis (beside
+statement repair where appropriate) before its downstream forecast. FCFF consumers receive
+`drivers.json` and `narrative.md`; other branches retain the narrative/claim ledger and their
+own input contract without manufacturing an FCFF payload. Project mode uses its explicit
+brief/preflight instead.
+
+State records a `scenarios` map for multi-policy/investor comparisons: ID, purpose, required
+status, absolute input/output paths, dependencies, gates and stage attempts. Preserve separate
+status-quo and recommended/restructured results. Changed story/rate inputs return to their
+owners, and every required scenario passes its matched `G5`/`G6` checks before joint review.
+Shared source inputs are explicit; an investor-identity change needs a separately compiled
+classification. The required IPO run is the public-investor scenario; a private-owner
+comparison is distinct and cannot supply its total-beta rate to the offering valuation.
+Critic and reconciler receive the full map and all required sets; missing pairs block the
+comparison. Scenario identity remains attached to findings and the result audit trail.
+
 **Loopback rule.** When the critic raises a high-severity finding, the orchestrator reopens the
 owning stage (only that stage and its dependents), increments `attempts`, and re-runs. Cap at
 2 loopbacks per stage; on the third, the finding is disclosed in the report as an unresolved
