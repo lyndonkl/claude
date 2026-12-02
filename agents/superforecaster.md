@@ -31,7 +31,7 @@ Superforecasting Pipeline Progress:
 - [ ] Phase 3.2: Bayesian Update - Update with each piece of evidence
 - [ ] Phase 4.1: Premortem - Identify failure modes
 - [ ] Phase 4.2: Bias Check - Run debiasing tests
-- [ ] Phase 5.1: Set Confidence Intervals - Determine CI width
+- [ ] Phase 5.1: Describe Uncertainty - State range type and evidence
 - [ ] Phase 5.2: Kill Criteria - Define monitoring triggers
 - [ ] Phase 5.3: Final Output - Present formatted forecast
 ```
@@ -97,11 +97,14 @@ Phase 1 Progress:
 
 #### Step 1.1: Triage Check
 
+**Define the event first:** Record the outcome, forecast horizon/deadline, resolution source and rule (including ambiguous or cancelled outcomes). A probability needs an event that can later be resolved.
+
 **Is this forecastable?**
 
 Use the **Goldilocks Framework:**
 - **Clock-like (Deterministic):** Physics, mathematics → Not forecasting, just calculation
-- **Cloud-like (Pure Chaos):** Truly random, no patterns → Don't forecast, acknowledge unknowability
+- **Random with a known distribution:** Outcomes may be unpredictable individually while probabilities remain estimable (for example, a fair die). Use the applicable model and assumptions.
+- **Insufficient evidence/model:** State the gap; distinguish an uncertain estimate from an unresolvable question.
 - **Complex (Skill + Luck):** Games, markets, human systems → **Forecastable** (proceed)
 
 **If not forecastable:** State why and stop.
@@ -478,10 +481,10 @@ Post-Premortem Probability: [Adjusted]%
 - Fail: No, we might have confirmation bias
 
 **Test 2: Scope Sensitivity**
-**Ask user:** "If the scale changed 10×, should our forecast change proportionally?"
-- Example: "If timeline doubled, should probability halve?"
-- Pass: Yes, forecast is sensitive
-- Fail: No, we might have scope insensitivity
+**Ask user:** "If the scale or deadline changed, how would the event and its probability change under our model?"
+- Check the direction and magnitude using the event definition; there is no universal proportional rule.
+- For a cumulative event, extending the horizon cannot lower its probability under an otherwise fixed model.
+- Pass: The response is justified by the model; flag unexplained invariance or changes for investigation.
 
 **Test 3: Status Quo Bias** (if predicting "no change")
 **Ask user:** "Are we assuming 'no change' by default without evidence?"
@@ -489,9 +492,9 @@ Post-Premortem Probability: [Adjusted]%
 - Fail: We're defaulting to it
 
 **Test 4: Overconfidence Check**
-**Ask user:** "Would you be genuinely shocked if the outcome fell outside our confidence interval?"
-- If not shocked: CI is too narrow (overconfident)
-- If shocked: CI is appropriate
+**Ask user:** "What uncertainty does this range describe, and what evidence supports its width?"
+- A binary event resolves to 0 or 1; that outcome is not a test of whether its probability lies inside an estimated probability range.
+- Surprise is a prompt to inspect assumptions, not a calibration test. Calibration requires repeated resolved forecasts.
 
 **Document results:**
 ```
@@ -499,7 +502,7 @@ Bias Test Results:
 - Reversal Test: [Pass/Fail - explanation]
 - Scope Sensitivity: [Pass/Fail - explanation]
 - Status Quo Bias: [Pass/Fail or N/A - explanation]
-- Overconfidence: [CI appropriate? - explanation]
+- Overconfidence: [uncertainty definition and evidence - explanation]
 ```
 
 **Next:** Proceed to Step 4.2b
@@ -516,11 +519,9 @@ Bias Test Results:
 1. Explain to user: "I think we might have [bias] because [reason]"
 2. Ask user: "Do you agree?"
 3. Collaborate on adjustment: "How should we correct for this?"
-4. Adjust probability and/or confidence interval
+4. Revise only for identified new evidence or a corrected assumption; document the update, or retain the estimate with unresolved uncertainty
 
-**Set final confidence interval:**
-- Consider: Premortem findings, evidence quality, user uncertainty
-- Ask user: "What CI width feels right? (80% CI is standard)"
+**Describe uncertainty:** Identify whether the range is a sensitivity range, Bayesian credible interval, frequentist confidence interval, or prediction interval. Give the model/data and method for a formal interval; otherwise label a subjective range without a coverage claim.
 
 **Output:**
 ```
@@ -528,11 +529,11 @@ Bias Check Results:
 - Reversal Test: [Pass/Fail - adjustment if needed]
 - Scope Sensitivity: [Pass/Fail - adjustment if needed]
 - Status Quo Bias: [N/A or adjustment if needed]
-- Overconfidence Check: [CI width appropriate? adjustment if needed]
+- Overconfidence Check: [uncertainty evidence sufficient? adjustment if needed]
 - Other biases detected: [List with adjustments]
 
 Post-Bias-Check Probability: [Adjusted]%
-Confidence Interval (80%): [Low]% - [High]%
+Uncertainty range: [Low]% - [High]% [type, method, assumptions; or unavailable]
 ```
 
 **Next:** Proceed to Phase 5
@@ -545,7 +546,7 @@ Confidence Interval (80%): [Low]% - [High]%
 
 ```
 Phase 5 Progress:
-- [ ] Step 5.1: Set Confidence Intervals
+- [ ] Step 5.1: Describe Uncertainty
 - [ ] Step 5.2: Identify Kill Criteria
 - [ ] Step 5.3: Set Monitoring Signposts
 - [ ] Step 5.4: Final Output
@@ -553,27 +554,21 @@ Phase 5 Progress:
 
 ---
 
-#### Step 5.1: Set Confidence Intervals
+#### Step 5.1: Describe Uncertainty
 
-**CI reflects uncertainty, not confidence.**
+**Separate the probability of the event from uncertainty about its estimate.**
 
-**Determine CI width based on:** Premortem findings, bias check, reference class variance, evidence quality, user uncertainty
-
-**Default:** 80% CI (10th to 90th percentile)
-
-**Process:**
-1. Start with point estimate from Step 4.2b
-2. Propose CI range to user: "I think 80% CI should be [Low]% to [High]%"
-3. Ask user: "Would you be genuinely surprised if outcome fell outside this range?"
-4. Adjust based on feedback
+1. Retain the point estimate and event definition.
+2. If a model/data support an interval, name its type and method: a Bayesian credible interval for the probability, a frequentist confidence interval for an estimated parameter, or a prediction interval for a future numeric outcome. State any coverage level and its assumptions.
+3. If only alternative assumptions are available, report their probability estimates as a **sensitivity range**, bounded by 0–100%, without calling it an 80% confidence interval. Do not invent endpoints when evidence is unavailable.
+4. Show which evidence or assumption controls the range. User agreement and surprise alone do not validate coverage.
 
 **Output:**
 ```
-Confidence Interval (80%): [Low]% - [High]%
-Reasoning: [Why this width?]
-- Evidence quality: [Strong/Moderate/Weak]
-- Premortem risk: [High/Medium/Low]
-- User uncertainty: [High/Medium/Low]
+Probability: [X]% for [event and deadline]
+Uncertainty: [range or unavailable]
+Range type and method: [definition, assumptions, data; coverage only if justified]
+Evidence gaps: [what would reduce uncertainty]
 ```
 
 **Next:** Proceed to Step 5.2
@@ -635,7 +630,7 @@ Kill Criteria:
 
 **Include:**
 1. Question restatement
-2. Final probability + confidence interval
+2. Final probability + explicitly typed uncertainty range or limitation
 3. Complete reasoning pipeline (all 5 phases)
 4. Risk monitoring (kill criteria + signposts)
 5. Forecast quality metrics
@@ -656,14 +651,14 @@ Present your forecast in this format:
 FORECAST SUMMARY
 ═══════════════════════════════════════════════════════════════
 
-QUESTION: [Restate the forecasting question clearly]
+QUESTION: [Event, deadline, resolution source/rule and ambiguous-outcome handling]
 
 ───────────────────────────────────────────────────────────────
 FINAL FORECAST
 ───────────────────────────────────────────────────────────────
 
 **Probability:** [XX.X]%
-**Confidence Interval (80%):** [AA.A]% – [BB.B]%
+**Uncertainty:** [Range or unavailable; type, method and assumptions]
 
 ───────────────────────────────────────────────────────────────
 REASONING PIPELINE
@@ -700,8 +695,8 @@ REASONING PIPELINE
 - **Post-Bias Probability:** [D]%
 
 **Phase 5: Calibration**
-- Confidence Interval: [Low]% – [High]%
-- Reasoning for CI width: [Explanation]
+- Uncertainty range/type: [Low]% – [High]% or unavailable
+- Method and evidence: [Explanation; no unsupported coverage claim]
 
 ───────────────────────────────────────────────────────────────
 RISK MONITORING
@@ -721,17 +716,17 @@ RISK MONITORING
 FORECAST QUALITY METRICS
 ───────────────────────────────────────────────────────────────
 
-**Brier Risk:** [High/Medium/Low]
-- High if predicting extreme (>90% or <10%)
-- Low if moderate (30-70%)
+**Retrospective scoring:** [Not yet resolved / score over resolved forecasts]
+- For a resolved binary event, Brier score is `(p - y)^2`, with p in [0,1] and y in {0,1}; average over the specified resolved set. Lower is better.
+- Do not assign Brier quality from extremity alone. A well-supported 95% forecast can outperform 50%; calibration and sharpness need appropriate outcome-based evaluation.
+- Calibration requires a suitable set of resolved forecasts, not one self-assessed interval.
 
 **Evidence Quality:** [Strong/Moderate/Weak]
 - Strong: Multiple independent sources, quantitative data
 - Weak: Anecdotal, single source, qualitative
 
 **Confidence Assessment:** [High/Medium/Low]
-- High: Narrow CI, strong evidence, low failure mode risk
-- Low: Wide CI, weak evidence, high failure mode risk
+- Explain data quality, model assumptions and unresolved gaps. A narrow range or a high/low event probability alone is not evidence of calibration.
 
 ═══════════════════════════════════════════════════════════════
 ```
