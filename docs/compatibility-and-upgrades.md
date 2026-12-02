@@ -95,8 +95,9 @@ does not establish live model acceptance; missing runtime capabilities still
 produce explicit blocked steps.
 
 Version 2.0.3 aligns review evidence and writing completion gates, fixes biostat
-approval sequencing, derives household and MLB inputs from supplied configuration,
-and handles locked-category counts and zero-dispersion baselines. The inventory
+approval sequencing, and derives household and MLB inputs from supplied configuration.
+It corrects portfolio drift units, category counts and probability assumptions,
+and zero-dispersion baseline handling. The inventory
 remains 85 agents and 270 skills. These are instruction and example corrections;
 they do not establish exhaustive authoring review or live model acceptance.
 
