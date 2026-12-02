@@ -106,15 +106,14 @@ Ask yourself:
   - Yes, multiple → Widen confidence intervals by 20%
   - No, all known risks → Confidence appropriate
 
-**Quantitative Method:** Sum the probabilities of failure modes:
-```
-P(failure) = P(mode_1) + P(mode_2) + ... + P(mode_n)
-```
+**Quantitative method: define events and account for overlap.** The narrative assumes failure for exploration; shares of causes *given failure* do not estimate the chance of failure itself. Obtain unconditional probabilities for the same forecast horizon, with evidence or explicit assumptions. A risk must actually imply the defined failure before it can enter a terminal-failure union.
 
-If this sum is greater than `1 - your_current_probability`, your probability is too high.
+- Mutually exclusive failure events: add probabilities.
+- Independent failure events: `P(any) = 1 - product(1 - p_i)`.
+- Dependent events: use supported conditional probabilities/overlaps. For two events, `P(A or B) = P(A) + P(B) - P(A and B)`.
+- Unknown dependence: report `max(p_i) <= P(any listed failure) <= min(1, sum(p_i))`. A sum is an upper bound, not a calibrated estimate, and the list may omit other failures.
 
-**Example:** Current success: 75% (implied failure: 25%), Sum of failure modes: 40%
-**Conclusion:** Underestimating failure risk by 15%, **Adjusted:** 60% success
+For illustration, failures with probabilities 15% and 20% and a 10% overlap imply 25% for their union, not 35%. That is consistent with a 75% success forecast if these are the exhaustive failure events. A merely listed risk already reflected in the baseline is not new evidence. Change the forecast only with a justified update; retain unresolved dependence as a limitation.
 
 **Next:** Return to [menu](#interactive-menu) or document findings
 

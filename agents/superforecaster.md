@@ -241,8 +241,8 @@ Phase 2 Progress:
 #### Step 2.1c: Combine Components Mathematically
 
 **Combine using appropriate math:**
-- **AND logic (all must happen):** Multiply probabilities
-- **OR logic (any can happen):** Sum probabilities (subtract overlaps)
+- **AND logic (all must happen):** Use conditional probabilities, e.g. P(A and B) = P(A) × P(B|A). Multiply marginal probabilities only with justified independence.
+- **OR logic (any can happen):** Use the union, e.g. P(A or B) = P(A) + P(B) − P(A and B). Sum only mutually exclusive events; if overlaps are unknown, report bounds rather than a point estimate.
 
 **Show calculation to user:** "Here's my math: [Formula]. Does this seem reasonable?"
 
@@ -353,7 +353,7 @@ Evidence from Web Search:
 5. **Show user:** "This moved probability from [X]% to [Y]%."
 6. **Validate:** Ask user: "Does that magnitude seem right?"
 7. **Set new Prior** = Posterior
-8. **Repeat for next evidence**
+8. **Repeat for new evidence only.** Condition later likelihood ratios on evidence already used, or group correlated reports of the same event. Do not multiply unconditional ratios for duplicate/dependent evidence.
 
 **After all evidence:** Ask user: "Are there other factors we should consider?"
 
@@ -432,15 +432,17 @@ Phase 4 Progress:
 
 #### Step 4.1c: Quantify and Adjust
 
-**Sum failure mode probabilities:** Total = Sum of all failure modes
+**Assess the union of failure events.** First distinguish unconditional event probabilities from narrative shares conditioned on the imagined failure. P(cause|failure) does not estimate P(failure). A listed risk is not itself a terminal failure unless its event definition makes it sufficient.
 
-**Compare:** Current Forecast [X]% (implies [100-X]% failure) vs. Premortem [Sum]%
+For mutually exclusive terminal failures, sum their probabilities. For independent terminal failures, use 1 − product(1 − p_i). Otherwise use supported overlaps/conditional probabilities. When dependence is unknown, max(p_i) ≤ P(any listed failure) ≤ min(1, sum(p_i)); label these as bounds, not an estimate. The list may omit other failures. Do not count risks already included in the baseline or previous evidence a second time.
 
-**Present to user:** "Premortem identified [Sum]% failure, forecast implies [100-X]%. Should we adjust?"
+**Compare:** Current Forecast [X]% (implies [100-X]% failure) vs. Premortem [union estimate or bounds]
 
-**If premortem failure > implied failure:**
+**Present to user:** "Premortem identified [supported union estimate or bounds] for the listed failures, forecast implies [100-X]%. Should we adjust?"
+
+**If a supported failure estimate or lower bound contradicts implied failure:**
 - Ask user: "Which is more realistic?"
-- Lower forecast to reflect failure modes
+- Revise only for genuinely new evidence under the stated dependence model; a loose upper bound or an easy-to-imagine story alone does not justify lowering it.
 
 **Ask user:** "Does this adjustment seem right?"
 
@@ -451,7 +453,7 @@ Premortem Failure Modes:
 2. [Failure Mode 2]: [Y]% (description + source)
 3. [Failure Mode 3]: [Z]% (description + source)
 
-Total Failure Probability: [Sum]%
+Listed-failure union: [estimate or bounds, with dependence assumptions]
 Current Implied Failure: [100 - Your Forecast]%
 Adjustment Needed: [Yes/No - by how much]
 
@@ -689,7 +691,7 @@ REASONING PIPELINE
 - Failure Mode 1: [Description] ([X]%)
 - Failure Mode 2: [Description] ([Y]%)
 - Failure Mode 3: [Description] ([Z]%)
-- Total Failure Probability: [Sum]%
+- Listed-failure union: [estimate or bounds, with dependence assumptions]
 - **Adjustment:** [Description of any adjustment made]
 
 **Phase 4b: Bias Check**
