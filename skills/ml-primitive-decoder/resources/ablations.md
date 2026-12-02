@@ -118,7 +118,7 @@ For each major construct: what would break if you removed each piece. Algebraic 
 
 | Remove | What happens | What insight it reveals |
 |---|---|---|
-| Negatives (maximize positive similarity, or minimize its negative) | Trivial solution: collapse all z to a constant; sim(z, z⁺) is maximized | Negatives are what *prevent* collapse — they force z to remain distinguishable |
+| Negatives (maximize positive similarity, or minimize its negative) | For normalized/cosine similarity, a shared unit vector maximizes every positive pair; with unbounded dot products, norms can instead grow without a finite maximum | Negatives are what *prevent* collapse — they force z to remain distinguishable |
 | Softmax / cross-entropy structure (use raw similarity) | No relative scaling; magnitude of similarity dominates and signal-to-noise is poor | Softmax converts absolute similarities into relative weights, which is what cross-entropy needs |
 | Temperature τ (use 1) | Loss may be too smooth (large τ) or too sharp (small τ) for the task | τ tunes how aggressively close negatives are pushed away — a critical hyperparameter |
 

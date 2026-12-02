@@ -118,7 +118,7 @@ Full decodes of common ML constructs, ready to deliver. Each follows the workflo
 1. Log of a probability between 0 and 1 is negative; the closer to 0, the more negative. So −log q(true class) is a "surprise" measure that blows up when q assigns near-zero probability to the truth.
 2. Weighting by p means: only outcomes that actually happen contribute. For a one-hot p, the formula collapses to −log q(true class).
 
-**Why it works:** It's the unique loss that's both correctly calibrated for probabilistic predictions and tractable to differentiate. It punishes a model especially hard for being confidently wrong on the true class.
+**Why it works:** It is a proper scoring rule for probabilistic predictions and is differentiable on positive predicted probabilities; other proper differentiable losses, such as Brier loss, also exist. Optimizing it alone does not guarantee empirical calibration. It punishes a model especially hard for being confidently wrong on the true class.
 
 ---
 
