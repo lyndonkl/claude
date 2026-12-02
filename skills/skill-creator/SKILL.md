@@ -79,7 +79,7 @@ Reads `global-context.md` + `step-5-output.md` + actual skill files. Score using
 
 ## Notes
 
-- **File-Based Context:** Each step writes output files to avoid context overflow
+- **File-Based Checkpoints:** Each step saves outputs and source locations for later steps and recovery after runtime compaction. File writes do not clear the conversation; keep source reads bounded and revisit evidence when needed.
 - **Global Context:** All steps read `global-context.md` for continuity
 - **Sequential Dependencies:** Each step reads previous step's output
 - **User Collaboration:** Always present findings and get approval at decision points

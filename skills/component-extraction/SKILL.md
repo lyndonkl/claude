@@ -14,7 +14,7 @@ The extraction is the substrate the downstream synthesis works on. Quality here 
 ```
 - [ ] Step 1: Choose a reading strategy based on document size and structure
 - [ ] Step 2: Initialize a per-section extraction workspace
-- [ ] Step 3: For each section in turn — read it, extract terms / propositions / arguments / solutions, write to workspace, clear from context
+- [ ] Step 3: For each section in turn — read it, extract terms / propositions / arguments / solutions, save notes with source locations, then continue
 - [ ] Step 4: Cross-reference (terms used across sections, contradictions across sections)
 - [ ] Step 5: Output the consolidated extraction
 ```
@@ -35,7 +35,7 @@ Match strategy to document characteristics from `structural-analysis`. Don't rea
 
 **When:** clear sections, document under ~50 pages.
 
-**How:** read one section, extract components for it, write to workspace, clear context, repeat. Each section is a unit of focused attention.
+**How:** read one section, extract components for it, save notes with source locations, then repeat. Each section is a unit of focused attention. Saving a file does not remove earlier messages from the conversation or start a fresh context. Keep reads bounded; use the saved section index and notes to resume after runtime compaction, revisiting the source when evidence needs checking.
 
 This is the default strategy. Most well-structured documents fit it.
 
