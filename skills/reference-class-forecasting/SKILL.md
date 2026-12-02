@@ -52,7 +52,7 @@ description: Anchors predictions in historical reality by identifying a class of
 **Let's establish your statistical baseline.**
 
 ### Step 1: What are you forecasting?
-Tell me the specific event or outcome you're predicting.
+Define the specific event, population, forecast horizon/deadline and resolution rule. A historical frequency must use a compatible event and observation window; distinguish not-yet-resolved cases from failures.
 
 **Example prompts:**
 - "Will this startup succeed?"
@@ -106,10 +106,7 @@ Once we find the base rate, that becomes your **starting probability**.
 > Treat this base rate as your starting point. Adjust only when you have specific,
 > evidence-based reasons from your "inside view" analysis.
 
-**Default anchors if no data found:**
-- Novel innovation: 10-20% (most innovations fail)
-- Established industry: 50% (uncertain)
-- Regulated/proven process: 70-80% (systems work)
+**If no usable data is found:** Report the searched classes, sources and evidence gap. Do not assign a default probability by industry or equate ignorance with 50%. A proxy or subjective prior may be used only with its stated assumptions, source/basis and sensitivity analysis; label it as an assumption, not an observed base rate. If no defensible prior is available, return the baseline as unavailable and explain what data would establish it.
 
 **Next:** Return to [menu](#interactive-menu) or proceed to inside view analysis.
 
@@ -135,12 +132,7 @@ When someone (including yourself) believes "this case is special," we need to st
 **Question 3: Burden of Proof**
 The base rate says [X]%. You claim it should be [Y]%.
 
-Calculate the gap: `|Y - X|`
-
-**Required evidence strength:**
-- Gap < 10%: Minimal evidence needed
-- Gap 10-30%: Moderate evidence needed (2-3 specific factors)
-- Gap > 30%: Extraordinary evidence needed (multiple independent strong signals)
+Report the proposed move in **percentage points** and explain the evidence update. A fixed point difference does not determine the evidence required: moving from 1% to 11% differs greatly in odds from 45% to 55%. Where a probability model is available, compare prior and posterior odds and identify the likelihood ratio supported by the evidence. Do not justify a numerical shift by merely counting favorable factors or multiplying correlated observations as independent evidence.
 
 ### Output
 
@@ -160,7 +152,7 @@ I'll tell you:
 ### When to Use
 - No direct statistic exists (e.g., "success rate of X")
 - Event requires multiple sequential steps
-- Each stage has independent probabilities
+- Each stage has a transition probability conditional on reaching that stage; independence is not required
 
 ### The Funnel Method
 
@@ -179,16 +171,20 @@ No direct data on "Bill X success rate," but we can model the funnel:
 
 **Final Base Rate:**
 ```
-P(law) = P(committee) × P(floor) × P(pass)
+P(pass | introduced) = P(committee | introduced)
+                     × P(floor | committee, introduced)
+                     × P(pass | floor, committee, introduced)
 ```
+
+Here `pass` means the defined terminal legislative outcome. If the forecast is becoming law, include every remaining required stage (for example, the other chamber and enactment) rather than equating a single vote with becoming law. In a genuinely nested funnel, a later-stage denominator already implies earlier stages; record that conditioning explicitly.
 
 ### Process
 
 I'll help you:
-1. **Decompose** the event into sequential stages
-2. **Search** for statistics on each stage
-3. **Multiply** probabilities using the product rule
-4. **Validate** the model (are stages truly independent?)
+1. **Decompose** the terminal event into all required sequential stages.
+2. **Search** for conditional transition rates, recording each numerator, denominator, cohort, horizon and source. Rates from incompatible populations cannot silently be combined.
+3. **Multiply** the conditional transition probabilities using the chain rule. For an illustrative three-stage funnel with conditional rates .5, .4 and .8, terminal success is .16 (16%). Multiplication of marginal event probabilities is valid only with justified independence.
+4. **Validate** stage coverage and conditioning. If transitions depend on omitted history or use incompatible data, model those dependencies or return the result as unavailable with the missing inputs; do not label a marginal rate conditional by assumption.
 
 ### Common Funnels
 - Startup success: Seed → Series A → Profitability → Exit
