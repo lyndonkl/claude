@@ -191,14 +191,22 @@ Without standard structure: skill won't be invoked correctly, users confused abo
 ```yaml
 ---
 name: skill-name
-description: Use when [TRIGGER CONDITIONS - focus on WHEN not WHAT]. Invoke when [USER MENTIONS]. Also applies when [SCENARIOS].
+description: >-
+  Converts [SOURCE MATERIAL] into [OUTPUT]. Use when [SPECIFIC TASK,
+  INPUT CONTEXT, OR USER REQUEST].
 ---
 ```
 
-**Critical:** Description focuses on WHEN to use (triggers), not WHAT it does.
+**Critical:** The description explains both what the skill does and when to use it, in third person. Include specific trigger contexts or keywords inside `description`; do not add a separate `triggers` frontmatter field. Keep workflow details in the body.
 
-**Bad:** `description: Extracts skills from documents`
-**Good:** `description: Use when user has a document containing theory or methodology and wants to convert it into a reusable skill`
+Follow Anthropic's [skill structure and description guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#writing-effective-descriptions):
+- `name`: lowercase letters, numbers, and hyphens only; at most 64 characters; no XML tags or reserved words (`anthropic`, `claude`).
+- `description`: a nonempty YAML string of at most 1024 characters, with no XML tags.
+- Use YAML quoting or a folded scalar (`>-`) when punctuation could be interpreted as YAML syntax. Parse the frontmatter and inspect the resulting string to catch unintended truncation or type conversion.
+
+**Incomplete (missing when):** `description: Extracts reusable skills from methodology documents.`
+**Incomplete (missing what):** `description: Use when the user supplies a methodology document.`
+**Good:** `description: Converts methodology documents into reusable Claude Code skills with workflow instructions and resources. Use when the user asks to turn a document or framework into a skill.`
 
 ---
 
@@ -223,7 +231,8 @@ Format: Step heading, Goal statement, Sub-tasks with resource links or inline in
 ### WHAT to Validate
 
 **Check:**
-- ✅ YAML frontmatter present and description focuses on WHEN
+- ✅ YAML frontmatter parses; name and description satisfy the limits above
+- ✅ Description states what the skill does and when to use it, in third person
 - ✅ Table of contents complete
 - ✅ Read This First section provides context
 - ✅ Workflow has explicit copy instruction
@@ -319,7 +328,7 @@ Without rubric: no quality control, subjective assessment, missed improvements.
 3. **Actionability:** Can this be followed step-by-step?
 4. **Structure:** Is organization logical and navigable?
 5. **Examples:** Are sufficient examples provided?
-6. **Triggers:** Is "when to use" clearly defined?
+6. **Description & triggers:** Does the description state what the skill does and when to use it, in third person, with specific trigger contexts?
 
 **Customize based on skill type** - add domain-specific criteria as needed.
 
@@ -386,7 +395,8 @@ N. resources/evaluation-rubric.json - Quality scoring
 ...
 
 **Structure checks:**
-- ✅ YAML frontmatter present and WHEN-focused
+- ✅ YAML frontmatter parses; name and description satisfy the documented limits
+- ✅ Description states what the skill does and when to use it, in third person
 - ✅ Table of contents complete
 - ✅ Workflow has copy instruction
 - ✅ All resource links valid

@@ -46,13 +46,13 @@
     },
     {
       "name": "Triggers & When to Use",
-      "description": "Is it clear WHEN to use this skill? Are triggers specific and recognizable? Does YAML description focus on WHEN not WHAT?",
+      "description": "Does the YAML description explain both what the skill does and when to use it, in third person, with specific trigger contexts? Is it a nonempty string of at most 1024 characters without XML tags?",
       "scores": {
-        "1": "No clear triggers. YAML description describes WHAT the skill does, not WHEN to use it.",
-        "2": "Vague triggers that are hard to recognize. YAML description partially WHEN-focused.",
-        "3": "Triggers present and somewhat specific. YAML description adequately WHEN-focused.",
-        "4": "Clear, specific triggers that are easy to recognize. YAML description well WHEN-focused.",
-        "5": "Excellent, specific triggers with clear examples. YAML description perfectly WHEN-focused with multiple trigger scenarios."
+        "1": "Description is missing, empty, not a valid YAML string, over 1024 characters, or contains XML tags; or neither capability nor activation context is discernible.",
+        "2": "Description meets the string, length, and no-XML limits, but omits what the skill does or when to use it, uses first/second person, or leaves both too vague for selection.",
+        "3": "Description meets the format limits, uses third person, and identifies both the capability and at least one recognizable use context, though distinctions remain broad.",
+        "4": "Description meets the format limits and clearly states the capability and specific trigger contexts in third person, with relevant terms that distinguish it from adjacent skills.",
+        "5": "Description meets the format limits and concisely captures capability, useful output, and specific activation boundaries in third person; enough context for accurate selection without workflow detail or redundant trigger lists."
       }
     },
     {
