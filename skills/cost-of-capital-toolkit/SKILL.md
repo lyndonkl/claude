@@ -13,6 +13,10 @@ weights belong.
 The arithmetic is fully scripted. Your job is choosing the inputs — which comparables,
 which premium estimator, gross or net debt — and defending those choices.
 
+## Installed script directory
+
+Before running these commands, set `SKILL_DIR` to the absolute installed directory containing this `SKILL.md`; confirm the named script exists. Use quoted script paths from any consumer working directory, with payloads and outputs in the caller’s project. If the loader/caller has not supplied the skill location, request it rather than guessing. `SKILL_DIR` is explicitly assigned for this skill, not an assumed global environment variable.
+
 ## The scripts
 
 Two of them, both pure standard library with nothing to install. Every subcommand takes
@@ -21,9 +25,9 @@ JSON on stdin (or `--in FILE`) and prints JSON.
 `resources/costofcapital.py` does the arithmetic.
 
 ```bash
-python3 resources/costofcapital.py <subcommand> --example    # show input shape
-python3 resources/costofcapital.py <subcommand> --in payload.json
-python3 resources/costofcapital.py selftest                  # verify the engine
+python3 "$SKILL_DIR/resources/costofcapital.py" <subcommand> --example    # show input shape
+python3 "$SKILL_DIR/resources/costofcapital.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/costofcapital.py" selftest                  # verify the engine
 ```
 
 | Subcommand | Turns this | Into this |
@@ -43,9 +47,9 @@ industry and country numbers through here, so a valuation cannot quietly mix a b
 one year with a country premium from another.
 
 ```bash
-python3 resources/reference_data.py <subcommand> --example
-python3 resources/reference_data.py <subcommand> --in payload.json
-python3 resources/reference_data.py selftest
+python3 "$SKILL_DIR/resources/reference_data.py" <subcommand> --example
+python3 "$SKILL_DIR/resources/reference_data.py" <subcommand> --in payload.json
+python3 "$SKILL_DIR/resources/reference_data.py" selftest
 ```
 
 | Subcommand | Turns this | Into this |
@@ -104,7 +108,7 @@ will return to its investors, and solve for the rate that makes the two agree. T
 is the expected return on stocks; subtract the riskfree rate and the rest is the premium:
 
 ```bash
-python3 resources/costofcapital.py implied-erp --in index.json
+python3 "$SKILL_DIR/resources/costofcapital.py" implied-erp --in index.json
 ```
 
 Supply the cash flows one of three ways: an explicit `cash_flows` list, an `earnings` path
@@ -133,7 +137,7 @@ company earning most of its revenue in Brazil does.
 ```bash
 echo '{"operations": [{"country": "Brazil", "revenue": 130},
                       {"country": "Canada", "revenue": 23}]}' \
-  | python3 resources/reference_data.py erp-for-operations
+  | python3 "$SKILL_DIR/resources/reference_data.py" erp-for-operations
 ```
 
 Rows name a `country` or a `region`. Where a filer reports a bucket that maps to nothing
@@ -150,7 +154,7 @@ Use a bottom-up beta. Regression betas carry standard errors so large the point 
 is rarely usable, and they describe a past business mix rather than the current one.
 
 ```bash
-python3 resources/costofcapital.py beta --in businesses.json
+python3 "$SKILL_DIR/resources/costofcapital.py" beta --in businesses.json
 ```
 
 Take the median unlevered beta of comparable firms in each business the company operates
@@ -165,7 +169,7 @@ revenue times a sector EV/Sales multiple. Both numbers come out of the same look
 ```bash
 echo '{"industry": "Aerospace/Defense",
        "fields": ["unlevered_beta", "ev_sales"]}' \
-  | python3 resources/reference_data.py lookup
+  | python3 "$SKILL_DIR/resources/reference_data.py" lookup
 ```
 
 Names must match the table, but case and stray whitespace do not matter, and a miss comes
@@ -188,7 +192,7 @@ spread implied by its agency rating; a synthetic rating from interest coverage.
 ```bash
 echo '{"ebit": 2000, "interest_expense": 250, "riskfree_rate": 0.04,
        "marginal_tax_rate": 0.25, "table": "large_manufacturing"}' \
-  | python3 resources/costofcapital.py rating
+  | python3 "$SKILL_DIR/resources/costofcapital.py" rating
 ```
 
 Pick the table that matches the company: `large_manufacturing` for large non-financial
@@ -211,7 +215,7 @@ Weight at **market** values. Book weights systematically understate equity for a
 company. Convert book debt to market by treating all of it as one coupon bond:
 
 ```bash
-python3 resources/costofcapital.py mv-debt --in debt.json
+python3 "$SKILL_DIR/resources/costofcapital.py" mv-debt --in debt.json
 ```
 
 Use the weighted-average maturity of outstanding debt; where it is not disclosed, three
@@ -242,7 +246,7 @@ capital is the optimum, because the same cash flows discounted at a lower rate a
 more.
 
 ```bash
-python3 resources/costofcapital.py debt-schedule --in firm.json
+python3 "$SKILL_DIR/resources/costofcapital.py" debt-schedule --in firm.json
 ```
 
 Read the result with judgment:
@@ -260,7 +264,7 @@ moves. `stress` re-runs the same schedule with EBIT knocked down and reports whe
 answer goes.
 
 ```bash
-python3 resources/costofcapital.py stress --in firm.json
+python3 "$SKILL_DIR/resources/costofcapital.py" stress --in firm.json
 ```
 
 Take a `debt-schedule` payload and add whichever of these you have:
@@ -296,7 +300,7 @@ three pieces: the firm with no debt, plus the tax shield debt creates, minus the
 cost of the bankruptcy debt makes more likely.
 
 ```bash
-python3 resources/costofcapital.py apv --in firm.json
+python3 "$SKILL_DIR/resources/costofcapital.py" apv --in firm.json
 ```
 
     firm value = unlevered value + tax benefit(d) − p(default at d) × bankruptcy cost % × value at risk
@@ -343,7 +347,7 @@ Start any valuation by checking how old they are against the date you are valuin
 The check reads whatever is in the directory, so a table added later is covered too:
 
 ```bash
-echo '{"valuation_date": "2024-06-30"}' | python3 resources/reference_data.py vintage
+echo '{"valuation_date": "2024-06-30"}' | python3 "$SKILL_DIR/resources/reference_data.py" vintage
 ```
 
 Anything more than a year past its `as_of` gets a warning naming where to refresh it.

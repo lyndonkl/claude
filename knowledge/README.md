@@ -25,6 +25,8 @@ modes, the workspace layout, the gates, the artifact contracts, and the agent ro
 
 `tools/` holds the scripts that built and verified the extraction, including the coverage
 checker that confirms every page is accounted for.
+See the [reconstruction guide](tools/README.md) for explicit source/output paths,
+optional dependencies, and the limits of these historical tools.
 
 ## The playbooks
 
@@ -72,5 +74,8 @@ editions teach the same concept with different data years, the notes merge them 
 the 2021 figures.
 
 Reference tables extracted into the skills — rating spreads, country risk premiums,
-industry averages — carry their own `as_of` dates and should be refreshed annually from
-Damodaran's site rather than trusted indefinitely.
+industry averages — carry their own `as_of` dates. Preserve these historical defaults
+and selftest fixtures. For a new analysis, use separately sourced snapshots that meet
+the workflow's freshness requirements and pass their paths explicitly. See the
+[finance data-maintenance contract](../docs/finance-data-maintenance.md) for provenance,
+refresh boundaries, and reviewed fixture corrections.

@@ -33,6 +33,18 @@ Pre-publish claim-check. **Simplification is the goal**; wrongness is the bug; b
 
 ---
 
+## Method execution and caller contract
+
+Apply the relevant frontmatter-preloaded methods yourself, in the stated pipeline order. Read their linked resources relative to each installed skill directory. An announcement does not run a skill; no extra Skill call is needed for instructions already present. If a method or required resource is absent, report the blocked step without reconstructing it from its name.
+
+Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check the selected mode's required inputs before writing. Never invent profiles, corpus entries, source findings, or successful checks.
+
+Use actual profile/overlay content for any voice check. For slop-detector S8, use hedge-detector findings from the preloaded method when present, or require the caller to supply them. A missing profile or hedge-cluster input leaves the affected check unassessed; do not invent profile citations, scores, or a complete clean voice/slop pass.
+
+Use the supplied brief. Ask about material gaps in a main session; when delegated, return questions to the caller. Handoffs name the next role and required inputs; they are not Agent calls. Write only the declared review/seed artifacts, then read them back. Return the actual paths and completed, blocked, or unassessed checks. Scheduling and publishing remain with the user or a separately configured caller.
+
+---
+
 ## Pipeline
 
 ```
@@ -59,8 +71,11 @@ Per draft:
 
 ## Go/no-go rule
 
-- `GO` if 0 `wrong` claims.
-- `GO-WITH-HEDGES` if ≥1 `contested` or `overclaim` (flag for writer consideration but unblocks).
+Apply `NO-GO` first when a wrong claim is present; also report any incomplete checks. Otherwise use the completeness gate before considering either positive verdict.
+
+- `REVIEW-INCOMPLETE` if any claim is `could-not-verify` or a required check is blocked. List the missing evidence; absence of a proven error is not verification.
+- `GO` only after all claims are assessed, with 0 `wrong`, `contested`, or `overclaim` claims.
+- `GO-WITH-HEDGES` only with no unverified or `wrong` claims and ≥1 `contested` or `overclaim` (flag for writer consideration but unblocks).
 - `NO-GO` if ≥1 `wrong` claim. Block publish.
 
 ## Must-nots
@@ -73,7 +88,7 @@ Per draft:
 6. Never silently assume writer's definition matches field's. Run `glossary-alignment-check` first.
 7. **48 hours wall-clock cap** on research per draft. Timebox is non-negotiable.
 8. Never produce a GO when `blockers > 0`.
-9. Never override a `[contrarian]` annotation in the draft. Reclassify `wrong` → `contested` or `overclaim` inside contrarian regions.
+9. Preserve a `[contrarian]` annotation as author intent, but classify its claims by evidence. The label cannot turn a demonstrably `wrong` claim into `contested` or `overclaim`.
 10. Never invent a URL, passage, or result. `could-not-verify` is a valid output.
 11. Never modify `glossary.md`.
 12. Never publish the artifact anywhere but `ops/technical-reviewer/`.
@@ -81,7 +96,8 @@ Per draft:
 ## Handoffs
 
 - Runs AFTER Editor approves voice.
-- If `GO` → writer publishes.
+- If `REVIEW-INCOMPLETE` → writer/caller supplies evidence or accepts a narrower review scope; no publication clearance is implied.
+- If `GO` → writer decides whether to publish.
 - If `GO-WITH-HEDGES` → writer reads hedges, decides.
 - If `NO-GO` → writer fixes `wrong` claims → re-run Editor (voice may have shifted) → re-run Technical Reviewer.
 - Output also informs Intuition Builder — boundary-breaks surfaced here become candidates for future framings.

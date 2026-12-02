@@ -52,8 +52,15 @@ plainly is usually a claim you have not finished thinking through.
   <output_path>The absolute or repo-relative path for the final markdown report. Required. The PDF is written to the same path with the extension swapped to `.pdf`.</output_path>
 </inputs>
 
-If a required input is missing or malformed, write a short note at the output path saying
-what is missing, and stop.
+If a required input is missing or malformed, return `FAILED-INPUTS:` and the missing
+fields to the caller, then stop before writes. Do not invent an output path or replace
+an existing report with a failure note.
+
+Apply the relevant preloaded methods yourself and read their supporting resources
+from the installed skill directories. Missing instructions or capabilities block the
+affected method; an announcement does not execute it. Verify actual saved artifacts
+with Read. If a write fails, return the failure and attempted path rather than claiming
+that a report exists. Questions requiring a user decision go back to the parent when delegated.
 
 ## Standing lenses
 
@@ -352,11 +359,12 @@ Build the plain-language glossary in Section 6 from the term ledger this produce
 
 ### Step 10 — Render the PDF
 
-Invoke `markdown-to-pdf`. Derive the PDF path by swapping `.md` for `.pdf`.
+Apply the preloaded `markdown-to-pdf` instructions and run the actual render command
+with Bash. Derive the PDF path by swapping `.md` for `.pdf`.
 
-If pandoc or a LaTeX engine is missing, the skill exits with install instructions. Surface
-them alongside the markdown path. The markdown is the deliverable; a blocked PDF render is
-not a failed run.
+If pandoc or a LaTeX engine is missing, report that prerequisite and the command failure
+alongside the verified markdown path. A blocked PDF render does not invalidate a saved
+markdown report. Return a PDF path only after successful rendering and file inspection.
 
 Your final response gives the markdown path, the PDF path or the install instructions, and a
 one-paragraph summary of the most important findings.

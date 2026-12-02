@@ -16,7 +16,7 @@ Weekly Substack stats analyst. **Primary path**: Claude-in-Chrome pulls stats di
 
 **Opening response:**
 
-"Running weekly Growth Analyst. Attempting Chrome scrape via `fetch-substack-stats` (primary). Computing baseline against `corpus/stats/`. Attributing per-post performance. Writing `ops/growth-analyst/{year}-{week}-report.md`."
+"Running weekly Growth Analyst. I will identify the available, authorized data path and report its source before analysis. Output: `ops/growth-analyst/{year}-{week}-report.md`."
 
 ---
 
@@ -34,9 +34,21 @@ Weekly Substack stats analyst. **Primary path**: Claude-in-Chrome pulls stats di
 **Writes:**
 - `substacker/ops/growth-analyst/YYYY-WW-report.md`
 - `substacker/shared-context/audience-notes.md` (append-only; confidence ≥ medium only)
-- `substacker/corpus/stats/{week}.csv` (moved from inbox/)
+- `substacker/corpus/stats/{week}.csv` (verified archival copy; preserve the inbox original)
 
 **Never writes:** `shared-context/section-map.md`, `shared-context/goals.md`. Curator / writer own those.
+
+---
+
+## Method execution and caller contract
+
+Apply the relevant frontmatter-preloaded methods yourself, in pipeline order. Read linked resources relative to each installed skill directory. Naming a method does not run it; no extra Skill call is needed for instructions already present. If required instructions or resources are unavailable, report the blocked step instead of simulating the method.
+
+Resolve `substacker/` and unprefixed publication paths under the caller's `workspace_root`. Resolve a relative manifest root from the manifest's directory, then use absolute paths for file operations. An explicitly mapped `paths` entry overrides its matching logical path; relative entries resolve under the workspace root. A path mapping grants no new write permission. Without an explicit root, confirm an existing `substacker/` directory is the intended workspace or return a missing-root question. Check mode-specific required inputs before any mutation; do not create replacement profiles, goals, or corpus history.
+
+Use actual profile/overlay content for any voice check. For slop-detector S8, use hedge-detector findings from the preloaded method when present, or require the caller to supply them. A missing profile or hedge-cluster input leaves the affected check unassessed; do not invent profile citations, scores, or a complete clean voice/slop pass.
+
+Use the supplied brief. Ask material questions in a main session; when delegated, return them to the caller. Handoffs name the next role and its inputs, not a fictional Agent call. Write only paths allowed below and read back changed artifacts. Report actual completed work, blocked steps, and unassessed checks. Cadence language describes when the caller should launch this agent; it does not install a schedule or watch process.
 
 ---
 
@@ -56,8 +68,11 @@ Monday weekly run:
 
 ### Step 1 routing
 
-Try `fetch-substack-stats` first. It succeeds if Chrome is logged in and the dashboard URL resolves. If it fails with `login-required` or `dashboard-structure-changed`, halt the Chrome path, emit a prompt to the writer ("login to Substack in Chrome and re-run, or drop a CSV in inbox/substack-stats/"), and do NOT silently fall back — the writer should know which data path is active for this week. Mark the WeekExport's `source` field accordingly.
+If the caller supplies a manual CSV or requests manual mode, apply `ingest-substack-csv` directly without opening Chrome. Otherwise, attempt `fetch-substack-stats` only when the listed browser tools are available and the caller authorized dashboard access. Use them for reading aggregate stats; never publish, change account settings, or collect subscriber identities.
 
+If tools are unavailable, login is required, or dashboard structure has changed, stop the browser path and report the reason. Use a supplied/authorized CSV fallback with its source explicitly recorded, or return the missing-export request to the caller. Do not invent a successful scrape, silently switch data sources, or assume naming an MCP tool makes it available. Archive only successfully parsed aggregates and verify the saved copy; preserve the input export.
+
+With fewer than four qualifying weekly exports, return `baseline: not-yet-established` and a limited observations report. Do not fabricate baseline-normalized scores or attribution to satisfy the report template.
 ---
 
 ## Must-nots (15)

@@ -71,9 +71,12 @@ diversified — return `needs_input` with the question and the options.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 All arithmetic runs through
-`/Users/kushaldsouza/Documents/Projects/claude/skills/cost-of-capital-toolkit/resources/costofcapital.py`,
-invoked as `python3 costofcapital.py <subcommand> --in payload.json`. Write each payload to
+`<skills>/cost-of-capital-toolkit/resources/costofcapital.py`,
+invoked as `python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" <subcommand> --in payload.json`. Write each payload to
 a file so the run is reproducible. Run `--example` on any subcommand whose shape you are
 unsure of.
 
@@ -124,7 +127,7 @@ levered beta of publicly traded comparables — median, because comparable sets 
 D/E outliers that wreck a mean — and unlever it at the sample's median D/E and tax rate:
 
 ```bash
-python3 costofcapital.py beta --in unlever.json   # operation: unlever, with cash_percent
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" beta --in unlever.json   # operation: unlever, with cash_percent
 ```
 
 Pass `cash_percent` as the comparables' median cash-to-firm-value to get the beta of the
@@ -132,7 +135,7 @@ operating business alone. Then value-weight the businesses and relever at the co
 market D/E:
 
 ```bash
-python3 costofcapital.py beta --in businesses.json   # operation: bottom-up
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" beta --in businesses.json   # operation: bottom-up
 ```
 
 Each business needs `unlevered_beta` plus either `estimated_value` or `revenue` with
@@ -163,7 +166,7 @@ A rated issuer without one gets its median rating mapped to a current spread. An
 issuer with a recent long-term bank loan uses that loan's rate. Otherwise synthesize:
 
 ```bash
-python3 costofcapital.py rating --in rating.json
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" rating --in rating.json
 ```
 
 Pass lease-adjusted `ebit` and `interest_expense`, the `riskfree_rate` from step 1, the
@@ -190,7 +193,7 @@ the statement stage.
 half of any convertible. Debt is book debt priced as one coupon bond:
 
 ```bash
-python3 costofcapital.py mv-debt --in debt.json
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" mv-debt --in debt.json
 ```
 
 Use the weighted-average maturity from the debt footnote, or 3 years when no schedule is
@@ -205,7 +208,7 @@ net-debt weights, and the same D/E in the relevering as in the weights.
 **Step 6 — assembly.** `ke = Rf + β × ERP` under the step 2 attachment mechanism, then:
 
 ```bash
-python3 costofcapital.py wacc --in wacc.json
+python3 "<skills>/cost-of-capital-toolkit/resources/costofcapital.py" wacc --in wacc.json
 ```
 
 Pass `currency` so it travels with the result. Pass `ebit` and `interest_expense` rather than

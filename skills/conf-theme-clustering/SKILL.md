@@ -11,6 +11,10 @@ The method that holds up is **hybrid, not pure-LLM-per-item and not the conferen
 
 Four findings shape the design, and each is a guardrail later: **embeddings group / LLM labels**; **keep the outliers** (density clustering hands you an outlier set — that is a feature); **cluster coarse, then fine** (6–8 abstract themes separate far more cleanly than 20 fine-grained ones); and **soft multi-membership** (a single hard cluster mis-represents a talk like "evaluating agentic RAG" that legitimately lives in evaluation *and* agents *and* retrieval).
 
+## Script location
+
+Resolve `SKILL_DIR` to this installed skill directory before executing `cluster.py`. Run `python3 "$SKILL_DIR/resources/cluster.py" --help` to confirm its interface, then pass absolute paths for the caller’s inputs and outputs. Use the interpreter with the embedding dependencies installed. Keep generated files in the consumer project, outside the plugin cache. Missing paths or dependencies block that execution step; do not infer a maintainer-specific checkout.
+
 ## The outputs (two contracts)
 
 ### Cluster map — `clusters.json`
@@ -54,7 +58,7 @@ Every event appears in `affinities` with its top-k theme affinities (descending)
 
 ### Pattern 1: The embed → reduce → cluster → label pipeline
 
-When embedding libraries are available (`resources/cluster.py`):
+When embedding libraries are available (`resources/cluster.py`; optional [requirements](resources/requirements.txt), with model weights possibly downloaded on first use):
 
 1. **Embed** each event's text (enriched abstract if present, else raw abstract + title + topics) into a vector. Text embeddings, not an LLM call per item.
 2. **Reduce** dimensionality (UMAP) so density structure is visible.

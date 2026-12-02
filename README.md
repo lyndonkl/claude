@@ -722,6 +722,8 @@ For valuation and World Cup orchestration, launch the coordinator as the main se
 
 The writing assistant applies its preloaded methods and uses the `Skill` tool for additional methods. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
 
+The scientific writing editor follows the same loading pattern, preserves supplied evidence, and reports checks it could not perform. See its [workflow and acceptance scenarios](docs/scientific-writing-workflow.md).
+
 Typical requests and their catalog entry points:
 
 ```
@@ -791,7 +793,7 @@ CI runs the same checks on PRs and pushes to `main`. The validator checks YAML m
 
 ## License
 
-Open source; use freely with Claude Code. Individual skills carry their own attributions.
+Original code, agent and skill definitions, and documentation are licensed under the [MIT License](LICENSE). Third-party material remains subject to its applicable terms. See the [attribution inventory](docs/attribution-inventory.md) for the license scope and outstanding source-specific rights reviews; attribution alone does not establish permission to reuse source material.
 
 ## Acknowledgments
 

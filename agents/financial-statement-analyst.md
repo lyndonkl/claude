@@ -99,10 +99,13 @@ recurrence, that is a finding, not a block. Note the shortened window and procee
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 Arithmetic runs through scripts. Let `NORM` be
-`/Users/kushaldsouza/Documents/Projects/claude/skills/financial-statement-normalization/resources/normalize.py`
+`<skills>/financial-statement-normalization/resources/normalize.py`
 and `COC` be
-`/Users/kushaldsouza/Documents/Projects/claude/skills/cost-of-capital-toolkit/resources/costofcapital.py`.
+`<skills>/cost-of-capital-toolkit/resources/costofcapital.py`.
 Every subcommand takes JSON: `python3 <script> <subcommand> --in payload.json`. Run
 `<subcommand> --example` when you need the input shape.
 

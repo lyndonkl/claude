@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
 """Generate the extraction work-list: PDF page-range chunks + spreadsheet groups."""
+import argparse
 import json, os, sys
-from pypdf import PdfReader
+from pathlib import Path
+from _source_safety import assert_safe_outputs
 
-ROOT = "/Users/kushaldsouza/Downloads/2020"
-CHUNK = 40  # pages per extraction agent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source-root", required=True, type=Path, help="historical source corpus directory")
+parser.add_argument("--chunk-size", type=int, default=40)
+parser.add_argument("--pdf-only", action="store_true", help="omit the historical spreadsheet groups")
+parser.add_argument("--skip-pdf", action="append", default=[], help="verified duplicate path relative to source root; repeat as needed")
+parser.add_argument("--output", type=Path, help="write JSON here instead of stdout")
+args = parser.parse_args()
+if not args.source_root.is_dir():
+    parser.error("--source-root must be an existing directory")
+if args.chunk_size <= 0:
+    parser.error("--chunk-size must be positive")
+ROOT = str(args.source_root.resolve())
+CHUNK = args.chunk_size
 
-# Byte-identical duplicates to skip (md5-verified), keeping the canonical copy.
-SKIP_PDF = {
-    os.path.join(ROOT, "Valuations 2021/valpacket1spr21.pdf"),
-    os.path.join(ROOT, "Valuations 2021/valpacket2spr21.pdf"),
-    os.path.join(ROOT, "Valuations 2021/valpacket3spr21.pdf"),
-}
+# Exclusions are explicit: a different corpus may contain different editions.
+SKIP_PDF = set()
+for relative in args.skip_pdf:
+    path = (Path(ROOT) / relative).resolve()
+    if Path(relative).is_absolute() or not path.is_relative_to(Path(ROOT)) or not path.is_file():
+        parser.error("--skip-pdf must name an existing file inside --source-root")
+    SKIP_PDF.add(str(path))
 
 def slugify(path):
     rel = os.path.relpath(path, ROOT)
@@ -23,30 +37,44 @@ def slugify(path):
         .lower()
     )
 
-pdf_items = []
-total_pages = 0
+source_files = []
+pdf_paths = []
+slugs = {}
 for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames.sort()
     for fn in sorted(filenames):
+        path = os.path.join(dirpath, fn)
+        source_files.append(path)
         if not fn.lower().endswith(".pdf"):
             continue
-        path = os.path.join(dirpath, fn)
         if path in SKIP_PDF:
             continue
-        n = len(PdfReader(path).pages)
-        total_pages += n
         slug = slugify(path)
-        start = 1
-        while start <= n:
-            end = min(start + CHUNK - 1, n)
-            pdf_items.append({
-                "kind": "pdf",
-                "path": path,
-                "slug": slug,
-                "start": start,
-                "end": end,
-                "total": n,
-            })
-            start = end + 1
+        if slug in slugs:
+            parser.error(f"PDF slug collision: {slugs[slug]} and {path} both map to {slug}")
+        slugs[slug] = path
+        pdf_paths.append((path, slug))
+
+if args.output:
+    try:
+        assert_safe_outputs(source_files, [args.output])
+    except ValueError as error:
+        parser.error(str(error))
+
+from pypdf import PdfReader
+pdf_items = []
+total_pages = 0
+for path, slug in pdf_paths:
+    n = len(PdfReader(path).pages)
+    total_pages += n
+    start = 1
+    while start <= n:
+        end = min(start + CHUNK - 1, n)
+        pdf_items.append({
+            "kind": "pdf", "path": path, "slug": slug,
+            "start": start, "end": end, "total": n,
+        })
+        start = end + 1
 
 # Spreadsheet groups: unique files only (md5-verified dupes collapsed),
 # grouped so each agent gets one model family or a small related set.
@@ -134,13 +162,19 @@ groups = {
 }
 
 xls_items = []
-for name, files in groups.items():
+for name, files in ({} if args.pdf_only else groups).items():
     missing = [f for f in files if not os.path.exists(f)]
     if missing:
         print("MISSING:", missing, file=sys.stderr)
         sys.exit(1)
     xls_items.append({"kind": "xls", "slug": name, "files": files})
 
-out = {"pdf": pdf_items, "xls": xls_items, "total_unique_pages": total_pages}
-print(json.dumps(out, indent=1))
+out = {"pdf": pdf_items, "xls": xls_items, "total_unique_pages": total_pages,
+       "excluded_pdf_paths": sorted(SKIP_PDF)}
+text = json.dumps(out, indent=1) + "\n"
+if args.output:
+    assert_safe_outputs(source_files, [args.output])
+    args.output.write_text(text)
+else:
+    print(text, end="")
 print(f"PDF chunks: {len(pdf_items)}  XLS groups: {len(xls_items)}  unique pages: {total_pages}", file=sys.stderr)

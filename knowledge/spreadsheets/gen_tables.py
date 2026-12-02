@@ -1,5 +1,10 @@
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from _workbook_paths import workbook_paths
+source, output = workbook_paths("Extract the historical dividend-model full reference tables")
 import xlrd
-wb = xlrd.open_workbook("/Users/kushaldsouza/Downloads/2020/Spreadsheets/Big Picture Valuation Spreadsheets/divginzu.xls")
+wb = xlrd.open_workbook(source)
 
 def fmt(v):
     if isinstance(v, float):
@@ -40,6 +45,6 @@ for r in list(range(193, 202)) + [203]:
     if row[0].strip():
         out.append("| " + " | ".join(row) + " |")
 
-with open("/private/tmp/claude-501/-Users-kushaldsouza-Documents-Projects-claude/1600ea90-8623-468a-b744-aa9639cab216/scratchpad/kb/spreadsheets/tables.md", "w") as f:
+with open(output, "w") as f:
     f.write("\n".join(out))
-print("wrote tables.md")
+print(f"wrote {output}")

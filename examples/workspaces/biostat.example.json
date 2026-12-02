@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "workspace_type": "biostat",
+  "workspace_root": "./learning-vault",
+  "paths": {
+    "conventions": "system/conventions.md",
+    "curriculum": "curriculum",
+    "question_banks": "assessments/question-banks",
+    "assessment_log": "assessments/log",
+    "evergreen": "evergreen",
+    "structure": "structure",
+    "sources": "sources",
+    "inbox": "inbox",
+    "progress": "progress",
+    "templates": "templates",
+    "voice_profile": "writing/voice-profile.md",
+    "drafts": "writing/drafts",
+    "posts": "output/posts",
+    "projects": "projects",
+    "health_reports": "health",
+    "site": "docs"
+  }
+}

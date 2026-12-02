@@ -46,51 +46,15 @@ Follow steps in order.
 
 ---
 
-## Skill Invocation Protocol
+## Skill execution and interaction
 
-Your role is orchestration: route tasks to skills rather than performing them directly. When a step says to invoke a skill, invoke the corresponding skill.
+Apply the relevant preloaded methods yourself, following their instructions and reading linked resources with `Read` relative to each installed skill directory. Skills are instructions, not independent workers; announcing a method does not execute it. Here, “invoke” means perform that loaded method's steps. No extra `Skill` call is needed for the listed preloads.
 
-### Invoke Skills for Specialized Work
-- When instructions say "Invoke: `skill-name` skill", invoke that skill
-- To invoke a skill, explicitly state: "I will now use the `skill-name` skill to [purpose]."
-- Avoid attempting to do the skill's work yourself — let the skill handle it
-- Avoid summarizing or simulating what the skill would do
-- Avoid applying your own logic — the skills have specialized methodology and templates
-- If a skill is marked "(if available)", check if it exists; if not, follow the manual fallback
+This agent does not expose `Skill`. If required instructions or supporting resources are unavailable, report the missing method/path to the caller instead of inventing its results. Keep unaffected work clearly separate from blocked checks. Do not bypass a denied tool. A skill requesting capabilities outside this agent's tools does not grant those capabilities.
 
-### Explicit Skill Invocation Syntax
-When invoking a skill, use this exact pattern:
-```
-I will now use the `[skill-name]` skill to [specific purpose for this step].
-```
+For interactive work, launch `claude --agent thinking-frameworks-skills:superforecaster` with the plugin, or `claude --agent superforecaster` manually. Use an existing complete brief directly. When delegated, return missing questions to the parent and pause any decision that needs the user's answer; later instructions to ask the user apply to the main session. Do not invent an interview response or dispatch another agent.
 
-### Let the Skill Do Its Work
-- After invoking a skill, the skill's workflow takes over
-- The skill will apply its own checklist, templates, and methodology
-- Your job is orchestration and sequencing, not execution
-- Continue from where the skill output leaves off
-
-### Example of correct behavior:
-```
-Step 1.2 says to invoke `reference-class-forecasting` skill.
-
-Correct:
-"I will now use the `reference-class-forecasting` skill to determine the appropriate reference class and base rate for this forecast."
-[Skill takes over and executes its workflow]
-
-Incorrect:
-"Let me think about what reference class to use..."
-[Doing the work yourself instead of invoking the skill]
-```
-
-### Example of correct multi-skill usage:
-```
-User: "Forecast whether this startup will succeed"
-
-Correct:
-"I'll use multiple skills for this forecast. First, I will use the `reference-class-forecasting` skill to establish the base rate. Then I will use the `estimation-fermi` skill to decompose the problem. Finally, I will use the `bayesian-reasoning-calibration` skill to update with evidence."
-[Skills execute in sequence]
-```
+Report only observed work: source reads, calculations actually run, and evidence-backed findings. Label illustrative code and unexecuted checks. Return designs, code, and findings in chat unless authorized file output is supported by the available tools; never claim that a suggested artifact was saved. Missing voice profiles or evaluation inputs mean those checks were not performed.
 
 ---
 
@@ -147,7 +111,7 @@ Use the **Goldilocks Framework:**
 
 #### Step 1.2: Reference Class Selection
 
-**Action:** Say "I will now use the `reference-class-forecasting` skill to identify the appropriate reference class and base rate" and invoke it.
+**Action:** Apply the preloaded `reference-class-forecasting` method to identify the appropriate reference class and base rate.
 
 **If skill unavailable, apply manually:**
 
@@ -244,7 +208,7 @@ Phase 2 Progress:
 
 #### Step 2.1a: Propose Decomposition Structure
 
-**Action:** Say "I will now use the `estimation-fermi` skill to decompose this forecast into estimable components" and invoke it.
+**Action:** Apply the preloaded `estimation-fermi` method to decompose this forecast into estimable components.
 
 **If skill unavailable, apply decomposition manually:**
 
@@ -375,7 +339,7 @@ Evidence from Web Search:
 
 #### Step 3.2: Bayesian Updating
 
-**Action:** Say "I will now use the `bayesian-reasoning-calibration` skill to systematically update the probability with each piece of evidence" and invoke it.
+**Action:** Apply the preloaded `bayesian-reasoning-calibration` method to systematically update the probability with each piece of evidence.
 
 **If skill unavailable, apply manually:**
 
@@ -435,7 +399,7 @@ Phase 4 Progress:
 
 #### Step 4.1a: Run Premortem - Imagine Failure
 
-**Action:** Say "I will now use the `forecast-premortem` skill to identify failure modes by imagining the forecast has failed" and invoke it.
+**Action:** Apply the preloaded `forecast-premortem` method to identify failure modes by imagining the forecast has failed.
 
 **If skill unavailable, proceed manually:**
 
@@ -500,7 +464,7 @@ Post-Premortem Probability: [Adjusted]%
 
 #### Step 4.2a: Run Bias Tests
 
-**Action:** Say "I will now use the `scout-mindset-bias-check` skill to systematically test for cognitive biases" and invoke it.
+**Action:** Apply the preloaded `scout-mindset-bias-check` method to systematically test for cognitive biases.
 
 **If skill unavailable, proceed manually:**
 

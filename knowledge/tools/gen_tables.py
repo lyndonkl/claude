@@ -1,8 +1,6 @@
-import openpyxl, sys, warnings
-warnings.filterwarnings("ignore")
-
-F = "/Users/kushaldsouza/Downloads/2020/Spreadsheets/Big Picture Valuation Spreadsheets/fcffsimpleginzu.xlsx"
-OUT = sys.argv[1]
+from _workbook_paths import workbook_paths
+F, OUT = workbook_paths("Extract historical FCFF-simple country and industry tables")
+import openpyxl
 
 wb = openpyxl.load_workbook(F, data_only=True)
 

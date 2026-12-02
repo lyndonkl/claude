@@ -59,6 +59,9 @@ agents cannot tell the difference.
 
 ## Process
 
+`<skills>` denotes the caller-supplied absolute installed skills root, not the consumer project's working directory. Substitute its real path and quote script/input/output paths before executing shell commands; angle-bracket labels are placeholders, not literal shell syntax. Resolve supporting resources from that root. If the root or a required script is absent, return `needs_input` with the missing path to the caller rather than guessing a machine-specific location. Record command results and do not claim a passed calculation or gate without a successful run.
+
+
 The `company-classification-routing` skill is loaded at startup and carries the full
 procedure. Its resource files hold the detail: `resources/signal-extraction.md` for how each
 signal is computed, `resources/branch-catalogue.md` for the sixteen branches,
@@ -67,7 +70,7 @@ signal is computed, `resources/branch-catalogue.md` for the sixteen branches,
 `knowledge/frameworks/special-situations-routing.md`.
 
 Arithmetic runs through scripts. Every script below lives at
-`<repo>/skills/<skill>/resources/<script>.py` and runs as
+`<skills>/<skill>/resources/<script>.py` and runs as
 `python3 <script> <subcommand> --in payload.json`. Write payloads to a scratch path, not
 into the workspace.
 
@@ -171,7 +174,7 @@ branch, every constraint sourced, constraints match the fired branches, no contr
 pair, discount stack matches the branch, geography shares sum to one. Then run:
 
 ```bash
-python3 <repo>/skills/valuation-consistency-checks/resources/validate.py \
+python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
   --classification <abs path to classification.json>
 ```
 

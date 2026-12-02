@@ -1,0 +1,2 @@
+# Direct dependency of schedule.py; install in the consumer project's environment.
+numpy

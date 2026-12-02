@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "format": "aggregate-post-export",
+  "required_post_columns": [
+    "id", "slug", "title", "post_date", "views", "opens", "open_rate",
+    "clicks", "click_through_rate", "sent"
+  ],
+  "optional_post_columns": [
+    "delivered", "signups_within_1_day", "subscriptions_within_1_day",
+    "unsubscribes_within_1_day", "signups", "subscribes", "shares",
+    "estimated_value", "engagement_rate", "reaction_count", "comment_count"
+  ],
+  "notes": "Example of the bundled ingest method's expected headers, not a claim about today's Substack export format. Compare a real export before adopting; use aggregates only and do not put subscriber identities in reports."
+}

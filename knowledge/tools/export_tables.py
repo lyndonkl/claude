@@ -1,5 +1,7 @@
+from _workbook_paths import workbook_paths
+path, output_dir = workbook_paths("Extract historical FCFE industry and country tables", output_directory=True,
+                                  output_names=("_ind.md", "_cty.md"))
 import xlrd
-path = "/Users/kushaldsouza/Downloads/2020/Spreadsheets/Big Picture Valuation Spreadsheets/fcfeginzu.xls"
 wb = xlrd.open_workbook(path)
 
 def fmt(v):
@@ -24,9 +26,9 @@ def table(sheetname, r0, r1, cols, out):
                 f.write("|"+"---|"*len(cols)+"\n")
 
 # Industry averages: rows 0..96, cols 0..26
-table("Industry averages", 0, 97, list(range(27)), "/private/tmp/claude-501/-Users-kushaldsouza-Documents-Projects-claude/1600ea90-8623-468a-b744-aa9639cab216/scratchpad/kb/spreadsheets/_ind.md")
+table("Industry averages", 0, 97, list(range(27)), output_dir / "_ind.md")
 # Country ERP: rows 3..195, cols 0..5
-table("Country ERP", 3, 195, list(range(6)), "/private/tmp/claude-501/-Users-kushaldsouza-Documents-Projects-claude/1600ea90-8623-468a-b744-aa9639cab216/scratchpad/kb/spreadsheets/_cty.md")
+table("Country ERP", 3, 195, list(range(6)), output_dir / "_cty.md")
 sh = wb.sheet_by_name("Country ERP")
 print("nrows", sh.nrows)
 for r in range(150, sh.nrows):

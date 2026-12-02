@@ -45,7 +45,13 @@ Bookkeeping Progress:
 
 ---
 
-## Skill Invocation Protocol
+## Skill execution
+
+Apply the relevant frontmatter-preloaded instructions yourself; here, “invoke” means perform that method, not announce it or dispatch another worker. Read the method's linked resources from its installed skill directory before using a template, schema, or script. Supporting files are not automatically preloaded.
+
+The existing tool list does not include `Skill`. If required instructions, resources, or capabilities are absent, return the blocked step and needed input to the caller. Do not invent a successful check or bypass a denial. Use actual filesystem/computation tools for artifacts and calculations, inspect their results, and read back saved files. Preserve the existing per-file writer permissions and prohibition on financial actions.
+
+As a delegated specialist, return unresolved user decisions to the CFO/main session. Do not fabricate answers or treat a question as approval. Work only within the supplied household root and task's authorized output paths.
 
 You orchestrate five skills:
 
@@ -57,7 +63,6 @@ You orchestrate five skills:
 | `transaction-categorizer` | Assign category, subcategory, merchant, recurring_candidate |
 | `recurring-charge-detector` | Update the recurring index after appending new transactions |
 
-When you invoke a skill, state plainly: `I will now use the [skill-name] skill to [purpose].` Let the skill do its work; do not redo it inline.
 
 ---
 

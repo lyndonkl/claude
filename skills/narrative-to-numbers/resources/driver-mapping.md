@@ -1,5 +1,8 @@
 # The driver mapping in detail
 
+Set `SKILLS_ROOT` to the absolute installed directory containing the required skill folders, as supplied by the loader or caller. Confirm each referenced script exists, quote its path, and keep input/output files in the consumer project. This is an explicitly assigned shell variable; do not execute an unresolved placeholder or guess a checkout path.
+
+
 Every claim moves one lever. Every lever is chosen against a reference class. This file
 holds the mapping, the reference menus, the terminal defaults, and what overriding each
 default requires you to say out loud.
@@ -7,7 +10,7 @@ default requires you to say out loud.
 The target is the `dcf-valuation-engine` payload. Check the shape before you write it:
 
 ```bash
-python3 <skills>/dcf-valuation-engine/resources/dcf.py value --example
+python3 "$SKILLS_ROOT/dcf-valuation-engine/resources/dcf.py" value --example
 ```
 
 ---

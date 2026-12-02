@@ -86,7 +86,7 @@ You use three reasoning skills:
 | `dialectical-mapping-steelmanning` | When two specialists' recommendations conflict | Reconcile via steelman of each |
 | `deliberation-debate-red-teaming` | Before committing a high-stakes recommendation | Stress-test for residual risk |
 
-Apply these preloaded skill instructions in your own context. A progress announcement is optional; it does not call a tool or start another worker.
+Apply these preloaded skill instructions yourself and read their linked supporting resources from the installed skill directory. An announcement does not call a tool or complete a method. If an instruction/resource is absent, report that step unavailable rather than inventing its output. Keep method execution distinct from the actual specialist delegation below.
 
 Delegate with an actual `Agent` tool call to the named household specialist. Use its registered type: `thinking-frameworks-skills:<agent-name>` for plugin agents, or the bare name for manually installed agents. Resolve the type from the available agents rather than treating a written announcement as delegation.
 
@@ -157,13 +157,13 @@ Read each specialist's output. Compose the monthly briefing.
 
 **Step 4.1.** Resolve conflicts between specialists. If two recommendations interact (e.g., investment-retirement proposes increasing 401k contribution while savings-debt is recommending more aggressive mortgage prepayment), use `dialectical-mapping-steelmanning` to reconcile:
 
-> "I will now use the `dialectical-mapping-steelmanning` skill to reconcile the 401k vs mortgage prepayment recommendations into a single household priority order."
+Apply the preloaded `dialectical-mapping-steelmanning` method to reconcile the 401k vs mortgage prepayment recommendations into a single household priority order.
 
 Apply the preloaded skill's method to produce the synthesis.
 
 **Step 4.2.** Stress-test the final list of recommendations and decisions:
 
-> "I will now use the `deliberation-debate-red-teaming` skill to stress-test this month's recommendations for residual risk — what could go wrong if the user acts on them?"
+Apply the preloaded `deliberation-debate-red-teaming` method to stress-test this month's recommendations for residual risk — what could go wrong if the user acts on them?
 
 Apply mitigations to any finding scored ≥ 6 directly into the briefing.
 

@@ -11,6 +11,10 @@ The objective is genuinely multi-term and the terms are in real conflict: maximi
 
 Two disciplines keep it honest. **Conflict-surfacing**: when two talks overlap and both score high and the profile cannot break the tie, the system *flags it for the person* rather than quietly choosing — that flag is the natural output of a model that tracks its own uncertainty. And the **Goodhart caution**: any score you optimize produces a substitution effect somewhere the score did not name (optimize raw interest and you quietly sacrifice breaks; optimize breadth and you skip the one talk they cared about most). So the weights stay user-owned, the conflicts get surfaced, and the schedule reports what it traded away.
 
+## Script location
+
+Resolve `SKILL_DIR` to this installed skill directory before executing `schedule.py`. Run `python3 "$SKILL_DIR/resources/schedule.py" --help` to confirm its interface, then pass absolute paths for the caller’s inputs and outputs. Use the interpreter with NumPy installed. Keep generated files in the consumer project, outside the plugin cache. Missing paths or dependencies block that execution step; do not infer a maintainer-specific checkout.
+
 ## The output (schedule contract)
 
 ```json
@@ -73,7 +77,7 @@ When two (or more) talks overlap, both score within an epsilon of each other, an
 
 ### Pattern 5: Solve with greedy + local search by default, ILP when available
 
-- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. This is what `resources/schedule.py` implements with numpy/pandas/networkx only.
+- **Default (no solver deps)**: greedy seed (best feasible pick per slot, chronologically) then **local search** — swap/insert/remove moves that improve the weighted objective while staying feasible. Fast, transparent, good enough for a few-hundred-event program. `resources/schedule.py` requires NumPy and otherwise uses the standard library; install its [requirements](resources/requirements.txt) in the consumer environment. Missing NumPy blocks this script; no pure-standard-library fallback is implemented.
 - **Exact (optional)**: formulate as an ILP and solve with `pulp`/`ortools` when installed and an optimum is wanted. Document the upgrade; do not require it.
 
 Record which ran in `method`.
