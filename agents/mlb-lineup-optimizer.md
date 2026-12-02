@@ -1,6 +1,6 @@
 ---
 name: mlb-lineup-optimizer
-description: Picks today's Yahoo Fantasy Baseball lineup for a caller-configured H2H Categories roster with compatible OBP/QS scoring. Supports a requested advocate (steelmans each start) or critic (red-teams each start) perspective, or a complete two-perspective analysis. Emits daily_quality signals and writes a START/SIT decision per active roster position. Use for daily lineup optimization, start/sit calls, platoon decisions, or daily Yahoo Fantasy Baseball management.
+description: "Chooses daily START/SIT decisions for Yahoo Fantasy Baseball H2H lineups with OBP/QS scoring. Delegate lineup, platoon, or start/sit questions; supports one requested perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-matchup-analyzer, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, variance-strategy-selector, category-allocation-best-response
 model: sonnet

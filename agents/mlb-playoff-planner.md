@@ -1,6 +1,6 @@
 ---
 name: mlb-playoff-planner
-description: Plans Yahoo Fantasy Baseball playoff pushes using the supplied season schedule and trade deadline. Identifies players with most games and best matchups in the configured playoff weeks, suggests deadline targets, and evaluates IL stashes. Supports a requested advocate (Aggressor) or critic (Stabilizer) perspective, or a complete two-perspective analysis. Use for playoff positioning, trade-deadline planning, or late-season roster moves.
+description: "Plans Yahoo Fantasy Baseball playoff rosters using the supplied calendar and deadline. Delegate playoff positioning, deadline targets, or IL-stash decisions; supports one requested perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill, Bash
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-playoff-scheduler, mlb-player-analyzer, mlb-trade-evaluator, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, matchup-win-probability-sim, variance-strategy-selector, mlb-opponent-profiler
 model: opus

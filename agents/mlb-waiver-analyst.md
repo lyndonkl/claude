@@ -1,6 +1,6 @@
 ---
 name: mlb-waiver-analyst
-description: Scans Yahoo Fantasy Baseball free agents for weekly waiver claims (FAAB league, $100 season budget). Supports a requested advocate (Buy) or critic (Pass) perspective, or a complete analysis with ranked ADD + BID $X recommendations and drop candidates. Use for weekly waiver priority review, FAAB bid sizing, prospect call-ups, closer-committee speculation, or injury replacement.
+description: "Ranks Yahoo Fantasy Baseball waiver adds, drop candidates, and FAAB bids using supplied league rules. Delegate call-ups, closer speculation, injury replacements, or waiver priorities; supports one perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-regression-flagger, mlb-closer-tracker, mlb-faab-sizer, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, variance-strategy-selector, adverse-selection-prior
 model: opus

@@ -1,6 +1,6 @@
 ---
 name: mlb-trade-analyzer
-description: Evaluates Yahoo Fantasy Baseball trade offers. Supports a requested advocate (Acceptor) or critic (Rejecter) perspective, or a complete two-perspective analysis; computes per-category deltas for both sides across all 10 categories (R/HR/RBI/SB/OBP, K/ERA/WHIP/QS/SV), factors in regression, positional scarcity, and playoff schedule. Verdict is ACCEPT, COUNTER (with specific counter), or REJECT. Use when a trade offer arrives, evaluating potential trade, or assessing a 2-for-1 or consolidation move.
+description: "Evaluates Yahoo Fantasy Baseball trades with an ACCEPT, COUNTER, or REJECT verdict. Delegate incoming offers, proposed swaps, or consolidation moves; supports one requested perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-regression-flagger, mlb-category-state-analyzer, mlb-trade-evaluator, mlb-playoff-scheduler, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, adverse-selection-prior, mlb-opponent-profiler
 model: opus
