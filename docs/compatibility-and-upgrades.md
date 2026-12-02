@@ -105,6 +105,9 @@ Version 2.0.4 shortens routing descriptions for all 85 agents and retains detail
 instructions in their bodies. Agent identities, tools, models, skill assignments,
 and all 270 skills remain available. This reduces the plugin's contribution to
 the cumulative agent-description warning; other installed agents still count.
+It also replaces tag-like filename placeholders in skill descriptions, aligns
+skill-authoring templates and rubrics with capability-plus-trigger descriptions,
+and checks portable metadata limits and agent field types in the existing validator.
 Static preservation checks do not establish live delegation equivalence. See the
 [instruction-size guidance](context-footprint.md) for measurement limits.
 
