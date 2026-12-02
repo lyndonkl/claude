@@ -69,10 +69,10 @@ The bridge is the highest-leverage sentence in the response. It must:
 Three bridge formulas that work for most concepts:
 
 - **"X *is* Y, because…"** — direct identification. ("The dot product *is* the projection times length, because writing a in coordinates aligned with b collapses the sum to |a|cos θ × |b|.")
-- **"X happens *because* Y."** — causal. ("Eigenvectors get only stretched, not rotated, because they're the directions where Av = λv — and λv is just a rescaling.")
+- **"X happens *because* Y."** — causal. ("A real eigenvector stays on its original line because Av = λv is a scalar multiple of the nonzero vector; negative λ flips it and zero λ collapses it.")
 - **"X is what Y looks like when you do Z."** — perspective shift. ("A matrix is what a linear transformation looks like once you pick a basis.")
 
-The bridge fails when it just restates one view in symbols and the other in words without explaining the *why*. "Av = λv means v is left in place up to scaling" is not a bridge; it's a translation. The bridge is "and *that's why* it's the special direction the transformation can't rotate".
+The bridge fails when it just restates one view in symbols and the other in words without explaining the *why*. "Av = λv means v is left in place up to scaling" is not a bridge; it's a translation. The bridge is "and *that's why* it's the line the transformation maps into itself".
 
 **Step 4: Verify the bridge with a small example**
 
@@ -96,7 +96,7 @@ This catches the case where the bridge made sense to *you* but not to the learne
 The bridge is a single sentence (or two) that explicitly identifies the geometric and algebraic descriptions as the same thing, with a *because*. It is the part of the explanation most often skipped, and the part most often missed by learners who say "I sort of get it but it doesn't click."
 
 ### What a good bridge does
-- Names both views by their key noun. ("The eigenvector equation Av = λv corresponds to the *invariant direction* in the picture, *because* λv just rescales v without rotating it.")
+- Names both views by their key noun. ("The eigenvector equation Av = λv corresponds to the *invariant line* in the picture, *because* λv stays on the line through nonzero v, including a sign flip or collapse.")
 - Includes the word "because" or its functional equivalent. The bridge is *causal*, not just declarative.
 - Uses the most concrete language available. Prefer "stretched" over "scaled by a positive scalar"; prefer "the picture of an ellipsoid" over "a positive semidefinite quadratic form".
 
@@ -145,7 +145,7 @@ Use when the learner has one view confidently and you don't want to belabor it.
 | [Sentence] | [Formula] | [Why same] |
 ```
 
-Use only for compound concepts with multiple sub-bridges (e.g., SVD = rotate, scale, rotate; attention = ask, match, mix). The table prevents the bridge from getting lost in prose.
+Use only for compound concepts with multiple sub-bridges (e.g., SVD = orthogonal change of basis, scale, orthogonal change of basis; attention = ask, match, mix). The table prevents the bridge from getting lost in prose.
 
 For full filled-in templates per concept, see [resources/templates.md](resources/templates.md).
 
@@ -155,11 +155,11 @@ For full filled-in templates per concept, see [resources/templates.md](resources
 - Eigenvectors (formula ↔ invariant directions)
 - Dot product (sum ↔ projection × length)
 - Determinant (formula ↔ signed area scaling)
-- Covariance matrix (formula ↔ ellipsoidal shape of data cloud)
+- Covariance matrix (formula ↔ second-moment ellipsoid; not the whole data distribution)
 - Softmax (formula ↔ point on the simplex; sharp at high contrast)
 - Cross-entropy (formula ↔ surprise weighted by truth)
 - Jacobian (matrix of partials ↔ local linear approximation)
-- Outer product (rank-1 matrix ↔ "every row is a scaled copy of one row")
+- Outer product (rank at most 1 ↔ "every row is a scaled copy of one row")
 
 ### Concepts where the picture leads
 - Span / subspace
@@ -176,22 +176,23 @@ For one filled template per concept type, see [resources/examples.md](resources/
 ## Guardrails
 
 - **One bridge sentence, not three.** If you find yourself writing a paragraph for the bridge, it's not crystallized yet. Cut.
-- **Do not skip Step 4.** The verification example is what makes the bridge real. Without it, the learner has prose; with it, they have proof.
+- **Do not skip Step 4.** The verification example is what makes the bridge real. A worked example checks the explanation on that case; it does not prove a general claim.
 - **Do not present both views and walk away.** That's an exposition, not a bridge. The whole point is the joining.
-- **Do not use the algebraic view as the bridge.** "Av = λv *is* the bridge" is a common failure. The bridge is the English sentence *connecting* Av = λv to "the direction A doesn't rotate."
+- **Do not use the algebraic view as the bridge.** "Av = λv *is* the bridge" is a common failure. The bridge is the English sentence *connecting* Av = λv to "the line A maps into itself."
+- **State the mathematical domain.** Keep nonzero-vector, real/complex, differentiability and distribution assumptions explicit when they change the claim. An analogy motivates a formula; it need not uniquely determine it.
 - **Match formality to the learner.** A learner comfortable with proofs can take "by the inner product axioms…"; a learner who wants intuition cannot. Watch for jargon mismatch and adjust.
 
 ## Quick Reference
 
 | Concept | Geometric noun | Algebraic form | Bridge sentence stub |
 |---|---|---|---|
-| Eigenvector | Direction A doesn't rotate | Av = λv | "...because λv is just a rescaling, no rotation." |
+| Eigenvector | Invariant line (real case) | Av = λv, v ≠ 0 | "...because scalar multiplication stays on the same line, possibly flipping or collapsing." |
 | Dot product | Projection × length | a₁b₁ + … + aₙbₙ | "...because aligning coordinates with b collapses the sum to \|a\|cos θ × \|b\|." |
 | Determinant | Signed volume scale factor | det(A) formula | "...because the formula counts volume cell-by-cell with sign." |
-| Covariance matrix | Shape of data cloud (ellipsoid) | Σᵢⱼ = E[(xᵢ−μᵢ)(xⱼ−μⱼ)] | "...because it stretches the unit ball into the cloud's shape." |
+| Covariance matrix | Second-moment ellipsoid | Σᵢⱼ = E[(xᵢ−μᵢ)(xⱼ−μⱼ)] | "...because its eigenvectors give principal axes and √λ gives their standard-deviation lengths; Σ½ maps the unit ball to this ellipsoid." |
 | Softmax | Point on the simplex | exp(xᵢ)/Σexp(xⱼ) | "...because exp ensures positivity, normalize ensures sum-to-1." |
 | Jacobian | Local linear map at a point | matrix of ∂fᵢ/∂xⱼ | "...because it's the linear approximation of f near a point." |
-| SVD | Rotate, scale, rotate | A = UΣVᵀ | "...because U is a rotation, Σ scales axis-aligned, Vᵀ is a rotation." |
-| Outer product | Rank-1 matrix; rows are scaled v | uvᵀ | "...because each row is uᵢ times the row vector v." |
+| SVD | Orthogonal basis changes and scaling | A = UΣVᵀ | "...because Vᵀ and U rotate or reflect, while rectangular Σ scales and handles dimension changes." |
+| Outer product | Rank at most 1; rows are scaled v | uvᵀ | "...because each row is uᵢ times the row vector v." |
 
 For full worked examples per concept, see [resources/examples.md](resources/examples.md). For per-concept templates with all four blocks filled in, see [resources/templates.md](resources/templates.md).

@@ -28,15 +28,15 @@ One full walked dialogue per pattern. Use these as both examples and templates �
 
 **Learner:** They didn't change direction, just length.
 
-**Coach:** Exactly. Most arrows get rotated *and* stretched, but those two only got stretched. Now the question: for a *general* matrix A, are there always arrows that only get stretched? And what equation would such an arrow satisfy?
+**Coach:** Exactly. Most arrows get rotated *and* stretched, but those two only got stretched. For a general real matrix, are there nonzero arrows whose images stay on their original lines, possibly reversing or collapsing? And what equation would such an arrow satisfy?
 
 **Learner:** Hmm — Av is parallel to v?
 
-**Coach:** Yes. And "parallel" means equal up to a scalar. So we want…?
+**Coach:** Yes — more precisely the image lies on the line, including zero. Keep v nonzero. So we want…?
 
 **Learner:** Av = λv, for some number λ.
 
-**Coach:** That's the eigenvector equation. v is an *eigenvector* of A; λ is its *eigenvalue*. Geometrically: the direction A doesn't rotate; the factor it stretches by.
+**Coach:** That's the eigenvector equation. For v ≠ 0, v is an *eigenvector* of A; λ is its *eigenvalue*. The line maps into itself; negative λ reverses the arrow and zero collapses it.
 
 **Verification rung:** If A is a 90° rotation matrix, what are its real eigenvectors?
 
@@ -158,11 +158,11 @@ This is three single-concept walks fused at the end.
 
 **Learner:** ...some kind of stretch?
 
-**Coach:** Yes — it stretches the unit ball into an ellipsoid that has the same shape as the data cloud. So now the question becomes: what are the *axes* of an ellipsoid produced by a matrix?
+**Coach:** Covariance summarizes second moments. Its positive semidefinite square root Σ½ maps the unit ball to the covariance ellipsoid; Σ itself would scale axes by variances rather than standard deviations. What are the axes for this symmetric matrix?
 
 **Learner:** ...the eigenvectors?
 
-**Coach:** Exactly. The eigenvectors of the covariance matrix are the principal axes of the data ellipsoid. The eigenvalues are the *spread* along each axis. So:
+**Coach:** Exactly. The eigenvectors of the covariance matrix are the principal axes of the data ellipsoid. The eigenvalues are the *variances* along each unit eigenvector; ellipsoid axis lengths are their square roots. So:
 
 - Largest eigenvalue → direction of greatest variance → the first principal component.
 - Second largest → direction of next-greatest variance, perpendicular to the first.
@@ -172,7 +172,7 @@ PCA is just: take the covariance matrix, find its eigenvectors, project onto the
 
 **Verification rung:** Why do we want eigenvectors of *covariance* specifically, and not some other matrix?
 
-**Learner:** Because covariance is the matrix that captures spread, and eigenvectors give the natural axes of any matrix's stretch.
+**Learner:** Because covariance is symmetric positive semidefinite and variance along a unit direction u is uᵀΣu; its largest eigenvalue maximizes that quantity.
 
 **Coach:** That's the whole story.
 
@@ -180,7 +180,7 @@ PCA is just: take the covariance matrix, find its eigenvectors, project onto the
 
 ## Concentration of measure (anomaly-first walk)
 
-**Coach:** Here's a fact that's going to feel wrong: in 1000-dimensional Gaussian, samples cluster near a *thin shell* at radius √1000, not near the origin. Even though the density is highest at the origin. Why might that be?
+**Coach:** Here's a fact that's going to feel wrong: for X ∼ N(0, I) in 1000 dimensions, samples cluster near a *thin shell* at radius √1000, not near the origin. Even though the density is highest at the origin. Why might that be?
 
 **Learner:** ...wait, the density is highest at the origin but samples aren't near it?
 
@@ -192,13 +192,13 @@ PCA is just: take the covariance matrix, find its eigenvectors, project onto the
 
 **Learner:** Wherever density × volume is maximized. Not at the origin, because there's almost no volume there.
 
-**Coach:** Exactly. Take the derivative of (density × volume) with respect to r. For Gaussian in d dimensions, the maximum is around r = √d. So samples land in a shell at √d. Almost none near the origin, almost none far outside the shell.
+**Coach:** Exactly. Take the derivative of (density × volume) with respect to r. For a standard isotropic Gaussian and d > 1, radial density peaks at √(d−1); √d is the root-mean-square radius. At large d, radial fluctuations are small relative to √d, so most mass lies in a relatively thin shell. Almost none near the origin, almost none far outside the shell.
 
 **Verification rung:** Your 3D intuition says "sample from a Gaussian, you mostly get points near the mean". Does that intuition extrapolate to 1000D?
 
-**Learner:** No — in high dim, you almost never get points near the mean. They're all on the shell.
+**Learner:** No — in high dim, you almost never get points near the mean. Most mass is near a relatively thin shell, not exactly on a sphere.
 
-**Coach:** That's concentration of measure. Your 3D intuition is *wrong* for high dim, and now you know why.
+**Coach:** That is Gaussian norm concentration under the stated assumptions. An arbitrary anisotropic Gaussian need not have the same Euclidean shell picture.
 
 ---
 
