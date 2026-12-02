@@ -37,6 +37,14 @@ Unit Economics Analysis Progress:
 
 **Step 1: Define the unit**
 
+Record the unit, cohort, currency, acquisition window and revenue/churn period before
+calculating. Compare per-customer LTV with per-customer CAC for that same population;
+never compare cohort totals with unit amounts. Missing inputs stay unassessed, not zero.
+With no acquired customers, CAC is undefined; with zero observed churn, do not infer an
+infinite lifetime. Use a stated finite observed horizon and label any modeled tail.
+A nonpositive gross-profit denominator has no finite simple payback estimate. Ask for the
+missing period/cohort data or state the limitation before making growth recommendations.
+
 What is your unit of analysis? (Customer, product SKU, transaction, subscription). See [resources/template.md](resources/template.md#unit-definition-template).
 
 **Step 2: Calculate CAC**
@@ -86,7 +94,7 @@ Validate using [resources/evaluators/rubric_financial_unit_economics.json](resou
 
 **Pattern 4: Freemium / PLG (Product-Led Growth)**
 - **Key metrics**: Free-to-paid conversion rate, time to convert, paid user LTV, blended CAC
-- **Calculation**: Blended LTV = (Free users × Conversion % × Paid LTV) - (Free user costs)
+- **Calculation**: Blended LTV per acquired free user = (Conversion fraction × Paid LTV) - expected lifetime free-service cost per acquired free user
 - **Benchmarks**: Conversion ≥2%, Time to convert <90 days, Paid LTV/CAC ≥4:1
 - **Levers**: Increase conversion rate (improve product, optimize paywall), reduce time to value, lower CAC via virality
 - **When**: Product-led growth, freemium model, viral product
@@ -112,9 +120,9 @@ Validate using [resources/evaluators/rubric_financial_unit_economics.json](resou
 
 6. **Analyze at channel level**: Blended metrics hide the truth. CAC and LTV vary by channel (paid search vs. referral vs. content). Break down separately to optimize spend.
 
-7. **Retention drives LTV exponentially**: Improving monthly churn from 5% to 4% increases LTV by 25%. Retention improvements typically matter more than acquisition improvements.
+7. **LTV is inversely proportional to constant churn in the simple model**: Improving monthly churn from 5% to 4% increases LTV by 25%. Retention improvements typically matter more than acquisition improvements.
 
-8. **Gross margin floor**: SaaS needs >=60% gross margin, e-commerce >=40%, to be viable. Low margin means even high LTV/CAC ratios yield poor cash flow.
+8. **Benchmark context**: The ranges below are illustrative heuristics, not universal viability floors or automatic scaling rules. Assess cohort evidence, overhead, acquisition capacity and available cash before recommending growth.
 
 **Common pitfalls:**
 
@@ -142,11 +150,12 @@ LTV/CAC Ratio = Lifetime Value ÷ Customer Acquisition Cost
 
 Payback Period (months) = CAC ÷ (Monthly Revenue × Gross Margin %)
 
-CAC Payback (months) = S&M Spend ÷ (New ARR × Gross Margin %)
+CAC Payback (months) = 12 × Acquisition S&M Spend ÷ (New-customer ARR × Gross Margin %)
 
 Gross Margin % = (Revenue - COGS) ÷ Revenue
 
-Customer Lifetime (months) = 1 ÷ Monthly Churn Rate
+Customer Lifetime (months, constant-churn model) = 1 ÷ Monthly Customer Churn Rate
+  (requires positive churn; monthly ARPU and churn must use the same period)
 
 MRR (Monthly Recurring Revenue) = Sum of all monthly subscriptions
 
@@ -156,6 +165,11 @@ ARPU (Average Revenue Per User) = Total Revenue ÷ Total Users
 
 NRR (Net Revenue Retention) = (Starting ARR + Expansion - Contraction - Churn) ÷ Starting ARR
 ```
+
+The ARR payback formula annualizes revenue regardless of whether acquisition spend was
+measured over a month, quarter or year. Match that spend to the acquired cohort, with a
+documented sales-cycle lag if needed; do not include existing-customer expansion ARR in a
+new-customer CAC calculation. See [the worked period check](resources/methodology.md#cash-efficiency-metrics).
 
 **Benchmarks (varies by stage and industry):**
 

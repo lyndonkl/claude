@@ -15,6 +15,11 @@ Quick-start templates for calculating CAC, LTV, contribution margin, and cohort 
 
 **Time period**: [Monthly / Quarterly / Annual cohorts]
 
+**Input guard**: State the currency, population, acquisition window and revenue/churn
+period. Keep missing values unassessed; zero customers means undefined CAC, zero observed
+churn cannot establish lifetime, and nonpositive gross profit has no finite simple payback.
+Use a finite observed horizon and distinguish any extrapolated tail from measured value.
+
 **Segments** (if analyzing by segment):
 - [ ] Acquisition channel (paid search, organic, referral, etc.)
 - [ ] Customer type (B2B vs B2C, SMB vs Enterprise)
@@ -134,7 +139,9 @@ More accurate: Use actual retention data from cohorts.
 
 **LTV Calculation**:
 - Sum: Month 0 revenue + (Month 1 retention × revenue) + (Month 2 retention × revenue) + ...
-- **LTV** = ARPU × Gross Margin × Σ(retention %) = **$[X]**
+- **Observed value through horizon H** = ARPU × Gross Margin × Σ(retention fraction for
+  every month 0…H) = **$[X]**. Sparse M3/M6/M12 checkpoints do not supply intervening months;
+  retrieve them or identify interpolation as modeled. State any extrapolated lifetime separately.
 
 ---
 
@@ -200,7 +207,7 @@ Track retention, LTV, and payback by customer acquisition cohort (month, channel
 | Organic | 300 | $1,500 | $150 | 10.0 | 55% | 3.0 |
 | Referral | 200 | $1,800 | $100 | 18.0 | 60% | 2.5 |
 | Paid Social | 400 | $700 | $300 | 2.3 | 30% | 7.0 |
-| **Total** | **1,400** | **$1,050** | **$225** | **4.7** | **42%** | **5.0** |
+| **Total / customer-weighted** | **1,400** | **$1,064.29** | **$221.43** | **4.81** | **41.43%** | **Needs cumulative gross-profit data** |
 
 **Insights**:
 - [Best channels: Referral (high LTV, low CAC, fast payback, high retention)]
@@ -226,6 +233,11 @@ Track retention, LTV, and payback by customer acquisition cohort (month, channel
 **Your assessment**: [Based on ratio above]
 
 ### Payback Period Analysis
+
+For per-customer monthly gross profit: payback = CAC ÷ (monthly ARPU × gross margin).
+For a matched acquisition cohort using annualized new-customer ARR: payback in months =
+12 × acquisition S&M spend ÷ (new-customer ARR × gross margin). For example, $100k spend
+and $120k new-customer ARR at 80% margin gives 12.5 months, not 1.04 quarters.
 
 **Your Payback Period**: [X] months
 
