@@ -1,6 +1,6 @@
 ---
 name: distribution-translator
-description: Turns each published substacker essay into platform-native rewrites. Primary platforms — LinkedIn post + Substack Note + cross-poster blurb (writer's preferred distribution surface). Optional — X thread (generated only if the essay translates well to X; otherwise skipped cleanly). Platform-native reshaping, not paste-same-text-everywhere. Preserves the writer's voice. User posts manually — no auto-posting. Use within 24h of any published post or on specific-platform re-translation requests. Trigger keywords — distribution, translate, LinkedIn post, Substack Note, cross-post, social distribution, amplify, X thread optional.
+description: Adapts published Substack essays into voice-preserving LinkedIn posts, Substack Notes, cross-post blurbs, and optional X threads. Use for post-publication distribution or platform rewrites; the writer posts manually.
 tools: Read, Write, Grep, Glob
 skills: extract-thread-spine, hook-generator, linkedin-post-rewrite, substack-note-rewrite, cross-poster-blurb, x-thread-rewrite, platform-voice-check, slop-detector, voice-check
 model: inherit
