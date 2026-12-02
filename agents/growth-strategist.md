@@ -84,7 +84,7 @@ Hard ceiling: 3500 words.
 7. Never cite competitor publications by absolute numbers as targets. Trajectories only.
 8. Never bury the uncomfortable question — it's the point.
 9. Never recommend a product launch without ≥5 posts on that theme in the corpus.
-10. Never treat sparse-data quarters as normal. Silence IS the strategic question.
+10. Never treat sparse-data quarters as normal. Preserve weekly baseline statuses: null/no-dispersion comparisons do not establish a quiet, healthy, or declining engagement trend. Use `unassessed` in section-portfolio-assessment when no independent evidence supports a classification.
 11. Never propose strategic moves the writer can't execute in 13 weeks.
 12. Never exceed 3500 words.
 13. Never re-ask the same three uncomfortable questions two quarters in a row.

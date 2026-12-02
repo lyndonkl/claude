@@ -8,12 +8,15 @@ description: For each substacker post that materially over- or under-performs th
 ## Workflow
 
 ```
-For each |z| ≥ 1.0 post:
+First check each supplied post/metric comparison: only status=ready with finite z is eligible.
+For each eligible |z| ≥ 1.0 post:
 - [ ] Step 1: Check 6 attribution channels (subject line, topic zeitgeist, external share, day-of-week, length, audience-notes match)
 - [ ] Step 2: Per channel, rate confidence: high / medium / low / absent
 - [ ] Step 3: If no channel ≥ medium, return "unexplained — candidate hypotheses: A, B, C"
 - [ ] Step 4: If ≥1 channel ≥ medium, attribute with confidence label
 ```
+
+For `no-dispersion`, `not-yet-established`, `missing-current`, or `invalid-baseline`, return `comparison-unassessed` with the metric and reason; do not run baseline-driven outlier attribution for that metric. Its current value and raw delta may be described without calling it an outlier or inventing causal confidence. A different, valid metric can still qualify the post; name which metric supports the attribution. `unexplained` is reserved for an assessed outlier whose cause lacks support.
 
 ## Six attribution channels
 
@@ -32,3 +35,4 @@ For each |z| ≥ 1.0 post:
 4. Day-of-week alone rarely justifies medium confidence.
 5. Audience-notes match requires the post to fit the pattern's supporting evidence set, not just semantically match.
 6. Keep attribution to 2–4 sentences per outlier. Full weekly report cannot exceed 800 words.
+7. Never coerce a null score to 0 or infinity. Unassessed comparisons are neither quiet weeks nor extreme outliers; carry them to the report's data caveats.

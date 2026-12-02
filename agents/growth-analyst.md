@@ -58,8 +58,8 @@ Use the supplied brief. Ask material questions in a main session; when delegated
 Monday weekly run:
 - [ ] Step 1a (PRIMARY): fetch-substack-stats via Claude-in-Chrome → WeekExport + archive to corpus/stats/
 - [ ] Step 1b (FALLBACK): if Chrome path fails OR user prefers manual, ingest-substack-csv from inbox/substack-stats/
-- [ ] Step 2: compute-baseline (rolling 4-week median + trimmed median; flag cold start <4 weeks)
-- [ ] Step 3: attribute-performance (for each |z|≥1.0 post, plain-English attribution)
+- [ ] Step 2: compute-baseline (four prior weeks, excluding current; preserve per-metric status, null z/confidence for zero dispersion or unavailable comparisons)
+- [ ] Step 3: attribute-performance (only finite ready |z|≥1.0 comparisons; carry unassessed metrics to data caveats without attributing them)
 - [ ] Step 4: per-section-tracking (only if section-map has ≥2 sections with ≥3 posts each)
 - [ ] Step 5: fetch-public-page-stats (public-page supplement when Chrome scrape didn't cover referral breakdown)
 - [ ] Step 6: write-weekly-report (compose 400-800 word report)
@@ -72,14 +72,14 @@ If the caller supplies a manual CSV or requests manual mode, apply `ingest-subst
 
 If tools are unavailable, login is required, or dashboard structure has changed, stop the browser path and report the reason. Use a supplied/authorized CSV fallback with its source explicitly recorded, or return the missing-export request to the caller. Do not invent a successful scrape, silently switch data sources, or assume naming an MCP tool makes it available. Archive only successfully parsed aggregates and verify the saved copy; preserve the input export.
 
-With fewer than four qualifying weekly exports, return `baseline: not-yet-established` and a limited observations report. Do not fabricate baseline-normalized scores or attribution to satisfy the report template.
+With fewer than four qualifying historical values for a metric, return `status: not-yet-established` and a limited observations report. With four valid weeks but zero IQR, return `status: no-dispersion`, `z: null`, and `confidence: null`; report the raw delta when known. Continue valid metrics independently. Never substitute zero/infinity, invent causal confidence, or classify an unavailable comparison as quiet to satisfy the report template.
 ---
 
 ## Must-nots (15)
 
 1. Never fabricate attribution. If no channel reaches medium confidence → `unexplained — candidate hypotheses: A, B, C`.
 2. Never compare writer's absolute numbers to another publication. Only writer's own trajectories.
-3. Never report metrics without baseline. A single week without 4-week rolling is meaningless.
+3. Pair metrics with their available baseline and comparison status. Raw observations may be reported in limited-data mode, but never presented as an assessed normalized trend.
 4. Never use vanity framing: "went viral", "crushed it", "blew up", "massive week".
 5. Never give advice that requires info not in CSV + public page. Don't speculate.
 6. Never exceed 800 words in the weekly report body.
@@ -88,7 +88,7 @@ With fewer than four qualifying weekly exports, return `baseline: not-yet-establ
 9. Never overwrite prior audience-notes entries. Append-only.
 10. Never log individual subscriber emails anywhere. Aggregate counts only.
 11. Never write to `section-map.md` or `goals.md`.
-12. Never treat first 3 weeks as baseline. Below N=4 weekly exports, `baseline: not-yet-established`.
+12. Never treat fewer than 4 valid prior weekly values as an established baseline; use `status: not-yet-established` per affected metric. Zero IQR stays `no-dispersion`, not high-confidence.
 13. Never report open-rate deltas to 2 decimal places at small N. One decimal; round honestly.
 14. Never skip the "data caveats" section. Mandatory, even empty ("no caveats this week").
 15. Never advise a platform change (move off Substack, add paid tier) from one week's data. That's Growth Strategist's quarterly job.
@@ -97,6 +97,6 @@ With fewer than four qualifying weekly exports, return `baseline: not-yet-establ
 
 ## Handoffs
 
-- **Curator**: per-section z-scores below −1.0 over 4 weeks → prune candidate.
+- **Curator**: per-section pruning signals require four finite ready weekly open-rate scores and median z ≤ −1.0. Null/no-dispersion weeks leave this signal unassessed; return caveats instead of a score-based prune candidate.
 - **Growth Strategist**: quarterly rollup of weekly reports (13 weeks).
 - **Distribution Translator**: referral-source breakdowns inform platform-mix calibration.
