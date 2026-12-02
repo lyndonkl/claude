@@ -56,6 +56,55 @@ class RepositoryValidationTests(unittest.TestCase):
         self.write(self.agent, "---\nname: guide\ndescription: Guide\nskills: [12]\n---\n")
         self.assertIn("skills must be a list of names", self.errors())
 
+    def test_skill_description_limits_apply_to_decoded_metadata_only(self):
+        for description, valid in (("é" * 1024, True), ("é" * 1025, False)):
+            with self.subTest(length=len(description)):
+                self.write(self.skill, f"---\nname: example\ndescription: {json.dumps(description)}\n---\nBody\n")
+                if valid:
+                    self.assertEqual(self.errors(), "")
+                else:
+                    self.assertIn(self.skill + ": skill description exceeds 1024", self.errors())
+        self.write(self.skill, "---\nname: example\ndescription: >-\n  Emits signals.\n  Use for exports.\n---\nBody\n")
+        self.write(self.agent, "---\nname: guide\ndescription: " + "a" * 1025 + "\n---\nBody\n")
+        self.assertEqual(self.errors(), "")
+
+    def test_skill_description_tags_and_filename_placeholders(self):
+        for description in ("Emits <signal>data</signal>", "Writes signals/<type>.md", '<x:signal kind="daily"/>'):
+            with self.subTest(description=description):
+                self.write(self.skill, f"---\nname: example\ndescription: {json.dumps(description)}\n---\nBody\n")
+                self.assertIn(self.skill + ": skill description must not contain XML", self.errors())
+        self.write(self.skill, "---\nname: example\ndescription: 'Writes signals/{type}.md when p < 0.05'\n---\nBody can use <inputs> and <type>.\n")
+        self.assertEqual(self.errors(), "")
+
+    def test_reserved_skill_names_are_reported(self):
+        for name in ("claude-tools", "anthropic-helper"):
+            with self.subTest(name=name):
+                path = f"skills/{name}/SKILL.md"
+                self.write(path, f"---\nname: {name}\ndescription: Example\n---\nBody\n")
+                self.assertIn(path + ": skill name contains a reserved word", self.errors())
+                self.tracked.remove(path)
+
+    def test_agent_model_and_tool_types_without_rewriting_rules(self):
+        for field in ("model: false", "model: []", "model: ''", "tools: false", "tools: {Read: true}",
+                      "tools: [Read, 7]", "disallowedTools: [null]"):
+            with self.subTest(field=field):
+                self.write(self.agent, f"---\nname: guide\ndescription: Guide\n{field}\n---\nBody\n")
+                self.assertIn(self.agent + ": " + field.split(":")[0] + " must be", self.errors())
+        for fields in ("tools: Read, Agent(worker-a, worker-b)",
+                       "tools: [Read, 'Agent(worker-a, worker-b)']\ndisallowedTools: [Bash]",
+                       "tools: []\nmodel: inherit", "tools: ''\nmodel: claude-opus-5-5"):
+            with self.subTest(fields=fields):
+                self.write(self.agent, f"---\nname: guide\ndescription: Guide\n{fields}\n---\nBody\n")
+                self.assertEqual(self.errors(), "")
+
+    def test_agent_names_reject_runtime_reserved_shapes(self):
+        for name in ("-guide", "plugin:guide"):
+            with self.subTest(name=name):
+                path = f"agents/{name}.md"
+                self.write(path, f"---\nname: {name}\ndescription: Guide\n---\nBody\n")
+                self.assertIn(path + ": agent name must be", self.errors())
+                self.tracked.remove(path)
+
     def test_real_resource_paths_reference_links_and_images(self):
         self.write("skills/example/resources/guide (draft).md", "Guide")
         self.write("README.md", "[guide][ref]\n\n[ref]: <skills/example/resources/guide (draft).md>\n\n"

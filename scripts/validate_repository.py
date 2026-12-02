@@ -16,6 +16,7 @@ import yaml
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---[ \t]*(?:\n|$)", re.S)
 RETIRED = re.compile(r"readability-check|readability_hook|READABILITY_HOOK_", re.I)
+XML_TAG = re.compile(r"</?[A-Za-z_][A-Za-z0-9_.:-]*(?:\s[^<>]*)?/?>")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 EXCEPTIONS = "scripts/validation-link-exceptions.json"
 
@@ -113,6 +114,35 @@ def validate(root, tracked):
                     errors.append(f"{path}: name must match {expected!r} (repository convention)")
                 if path not in agents and not re.fullmatch(r"[a-z0-9-]{1,64}", expected):
                     errors.append(f"{path}: skill name must use 1–64 lowercase letters, digits, or hyphens")
+                # Anthropic's portable skill-authoring contract is stricter than
+                # Claude Code's tolerant loader. Apply these limits to skills,
+                # not agent descriptions or Markdown bodies.
+                # https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#skill-structure
+                if path not in agents:
+                    if any(word in expected for word in ("anthropic", "claude")):
+                        errors.append(f"{path}: skill name contains a reserved word (anthropic or claude)")
+                    description = meta.get("description")
+                    if isinstance(description, str):
+                        if len(description) > 1024:
+                            errors.append(f"{path}: skill description exceeds 1024 characters")
+                        if XML_TAG.search(description):
+                            errors.append(f"{path}: skill description must not contain XML-style tags; use brace placeholders")
+                else:
+                    # https://code.claude.com/docs/en/sub-agents#frontmatter-reference
+                    name = meta.get("name")
+                    if isinstance(name, str) and (len(name) > 256 or name.startswith("-") or ":" in name):
+                        errors.append(f"{path}: agent name must be at most 256 characters, not start with '-', and not contain ':'")
+                    if "model" in meta and (not isinstance(meta["model"], str) or not meta["model"].strip()):
+                        errors.append(f"{path}: model must be a non-empty string")
+                    # Both scalar and YAML-list forms are supported. Do not split
+                    # tool rules on every comma: Agent(a, b) is one entry.
+                    for key in ("tools", "disallowedTools"):
+                        if key not in meta:
+                            continue
+                        value = meta[key]
+                        if not (isinstance(value, str) or
+                                isinstance(value, list) and all(isinstance(item, str) and item.strip() for item in value)):
+                            errors.append(f"{path}: {key} must be a string or a list of non-empty strings")
                 if path in agents and "skills" in meta:
                     refs = meta["skills"]
                     if isinstance(refs, str):
