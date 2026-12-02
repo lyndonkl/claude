@@ -194,7 +194,7 @@ Decision 1: [Invest $100k or Don't]
 - **Without info**: EV of optimal strategy under uncertainty.
 - **EVPI** = EV(with info) - EV(without info).
 
-**Interpretation**: Maximum you'd pay to eliminate uncertainty. If actual cost of info < EVPI, worth buying (run experiment, hire consultant, do research).
+**Interpretation**: Maximum you'd pay to eliminate uncertainty. For imperfect information, cost below EVPI is necessary but not sufficient: compute expected value of sample information (EVSI) using its reliability and the decisions it changes, then compare EVSI with the information cost.
 
 **Partial information**: If info is imperfect (e.g., test with 80% accuracy), use Bayes theorem to update probabilities, calculate EV with updated beliefs, subtract cost of test.
 
@@ -224,24 +224,24 @@ Decision 1: [Invest $100k or Don't]
 
 ### Utility Functions
 
-**Utility** U(x): Subjective value of outcome x. For risk-averse agents, U is concave (diminishing marginal utility).
+**Utility** U(w): Subjective value of final wealth w = W₀ + v, where W₀ is stated starting wealth and v is net payoff. For risk-averse decision-makers, use an increasing concave utility. If W₀ or preference parameters are missing, elicit them or report that EU is unassessed; do not invent them to force a ranking.
 
 **Common functions**:
-- **Linear**: U(x) = x. Risk-neutral (EU = EV).
-- **Square root**: U(x) = √x. Moderate risk aversion.
-- **Logarithmic**: U(x) = log(x). Strong risk aversion (common in economics).
-- **Exponential**: U(x) = -e^(-ax). Constant absolute risk aversion (CARA), parameter a = risk aversion coefficient.
+- **Linear**: U(w) = w. Risk-neutral (EU = W₀ + EV; same ranking).
+- **Square root**: U(w) = √w, defined for w≥0.
+- **Logarithmic**: U(w) = log(w), defined for w>0.
+- **Exponential**: U(w) = -e^(-aw), defined for real w with a>0. Constant absolute risk aversion (CARA); elicit a and state its monetary units.
 
-**Expected Utility**: EU = Σ (p_i × U(v_i)). Choose option with highest EU.
+**Expected Utility**: EU = Σ (p_i × U(W₀ + v_i)). Verify every final wealth lies in the chosen domain before calculating. Choose the feasible option with highest EU, subject to stated risk constraints.
 
-**Certainty Equivalent** (CE): The guaranteed amount you'd accept instead of the gamble. Solve: U(CE) = EU. For risk-averse agents, CE < EV.
+**Certainty Equivalent** (CE): The guaranteed amount you'd accept instead of the gamble. Net-payoff CE = U⁻¹(EU) − W₀. For an increasing concave utility, CE≤EV; equality can occur for a certain payoff.
 
 **Risk Premium**: RP = EV - CE. How much you'd pay to eliminate risk.
 
-**Example**: Gamble: 50% $100k, 50% $0. EV = $50k.
+**Illustrative domain-valid example**: Assume W₀=$0 for this arithmetic illustration only; gamble pays 50% +$100k and 50% $0. EV=$50k.
 - If U(x) = √x, then EU = 0.5 × √100k + 0.5 × √0 = 0.5 × 316.2 = 158.1.
 - CE: √CE = 158.1 → CE = 158.1² = $25k.
-- RP = $50k - $25k = $25k. Would pay up to $25k to avoid gamble, take guaranteed $50k instead.
+- RP = $50k - $25k = $25k. The gamble is equivalent under this utility to a guaranteed $25k net payoff. The $25k gap from EV is the risk premium; it is not permission to subtract a fee inside nonlinear utility without recalculating.
 
 ### Calibrating Your Utility Function
 
@@ -319,7 +319,7 @@ Decision 1: [Invest $100k or Don't]
 
 ### Correlation and Diversification
 
-**Independent outcomes**: If portfolio of uncorrelated bets, variance decreases with N (Var_portfolio = Var_single / N). Diversification works.
+**Independent equal-variance outcomes**: For the average of N equally weighted bets, Var(average)=Var_single/N. For their unscaled total, Var(sum)=N×Var_single. State positions/weights; do not use the average formula for a portfolio total.
 
 **Correlated outcomes**: If outcomes move together (economic downturn hurts all investments), correlation reduces diversification benefit. Model dependencies (correlation coefficient, copulas).
 
@@ -334,7 +334,7 @@ Decision 1: [Invest $100k or Don't]
 2. Sample randomly from each distribution (draw one value per variable).
 3. Calculate outcome (payoff) for that sample.
 4. Repeat 10,000+ times.
-5. Analyze results: Mean = EV, percentiles = confidence intervals (5th-95th), plot histogram.
+5. Analyze results: Mean = EV, 5th–95th percentiles = a central 90% modeled outcome interval, not a confidence interval for the mean, plot histogram.
 
 **Pros**: Captures full uncertainty, no need for discrete scenarios, provides distribution of outcomes.
 
