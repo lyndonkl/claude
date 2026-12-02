@@ -1,6 +1,7 @@
 # Cleanup batch review index
 
-The November 30, 2026 batch contains **33 new PRs plus the existing #98**.
+The November 30, 2026 batch, including the December 1 MIT follow-up, contains
+**34 new PRs plus the existing #98**.
 All are left open for maintainer review and merge; auto-merge is disabled.
 This file, delivered by [#105](https://github.com/lyndonkl/claude/pull/105), is the single index for scope and merge order.
 Each linked PR exposes its exact diff, current head, and live CI checks.
@@ -32,7 +33,7 @@ only and can also merge at any time.
 | [#123](https://github.com/lyndonkl/claude/pull/123) | Static context-size measurement and regression tests | Independent; targets main |
 | [#124](https://github.com/lyndonkl/claude/pull/124) | World Cup methods and artifact gates | Independent; targets main |
 | [#126](https://github.com/lyndonkl/claude/pull/126) | Historical finance fixtures versus current inputs | Independent; targets main |
-| [#127](https://github.com/lyndonkl/claude/pull/127) | Attribution inventory; license remains undecided | Independent; targets main |
+| [#127](https://github.com/lyndonkl/claude/pull/127) | Attribution inventory; foundation for the MIT follow-up | Independent; targets main |
 | [#130](https://github.com/lyndonkl/claude/pull/130) | Missing research paths and failed-save handling | Independent; targets main |
 
 ## 2. Merge dependent follow-ups after their prerequisites
@@ -49,6 +50,7 @@ only and can also merge at any time.
 | [#125](https://github.com/lyndonkl/claude/pull/125) | World Cup identity, edition rules, and workspace inputs | [#124](https://github.com/lyndonkl/claude/pull/124) |
 | [#128](https://github.com/lyndonkl/claude/pull/128) | Run the 800 finance checks in CI | [#102](https://github.com/lyndonkl/claude/pull/102) |
 | [#129](https://github.com/lyndonkl/claude/pull/129) | Conference discovery descriptions: 61.8% fewer characters | [#112](https://github.com/lyndonkl/claude/pull/112) |
+| [#132](https://github.com/lyndonkl/claude/pull/132) | MIT license, plugin metadata, README, and license scope | [#127](https://github.com/lyndonkl/claude/pull/127) |
 
 Except #121, these PRs target their parent branches so review shows only the child
 change. Merge the parent first, retarget the child to main if GitHub has not done
@@ -87,9 +89,10 @@ selection before approval. This makes the final version describe what actually s
   scenarios remain **unrun** because model access is unavailable. Passing static
   checks and scripted regressions does not replace those acceptance runs. Further
   preload pruning and runtime visibility tuning require that evidence.
-- **License selection and source-specific rights review remain maintainer decisions.**
-  #127 prepares the attribution inventory and corrects the README status; it grants
-  no license or invented permissions.
+- **The maintainer selected MIT on December 1, 2026.** #127 prepares the attribution
+  inventory; #132 applies MIT to original repository material and updates the
+  licensing documentation. Source-specific rights review remains open: the MIT
+  choice does not establish permission for third-party material or adaptations.
 - Output styles remain deferred for a later collaborative design discussion.
 
 The original Q01–Q12 cleanup sequence is already merged. This batch covers the
