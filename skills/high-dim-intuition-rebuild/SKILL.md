@@ -134,7 +134,7 @@ Almost every high-dim confusion is a version of one of these.
 **True in 3D:** The nearest neighbor of a query is meaningfully closer than the others.
 **High-D noise example:** For independent isotropic points with controlled tails and suitable sample-size growth, nearest/farthest distance contrast can shrink. Structured data can retain useful neighbors.
 **Phenomenon:** Curse of dimensionality (specifically, distance concentration).
-**Why it matters:** Vanilla k-NN, vanilla similarity search, and naive distance-based clustering all degrade in high D. Check the actual data, normalization and retrieval task; learning is one way to obtain useful structure, not a universal requirement.
+**Why it matters:** Noise dimensions can reduce distance contrast for k-NN, search and clustering; evaluate the actual data and task rather than inferring failure from dimension alone. Check the actual data, normalization and retrieval task; learning is one way to obtain useful structure, not a universal requirement.
 
 ### Lie 3: "Random vectors point in random directions."
 **True in 3D:** Two random unit vectors can have any angle from 0° to 180° with reasonable probability.

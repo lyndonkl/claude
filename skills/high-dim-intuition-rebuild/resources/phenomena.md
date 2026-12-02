@@ -90,7 +90,7 @@ d=10000: min/max ratio = 0.969, mean = 141.40
 This illustrative isotropic-noise run has little relative distance contrast; structured data can behave differently.
 
 **Generalize:**
-- Vanilla k-NN, vanilla similarity search, vanilla LOF — all degrade in high D.
+- Noise dimensions can reduce distance contrast for k-NN, similarity search and LOF; useful structured data need not exhibit this failure.
 - This is *why* embedding learning matters: it introduces structure that breaks the concentration where the structure exists (semantically similar items get close), while the rest of the space stays concentrated (semantically unrelated items stay far).
 - Use the embedding model's intended metric and validate it on the task. Norm may carry information; cosine is not inherently superior.
 
@@ -184,7 +184,7 @@ Past d = 10, you essentially never sample inside the ball.
 
 **The phenomenon:** Manifold hypothesis. Some datasets concentrate near lower-dimensional structure. Its dimension depends on the data, scale, noise and estimator; the manifold hypothesis is an approximation to test.
 
-**Mechanism:** Most of the 150,528-dim space corresponds to *noise images* — uniform random pixel values. Natural images form an extremely small subset, parameterized by a much smaller number of latent factors (object identity, pose, lighting, texture, etc.). The set of "natural images" is a low-dim curved surface (a manifold) inside the huge ambient pixel space.
+**Mechanism:** Most of the 150,528-dim space corresponds to *noise images* — uniform random pixel values. Natural images form an extremely small subset, parameterized by a much smaller number of latent factors (object identity, pose, lighting, texture, etc.). A lower-dimensional manifold can approximate some image collections at a chosen resolution and noise scale; this is a modeling hypothesis, not an identity for all natural images.
 
 **Correct picture:** A high-dimensional image collection may admit a lower-dimensional approximation; do not assign 50–200 degrees of freedom without an applicable measurement. Lower-dimensional structure is one possible inductive bias, not a necessary condition for all learning.
 

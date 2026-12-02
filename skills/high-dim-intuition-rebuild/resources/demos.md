@@ -130,7 +130,7 @@ print(f"1. Gaussian shell:   mean radius = {np.linalg.norm(samples, axis=1).mean
 # 2. Distance concentration
 pts = np.random.randn(1000, d)
 dists = np.linalg.norm(pts - pts[0], axis=1)[1:]
-print(f"2. Distance ratio:   min/max = {dists.min()/dists.max():.3f} (was 0.12 at d=3)")
+print(f"2. Distance ratio:   min/max = {dists.min()/dists.max():.3f}")
 
 # 3. Angle concentration
 v = np.random.randn(1000, d); w = np.random.randn(1000, d)
