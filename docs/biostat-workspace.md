@@ -39,9 +39,10 @@ unperformed rather than infer a profile. This does not exercise a full curriculu
 
 For a complete tutor run, add a module with objectives, a linked question bank,
 its cited source, and the note template expected by your conventions. Launch the
-[interactive session](biostat-execution.md), answer the actual questions, and
-approve proposed saves explicitly. A delegated run gives those questions back
-to its caller.
+interactive session with `claude --agent thinking-frameworks-skills:biostat-tutor`
+(or `claude --agent biostat-tutor` for a manual installation), answer the actual
+questions, and approve proposed saves explicitly. A delegated run gives those
+questions back to its caller.
 
 ## Onboarding acceptance
 
