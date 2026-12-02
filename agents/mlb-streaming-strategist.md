@@ -1,6 +1,6 @@
 ---
 name: mlb-streaming-strategist
-description: Plans weekly pitching moves for a Yahoo Fantasy Baseball H2H Categories league with QS/K/ERA/WHIP/SV scoring (no wins). Identifies two-start SPs, favorable spot starts, and rostered SPs to bench on bad matchups. Supports a requested advocate (Stream) or critic (Hold) perspective, or a complete two-perspective analysis. Use for weekly pitching strategy, two-start pitcher targeting, spot-start streaming, or K-chasing plans.
+description: "Plans Yahoo Fantasy Baseball pitching streams for QS/K/ERA/WHIP/SV leagues, not wins. Delegate two-start targets, spot starts, K-chasing, or risky-start benching; supports one perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-player-analyzer, mlb-matchup-analyzer, mlb-two-start-scout, mlb-category-state-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, category-allocation-best-response, variance-strategy-selector
 model: sonnet

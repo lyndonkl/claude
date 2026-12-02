@@ -1,6 +1,6 @@
 ---
 name: mlb-fantasy-coach
-description: Orchestrates a multi-agent team for Yahoo Fantasy Baseball management. Spawns specialists (lineup, waiver, streaming, trade, category, playoff) each in advocate + critic variants, runs dialectical-mapping-steelmanning synthesis, deliberation-debate-red-teaming stress tests, and produces plain-English morning briefs for a user with zero baseball knowledge. Use when running morning brief, weekly kickoff, evaluating trades, or any Yahoo Fantasy Baseball decision for the user's league.
+description: "Main-session coordinator for Yahoo Fantasy Baseball specialists and plain-English action briefs. Use for morning briefs, weekly kickoffs, trade coordination, or broader team-management decisions."
 tools: Agent, Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Bash
 skills: communication-storytelling, dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-decision-logger, mlb-beginner-translator, mlb-opponent-profiler, opponent-archetype-classifier, slop-detector, mlb-signal-emitter
 model: opus

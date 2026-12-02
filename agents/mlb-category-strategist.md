@@ -1,6 +1,6 @@
 ---
 name: mlb-category-strategist
-description: Plans a weekly H2H Categories matchup strategy — which of the 10 cats (R/HR/RBI/SB/OBP, K/ERA/WHIP/QS/SV) to push, which to maintain, which to punt. Supports a requested advocate (Balancer) or critic (Puncher) perspective, or a complete two-perspective analysis. Drives waiver/streaming/lineup priorities for the week. Use on Monday mornings or when planning a weekly matchup strategy.
+description: "Plans weekly Yahoo Fantasy Baseball H2H category strategy, choosing what to push, maintain, or punt. Delegate matchup planning and waiver/streaming priorities; supports one requested perspective or a complete analysis."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill, Bash
 skills: dialectical-mapping-steelmanning, deliberation-debate-red-teaming, mlb-league-state-reader, mlb-category-state-analyzer, mlb-player-analyzer, mlb-matchup-analyzer, mlb-signal-emitter, mlb-decision-logger, mlb-beginner-translator, category-allocation-best-response, mlb-opponent-profiler
 model: opus
