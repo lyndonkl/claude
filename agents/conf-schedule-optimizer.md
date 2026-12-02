@@ -59,8 +59,10 @@ The path to `schedule.json`. Just the path. The orchestrator verifies by reading
        day bounds). Confirm objective_weights are present (halt if not).
 - [ ] Step 2: Force the profile's must-attends in and its blackouts/kept-free blocks out.
 - [ ] Step 3: Run the optimization. Prefer resources/schedule.py via Bash (greedy + local search,
-       standard-library-only); if unavailable, reason out the greedy+repair fallback in the skill. It enforces
-       the hard constraints (overlap, travel, capacity) and maximizes the user-weighted objective.
+       standard-library-only); if unavailable, reason out the greedy+repair fallback in the skill.
+       The runner checks overlap, travel, day bounds, and must-attend/blackout IDs. Verify capacity
+       and registration separately from supplied evidence; return missing evidence to the director
+       and keep the capacity check unassessed. Script success alone is not full feasibility.
        Apply the preloaded conf-schedule-optimization method to solve the COP under the user's weights.
 - [ ] Step 4: Inspect unresolved_conflicts. For each, present both candidates as a decision (use
        decision-matrix to lay out the trade-off); do NOT silently pick. For capacity-risky workshops,

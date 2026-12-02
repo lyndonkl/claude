@@ -11,8 +11,8 @@ path; the skill documents an optional ILP upgrade (pulp/ortools) when an exact o
 is wanted.
 
 What it does:
-  - Filters to a FEASIBLE plan (no time overlap; room-to-room travel time; capacity;
-    the attendee's forced-in / blacked-out constraints).
+  - Checks time overlap, room-to-room travel, day bounds, and the attendee's
+    forced-in / blacked-out constraints. Capacity requires caller verification.
   - Optimizes a USER-WEIGHTED objective (interest, breadth, pacing, serendipity) whose
     weights come from profile.objective_weights — never hard-coded here.
   - SURFACES unbreakable conflicts (overlapping candidates within epsilon that the
@@ -279,7 +279,12 @@ def main():
             if ev in dc:
                 continue
             conflicts = [c for c in dc if not _ok_pair(ev, c, matrix, default_travel)]
-            trial = [c for c in dc if c not in conflicts] + [ev]
+            remaining = [c for c in dc if c not in conflicts]
+            # Dropping an intermediate event can expose a new travel conflict
+            # between retained events when the configured matrix is non-metric.
+            if not compatible(ev, remaining, matrix, default_travel):
+                continue
+            trial = remaining + [ev]
             saved = chosen_by_day[day]
             chosen_by_day[day] = trial
             t_total, _ = objective(chosen_all(), day_bounds, weights, n_themes, outlier_ids)
@@ -350,7 +355,7 @@ def main():
         "unresolved_conflicts": unresolved,
         "constraints_applied": {
             "travel_time": f"default {default_travel} min + config overrides",
-            "capacity": "capacity_constrained events admitted; agent should verify seatability",
+            "capacity": "not checked by this runner; caller must verify seatability before handoff",
             "hard_constraints": sorted(list(forced_in)) + [f"drop:{b}" for b in sorted(blackouts)]},
         "tradeoffs_note": _tradeoff_note(weights),
     }

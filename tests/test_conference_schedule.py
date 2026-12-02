@@ -17,7 +17,8 @@ def event(identifier, start="10:00", end="11:00", room="A"):
 
 
 class ConferenceScheduleTests(unittest.TestCase):
-    def run_schedule(self, events, forced=(), blacked_out=(), bounds=None, travel=None, bare_list=False):
+    def run_schedule(self, events, forced=(), blacked_out=(), bounds=None, travel=None, bare_list=False,
+                     profile_changes=None, affinities=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             documents = {
@@ -29,6 +30,9 @@ class ConferenceScheduleTests(unittest.TestCase):
                 "config": {"dates": [DAY], "day_bounds": bounds if bounds is not None else {DAY: {"start": "10:00", "end": "14:00"}},
                            "travel_time_matrix": travel or {"default_minutes": 0}},
             }
+            documents["profile"].update(profile_changes or {})
+            if affinities is not None:
+                documents["affinities"] = affinities
             command = [sys.executable, str(SCRIPT)]
             for name, document in documents.items():
                 path = root / f"{name}.json"
@@ -98,6 +102,23 @@ class ConferenceScheduleTests(unittest.TestCase):
         result, output = self.run_schedule([event("A")], bare_list=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(output["selections"][0]["event_id"], "A")
+
+    def test_swap_rechecks_travel_between_retained_events(self):
+        events = [event("P", "08:30", "08:50", "P"), event("A", "09:00", "10:00", "A"),
+                  event("B", "10:05", "11:00", "B"), event("C", "11:05", "12:00", "C"),
+                  event("E", "08:00", "08:30", "E")]
+        result, output = self.run_schedule(
+            events, bounds={DAY: {"start": "08:00", "end": "14:00"}},
+            travel={"default_minutes": 0, "overrides": {"A|C": 100, "E|B": 300, "E|P": 30}},
+            profile_changes={"point_estimate": {"T1": 0.9, "T2": 0.8},
+                             "objective_weights": {"interest": 0, "breadth": 1, "pacing": 0, "serendipity": 0}},
+            affinities={item["id"]: [{"theme_id": "T2" if item["id"] == "E" else "T1", "affinity": 1}]
+                        for item in events})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # A tempting breadth improvement drops P and B, exposing A->C: its
+        # 65-minute gap cannot satisfy the configured 100-minute transfer.
+        selected = [row["event_id"] for row in output["selections"]]
+        self.assertEqual(selected, ["P", "A", "B", "C"])
 
 
 if __name__ == "__main__":

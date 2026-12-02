@@ -17,6 +17,8 @@ Resolve `SKILL_DIR` to this installed skill directory before executing `schedule
 
 Supply `config.dates` and `config.day_bounds` keyed by date, each with `start` and `end` in `HH:MM`. Every non-blacked-out event needs a unique ID, a configured day, and complete same-day start/end times; never invent a duration. The profile's `forced_in` and `blacked_out` must be explicit event-ID lists (empty when none). Unknown or contradictory IDs, required events outside day bounds, and mutually infeasible must-attends stop the script before writing a schedule. Return those conflicts to the attendee instead of relaxing their constraints. Non-required events outside day bounds are excluded. Travel durations are non-negative integer minutes; a directional `A|B` override takes precedence, then `B|A`, then the configured default (5 minutes if absent).
 
+The runner does not verify capacity or registration. The calling agent must check seatability from supplied evidence before handing off a feasible plan. Unavailable evidence remains an unresolved capacity check returned to the caller; a successful script exit does not establish that a capped session is attendable.
+
 ## The output (schedule contract)
 
 ```json
