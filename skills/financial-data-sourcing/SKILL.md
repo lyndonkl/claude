@@ -108,12 +108,13 @@ These hold across all sources. A violation is a failure, not a warning.
 | R1 currency | Riskfree rate, equity risk premium, cost of debt, cash flows, growth and terminal growth are all in one currency | G4, G5 |
 | R2 claimholder | Equity cash flows go with the cost of equity, firm cash flows with the cost of capital. Return on equity goes with the cost of equity, return on capital with the cost of capital | G4, G6 |
 | R3 basis | Nominal cash flows with a nominal rate, real with real. The inflation assumption in the cash flows equals the one used in any currency conversion | G5 |
-| R4 time | Every vintage-critical reference table shares one `as_of`, and that `as_of` is inside the freshness limit for the valuation date | G1, G4 |
+| R4 time | Required reference tables satisfy the coherent vintage window below and their individual freshness limits | G1, G4 |
 | R5 debt convention | Gross debt throughout, or net debt throughout. The convention used to lever the beta equals the one in the WACC weights and in the equity bridge | G4, G6 |
 
-R4 stated as a predicate: across
+R4 stated as a predicate across the required members of
 `{D-ERP, D-CTRY, D-SOVSPR, D-RATE1, D-RATE2, D-RATE3, D-SPREAD, D-MULTREG, D-DISTRIB}`,
 `max(as_of) − min(as_of) ≤ 3 months` and `valuation_date − min(as_of) ≤ 12 months`.
+Also apply each table's tighter freshness limit; see the [canonical handoff rules](resources/reference-datasets.md#rules).
 
 Concepts: `knowledge/concepts/cost-of-equity/cost-of-equity-assembly.md`,
 `knowledge/concepts/cost-of-debt-capital/hurdle-rate-choice.md`,
@@ -273,8 +274,9 @@ Fields: [resources/market-and-macro-inputs.md](resources/market-and-macro-inputs
 
 ### A6 — Reference-table load
 
-Load every reference dataset at one consistent `as_of` and record the vintage on the
-snapshot you write into `market-data.json`. Details in the next section.
+Load the reference datasets required by the current mandate/stage and record each
+vintage on the snapshot in `market-data.json`. Apply R4 and each dataset's freshness
+limit; record unused tables as inapplicable rather than fetching them to fill a list.
 
 ### A7 — Ownership, governance and marginal investor
 
@@ -349,15 +351,17 @@ with the vintage it came from. A table without an `as_of` is not usable.
 
 Three rules govern their use.
 
-All vintage-critical tables share one `as_of`. Mixing a current riskfree rate with a
+Required vintage-critical tables satisfy R4 and their individual limits. Mixing a current riskfree rate with a
 decade-old country premium table, or a current premium with stale spreads, is a hard
 failure. Spreads are the most volatile of the group: they roughly doubled to tripled at
 every rating between January 2008 and January 2009, and spiked and reverted inside 2020.
 See `knowledge/concepts/cost-of-debt-capital/default-spreads-over-time.md`.
 
-When a vintage-critical table is more than a year older than the valuation date, attempt a
-refresh from the publisher. On failure, continue with `status: stale` and disclose the
-vintage in the report.
+When a required table breaches its applicable limit, attempt refresh. On failure,
+retain `status: stale` as partial evidence, not permission to use it. A valid documented
+fallback may resolve the gap; otherwise return `needs_input` for the affected gate
+under the [freshness handoff rules](resources/reference-datasets.md#rules). Do not block
+unrelated supported outputs or claim that disclosure alone passes the gate.
 
 Reproduce a shipped table verbatim. Some published synthetic-rating tables carry
 non-monotonic labels or spreads below the B3 bracket. Flag the anomaly rather than quietly
@@ -416,10 +420,11 @@ The universal minimum, for every mode:
 - A mature-market equity risk premium at a stated vintage
 - A beta path: either a comparable set or an industry unlevered beta
 - A marginal tax rate for the domicile
-- Every vintage-critical table loaded at one `as_of`
+- Required vintage-critical inputs satisfying R4 and their individual freshness limits
 
-Five things block outright. The balance-sheet, net-income and cash ties must hold. A
-vintage-critical table missing with no fallback blocks. A live requirement for a failure
+The balance-sheet, net-income and cash ties must hold. A required vintage-critical
+input that is missing, stale or unassessed without a valid fallback blocks its affected
+gate; preserve partial artifacts and name the required refresh or substitute. A live requirement for a failure
 probability with no source blocks. A live requirement for a total beta with no comparable
 R² blocks. Statements older than eighteen months with no interim filing block a valuation,
 and degrade to stale for corporate-finance work.

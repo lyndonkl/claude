@@ -82,11 +82,15 @@ All four apply to the non-financial WACC route. Select the financial-service bou
 4. The reference tables you will use have a vintage you can record. Check `as_of` in
    `cost-of-capital-toolkit/resources/data/synthetic_ratings.json`. The bundled copy is
    dated 2021-01. Coverage brackets are stable across vintages; spreads are not. If the
-   table is more than a year older than the valuation date, use WebSearch to refresh the
-   spreads from Damodaran's data page and pass the refreshed file with `ratings_path`.
-   Never edit the bundled copy.
+   required table breaches its individual freshness limit or the sourcing skill's R4
+   window, use WebSearch to refresh it and pass a refreshed rating file with `ratings_path`.
+   A named vintage alone does not make it usable. If refresh and valid fallback both fail,
+   keep G4 incomplete and return `needs_input` with partial evidence and the affected input;
+   never treat stale-data disclosure as a passed rate calculation. Do not apply unused
+   dataset requirements to this route, and never edit the bundled copy.
 
-If a precondition fails, return `blocked` naming what you need. If the missing thing is a
+For an unresolved freshness/fallback gap, use the `needs_input` path above. Other failed
+preconditions return `blocked` naming what you need. If the missing thing is a
 judgment only the user can make — which currency to value in, whether the buyer is
 diversified — return `needs_input` with the question and the options.
 

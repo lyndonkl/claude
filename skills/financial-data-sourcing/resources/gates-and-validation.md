@@ -21,7 +21,7 @@ blocking rule fires.
 | Equity risk premium | A mature-market premium at a stated vintage |
 | Beta path | A comparable set, or an industry unlevered beta |
 | Tax rate | A marginal rate for the domicile |
-| Reference vintage | Every vintage-critical table loaded at one consistent `as_of` |
+| Reference vintage | Required inputs satisfy R4 and each dataset's applicable freshness limit |
 
 ### Mode-specific additions
 
@@ -38,7 +38,12 @@ blocking rule fires.
 
 - The balance-sheet tie, the net-income tie or the cash tie failing blocks the run. The
   statements are not internally consistent, so nothing downstream is trustworthy.
-- A vintage-critical table missing with no fallback blocks.
+- A required vintage-critical input that is missing, stale or has an unassessed vintage
+  blocks its affected gate unless a documented fallback meets its own requirements.
+  Apply the [freshness handoff](reference-datasets.md#rules), not a disclosure-only waiver.
+  Populate `g1_assessment.blocking_rules_fired` for current G1 requirements; name later
+  dependencies in `gaps.entries[].constrains` and keep those gates incomplete. Preserve
+  partial artifacts and unrelated supported outputs; unused tables do not block.
 - A live requirement for a failure probability with no source and no table fallback blocks.
 - A live requirement for a total beta with no comparable R² blocks.
 - Statements older than eighteen months with no interim filing block a valuation. They

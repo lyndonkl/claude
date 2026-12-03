@@ -131,17 +131,22 @@ any order.
    Report the range across every route available. Take negative rates as observed rather than flooring
    them. Never substitute a normalized historical riskfree rate for the observed one.
 
-8. **A6 — reference tables.** Load every dataset from the supplied directory and copy its
-   `as_of` and `source` into the snapshot you write. Check the vintage rule R4 across
-   `{D-ERP, D-CTRY, D-SOVSPR, D-RATE1, D-RATE2, D-RATE3, D-SPREAD, D-MULTREG, D-DISTRIB}`:
-   `max(as_of) − min(as_of)` at most three months, and `valuation_date − min(as_of)` at
-   most twelve months. Compute those date differences with `python3`, not in prose. When a
-   vintage-critical table breaches the limit, try a refresh from the URL in its `refresh`
-   field using WebFetch or WebSearch. On failure, carry it with `status: stale` and list it
-   in `sources.md` so the report can disclose the vintage. Spreads are the most volatile of
-   the group and should be current at the valuation date. Reproduce a shipped table
-   verbatim, including non-monotonic rating labels or spreads; flag the anomaly instead of
-   quietly correcting it.
+8. **A6 — reference tables.** Load datasets required by the current mandate/stage from
+   the supplied directory and copy their `as_of` and `source` into your snapshot. Apply
+   `financial-data-sourcing/resources/reference-datasets.md`'s Rules section: the R4
+   coherent window and every required table's individual freshness limit. Compute date
+   checks with `python3`; record which datasets are used or inapplicable. Do not demand
+   identical publication dates or let the twelve-month outer limit override a tighter one.
+   On a failed refresh, preserve the snapshot with `status: stale` in `market-data.json`
+   and record the failed attempt in `gaps.json`, `sources.md` and your return summary.
+   Try an allowed fallback with valid provenance and freshness;
+   otherwise return `needs_input` naming the field and affected gate. Populate G1's
+   blocking rules only for current G1 requirements; list later dependencies in
+   `gaps.entries[].constrains`. A stale optional/unused table must not block unrelated
+   supported work. `r4_pass` is false on a failed comparison, null with a reason when
+   unassessed, and true only after actual checks; individual freshness failures remain
+   explicit even if the coarse R4 window passes. Do not compute a replacement field that
+   belongs to another skill. Reproduce source tables verbatim, including anomalies.
 
 9. **A7 — ownership and governance.** Required for `mode = corporate-finance` and whenever
    the marginal-investor question is live: private firms, closely held firms, family groups.
@@ -221,7 +226,8 @@ vintages.
   "reference_tables": {"D-ERP": {"as_of": "", "source": "", "status": "found",
                                  "values": {}}},
   "vintage_check": {"min_as_of": "", "max_as_of": "", "spread_months": 0.0,
-                    "months_to_valuation_date": 0.0, "r4_pass": true,
+                    "months_to_valuation_date": null, "r4_pass": null,
+                    "r4_reason": "not yet assessed",
                     "stale_tables": []},
   "peers": {"beta_comps": [], "price_comps": [], "screen": {}}
 }
@@ -295,7 +301,8 @@ One status line — `complete`, `blocked` or `needs_input` — then this summary
  "user_supplied_fields": 0,
  "field_counts": {"found": 0, "user": 0, "derived": 0, "fallback": 0, "stale": 0,
                   "missing": 0},
- "reference_vintage": {"min_as_of": "", "max_as_of": "", "r4_pass": true,
+ "reference_vintage": {"min_as_of": "", "max_as_of": "", "r4_pass": null,
+                       "r4_reason": "not yet assessed",
                        "stale_tables": [], "refresh_attempted": []},
  "ties": {"V-A2.1": "pass", "V-A2.2": "pass", "V-A2.5": "pass"},
  "g1_assessment": {"universal_minimum": "met", "blocking_rules_fired": []},
@@ -303,6 +310,11 @@ One status line — `complete`, `blocked` or `needs_input` — then this summary
  "unscripted_calculations": ["statement reconciliation ties"],
  "questions": []}
 ```
+
+The skeleton's unassessed values are placeholders, not a successful example. Set
+`status`, `g1_assessment` and every check from actual evidence. On `needs_input`, return
+all useful partial artifact paths and identify the failed field/gate; the orchestrator
+may continue independent supported work but cannot mark the dependent gate passed.
 
 Follow it with a few lines of prose for the orchestrator. Say which inputs came from the
 user and which fallbacks the next stages inherit. Say which reference table was carried

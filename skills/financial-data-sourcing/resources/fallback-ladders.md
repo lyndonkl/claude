@@ -33,16 +33,22 @@ Walk left to right. Record the rung you stopped at, in `gaps.json` and in `sourc
 
 ## Refresh and freshness
 
+The table gives refresh actions, not permission to bypass a required input. Follow the
+[canonical freshness handoff](reference-datasets.md#rules): retain stale evidence,
+try a documented valid fallback, and leave the affected gate incomplete when a required
+vintage-critical input remains unusable. Disclosure or down-weighting cannot waive this
+requirement. Keep unrelated supported outputs; non-critical fields follow their own policy.
+
 | Data | Limit relative to the valuation date | On breach |
 |---|---|---|
 | Price, shares, market capitalization | One trading day | Refetch |
 | Government bond yields, credit default swaps, the Baa spread | One trading day | Refetch |
-| Corporate rating spread tables | At the valuation date | Refetch. If impossible, mark stale and disclose |
+| Corporate rating spread tables | At the valuation date | Refetch; if impossible, retain stale evidence and block affected use without a valid fallback |
 | Implied equity risk premium | One month, and re-estimate on any material index move | Recompute from the index level, the base cash flow, consensus growth, and a terminal growth rate equal to the riskfree rate |
 | Country premiums and sovereign spreads | Six months, published each January and July | Recompute from credit default swaps or hard-currency bond spreads |
-| Industry averages | Twelve months, on the January snapshot | Mark stale and disclose |
-| Multiple regressions | Twelve months. Coefficients drift hard | Mark stale and weight the prediction down |
-| Payout and debt-ratio regressions | Twelve months | Mark stale |
+| Industry averages | Twelve months, on the January snapshot | Refresh or valid fallback; otherwise retain stale evidence and block affected use |
+| Multiple regressions | Twelve months. Coefficients drift hard | Refresh or valid fallback; down-weighting is not a freshness waiver |
+| Payout and debt-ratio regressions | Twelve months | Refresh or valid fallback; otherwise block the affected regression |
 | Tax rates | Twelve months, or immediately on a known statutory change | Refetch |
 | Filings | A new annual report within ninety days of the fiscal year end; a new quarterly filing within forty-five days of the quarter end | Rebuild the trailing twelve months |
 | Analyst consensus | One month | Refetch |
