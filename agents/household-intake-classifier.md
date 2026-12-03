@@ -120,6 +120,8 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
 
 **Step 3.1:** Merge into `inbox/YYYY-MM-DD-batch/manifest.json` by original `file` plus source SHA-256, retaining earlier entries and metadata. Initialize only genuinely new entries with `archive_status: "pending"` and `archive_path: null`; preserve verified paths/statuses on retry and verify them again before handoff. Different bytes under a reused filename form a distinct entry rather than replacing the earlier statement. Ambiguous legacy identities require verification/review, not deletion or reset. A planned destination is not a verified archive. Phase 4 updates each successful entry; the following illustrates the final manifest after verification:
 
+For every manifest save, including Phase 4 updates, serialize one complete merged manifest to an exclusively created temporary file in the same directory. Close it, parse/read it back and verify retained entries before atomically replacing `manifest.json` (for example, with Python `os.replace`); then read back the published file. Do not truncate the last valid manifest in place. A failure before replacement leaves that prior manifest untouched and keeps the source files; report the failed publication. Serialize manifest updates rather than allowing parallel per-PDF writes to replace each other's snapshots.
+
 ```json
 {
   "batch_id": "2026-04-25-batch",
