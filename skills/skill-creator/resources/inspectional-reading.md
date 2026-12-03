@@ -2,7 +2,7 @@
 
 This resource supports **Step 0** and **Step 1** of the Skill Creator workflow.
 
-**Step 0 - Input files:** None (initialization step)
+**Step 0 - Inputs:** readable source document path and approved scratch root
 **Step 0 - Output files:** `$SESSION_DIR/global-context.md` (created)
 
 **Step 1 - Input files:** `$SESSION_DIR/global-context.md`, `$SOURCE_DOC` (skim only)
@@ -25,42 +25,59 @@ Working with documents for skill extraction can flood context with:
 
 ### WHAT to Set Up
 
-#### Create Session Directory
+#### Create an Isolated Session and Record Its Source
+
+Use the operator's readable source path and approved scratch root. Resolve both to
+absolute paths first; the example defaults to the system temporary directory.
+Create a fresh directory for every new extraction. A timestamp plus `mkdir -p`
+can reuse another session and overwrite its checkpoints.
+
+Run the initialization as one Bash call after replacing the source placeholder
+with a properly shell-quoted literal path (including escaping any apostrophe):
 
 ```bash
-# Create timestamped session directory
-SESSION_DIR="/tmp/skill-extraction-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$SESSION_DIR"
-echo "Session workspace: $SESSION_DIR"
+SOURCE_DOC='/absolute/path/to/source.md'
+SCRATCH_ROOT="${TMPDIR:-/tmp}"
+
+case "$SOURCE_DOC" in
+  /*) ;;
+  *) printf '%s\n' 'Source path must be absolute.' >&2; exit 1 ;;
+esac
+if [ ! -f "$SOURCE_DOC" ] || [ ! -r "$SOURCE_DOC" ]; then
+  printf 'Source is not a readable file: %s\n' "$SOURCE_DOC" >&2
+  exit 1
+fi
+case "$SCRATCH_ROOT" in
+  /*) ;;
+  *) printf '%s\n' 'Scratch root must be absolute.' >&2; exit 1 ;;
+esac
+SESSION_DIR="$(mktemp -d "$SCRATCH_ROOT/skill-extraction.XXXXXXXX")" || exit 1
+SESSION_STARTED="$(date -u '+%Y-%m-%dT%H:%M:%SZ')" || exit 1
+
+{
+  printf '# Skill Extraction Global Context\n\n'
+  printf '**Source document:** %s\n' "$SOURCE_DOC"
+  printf '**Session started:** %s\n' "$SESSION_STARTED"
+  printf '**Target skill name:** [to be determined]\n\n'
+  printf '## Key Information Across Steps\n\n'
+  printf '%s\n' '[Update with verified information needed by subsequent steps.]'
+} > "$SESSION_DIR/global-context.md" || {
+  printf 'Context initialization failed in: %s\n' "$SESSION_DIR" >&2
+  exit 1
+}
+printf 'Session workspace: %s\n' "$SESSION_DIR"
 ```
 
-#### Initialize Global Context
+Read back `global-context.md` before proceeding. Record the returned absolute
+workspace path in the handoff. Later tool calls may start fresh shells: explicitly
+set `SESSION_DIR` and `SOURCE_DOC` to the recorded paths before using the later
+snippets; do not assume shell variables persist. Treat paths as data, not shell
+code. With Write/Edit instead of Bash, create an equivalently fresh workspace and
+write the actual timestamp and source path, not a literal `$(date)` placeholder.
 
-```bash
-# Create global context file
-cat > "$SESSION_DIR/global-context.md" << 'EOF'
-# Skill Extraction Global Context
-
-**Source document:** [path will be added in step 1]
-**Session started:** $(date)
-**Target skill name:** [to be determined]
-
-## Key Information Across Steps
-
-[This file is updated by each step with critical information needed by subsequent steps]
-
-EOF
-```
-
-#### Set Document Path
-
-Store the source document path for reference:
-
-```bash
-# Set this to your actual document path
-SOURCE_DOC="[user-provided-path]"
-echo "**Source document:** $SOURCE_DOC" >> "$SESSION_DIR/global-context.md"
-```
+If initialization fails, report the error and any created workspace; do not claim
+Step 0 completed. Resume an existing session only when requested, after reading its
+context and confirming the source, and preserve its existing checkpoints.
 
 **You're now ready for Step 1.**
 

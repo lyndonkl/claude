@@ -39,7 +39,9 @@ Use actual Write/Edit calls within the approved target and scratch directories, 
 - [ ] The operator's source document path is readable
 - [ ] A target skill name has been agreed (lowercase-hyphens, ≤64 chars, no "anthropic"/"claude")
 - [ ] Target directory does not collide with an existing skill (skills/{name}/)
-- [ ] A session workspace can be created (default: /tmp/skill-creation-{timestamp}/)
+- [ ] A fresh, uniquely created session workspace is available under the approved
+       scratch root (default: system temporary directory); never reuse a timestamp
+       directory or truncate an existing session during initialization.
 ```
 
 If anything fails, halt and report. Don't auto-resolve a name collision — ask the operator.
