@@ -37,6 +37,24 @@ installation guidance](https://learn.chatgpt.com/docs/build-skills#where-codex-l
 using this repository's `skills/` collection. Avoid installing duplicate copies
 when the plugin already supplies them.
 
+Codex may abbreviate the initial skill list even when more skills are installed
+and enabled. This collection's full 270-skill catalog was available in an offline
+`skills/list` check, while the default prompt listed only part of it. If needed,
+OpenAI documents an [initial-list budget setting](https://learn.chatgpt.com/docs/build-skills)
+you can opt into in your Codex `config.toml`:
+
+```toml
+[skills]
+max_context_tokens = 10000
+```
+
+Merge this key into an existing `[skills]` table rather than duplicating it.
+This raises the initial catalog's context budget; it does not enable disabled
+skills or preload their bodies. The isolated check listed all 270 with this
+setting. You can also keep a smaller enabled collection. When a required method
+is omitted, the agent must resolve an actually enabled catalog entry or ask the
+caller for its verified path; file presence alone does not establish enablement.
+
 Use agents and skills from the same library revision when possible. Resolve
 generic names such as `skill-creator` to this library's catalog entry, not an
 unrelated system skill. A copied agent file does not provide workspace data,
