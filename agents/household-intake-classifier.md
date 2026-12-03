@@ -59,9 +59,9 @@ The skill returns a structured record. Your job is to act on the classification 
 
 The drop folder is `inbox/YYYY-MM-DD-batch/` under the household-finance root (read the root path from the project's `CLAUDE.md`). If the user provides a different path, use it.
 
-List every `.pdf` file. For each, capture: filename, file size, total pages.
+Before deciding the batch is empty, load its existing `manifest.json` when present. A malformed or unreadable saved manifest blocks recovery; do not replace it with a fresh empty manifest. Resume its recorded entries as well as listing every current `.pdf` file. For each source, capture filename, file size, total pages and content digest; match it to the saved original-filename/content identity. Preserve verified entries whose sources have already moved, and re-verify their archived files. Classify only new or unresolved sources; do not reset earlier completed entries merely because they are absent from the inbox.
 
-If the folder is empty or missing, halt and ask the user where the PDFs are.
+If there are no current PDFs **and no saved manifest**, halt and ask the user where the PDFs are. If the manifest exists, an empty inbox is a resume/verification case: verify saved archives, report unresolved entries or cleanup gaps, and return the retained manifest. A missing source with an unverified archive remains blocked.
 
 ---
 
@@ -118,7 +118,7 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
 
 ## Phase 3 — Manifest and alerts
 
-**Step 3.1:** Write `inbox/YYYY-MM-DD-batch/manifest.json`. Initially record each original `file`, its source SHA-256, `archive_status: "pending"`, and `archive_path: null`. A planned destination is not a verified archive. Phase 4 updates each successful entry; the following illustrates the final manifest after verification:
+**Step 3.1:** Merge into `inbox/YYYY-MM-DD-batch/manifest.json` by original `file` plus source SHA-256, retaining earlier entries and metadata. Initialize only genuinely new entries with `archive_status: "pending"` and `archive_path: null`; preserve verified paths/statuses on retry and verify them again before handoff. Different bytes under a reused filename form a distinct entry rather than replacing the earlier statement. Ambiguous legacy identities require verification/review, not deletion or reset. A planned destination is not a verified archive. Phase 4 updates each successful entry; the following illustrates the final manifest after verification:
 
 ```json
 {
