@@ -301,8 +301,15 @@ conflict.
 | **B9** emerging-market and country risk | material revenue, production or asset exposure to sovereign risk — assigned by exposure, not by passport |
 | **B10** multi-business | more than one segment with distinct economics and separable cash flows |
 | **B11** cross-holdings | a partly-owned consolidated subsidiary, a minority stake, or a pyramid group |
-| **B12** real options | any `option_candidate` that clears the three-test gate |
+| **B12** real options | a nonempty, evidence-backed `option_candidates` list needing the worker's three-test gate; no premium is admitted by routing |
 | **B16** macro shock | a material move in riskfree rate, ERP, default spreads, base earnings or tax regime since the last valuation |
+
+Persist the S1 candidate list in `classification.json` using the
+[classification artifact contract](resources/classification-artifact.md#option-candidate-handoff).
+The `has-real-options` overlay routes candidates to `real-options-analyst`; that worker
+owns the three-test gate. Do not require a completed gate before dispatching its owner.
+An explicit empty list means the screen found none; missing screening evidence means
+`needs_input`, not an empty list.
 
 Constraint compilation is mechanical once branches are assigned. Take every constraint
 listed against every fired branch in [the catalogue](#the-constraint-catalogue), plus the
@@ -438,6 +445,9 @@ belong in the one file.
   "geography": {"incorporation": "US", "operations": [{"region": "...", "revenue_share": 0.0}]},
   "distress_markers": {"present": false, "evidence": []},
   "intangible_intensity": "low|moderate|high",
+  "option_candidates": [{"id": "RO1", "label": "<identified right>", "type": "patent",
+                         "evidence": ["<supplied artifact and source reference>"],
+                         "exclusivity_note": "<known barrier or missing evidence>"}],
   "primary_path": "standard-fcff|standard-fcfe|dividend-discount|excess-return|revenue-driven|distress-adjusted|asset-based",
   "engine_branch": "B1..B16",
   "overlays": ["intangible-heavy", "emerging-market", "multi-business", "cross-holdings", "has-real-options", "macro-shock"],

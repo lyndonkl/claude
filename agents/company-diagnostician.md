@@ -143,7 +143,13 @@ equity wipeout: a bailout can save the firm and destroy the equity.
 
 **8. S7 — overlays and constraint compilation.** Assign every overlay whose trigger fires;
 they compose and never replace the engine. Then compile the union of the constraints emitted
-by every fired branch, plus the two universal ones. This step is mechanical. Take the
+by every fired branch, plus the two universal ones. Persist the S1 `option_candidates`
+list with stable IDs, source evidence and exclusivity notes using the classification
+artifact contract. A nonempty candidate list triggers `has-real-options` and B12's
+constraints for later screening; it does not admit a premium. The `real-options-analyst`
+owns the three-test gate. Use an explicit empty list only after a supported screen finds
+no candidates; if the screen cannot be completed, return `needs_input` rather than
+silently treating missing evidence as no optionality. This step is mechanical. Take the
 constraint IDs verbatim from the catalogue in the skill, and give each one a `reason` that
 explains the mechanism rather than restating the rule. A constraint with no source branch is
 an opinion, not a constraint.
@@ -168,10 +174,11 @@ that may or may not be valued standalone. A transaction whose buyer identity is 
 Give the orchestrator the question and two or three concrete options, each with
 what it does to the route. Do not pick the safer-looking engine to avoid asking.
 
-**12. Write, then validate.** Write both artifacts. Then check the seven artifact consistency
+**12. Write, then validate.** Write both artifacts. Then check the eight artifact consistency
 rules in `resources/classification-artifact.md`: path and branch agree, exactly one engine
 branch, every constraint sourced, constraints match the fired branches, no contradictory
-pair, discount stack matches the branch, geography shares sum to one. Then run:
+pair, discount stack matches the branch, geography shares sum to one, and candidate
+routing is explicit. Then run:
 
 ```bash
 python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
@@ -179,7 +186,7 @@ python3 "<skills>/valuation-consistency-checks/resources/validate.py" \
 ```
 
 That checks the constraint-list shape; downstream valuation rules are skipped while their
-artifacts do not exist. It does not certify the other routing fields: apply the seven
+artifacts do not exist. It does not certify the other routing fields: apply the eight
 artifact consistency rules above. Full route conformance is checked after valuation.
 
 **Reference data vintage.** The rating, country premium and industry tables in
@@ -203,6 +210,9 @@ route block from S2 through S7.
   "geography": {"incorporation": "US", "operations": [{"region": "...", "revenue_share": 0.0}]},
   "distress_markers": {"present": false, "evidence": []},
   "intangible_intensity": "low|moderate|high",
+  "option_candidates": [{"id": "RO1", "label": "<identified right>", "type": "patent",
+                         "evidence": ["<supplied artifact and source reference>"],
+                         "exclusivity_note": "<known barrier or missing evidence>"}],
   "primary_path": "standard-fcff|standard-fcfe|dividend-discount|excess-return|revenue-driven|distress-adjusted|asset-based",
   "engine_branch": "B1..B16",
   "overlays": ["intangible-heavy", "emerging-market", "multi-business", "cross-holdings", "has-real-options", "macro-shock"],

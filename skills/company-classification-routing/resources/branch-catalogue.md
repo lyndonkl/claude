@@ -523,16 +523,20 @@ excess debt capacity, and equity in a deeply levered loss-making firm.
 
 **The gate — three sequential tests. All three pass before any premium is admissible.**
 
+The real-options worker assesses these after candidate routing. Missing evidence leaves
+a test unresolved (`needs_input`), with a null factor/value; reject only on an evidenced
+failed condition. Discovery and routing do not assert that a candidate passed.
+
 1. **Option test.** Name a clearly defined underlying asset whose value changes
-   unpredictably, and a payoff contingent on a specified event within a finite period. If
-   you cannot name both, there is no option.
+   unpredictably, and a payoff contingent on a specified event within a finite period.
+   Evidence that either condition is absent rejects the candidate.
 2. **Exclusivity test.** In a perfectly competitive product market no contingency generates
    positive NPV, however volatile the underlying, because competitors compete the excess
    return away. Score the barrier: first-mover advantage is weakest, then a technological
    edge, then brand name, then licences, then pharmaceutical patents. Apply the three
    sliding scales — is the first investment a prerequisite for the second, is there a
    competitive advantage on the second, will the second earn excess returns. Any scale at
-   zero makes the option worth zero, whatever the model returns.
+   an evidenced zero makes the option worth zero, whatever the model returns.
 3. **Pricing test.** Is the underlying traded, with an observable price and volatility? Is
    the option itself traded? Is the exercise cost knowable? Trust the output in proportion
    to how many hold.
