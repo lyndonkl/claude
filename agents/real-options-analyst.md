@@ -183,10 +183,18 @@ Record the expression and the result in the artifact. The scaled figure is the o
 may call the claimed option value. Report the raw model value beside it so a reader can see
 what the factor did.
 
-**10. Optimal exercise, where the candidate is a delay or patent option.**
-Re-run the pricer with `time_to_expiry` stepped down year by year, holding everything else
-fixed, and compare each result against the constant `spot − strike`. The crossing point is
-the optimal exercise date. Report it. Holding past that point destroys value.
+**10. Maturity sensitivity and exercise limits for delay or patent options.**
+Re-run the pricer over remaining maturities and record which inputs stay fixed. If the
+cost-of-delay yield changes with `1/n`, label that joint scenario explicitly. This is a
+sensitivity curve, not a future price path or an optimal exercise date.
+
+An early-exercise policy compares continuation value with `max(spot − strike, 0)` at each
+state and time. The American binomial engine already takes their maximum, so its value
+cannot fall below intrinsic value. The bundled pricers return values, not the exercise
+boundary or a date. Set `optimal_exercise.status` to `unassessed`, decision/date fields to
+null, and explain this limit. Preserve the completed valuation and sensitivity. If the
+mandate requires an exercise decision, return `needs_input` for a validated policy result
+with its model and assumptions; do not infer it from a European-price crossover.
 
 **11. Sensitivity, not a point estimate.**
 Vary the two inputs that carry the least evidence — normally volatility and the exclusivity
@@ -263,7 +271,12 @@ artifact.
       "exclusivity_factor": 0.85,
       "claimed_option_value": 769,
       "intrinsic_value": 547,
-      "optimal_exercise": {"exercise_now": false, "crossover_years_remaining": 8},
+      "optimal_exercise": {
+        "status": "unassessed",
+        "exercise_now": null,
+        "crossover_years_remaining": null,
+        "reason": "Bundled pricers return values, not a state-contingent exercise policy"
+      },
       "sensitivity": [
         {"driver": "volatility", "low": 610, "base": 769, "high": 940},
         {"driver": "exclusivity_factor", "low": 452, "base": 769, "high": 905}

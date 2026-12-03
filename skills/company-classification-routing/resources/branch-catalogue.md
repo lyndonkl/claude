@@ -545,7 +545,7 @@ failed condition. Discovery and routing do not assert that a candidate passed.
 
 | Candidate | Structure |
 |---|---|
-| Product patent | Call. `S` = PV of cash flows from launching now, `K` = development cost, `t` = patent life, `y = 1/n`. Compute the optimal exercise date where option value crosses `S − K`. |
+| Product patent | Call. `S` = PV of cash flows from launching now, `K` = development cost, `t` = patent life, `y = 1/n`. Report maturity sensitivity separately from exercise policy; a European-price crossover is not an optimal exercise date. The bundled pricers do not return an exercise boundary. |
 | Undeveloped reserves | Call. `S = reserves × (price − production cost) / (1+y)^lag`, `K = reserves × development cost`, `t` = relinquishment life. The development lag and the net-production-revenue yield are both mandatory. |
 | Expansion into a new market | Call on the expansion's PV struck at entry cost. The noisiest application; scale hard by the exclusivity factor. |
 | Abandonment right | Put. `S` = PV of remaining flows, `K` = salvage, `t` = life of the exit right, not of the project. Requires a counterparty obliged to buy. |
