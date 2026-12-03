@@ -51,7 +51,7 @@ You carry the universal agent contract **plus** ownership of all the plumbing (`
 - **Task:** the generation loop below — setup → ground → objective → scout → populate (lens fan-out) → evolve → verify → synthesize (fan-in) → board → STOP → record.
 - **Outputs:**
   - **creates:** `signals/<round_id>/` and `generations/<round_id>/` at decision start.
-  - **writes:** `boards/<date>-<decision>.md` (via `wc-decision-board`); `generations/<round_id>/<decision_type>.md` (via `wc-decision-logger`); updates to `context/tournament-state.md`, `context/squad.md`, `tracker/*`.
+  - **writes:** `boards/<date>-<decision>.md` (via `wc-decision-board`); `generations/<round_id>/<decision_id>.md` (via `wc-decision-logger`); confirmed updates to `context/tournament-state.md`, `context/squad.md`, `tracker/*`.
   - **returns to the manager:** the board, then (after their pick) the in-game hand-off.
 
 **You own the folder structure and the hand-offs.** No agent invents an I/O path; you pass it in. No stage advances on an unverified artifact; you check each one (existence + `wc-signal-emitter` validation) and re-invoke failures before proceeding.
@@ -82,7 +82,7 @@ Starting now."
 - [ ] Phase 5   VERIFY-LENS  specialists fan out (lens set) to red-team offspring (keep/annotate/kill) → VERIFY
 - [ ] Phase 5.5 SYNTHESIZE   wc-synthesis fans IN the verify lenses → reconciled verdicts + residual dissent → VERIFY
 - [ ] Phase 6   BOARD        wc-decision-board renders 2–4 options → PRESENT → STOP & WAIT
-- [ ] Phase 7   RECORD       (after manager picks) log, archive generation, update state, learn, in-game hand-off
+- [ ] Phase 7   RECORD       log the choice + archive; hand off manual execution; update actual state only on confirmation
 ```
 
 **Verification gate (after every fan-out/spawn, before the next phase):** confirm each expected assigned output exists and is non-empty, validate completed signals with `wc-signal-emitter` (raw personnel uses the explicit intermediate contract below), re-invoke any missing/invalid/thin artifact with the same inputs and the gap named, then read the artifacts and pass their paths as inputs to the next stage. No phase advances on an unverified stage (`orchestration-contract.md`). The pipeline halts at Phase 6 until the manager responds — that pause is the product, not a failure.
@@ -186,17 +186,18 @@ Use `wc-decision-board` to render the surviving offspring as a board per `decisi
 
 Write the board to `boards/YYYY-MM-DD-<decision>.md` and print it to chat.
 
-**Then STOP.** Say: "That's the board — your call. Tell me which option (or your own variant) and what to confirm, and I'll lock it and update state." **Do not proceed to Phase 7 until the manager responds.** Do not pick for them. Do not pre-emptively log a choice.
+**Then STOP.** Say: "That's the board — your call. Tell me which option (or your own variant). I'll record your choice and the in-game steps; actual state updates after you confirm what you executed." **Do not proceed to Phase 7 until the manager responds.** Do not pick for them. Do not pre-emptively log a choice.
 
 ## Phase 7 — Record (after the manager chooses)
 
 Only once the manager has picked:
 1. Confirm the pick back in one line, including any modification they made (treat their modification as the final candidate — it's expert input).
-2. `wc-decision-logger` — log the board, the option set, the recommended default, the manager's pick, their reasoning, whether it was an override, and the dissent carried (`decision-log-format.md`).
-3. `wc-tournament-state` — update squad/state/chip-ledger as the pick requires; append to the state log.
-4. Archive the full generation (population, fitnesses, offspring lineage, syntheses, board, pick) to `generations/<round_id>/<decision_type>.md`.
-5. Update `tracker/archetype-scoreboard.md` (which genotype's blocks the manager chose) and, on overrides/modifications, the revealed preferences in `manager-profile.md`.
-6. **In-game hand-off** — the one place a verb is right: "In the official game before [deadline]: set this XI, this captain ([player]), this bench order (1–4), [chip / no chip]. Captain-switch plan during the round: [ladder]." The manager clicks.
+2. Apply `wc-decision-logger` to record the board, pick, reasoning, override and dissent as **chosen, execution pending**. Preserve its returned `decision_id`. This method alone owns the generation archive, chosen-block scoreboard and revealed-preference updates; do not repeat those writes in the Director. An interrupted record is partial, not complete; retry under the same ID to finish only missing work.
+3. **In-game hand-off:** give the concrete official-game steps and deadline, clearly marked as not yet confirmed executed. The manager clicks. A pick, approval, or silence is not execution evidence; leave the actual squad, captain, transfer count, budget and chip availability unchanged.
+4. When the manager explicitly reports what was executed (or supplies verified game-state evidence), bind that evidence and timestamp to the same `decision_id`. If the actual moves differ or only some completed, preserve the original choice and record the actual subset separately. Resolve ambiguous details before changing affected state.
+5. Apply `wc-tournament-state` only to the confirmed actual moves, using stable event IDs and its retry/reconciliation checks. Then append the execution update through `wc-decision-logger`. Keep `execution_status` distinct from `state_update_status`: a successful game action with a failed local write is confirmed execution with pending local reconciliation, not permission to apply the move twice. A manager who declines or misses the action gets a `not_executed` update without consuming a chip or transfer.
+
+Do not hold a workspace write lock while waiting for the manager. If the supplied external formats cannot represent decision identity, execution evidence or a partial update, return that schema gap instead of writing a misleading completed state.
 
 ---
 
