@@ -59,9 +59,9 @@ The skill returns a structured record. Your job is to act on the classification 
 
 The drop folder is `inbox/YYYY-MM-DD-batch/` under the household-finance root (read the root path from the project's `CLAUDE.md`). If the user provides a different path, use it.
 
-List every `.pdf` file. For each, capture: filename, file size, total pages.
+Before deciding the batch is empty, load its existing `manifest.json` when present. A malformed or unreadable saved manifest blocks recovery; do not replace it with a fresh empty manifest. Resume its recorded entries as well as listing every current `.pdf` file. For each source, capture filename, file size, total pages and content digest; match it to the saved original-filename/content identity. Preserve verified entries whose sources have already moved, and re-verify their archived files. Classify only new or unresolved sources; do not reset earlier completed entries merely because they are absent from the inbox.
 
-If the folder is empty or missing, halt and ask the user where the PDFs are.
+If there are no current PDFs **and no saved manifest**, halt and ask the user where the PDFs are. If the manifest exists, an empty inbox is a resume/verification case: verify saved archives, report unresolved entries or cleanup gaps, and return the retained manifest. A missing source with an unverified archive remains blocked.
 
 ---
 
@@ -118,7 +118,9 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
 
 ## Phase 3 — Manifest and alerts
 
-**Step 3.1:** Write `inbox/YYYY-MM-DD-batch/manifest.json`:
+**Step 3.1:** Merge into `inbox/YYYY-MM-DD-batch/manifest.json` by original `file` plus source SHA-256, retaining earlier entries and metadata. Initialize only genuinely new entries with `archive_status: "pending"` and `archive_path: null`; preserve verified paths/statuses on retry and verify them again before handoff. Different bytes under a reused filename form a distinct entry rather than replacing the earlier statement. Ambiguous legacy identities require verification/review, not deletion or reset. A planned destination is not a verified archive. Phase 4 updates each successful entry; the following illustrates the final manifest after verification:
+
+For every manifest save, including Phase 4 updates, serialize one complete merged manifest to an exclusively created temporary file in the same directory. Close it, parse/read it back and verify retained entries before atomically replacing `manifest.json` (for example, with Python `os.replace`); then read back the published file. Do not truncate the last valid manifest in place. A failure before replacement leaves that prior manifest untouched and keeps the source files; report the failed publication. Serialize manifest updates rather than allowing parallel per-PDF writes to replace each other's snapshots.
 
 ```json
 {
@@ -133,7 +135,9 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
       "account_match": "existing",
       "period": { "start": "2025-12-15", "end": "2026-01-14" },
       "confidence": 0.95,
-      "archive_path": "archive/2026/01/2026-01-14-chase-checking.pdf",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "archive_status": "verified",
+      "archive_path": "archive/2026/01/2026-01-14-chase-checking-acc_chk_001-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf",
       "warnings": []
     },
     {
@@ -144,7 +148,9 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
       "account_match": "new_pending_review",
       "period": { "start": "2025-10-01", "end": "2025-12-31" },
       "confidence": 0.88,
-      "archive_path": "archive/2025/12/2025-12-31-fidelity-brokerage.pdf",
+      "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "archive_status": "verified",
+      "archive_path": "archive/2025/12/2025-12-31-fidelity-brokerage-acc_inv_fid_001_pending-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.pdf",
       "warnings": ["new account proposed; awaiting user confirmation"]
     }
   ],
@@ -170,19 +176,24 @@ Append to `accounts.json` with `status: pending_review`. Note: ownership and mem
 
 ## Phase 4 — Archive
 
-For each PDF where the manifest entry is complete (classification valid, account matched or pending), move the file:
+For each PDF where classification is valid and the account is matched or pending, archive under:
 
-`archive/YYYY/MM/<period_end>-<institution-slug>-<type>.pdf`
+`archive/YYYY/MM/<period_end>-<institution-slug>-<type>-<account_id>-<source_sha256>.pdf`
 
-Examples:
-- `archive/2026/01/2026-01-14-chase-checking.pdf`
-- `archive/2025/12/2025-12-31-fidelity-brokerage.pdf`
+Use sanitized filename components and the full computed SHA-256; resolve the destination inside the authorized archive root. Account identity separates same-institution statements for different accounts. Content identity preserves revised statements for the same account and period. The repeated letters in the manifest example are illustrative hashes, not values to copy.
 
 Archive keys on `period_end`, not on drop date — so the archive is organized by what the document covers, regardless of when you received it. This makes year-end tax retrieval trivial.
 
 **Do not archive** PDFs that hit conflicts or are unclassified. Leave them in the inbox so the user can resolve them.
 
-**Use `Bash` with `mv`** to move files. Confirm each move succeeded before updating the manifest's `archive_path`.
+**Preserve the source until the archive and manifest are verified.** Use actual filesystem tools through `Bash`:
+
+1. Compute the source digest and keep the original filename in the manifest. Never use a plain overwriting `mv`, `cp`, or `rename` onto the destination.
+2. Create a new destination exclusively (for example, Python `open(path, "xb")`) and copy the source bytes. If the path already exists, reuse it only after verifying it is a regular file with the same complete content digest. An unexpected file, symlink, or different content is a conflict: preserve both files and report it. Do not overwrite it or infer equality from its name.
+3. Close and read back the completed destination; verify its digest matches the source digest. On copy/read/verification failure, keep the source, leave `archive_path: null`, mark the entry `archive_status: "failed"`, and alert. Remove an incomplete destination only if this attempt created it and its identity is unchanged; otherwise leave it for review.
+4. Save and read back the manifest entry with the verified path, source digest, and `archive_status: "verified"`. Only then remove the unchanged source as the final move step. If the source changed or cleanup fails, retain it and report the cleanup gap; the verified archive stays valid. A rerun verifies the existing destination and reuses the same entry instead of overwriting it or creating a second archive.
+
+If a source is already absent on a resumed run, accept the saved entry only after re-verifying its archived digest. A missing source and unverified archive is a blocked recovery, not a successful intake.
 
 ---
 
@@ -205,8 +216,8 @@ Before declaring intake complete:
 - [ ] Every PDF has a manifest entry OR an alert entry. None are silently dropped.
 - [ ] Every "match: existing" entry's `account_id` exists in `accounts.json`.
 - [ ] Every "match: new_pending_review" entry has a corresponding stub in `accounts.json` with `status: pending_review`.
-- [ ] Archive paths exist on disk and are reachable.
-- [ ] No PDF appears in both the manifest and an alert.
+- [ ] Every non-null archive path is a verified regular file matching its recorded source digest; pending/failed entries retain a null path and are excluded from bookkeeping.
+- [ ] Alerts reference the corresponding manifest entry when one exists; a failed file remains accounted for without being marked ready twice.
 
 ---
 
