@@ -4,6 +4,38 @@ The fetch skills return one **source envelope** each. The search worker converts
 those envelopes into one **search result**, dedupes within the query, and returns
 that JSON document directly. The caller owns cross-query dedupe and all files.
 
+## Query input
+
+The search worker accepts one literal phrase or a short OR group, not arbitrary
+provider-specific search syntax. Normalize it to `normalized_keywords` before
+calling any fetch skill; the fetch skills already OR across their keyword lists.
+
+- A term is a nonempty literal word or multi-word phrase. Double quotes may wrap
+  a whole term; text inside them, including `OR`, remains literal.
+- Uppercase `OR` separated by whitespace joins terms only when outside quotes.
+  One optional outer pair of parentheses may wrap the complete query.
+- Strip that outer pair and each term's enclosing quotes, and trim whitespace
+  around terms. Preserve the term text inside quotes. Keep each phrase together.
+- Reject empty terms, unbalanced quotes/parentheses, escaped or embedded quotes,
+  nested groups, and unquoted Boolean operators `AND`/`NOT`, field selectors
+  such as `title:`, or wildcards. Return `invalid_input` with a concrete error
+  before any source request. A caller needing richer logic must use another
+  supported search workflow; do not silently approximate it as OR.
+- Pass the same resulting literal list to all four source calls. Source methods
+  quote/encode each term as needed; user query text is never shell code.
+
+| Input `query` | Result |
+|---|---|
+| `protein language model` | `["protein language model"]` |
+| `crispr OR cas9` | `["crispr", "cas9"]` |
+| `(crispr OR "base editing")` | `["crispr", "base editing"]` |
+| `"AND OR gate"` | `["AND OR gate"]` (one literal phrase) |
+| `crispr AND cas9`, `crispr OR`, or `title:crispr` | `invalid_input`; no fetches |
+
+A fetch skill invoked directly still takes a list of literal keywords. The worker
+owns parsing its `query` string; wrapping `"crispr OR cas9"` in a one-element list
+would search for that whole phrase and lose ordinary `crispr` or `cas9` matches.
+
 ## Source envelopes → search result
 
 Each fetch envelope retains `server`, `window`, its counts, and `records`. Add:

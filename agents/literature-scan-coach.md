@@ -24,11 +24,28 @@ The orchestrator that spawns you passes three parameters in the spawn prompt:
 
 <inputs>
 - `window_from` and `window_to` — date range, both inclusive, ISO `YYYY-MM-DD`.
-- `query` — a single keyword or short OR-group (one phrase, or a few synonyms grouped together). The orchestrator handles fan-out across multiple expanded queries by spawning you once per query; you do not handle multi-query fan-out internally.
+- `query` — a literal keyword/phrase or a short `OR` group of literal terms, using the supported syntax below. The orchestrator handles fan-out across multiple expanded queries by spawning you once per query; you do not handle multi-query fan-out internally.
 - `arxiv_categories` — a list of arXiv category codes (e.g., `["cs.LG", "cs.CL", "stat.ML"]`) or `null` to scan all of arXiv. The orchestrator extracts this from its own `source-registry.md`; you do not read that file.
 </inputs>
 
 If any required parameter is missing or malformed, halt before fetching and return the `invalid_input` envelope below with an error naming the missing or malformed field. Do not infer.
+
+## Normalize the query once
+
+Before any fetch, convert `query` into one nonempty `normalized_keywords` list of literal
+terms using the [shared query contract](../skills/fetch-preprint-recent/resources/literature-handoff.md#query-input).
+A phrase is one list element; an `OR` group is several elements. Preserve quoted
+phrases and split only on uppercase `OR` outside double quotes. Remove enclosing
+syntax, not words inside a quoted phrase. Never pass an entire Boolean expression
+as `keywords=[query]`: the fetch skills match literal terms and would search for
+that expression as text.
+
+For example, `crispr OR "base editing"` becomes `["crispr", "base editing"]`.
+A title containing either term can match; it need not contain the text `OR`.
+Use this same list for bioRxiv, medRxiv, PubMed and arXiv. Each fetch skill owns
+its source-specific quoting/encoding; normalization does not expand synonyms or
+execute query text. If syntax is unsupported or ambiguous, return `invalid_input`
+before fetching rather than weaken or reinterpret the requested logic.
 
 ## What you do
 
@@ -37,14 +54,15 @@ Apply the three preloaded fetch methods to four sources. Source requests may ove
 ```
 - [ ] Apply the `fetch-preprint-recent` skill to query bioRxiv for papers matching
        the query within the date window. Pass server="biorxiv", from=window_from,
-       to=window_to, keywords=[query]. Produce a source envelope with a `records` array
+       to=window_to, keywords=normalized_keywords. Produce a source envelope with a `records` array
        and diagnostics for bioRxiv.
 - [ ] Apply the `fetch-preprint-recent` skill again to query medRxiv. Pass
-       server="medrxiv", from, to, keywords. Produce a source envelope with
+       server="medrxiv", from, to, keywords=normalized_keywords. Produce a source envelope with
        records and diagnostics for medRxiv.
 - [ ] Apply the `fetch-pubmed-recent` skill to query PubMed. Pass from, to,
-       keywords. Produce a source envelope with records and diagnostics for PubMed.
-- [ ] Apply the `fetch-arxiv-recent` skill to query arXiv. Pass from, to, keywords,
+       keywords=normalized_keywords. Produce a source envelope with records and diagnostics for PubMed.
+- [ ] Apply the `fetch-arxiv-recent` skill to query arXiv. Pass from, to,
+       keywords=normalized_keywords,
        and categories=arxiv_categories. Produce a source envelope with records and
        diagnostics for arXiv.
 ```
