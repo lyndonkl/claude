@@ -82,11 +82,13 @@ Read `inbox/YYYY-MM-DD-batch/manifest.json`. Group entries by `document_type`:
 
 Skip any entry where `account_match: new_pending_review` until the user has confirmed the account. Note in the bookkeeping report.
 
+Resolve each `archive_path` within the authorized household root before extraction. Skip and report entries with a null/missing path, `archive_status: pending|failed`, an unexpected symlink, or a digest mismatch. For a new intake entry, require `archive_status: verified` and verify the archived bytes against `source_sha256`; a planned filename is not an available PDF. For older manifests without these fields, verify the existing regular file and its identity against the manifest before processing, and record the digest in the run evidence. Do not recreate missing source documents or silently choose another account's same-date statement.
+
 ---
 
 ## Phase 1 — Full extraction
 
-For each in-scope PDF, invoke `pdf-statement-parser` with `expected_type` set from the manifest. Capture the full output (not just the classification fields).
+For each in-scope PDF, invoke `pdf-statement-parser` with the verified `archive_path` as `pdf_path` and `expected_type` set from the manifest. Capture the full output (not just the classification fields).
 
 Carry forward per-PDF:
 - `transactions[]` (cash/credit) or `holdings[]` (brokerage/retirement/HSA).
