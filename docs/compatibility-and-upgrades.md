@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `3.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `3.0.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `3.0.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `3.0.1`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,24 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 3.0.1: workflow corrections
+
+This patch keeps all 85 agents and 270 skills. It corrects option-candidate
+handoffs and source-freshness gates, separates maturity sensitivity from an
+uncomputed option exercise policy, prevents household archive collisions, and
+separates a World Cup recommendation from a confirmed in-game change. It also
+uses exclusive scratch workspaces for skill creation and normalizes supported
+OR queries before literature fetching.
+
+Callers should preserve incomplete-input statuses, retain source files when
+archiving fails, and supply execution confirmation before recording a game move
+as completed. Existing artifacts missing required candidate evidence or freshness
+checks need reassessment rather than an assumed successful result. An options
+maturity sweep does not establish a future optimal exercise date.
+
+These are instruction and contract corrections with offline checks. Live Claude
+acceptance and a real installed-marketplace upgrade remain unverified.
 
 ### Version 3.0.0: caller contract migration
 
