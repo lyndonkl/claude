@@ -114,14 +114,17 @@ echo '{"spot": 3422, "strike": 2875, "time_to_expiry": 17, "volatility": 0.47328
 ```
 
 The result is $905m, against an intrinsic value of $547m. The published figure is $907m;
-the difference comes from reading `N(d)` off a table rounded to four decimals. Waiting is
-worth roughly $358m more than developing today.
+the difference comes from reading `N(d)` off a table rounded to four decimals. This is a
+European valuation benchmark, not an early-exercise decision.
 
-Optimal exercise falls out of repeating the calculation. Hold while the option value
-exceeds `spot − strike`; exercise once it drops below. Re-run with `time_to_expiry` set to
-16, 15, 14 and so on, and compare each result with the constant $547m. For Avonex the lines
-cross at about eight years of remaining patent life. Past that point the cost of delay
-dominates and holding destroys value.
+Re-running with shorter `time_to_expiry` produces a maturity sensitivity. State which
+inputs stay fixed; resetting `dividend_yield` to `1/n` changes a second input. Neither
+curve establishes a future exercise date. Early exercise compares continuation value with
+immediate payoff at each state and time. An American value already includes that choice
+and cannot fall below intrinsic value. The bundled `binomial` command returns the value,
+not continuation values, an exercise boundary or a date. Report exercise timing as
+unassessed unless a validated policy result is supplied; preserve supported valuations
+and sensitivity results. Do not turn a European-price crossover into an action.
 
 ## When a binomial tree beats Black-Scholes
 
