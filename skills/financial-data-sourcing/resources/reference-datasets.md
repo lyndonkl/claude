@@ -50,15 +50,36 @@ July.
 
 ## Rules
 
-**One vintage.** Every vintage-critical table shares a single `as_of`. Stated as a
-predicate over the set
-`{D-ERP, D-CTRY, D-SOVSPR, D-RATE1, D-RATE2, D-RATE3, D-SPREAD, D-MULTREG, D-DISTRIB}`:
-`max(as_of) − min(as_of) ≤ 3 months` and `valuation_date − min(as_of) ≤ 12 months`. A
-violation fails at `G4_discount_rate`.
+**Applicable scope and vintage.** Check the tables actually required by the current
+mandate and stage, recording which tables are used and which are inapplicable. For the
+required members of
+`{D-ERP, D-CTRY, D-SOVSPR, D-RATE1, D-RATE2, D-RATE3, D-SPREAD, D-MULTREG, D-DISTRIB}`,
+R4 requires `max(as_of) − min(as_of) ≤ 3 months` and
+`valuation_date − min(as_of) ≤ 12 months`. This is a coherent vintage window, not a
+requirement that differently published tables have identical dates. Check each required
+table's tighter individual freshness limit in the load groups and
+[refresh policy](fallback-ladders.md#refresh-and-freshness) as well. Passing the coarse
+R4 window does not make a six-month-old implied premium current. A missing/invalid
+vintage is unassessed, never a passing check; do not substitute data from after the
+valuation date into a historical analysis.
 
-**Staleness.** When a vintage-critical table is more than a year older than the valuation
-date, attempt a refresh from the publisher. On failure, continue with `status: stale` and
-disclose the vintage in the report.
+**Failed refresh and handoff.** Attempt refresh when the applicable limit is breached,
+not only after a year. If it fails, preserve the actual snapshot and `status: stale` in
+`market-data.json`, `gaps.json` and `sources.md` as partial evidence. A required
+vintage-critical field stays unusable until a documented fallback satisfies its own
+source, date, units and method requirements. Merely disclosing staleness does not pass
+G1 or G4. Record `r4_pass: false` for a failed R4 comparison and `null` with a reason
+when it cannot be assessed; individual freshness failures remain explicit even when
+`r4_pass` is true. Name the affected field, gate and refresh/fallback needed.
+
+If an unsatisfied field is part of the current G1 minimum, return `needs_input` with
+`g1_assessment.blocking_rules_fired` populated. If it is required only by a later
+stage, return `needs_input` for that dependency, record it in
+`gaps.entries[].constrains` and keep that later gate incomplete; G1 may still pass its
+own requirements. Preserve all useful artifacts and permit unrelated, supported work;
+unused datasets do not block. A non-critical stale field is usable only where its
+own policy permits that disclosed fallback. No collector computes an unscripted
+replacement to make a gate pass; route required derivations to their owning skill.
 
 **Spreads move.** Default spreads roughly doubled to tripled at every rating between
 January 2008 and January 2009, and spiked and reverted inside 2020. Never carry last year's

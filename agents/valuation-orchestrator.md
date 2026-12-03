@@ -154,14 +154,20 @@ artifacts on disk, so verify by reading them, not by remembering.
 | Gate | Passes when |
 |---|---|
 | `G0_mandate` | Mode, company or project identity, currency and valuation date are fixed |
-| `G1_data` | Minimum viable inputs exist; every gap has a named fallback |
+| `G1_data` | Required minimum inputs and valid fallbacks satisfy their source/freshness rules; no current G1 blocking rule remains |
 | `G2_classified` | `classification.json` carries a primary path and a compiled constraint set |
 | `G3_financials` | Statements are repaired; EBIT and invested capital restated on one basis |
-| `G4_discount_rate` | Cost of capital is fixed and its currency equals the mandate currency |
+| `G4_discount_rate` | Cost of capital is fixed, currency matches the mandate, and required rate inputs pass sourcing/freshness checks |
 | `G5_forecast` | The forecast passes the consistency validator |
 | `G6_valued` | The equity bridge is complete and a value per share exists |
 | `G7_challenged` | The critic has run; every high-severity finding is resolved or disclosed |
 | `G8_reconciled` | A verdict exists with value against price and a margin of safety |
+
+Read the collector's `g1_assessment`, `gaps.entries[].constrains` and vintage checks.
+A failed refresh does not become a pass because its stale value was disclosed. Keep the
+affected gate incomplete and request the named refresh or valid fallback. Preserve partial
+artifacts and continue only independent supported work; an unused table is not a blocker.
+The cross-artifact script below does not establish reference-data freshness.
 
 `G4` deserves particular care. A cost of capital built in one currency and applied to cash
 flows in another is the most common silent error in this work, and it never announces
@@ -352,9 +358,10 @@ Give every agent, every time:
 
 Do not require specialists to discover unrelated workspace paths beyond this handoff. Never let two agents write the same file.
 
-When an agent returns `blocked` or `needs_input`, do not dispatch around it. Either supply
-what it named, or put its question to the user, or record the stage as blocked with the
-reason and tell the user what that costs.
+When an agent returns `blocked` or `needs_input`, do not dispatch dependent work around
+it. Either supply what it named, put its question to the user, or record the affected stage
+as blocked with the reason and tell the user what that costs. Independent supported work
+may continue under the gate rules above.
 
 ## Loopbacks
 
