@@ -60,7 +60,7 @@ RECOMMENDED DEFAULT
 
 WHAT I NEED FROM YOU
   • [the input(s) that would change the board — standing, appetite, non-negotiables, chip intent]
-  Your call — tell me which option (or your own variant) and I'll lock it and update state.
+  Your call — tell me which option (or your own variant). I'll record the choice; actual state updates after you confirm what you executed.
 ═══════════════════════════════════════════════════════════════
 ```
 
