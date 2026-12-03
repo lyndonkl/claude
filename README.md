@@ -4,6 +4,10 @@
 
 A library of **270 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
 
+The same 85 roles also have native **Codex** definitions in `.codex/agents/`.
+They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
+for project/personal setup, conversational use, delegation, and runtime differences.
+
 It covers thinking frameworks, research, writing, design, and data/ML. It covers game theory and household personal finance. Larger teams handle specific domains: a 15-agent corporate finance and valuation suite, a 10-agent FIFA World Cup fantasy backroom, a 9-agent team for growing a Substack publication, and a 9-agent studio for learning ML-driven crop genetics. Also included: five reusable primitives for gated, verifiable research pipelines, and a 3-agent narrative team that turns researched evidence into long-form nonfiction.
 
 **Install in Claude Code:**
@@ -710,6 +714,10 @@ These commands copy supporting resources with each skill and replace files with 
 
 ## Using skills and agents
 
+The commands in this section are for Claude Code. For Codex, use the
+[native agent guide](docs/codex-agents.md); installing the skills plugin alone
+does not install the TOML agent definitions.
+
 Describe your task and Claude can select a skill or delegate to an agent. To select one explicitly, use the name for your installation method:
 
 | Action | Plugin installation | Manual installation |
@@ -769,6 +777,7 @@ Keep essential instructions in `SKILL.md` and link to supporting material with g
 
 | Area | Guides |
 |---|---|
+| Codex agents | [Installation, usage, and runtime differences](docs/codex-agents.md) |
 | Workspace setup | [Biostat](docs/biostat-workspace.md), [Substack](docs/substack-workspace.md), [MLB](docs/mlb-workspace.md), [World Cup](docs/world-cup-workspace.md) |
 | Workflow examples | [Coordinator launches](docs/orchestrator-launches.md), [literature research](docs/literature-workflow.md), [writing](docs/writing-assistant-workflow.md), [scientific editing](docs/scientific-writing-workflow.md) |
 | Script setup | [Dependencies](docs/runtime-dependencies.md), [portable script calls](docs/portable-skill-scripts.md), [finance agent paths](docs/finance-script-paths.md) |

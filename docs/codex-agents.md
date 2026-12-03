@@ -1,0 +1,114 @@
+# Using the agents in Codex
+
+The 85 roles in `agents/` have native counterparts in `.codex/agents/`, with the
+same names and skill dependencies. Claude keeps its Markdown definitions; Codex
+uses standalone TOML files with `name`, `description`, and
+`developer_instructions`. These are custom subagents, separate from repository
+guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents).
+
+## Installation
+
+Use a current local Codex app, CLI, or IDE client that supports standalone custom
+agents. Offline discovery was checked with CLI `0.169.0-alpha.11.1`; this is a
+tested version, not a proven minimum.
+
+When working in this repository, Codex can discover the project definitions in
+`.codex/agents/`. To use them across projects, run these commands **from this
+repository's root**:
+
+```bash
+mkdir -p "$HOME/.codex/agents"
+cp .codex/agents/*.toml "$HOME/.codex/agents/"
+```
+
+This replaces personal definitions with matching filenames. Inspect or back up
+your own same-name customizations first. To install only selected roles, copy
+their TOML files instead of the wildcard. For another project, copy them into
+that project's `.codex/agents/` instead. Keep worker roles needed by any selected
+coordinator. Open a fresh Codex session and confirm the requested role is
+available before depending on it.
+
+The existing skills plugin does **not** automatically install these native
+agent files. Keep this library's skills enabled in the parent session. Codex
+subagents inherit that skill catalog; each role explicitly reads its required
+methods before applying them. There is no Claude-style preload array in the
+TOML. If skills are not installed, follow OpenAI's [skill discovery and
+installation guidance](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills),
+using this repository's `skills/` collection. Avoid installing duplicate copies
+when the plugin already supplies them.
+
+Use agents and skills from the same library revision when possible. Resolve
+generic names such as `skill-creator` to this library's catalog entry, not an
+unrelated system skill. A copied agent file does not provide workspace data,
+external services, native dependencies, or the `knowledge/` corpus. For a role
+that needs cross-skill scripts or knowledge, supply the absolute library
+checkout and skills roots. Its consumer workspace and output directory are
+separate inputs; it must not infer them from its installation path.
+
+## Working with a role
+
+Ask for a named role and a bounded deliverable in your normal Codex chat:
+
+> Use the `biostat-editor` agent to review this draft's structure. Return
+> suggestions and line references. Do not modify the draft.
+
+> Use `paper-extractor` for pass 1 of this paper record. Here are the record,
+> output root, and ISO week tag. Return its extraction path or the missing input.
+
+Codex selects a registered custom role when spawning it. A name in a progress
+message is not proof that it ran. If your client does not expose that role or a
+needed capability, resolve the installation or keep the limitation explicit.
+
+For coaching and discussion, keep the conversation with you. You can ask the
+main chat to read a role's `developer_instructions` and use them as task
+guidance for one lesson or question. That is ordinary prompt guidance, not a
+native agent-mode switch. There is no equivalent `codex --agent` launch in the
+tested CLI. Do not copy the Claude launch commands from the original agents.
+
+For a complete workflow, explicitly request the coordinator and its specialist
+work. A coordinator uses actual delegation capabilities and registered worker
+names, then verifies their artifacts. If nested delegation is unavailable, it
+returns the next worker handoff for the parent to dispatch. Questions and
+approval requests return to the parent conversation; pending answers keep
+dependent stages incomplete. A worker does not fabricate user replies or run a
+whole pipeline merely because its instructions describe one.
+
+## Runtime differences
+
+- Model and reasoning settings are inherited; the files do not map Claude model
+  aliases to a guessed OpenAI model.
+- Permissions, sandbox, and available tools come from the parent. Advisory and
+  read-only boundaries remain explicit instructions, but the files do not
+  claim to enforce Claude's tool allowlists. Use parent permissions when hard
+  filesystem restrictions are required.
+- Shared skills retain their domain methods, scripts, and output contracts.
+  Claude-specific tool examples are performed through actual Codex capabilities;
+  they do not create a `Skill` tool or justify starting Claude.
+- Required method/resource failures are reported. Skill-name parity does not
+  imply that an external service, package, or dataset is present.
+
+## Maintenance and checks
+
+Each TOML includes source-path, source-hash, and required-skill comments. These
+are repository provenance, not runtime configuration. After editing a Claude
+definition, review its Codex counterpart before updating the hash; copying the
+new hash alone does not establish equivalent behavior.
+
+With Python 3.11+ and `scripts/requirements-validation.txt` installed, run:
+
+```bash
+python3 scripts/validate_codex_agents.py
+```
+
+This checks the complete one-to-one inventory, native fields, source drift,
+declared skill bindings, and obsolete launch syntax. `--allow-partial` checks
+present ports during staged PR review; CI uses that mode so independent family
+PRs can be reviewed before the whole collection lands. The default command is
+the complete-inventory check. Neither mode proves semantic equivalence.
+
+The initial port also received source-to-native review and offline CLI discovery
+checks. These do not establish live skill reads, user interaction, delegation,
+or end-to-end results. Run a representative bounded task before relying on a
+role in your workspace. Authoring follows OpenAI's [prompting guidance](https://developers.openai.com/api/docs/guides/prompt-engineering)
+and [subagent guidance](https://learn.chatgpt.com/docs/agent-configuration/subagents);
+model-specific advice is applied only where relevant.
