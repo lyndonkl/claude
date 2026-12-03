@@ -23,7 +23,23 @@ These record what the company is. They come from S1 and do not change once writt
 | `ownership` | `public` \| `private` \| `subsidiary` | |
 | `geography` | `{incorporation, operations[]}` | `operations` carries region and `revenue_share`. Shares sum to 1. Incorporation is recorded but never drives risk. |
 | `distress_markers` | `{present, evidence[]}` | Every marker from S6 that fired, each with its source. |
+| `option_candidates` | Array of candidate records below, including `[]` when the completed screen found none | Screening candidates does not value or admit them. |
 | `intangible_intensity` | `low` \| `moderate` \| `high` | `moderate` or `high` triggers B8 in S3. |
+
+### Option-candidate handoff
+
+Each candidate has a stable unique `id`, a `label`, `type` (one of `delay`, `patent`,
+`undeveloped-reserve`, `expand`, `abandon`, `financing-flexibility`, `equity-as-call`, or
+`null` if unresolved), `evidence` (references to supplied facts), and an
+`exclusivity_note` stating the known barrier or the precise evidence gap. Preserve IDs
+when diagnosis is reopened. Missing pricing details may remain explicit gaps for the
+worker; do not invent terms or assert that a candidate has passed the gate.
+
+Write `[]` only after screening the available evidence and finding no candidates. An
+absent field in a legacy artifact means unassessed, not none; reopen diagnosis when an
+options handoff needs it. A nonempty list emits `has-real-options` and B12 constraints.
+The options worker owns admission/rejection and pricing; classification owns discovery
+and the routing record.
 
 ### Route block
 
@@ -60,6 +76,10 @@ Check these before writing. They are cheap, and each one catches a real error.
    `key-person` appears only for an owner-operated private firm.
 7. **Geography shares sum to 1**, and `operations` is non-empty whenever the
    `emerging-market` overlay is present.
+8. **Candidate routing is explicit.** Candidate IDs are unique and preserve their source
+   evidence. A nonempty list has `has-real-options` and the B12 constraints; an empty list
+   does not assert that overlay. An absent list or unexplained mismatch requires diagnosis
+   repair, not a successful zero-candidate options run.
 
 ## Writing constraints
 
@@ -101,6 +121,7 @@ trust the route. Cover six things.
 | `special-situations-analyst` | the whole artifact — it executes the non-standard branches |
 | `relative-valuation-analyst` | the constraints that forbid multiples, plus `sector_type` for the peer set |
 | `capital-structure-analyst` | `no-optimal-debt-ratio`, which suppresses the stage entirely |
+| `real-options-analyst` | `option_candidates` with source evidence and stable IDs, plus `has-real-options` and B12 constraints; runs the three-test gate |
 | `valuation-critic` | every constraint, checked against every produced artifact under rule V9 |
 
 No downstream agent re-derives the classification. If one disagrees, it raises a finding.
@@ -120,5 +141,5 @@ probability under `require-failure-probability`, and a PE, P/E or EV/EBIT multip
 `no-earnings-multiple`. Each rule runs only when its downstream artifact is supplied.
 At diagnosis time, run only `--classification`; this checks the constraint-list shape
 and reports those downstream checks as skipped. It does not certify the full route or
-replace the seven consistency rules above. Later gates must resolve applicable skips.
+replace the eight consistency rules above. Later gates must resolve applicable skips.
 Other rules appear as manual-review skips for the critic, who reads their reason text.

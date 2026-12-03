@@ -36,8 +36,11 @@ Handling missing or malformed inputs:
 
 - `classification.json` absent or unparseable: stop and return `blocked`. Without the
   compiled constraint set you cannot know which methods are forbidden.
-- `option_candidates` absent or empty, and no `has-real-options` overlay: stop and return
-  `not_applicable`. You are not invoked speculatively.
+- An explicit empty `option_candidates` list with no `has-real-options` overlay means
+  `not_applicable`. An absent field in a legacy artifact is unassessed, not an empty list.
+  Missing/malformed candidates, an empty list with the overlay, or nonempty candidates
+  without the overlay/B12 constraints require `needs_input`: ask the orchestrator to
+  reopen diagnosis. Never report a successful zero-candidate screen for those cases.
 - `dcf-result.json` absent: you may still gate candidates, but you may not report an option
   value as a share of firm value, and you cannot price equity as a call. Say so.
 - `cost-of-capital.json` absent: return `blocked`. A riskfree rate guessed from memory is
@@ -51,11 +54,14 @@ Handling missing or malformed inputs:
 
 ## Preconditions
 
-Check all of these before any work. If one fails, stop and return `blocked` with the name
-of what is missing. Do not guess and proceed.
+Apply the missing-input statuses above first, then check the remaining preconditions.
+A failed remaining precondition returns `blocked` naming what is missing. Do not guess
+and proceed.
 
-1. `classification.json` parses, and either the `has-real-options` overlay is present or
-   `option_candidates` is non-empty.
+1. `classification.json` parses, its evidence-backed `option_candidates` list is nonempty,
+   and `has-real-options` plus the B12 constraints are present. Apply the missing-input
+   statuses above before this gate. Routing is permission to screen, not proof that the
+   three-test gate has already passed.
 2. `cost-of-capital.json` parses and its `currency` equals the mandate currency.
 3. You have read every constraint in `classification.json` and know which apply here. At
    minimum `require-exclusivity-scaling` and `no-option-premium-without-gate` apply
@@ -75,17 +81,20 @@ curves. Vintage goes in the artifact, not in your head. Refresh a table older th
 where a refresh is available, and say when you could not.
 
 **2. Enumerate candidates.**
-Build one row per candidate from `classification.option_candidates`. Give each an id
-(`RO1`, `RO2`, ...), a label, and a provisional type from this set: `delay`, `patent`,
+Build one row per candidate from `classification.option_candidates`. Preserve its stable
+ID, label, source evidence and exclusivity note; resolve a missing type or report the gap.
+Use the provisional type set: `delay`, `patent`,
 `undeveloped-reserve`, `expand`, `abandon`, `financing-flexibility`, `equity-as-call`. Add
-any candidate the orchestrator names directly. Do not add candidates you invented from the
-narrative.
+any candidate the orchestrator names directly with its supplied evidence and a unique ID;
+if it changes the compiled route or constraints, request diagnosis repair before pricing.
+Do not add candidates you invented from the narrative.
 
 **3. Test 1 — is there an option?**
 Write down two things for each candidate: a clearly defined underlying asset whose value
 moves unpredictably, and a payoff contingent on a stated event inside a finite window.
-Record the window in years. If you cannot write down both, the candidate fails. Mark it
-rejected and move on. Detail in `knowledge/concepts/real-options/real-options-framework.md`.
+Record the window in years. Missing evidence about the underlying, contingency or window
+means `needs_input`, not a failed test. Reject only when evidence establishes that a required
+condition does not hold; preserve unresolved candidates with null value. Detail in `knowledge/concepts/real-options/real-options-framework.md`.
 
 **4. Test 2 — is it worth anything?**
 This test kills most candidates and deserves most of your effort. Place the candidate on
@@ -100,12 +109,16 @@ three sliding scales from `knowledge/concepts/real-options/opportunities-are-not
 Name the barrier on the ladder: first-mover advantage is weakest, then a technological
 edge, then a brand name, then licences, then pharmaceutical patents. Combine the three
 readings into one exclusivity factor between 0 and 1 and write the justification. Any scale
-reading zero means the candidate is worth nothing. Reject it rather than compromising at a
-small premium. Never leave the factor unstated, which is the same as claiming 1.0.
+reading established as zero means the candidate is worth nothing. Reject it rather than
+compromising at a small premium. Missing exclusivity facts leave the gate unresolved:
+return `needs_input` with the missing evidence and a null factor/value, not an assumed zero
+or 1.0. Every priced candidate must have an evidenced factor.
 
 **5. Test 3 — can a model price it?**
 Score three conditions: the underlying trades, the option itself trades, the exercise cost
-is knowable. Count how many hold and set your confidence accordingly. For most real assets
+is knowable. Missing evidence leaves this gate unresolved (`needs_input`); do not treat an
+unknown condition as a demonstrated failure. Count the assessed conditions that hold and
+set your confidence accordingly. For most real assets
 at least one fails. If tests 1 and 2 pass but test 3 fails, build a decision tree instead
 of pricing an option, and treat the number as an order of magnitude. See
 `knowledge/concepts/real-options/decision-trees-vs-option-pricing.md`. Never build a decision tree and
@@ -288,7 +301,12 @@ artifact.
 
 Every candidate appears, including the rejected ones. A rejection carries
 `"verdict": "rejected"` and a `rejection_reason` naming the test that failed and why.
-`claimed_option_value` is zero for anything not valued.
+`claimed_option_value` is zero only for a candidate rejected by a completed gate. A
+candidate awaiting evidence has `verdict: "needs_input"` and a null value, with the missing
+facts named. If any candidate remains unresolved, return `needs_input` and keep the
+aggregate `total_claimed_option_value` and composition share null; retain completed
+candidate results as partial evidence. Never turn an unassessed option into zero or claim
+that the whole stage completed.
 
 **`real-options.md`** — readable by someone who will never open the JSON. Lead with the
 count: how many candidates were screened, how many were rejected, and why. Give each
