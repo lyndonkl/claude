@@ -43,13 +43,15 @@ The Director applies this method as the sole recording owner. Serialize record/s
 - dissent_carried: {strongest case against the pick}
 - confidence: {0–1}
 - will_verify_on: {round id}
-- outcome: {filled by round-review}
-- outcome_recorded_on: {filled later}
-- what_we_learned: {filled later}
+- outcome: {null at choice time; later dated outcome update references this decision_id}
+- outcome_recorded_on: {null until that sourced outcome update}
+- what_we_learned: {null until the later review note}
 ```
 `decision_type` ∈ `squad-build | matchday | transfer | captain | chip | ad-hoc`.
 
 Allocate `NN` from the complete existing decision log and archive names while holding the writer lock, not just the last few log entries. Save and return the ID with the choice before dependent writes. On retry, check the existing choice under that ID matches the supplied board/pick; conflicting content blocks rather than overwrites. A genuinely new or revised choice gets a new ID linked to the earlier decision. Preserve the historical pick; append dated execution/correction notes keyed to its ID instead of rewriting the original reasoning.
+
+`round-review` is a caller-supplied workspace workflow, not a bundled worker. Pass it this same-ID update contract: observed outcomes and learning notes are dated additions, preserving the original choice and earlier evidence. If its supplied format instead requires destructive in-place replacement, reconcile the format with the manager before writing; do not silently treat the formats as compatible.
 
 ## Generation archive (the evolutionary trail)
 Write `generations/<round>/<decision_id>.md` capturing the whole search: the population (each archetype's candidate + self-dissent), the fitness table with decompositions, the offspring with lineage + repair logs, the diversity report, the board, and the manager's pick. Create a new file without replacing an existing archive. A retry reuses it only after verifying the same decision's contents; a mismatch is a conflict. Repeated captain/transfer choices in one round therefore retain separate histories. This archive is the immutable choice snapshot; later execution evidence belongs to the decision's dated log updates.
