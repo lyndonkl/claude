@@ -36,7 +36,9 @@ grant PubMed MCP access. Extraction additionally needs `curl` for PDF downloads.
    workspace. Give every worker paths that resolve in its working directory;
    do not rely on another agent's unstated project defaults.
 2. **Search.** Call the coach once per query with `window_from`, `window_to`,
-   `query`, and `arxiv_categories`. Parse the entire response using the
+   `query`, and `arxiv_categories`. Use a literal phrase or the coach's supported
+   OR syntax; it normalizes the terms once for all four sources. Arbitrary Boolean
+   or provider-specific expressions return `invalid_input`. Parse the entire response using the
    [v1 handoff contract](../skills/fetch-preprint-recent/resources/literature-handoff.md).
    Save each envelope, including diagnostics, in the parent's run record.
    `complete` with no records is a valid empty result. `partial` requires a
@@ -101,8 +103,8 @@ Offline checks from the repository root:
 python -m pip install -r scripts/requirements-validation.txt
 python -m unittest discover -s tests -v
 python scripts/validate_repository.py
-claude plugin validate agents
-claude plugin validate .
+claude plugin validate --strict .claude-plugin/plugin.json
+claude plugin validate --strict .claude-plugin/marketplace.json
 ```
 
 The [synthetic fixture](../tests/fixtures/literature-handoff.json) documents source
