@@ -24,5 +24,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate repository content
         run: python scripts/validate_repository.py
+      - name: Validate available Codex agent ports
+        run: python scripts/validate_codex_agents.py --allow-partial
       - name: Run isolated finance selftests
         run: python scripts/run_finance_selftests.py --output "${RUNNER_TEMP}/finance-selftests.json"
