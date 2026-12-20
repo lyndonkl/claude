@@ -1,6 +1,6 @@
 ---
 name: glossary-alignment-check
-description: For each technical term in a substacker draft's claims, checks shared-context/glossary.md for a writer-specific definition and compares to field-standard. Emits a note for terms where the two diverge (aligned / diverged-safe / diverged-risky). Feeds into classify-claim (which definition governs) and write-review-artifact's Glossary Alignment section. Use on every claim. Trigger keywords — glossary alignment, term definition, writer vs field, load-bearing term.
+description: Compares the writer’s glossary with documented field definitions before classifying technical claims. Use when reviewing a Substack draft. Flag any definition that could change the argument and leave the glossary intact.
 ---
 
 # Glossary Alignment Check
@@ -8,12 +8,12 @@ description: For each technical term in a substacker draft's claims, checks shar
 ## Workflow
 
 ```
-Per claim:
-- [ ] Step 1: Tokenize claim for candidate terms (named concepts, TLAs, math)
+Scan the draft first. Repeat for new terms found during claim extraction.
+- [ ] Step 1: Identify technical terms, abbreviations and mathematical notation.
 - [ ] Step 2: Grep shared-context/glossary.md for each term
-- [ ] Step 3: If found, pull writer's definition
-- [ ] Step 4: Compare to field-standard (prior knowledge + optional WebSearch)
-- [ ] Step 5: Emit: aligned | diverged-safe | diverged-risky
+- [ ] Step 3: Use the writer’s entry if present. For a term absent from a nonempty glossary, record `missing-entry` and use a documented field definition. Leave the comparison open. Never infer the writer’s definition.
+- [ ] Step 4: Compare with the definition in a supplied primary source or one inspected through authorized web research. Reuse that source during claim verification.
+- [ ] Step 5: For completed comparisons, report aligned, diverged-safe or diverged-risky.
 ```
 
 ## Three outcomes
@@ -36,6 +36,6 @@ Per claim:
 
 1. Never rewrite the glossary. Only flag.
 2. Never mark `aligned` without actually checking the glossary file this run.
-3. If glossary is missing or empty, emit `no-glossary` and treat field definition as governing.
+3. If the glossary is missing or empty, emit `no-glossary` and use the documented field definition. If a needed field definition cannot be checked, leave the comparison open. Revisit it during primary-source verification and mark any affected claim `could-not-verify` if the evidence remains unavailable.
 4. When disagreement is strictly semantic (not functional), prefer `diverged-safe` over `diverged-risky` — err toward non-blocking.
 5. Diverged-risky notes appear in the Glossary Alignment section of the review artifact; don't bury in claim table.

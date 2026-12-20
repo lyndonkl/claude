@@ -52,7 +52,7 @@ All paths below are logical paths under the resolved publication root.
 | Librarian | Requested inbox items or searchable corpus; topic ledger/vocabulary; existing ingest state when present | Seeds, topic ledger, processed inbox, librarian reports |
 | Editor | Draft (300–6,000 words), revision, voice profile, style guide, analogy catalog, glossary, relevant overlay and source notes or confirmed absence. Supply records for any series tally. | New report under `ops/editor/` |
 | Intuition Builder | Topic/scope, analogy catalog, voice profile, glossary, topic ledger; overlay and prior search results when requested | `ops/intuition-builder/` only |
-| Technical Reviewer | Near-final draft, glossary, primary sources or permitted research access; any voice-check inputs if requested | `ops/technical-reviewer/` only |
+| Technical Reviewer | Saved version with current editorial approval, primary sources or authorized research, glossary when available and a matching digest receipt for clearance | New report under `ops/technical-reviewer/` |
 | Curator | Published bodies, section map, goals, audience notes, topic ledger, dated prior reviews; profile inputs for overlay derivation | Section map/profiles/overlays and `ops/curator/` |
 | Growth Analyst | Authorized aggregate CSV/dashboard source, historical exports, publication metadata, section map, goals, audience notes, expected CSV headers | Stats archive, `ops/growth-analyst/`, append-only audience notes |
 | Growth Strategist | Goals, section map, audience notes, topic ledger, dated weekly reports and Curator reviews, published metadata | `ops/growth-strategist/` only; goals edits are proposals |
@@ -107,10 +107,29 @@ For series posts, a missing required scoreboard means `no-go` after all
 other required checks finish. If the scoreboard is present but evidence
 is missing, the review is `blocked`. For an ordinary essay, skip that check.
 
+## Technical review after approval
+
+The main conversation supplies the saved draft, its immutable snapshot and
+the current editorial report. Use the same path and revision throughout.
+The reviewer checks approval before research and again before saving. If the
+draft changes or a later editorial decision supersedes approval, return to the
+editor first. An older approval cannot authorize the changed text.
+
+For positive technical clearance the caller must supply a SHA-256 receipt
+from a trusted tool for the exact saved bytes, including front matter. Provide
+the file path, revision, digest and its source. The technical reviewer cannot
+supply its own receipt. With a confirmed editorial handoff but no usable
+receipt, it can report findings, including a proven error, and must withhold
+positive clearance. A conflicting receipt stops the handoff.
+
+Use supplied primary sources first. If further research is unavailable,
+name the unverified claims. Create a new report for each run and preserve
+earlier reports. The writer decides whether to publish.
+
 ## Check onboarding
 
 Use a scratch directory with a different name from `substacker`, pass the manifest,
-and request a bounded review. First leave out the glossary: expect a missing-input
+and request a bounded `editor` review. First leave out the glossary. Expect a missing-input
 report with the resolved path and no invented file or `go` verdict. Then supply
 the actual required context and retry. Check that outputs stay in the chosen root
 and each role's owned area. Record the model trace and artifacts; JSON parsing and
