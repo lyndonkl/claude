@@ -1,6 +1,6 @@
 # Ledger Schema
 
-The ledger is four columns, not three. FINDING, CLAIM, BEAT are the promotion path. DEAD is the parallel record of everything that was killed. All four ship with the deliverable.
+Deliver all four columns. FINDING, CLAIM and BEAT document how an observation supports an interpretation and changes the reader's understanding. DEAD records exclusions.
 
 ## Table of Contents
 - [Why four columns](#why-four-columns)
@@ -17,12 +17,11 @@ The ledger is four columns, not three. FINDING, CLAIM, BEAT are the promotion pa
 
 ## Why four columns
 
-A finding is checkable against a source. A claim is an interpretive commitment that can be wrong even when the finding is right. A beat is a claim that changes the reader's model of the world. Collapsing these is how a narrative acquires the authority of data it does not have.
+Keep the source observation, your interpretation and its consequence for the reader distinct. A source can establish the observation while leaving the interpretation uncertain.
 
-The two failure modes are symmetrical:
+**Example from published reporting.** In [Stuart Tomlinson's account of a crash](https://press.uchicago.edu/books/hart/Tomlinson.html), locate the passage where McGowan asks the driver about sirens. The published report supports a finding that Tomlinson describes the question (class D for reconstructing the rescue, absent the interview). The question alone cannot establish what the driver heard. For that claim, look for her own recollection. Until then, record the missing evidence as a reporting question.
 
-- **Beat inflation**: under pressure to produce narrative, findings get promoted straight to beats and the claim column is skipped. The output reads as a sequence of dramatic reveals with no argument between them, and because the claim column was skipped, no falsification condition was ever written, so nothing in the piece can be checked.
-- **Claim hoarding**: every finding acquires a hedge-laden claim, nothing is ever promoted to a beat, and the result is a competent report nobody finishes. Unread accurate work informs nobody, which is its own accuracy failure.
+Before promoting a claim to a beat, identify the prior belief it changes. A supporting detail may help the reader understand the claim without changing that belief.
 
 ## FINDING schema
 
@@ -40,9 +39,9 @@ The two failure modes are symmetrical:
 | `precision` | when quantitative or dated | The precision the source actually carries. "In the spring" is not "on a Tuesday in April". |
 | `anachronism_flag` | when applicable | The statement uses a category, metric, or moral frame that did not exist at the time described. |
 
-`source_vintage` is doing more work than it looks. Secondary retrospective material includes books, post-hoc analyses, and incident write-ups authored after the outcome. In all of these, the halo and the teleology were applied upstream, before you arrived. A ledger built on them will re-derive those distortions faithfully while passing every check. So a `retrospective-secondary` finding can never support an L1 MECHANISM causal grade.
+Use `source_vintage` to distinguish accounts made during events from later interpretations. Authors writing after the outcome may select evidence in hindsight. A `retrospective-secondary` finding cannot support an L1 MECHANISM grade.
 
-`source_interest` matters because "contemporaneous" is not a clean standard either. Contemporaneous sources are produced by interested parties, are themselves selected by survival, and in business and technology domains are dominated by promotional material already contaminated by an in-progress halo. Date annotation without interest annotation moves the bias one step upstream instead of removing it.
+Record `source_interest` independently. For example, a vendor may have published a benchmark before the outcome and still have had an incentive to favor its product.
 
 ## CLAIM schema
 
@@ -57,7 +56,7 @@ The two failure modes are symmetrical:
 | `causal_grade` | when the claim asserts a link | L1-L5. See [causal-triage.md](causal-triage.md). |
 | `agency_alternative` | for outcome claims | The strongest reading that attributes the outcome to skill, intent, or decision, and why it was or was not adopted. |
 
-The `agency_alternative` field exists because a ledger discipline built on the red-team literature will systematically over-attribute outcomes to luck, structure, and path dependence — the critical literature is asymmetrically stocked with attacks on agency-based explanation. Anti-narrative bias is a real bias. Requiring the strongest agency reading in writing is the correction.
+Use `agency_alternative` to check whether the account overlooks a consequential decision by attributing the entire outcome to circumstances or chance.
 
 ## BEAT schema
 
@@ -81,11 +80,11 @@ The `agency_alternative` field exists because a ledger discipline built on the r
 | `killed_by` | yes | The specific veto, check, or transform. "Thin-support veto, support_n = 3" not "weak". |
 | `date` | yes | When. Order matters when reconstructing why the piece looks as it does. |
 | `verdict` | yes | `DID-NOT-SUPPORT` or `CONTRADICTED`. |
-| `original_pointer` | yes | Preserved so the kill is itself re-derivable. |
+| `original_pointer` | yes | Preserve the source location so a reviewer can check the exclusion. |
 
-**The two verdicts are not interchangeable.** DID-NOT-SUPPORT means the evidence was insufficient: thin support, indefensible denominator, an unresolved instrument change, a transform that flipped the sign. CONTRADICTED means a source establishes the opposite. Conflating them lets a contradicted claim re-enter a later pass as merely unproven, which is how killed material comes back to life.
+Use DID-NOT-SUPPORT for insufficient evidence, an unresolved measurement change or a result sensitive to a reasonable transformation. Use CONTRADICTED when a source establishes the opposite. Preserve this distinction in later reviews.
 
-The DEAD column is also the only real defence against subtraction. Refusal training makes a model good at not adding and does nothing about not omitting. A perfectly constrained agent will produce an entirely sourced, entirely false piece by cutting the disconfirming quarter, the failed pilot, the dissenting source — each cut individually defensible on length or flow. The DEAD column plus the omission set, reviewed as a SET rather than per-item, is what catches the pattern.
+Compare DEAD and the omission set. If every failed attempt has been excluded, examine the pattern even if each exclusion seemed reasonable on its own.
 
 ## Promotion rules
 
@@ -93,7 +92,7 @@ The DEAD column is also the only real defence against subtraction. Refusal train
 2. Promotion is one-way per pass. Nothing may be promoted and then demoted inside a single revision, or the ledger stops tracking anything. Demotion happens in the next pass, logged, with a reason.
 3. A claim with no falsifier goes back to FINDING or is deleted.
 4. A beat that overturns nothing becomes supporting evidence under an existing beat.
-5. A kill is not a demotion. Killed items go to DEAD, not backward along the promotion path.
+5. Preserve excluded items in DEAD immediately. Demotion applies to items still under consideration.
 
 ## Referential integrity
 
@@ -106,21 +105,23 @@ Check this mechanically by walking the graph. A dangling reference is a defect r
 
 ## The ratio check
 
-| Observation | Diagnosis |
-|-------------|-----------|
-| Beats > claims | Narrating without arguing |
-| Findings vastly exceed claims | Reporting without interpreting |
-| Claims exceed findings | Asserting |
-| Zero DEAD entries | The vetoes were not run, or were run and ignored |
-| Zero omissions | The corpus was not larger than the piece, which for real material is implausible |
+| Observation | What to check |
+|-------------|---------------|
+| Beats > claims | Does each beat have a claim? |
+| Findings vastly exceed claims | Are any findings still waiting for interpretation? |
+| Claims exceed findings | Which claims share evidence, and does that evidence support each? |
+| Zero DEAD entries | Were the exclusion checks run and recorded? |
+| Zero omissions | Does an independent inventory show every source accounted for? |
 
 ## The omission set
 
 After the ledger is built, list every corpus item that appears nowhere in it. For each, write one sentence saying why. Then apply the rule: any item that would weaken the emerging spine and lacks a written reason is a cherry-pick and must be reinstated.
 
-This is the expensive check and it is the one that matters. Every per-finding check in this skill can pass while the assembled work misrepresents the drift and proportion of events through selection alone. A ledger that is clean per-item and silent about what it left out is more dangerous than an unchecked draft, because it carries citations and reads as audited.
+Read the set of omissions for patterns. A timeline may make results look consistently favorable if all the losing quarters were omitted.
 
 ## Worked ledger extracts
+
+These hypothetical records illustrate individual fields. A complete handoff requires all the fields above.
 
 ### Post-mortem domain
 
@@ -140,9 +141,13 @@ F-210  statement: The retro document states the delay was caused by a
        source_vintage: retrospective-secondary
        NOTE: cannot support an L1 grade for the escalation link.
 
+F-211  statement: The escalation policy set a five-minute acknowledgement target.
+       class: A  pointer: policy edition 2024-02-01, section 3
+       source_vintage: contemporaneous-primary
+
 C-31   statement: Acknowledgement latency in this incident exceeded the
        team's own 5-minute target.
-       findings: F-208, F-209
+       findings: F-208, F-209, F-211
        leap: from two timestamps to a comparison against a stated target
        population: this incident only; no claim about the incident population
        falsifier: a target document dated before 2024-03-11 specifying a
@@ -213,4 +218,4 @@ The artefact both macro and micro narrative agents consume contains, in this ord
 7. **Integrity check results**, including the circular-citation verdict.
 8. **The no-verification statement**, verbatim: "This ledger records provenance. No claim in it has been verified. Human verification status: none."
 
-If a human did verify a subset, name the subset and the person. Never state verification generically. The correct verb for what this skill does is "sourced". Saying "verified" induces misplaced trust in a reviewer, and unchecked output is safer than output that falsely advertises checking.
+If a person verified some claims, identify the subset and reviewer separately. Describe the ledger's work as sourcing.
