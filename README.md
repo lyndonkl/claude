@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-273-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-274-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **273 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **274 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
 
 The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
@@ -75,7 +75,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & SC & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(273 skills)]
+    CA & PS & WA & SC & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(274 skills)]
     SK --> S
 ```
 
@@ -204,7 +204,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**273 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**274 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -300,7 +300,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 </details>
 
 <details>
-<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (33 skills)</summary>
+<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (34 skills)</summary>
 
 ### General writing
 
@@ -314,13 +314,14 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[strategist-voice](skills/strategist-voice/SKILL.md)** — Apply the analyst-grade house style for long-form strategist reports: no em dashes, footnoted citations, opinion via phrasing.
 - **[markdown-to-pdf](skills/markdown-to-pdf/SKILL.md)** — Render a finished markdown report to PDF via pandoc and xelatex with analyst-style typography. *Requires `pandoc` and a LaTeX engine installed locally — see [Optional native dependencies](#optional-native-dependencies).*
 
-### Narrative architecture & craft (18)
+### Narrative architecture & craft (19)
 
 *Storycraft coaching in chat*
 
 - **[story-discovery](skills/story-discovery/SKILL.md)** helps you choose a protagonist, trace a complication and consider what readers may take away.
 - **[story-arc-review](skills/story-arc-review/SKILL.md)** sketches how events change the action and what the reader knows. Explore pacing, crisis, resolution and aftermath.
 - **[narrative-viewpoint](skills/narrative-viewpoint/SKILL.md)** compares observers, grammatical person, stance, distance and the limits of the evidence.
+- **[narrative-voice-and-style](skills/narrative-voice-and-style/SKILL.md)** explores what readers hear in the telling. Compare first person, distance, tone and metaphor in [published examples](skills/narrative-voice-and-style/resources/voice-examples.md).
 
 The [coach](agents/storycraft-coach.md) helps you explore one question at a time. For a second opinion, ask the main conversation to share a specific question and the notes you choose with the [narrative architect](agents/narrative-architect.md) or [scenewright](agents/scenewright.md). You decide what to use.
 
@@ -685,7 +686,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 273 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 274 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
