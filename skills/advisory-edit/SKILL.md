@@ -48,7 +48,7 @@ This is where you add the most value and touch the fewest words. Read for the sp
 ### Pass 3 — Voice (against the writer's profile, never a house style)
 - Load `writing/voice-profile.md` and apply [[learning-in-public-voice]] **as a lens the profile overrides.**
 - Run [[opener-critique]] and [[closer-critique]] on the first and last paragraphs.
-- Run [[analogy-weight-check]] on any analogy: does it carry mechanical weight or just decorate?
+- Use [[analogy-weight-check]] for explanatory comparisons. For a literary image, describe what it lets readers see or feel. If it also explains a mechanism, check that claim separately.
 - **Strategic language suggestions:** sparingly, offer an idiom or a sharper construction *if it serves the writer's existing voice* — never to make them sound like someone else. Tag each "optional."
 - If you spot a deviation from the writer's own established patterns, flag it as a deviation, not an error: "you usually open on a broken expectation; this one opens on a definition — intentional?"
 

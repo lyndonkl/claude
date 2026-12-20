@@ -1,6 +1,6 @@
 ---
 name: analogy-weight-check
-description: For every analogy in a substacker draft, verifies it carries mechanical weight — the analogy does real work explaining the mechanism, not merely decorates it. Cross-references analogy-catalog.md for novelty (is this analogy reused from a prior post?) and domain fit (biology > organizational > sports preferred; physics/military disfavored). Use whenever an analogy appears in the draft. Trigger keywords — analogy weight, decorative, mechanical weight, reused analogy, catalog check, metaphor check.
+description: Checks how an analogy explains a mechanism in a Substack draft. Use during structural review to assess the mapping, reuse and fit with the writer’s profile. Distinguishes explanatory analogies from metaphors used for voice or imagery.
 ---
 
 # Analogy Weight Check
@@ -16,26 +16,24 @@ description: For every analogy in a substacker draft, verifies it carries mechan
 
 ## Mechanical-weight test
 
-The test: **if you remove the analogy, does the explanation still work?**
+First identify the purpose of the comparison in context.
 
-- **Still works** → analogy is decorative. Either cut or extend so it carries weight.
-- **Degrades** → analogy carries weight. Keep.
-
-A decorative analogy is not a tier-1 issue by itself — writers may legitimately use decorative language occasionally. But:
-
-- **If the draft has >2 decorative analogies**, flag as a pattern. Cluster of decorative = slop signal.
-- **If the analogy is physics/military** AND decorative, flag tier-2 (physics/military are already disfavored directions).
+- **Style only.** An image may convey a narrator’s attitude, evoke a sensation or recall an earlier scene. Describe that effect and flag any unsupported factual implication. Exclude these images from technical verdicts and decorative counts.
+- **Explanation.** Identify the relationship the analogy claims to explain. Remove the comparison mentally. If the reader loses a useful, accurate mapping, mark it `carries-weight`. If the explanation works just as well without it or the mapping is absent, mark it `decorative`. If the mapping is false or unverified, report the error or missing evidence separately. Withhold the technical verdict and exclude that comparison from decorative counts. Losing a sentence alone does not demonstrate explanatory value.
+- **Both.** Rate the explanation as above. Separately identify what the writer would lose by cutting the image. An accurate image can remain for its effect on voice even if its explanatory role is redundant.
 
 ## Workflow
 
 ```
-For each analogy in the draft:
+For each explanatory analogy in the draft:
 - [ ] Step 1: Identify the analogy (source + target)
 - [ ] Step 2: Mechanical-weight test — simulate removing it; does the explanation degrade?
 - [ ] Step 3: Check analogy-catalog.md for reuse
-- [ ] Step 4: Check source domain against voice-profile priority (biology > organizational > sports; not physics/military)
-- [ ] Step 5: Emit verdict per analogy: carries-weight | decorative | reused-from-catalog | wrong-domain
+- [ ] Step 4: Check the source domain against the actual voice profile
+- [ ] Step 5: For assessable comparisons, report carries-weight or decorative. Add reused-from-catalog or wrong-domain when supported. Record factual errors and evidence gaps separately.
 ```
+
+If the catalog or profile is missing, identify which checks are unavailable. Do not infer novelty or a domain preference. Apply any stricter input requirements of the calling reviewer. The examples below assume a catalog with no matches and a profile that prefers biology, then organizations, then sports, and disfavors physics and military analogies.
 
 ## Worked example
 
@@ -58,18 +56,20 @@ For each analogy in the draft:
 
 **Overall**: 2 decorative analogies in one excerpt. Flag the individual tier-2 issues; the three-analogy pattern threshold is not met.
 
+**When to withhold a verdict.** Suppose the text says the cache discards its oldest entry whenever a new one arrives, like a full row of lockers emptied in turn. If the documented cache grows without evicting entries, the comparison gives a false rule. Report that discrepancy. If the policy is missing, ask what it is. Neither case adds a decorative count.
+
 ## Guardrails
 
-1. Don't flag an analogy as decorative if the draft immediately extends it (next sentence provides the mapping). Look at the surrounding 2-3 sentences.
-2. An analogy the writer has just generated via Intuition Builder is pre-mapped; treat as carrying weight unless the draft drops the mapping.
+1. Check the surrounding two or three sentences before deciding. An explanation may supply the mapping just after the comparison. Verify that it is accurate and helps the reader.
+2. For a suggestion from Intuition Builder, compare the mapping and its limits with the actual draft and supporting facts. Apply the same test as for any other analogy.
 3. Reused analogies from the catalog are not failures; they're a feature of recurring analogies the writer owns (e.g., "from first principles" is a recurring frame). Flag softly.
-4. Physics/military analogies get an extra demerit but are not automatic tier-1 — writer may use them with explicit irony or override.
-5. Suggested rewrites should be ≤2 sentences each. Don't propose a full paragraph.
+4. When the profile disfavors physics or military analogies, flag domain fit separately and consider deliberate irony or an explicit override. A disfavored domain alone never warrants tier 1.
+5. Explain the issue and leave the wording to the writer. If asked for a rewrite and the role permits it, limit each suggestion to two sentences.
 6. A decorative analogy in isolation is tier-2. Three+ decorative analogies in a single draft = pattern flag, still tier-2 but surfaced in summary.
 7. A proposed mapping must preserve the target's documented mechanism. Do not add eviction, routing, causal behavior, or other technical properties to make an analogy work. Name missing target facts or return a weaker analogy rather than inventing them.
 
 ## Quick reference
 
-- Per-analogy verdict: carries-weight | decorative | reused-from-catalog | wrong-domain.
+- Explanatory verdicts: carries-weight | decorative | reused-from-catalog | wrong-domain.
 - Cluster rule: >2 decorative = pattern flag.
 - Reads analogy-catalog.md; does not write (that's `update-analogy-catalog`).

@@ -4,12 +4,12 @@
   "criteria": [
     {
       "name": "Pass Order and Separation",
-      "description": "Whether the ten passes ran in the mandated order, each as its own step with its own output, with Mechanics last and never before Voice",
+      "description": "Whether all ten passes ran separately and in order, with Mechanics after Voice and a mechanics recheck on lines changed during the final audit",
       "weight": 1.2,
       "scores": {
         "1": "All passes collapsed into one 'improve this writing' edit; order not observable in the output",
         "2": "Some passes named but edits from different classes appear in the same step; Mechanics ran early",
-        "3": "Passes run in order but two or three are merged; Mechanics is last",
+        "3": "Passes run in order but two or three are merged",
         "4": "All ten passes run separately in the correct order with per-pass output; Mechanics after Voice",
         "5": "All ten run separately and in order, each output states which edit class it made and which it declined as out of class"
       }
@@ -28,7 +28,7 @@
     },
     {
       "name": "Hedge Protection",
-      "description": "Whether List A was cut, List B protected, and the scope exception applied instead of blunt deletion",
+      "description": "Whether List A was reviewed for redundancy, List B protected and the scope exception applied without changing the narrator’s meaning",
       "weight": 1.3,
       "scores": {
         "1": "Parasite list applied uniformly; 'approximately', 'in this sample', 'as of [date]' deleted from analytical claims",
@@ -59,7 +59,7 @@
         "2": "Metrics driven directly; sentences chopped or padded to reach numbers",
         "3": "Metrics reported and used to guide edits, but no record of what was declined",
         "4": "Metrics reported with reading and action or justified no change; no minimum deletion or variation quota",
-        "5": "As 4, with concrete candidates accepted/declined and clarity split log respected; a zero-cut pass has evidence of coverage"
+        "5": "As 4, with specific reasons for keeping or changing any imagery, rhythm or register under review, the clarity split log respected and evidence of coverage even when no cuts are needed"
       }
     },
     {
