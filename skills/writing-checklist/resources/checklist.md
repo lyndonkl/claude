@@ -1,0 +1,43 @@
+# Checks for a piece of writing
+
+Start at the stage the writer brings you. The chapter references follow Jack Hart’s [*Storycraft*](https://press.uchicago.edu/ucp/books/book/chicago/S/bo71028154.html). These prompts are editorial applications for the assistant. Apply only the parts that fit the piece. A technical explanation can have a strong opening and a satisfying ending without a protagonist or crisis.
+
+## Before drafting
+
+| ID | What to consider |
+|---|---|
+| `purpose` | **Reader and purpose.** Who will read this? What do they know already and what should they understand, feel, remember or do afterward? Check the medium, length and constraints that affect this choice. |
+| `form` | **Form and evidence.** Does the material support a story, explanation, set of related cases, argument or brief? Separate firsthand knowledge, reporting and interpretation. Identify contradictions and the missing fact most likely to change the form. |
+| `story` | **Story, chapter 1.** Whose actions can readers follow? Identify a goal, a complication and the stakes. Distinguish an obstacle from conflicting aims. Trace attempts and consequences. What resolved the problem, if anything? Account for help and chance. For a system, identify who acted and who was affected. |
+| `structure` | **Structure, chapter 2.** What question will carry the reader through the piece? Compare what happened in sequence with the order of disclosure. Which turns change a person’s options and which change the reader’s understanding? For an argument, check the order of claims and supporting evidence. |
+
+## During drafting
+
+| ID | What to consider |
+|---|---|
+| `opening` | **Opening and exposition.** Can the reader locate the people, time, place and disruption, or see the problem an explanation addresses? Introduce context when it helps readers follow the next choice. Leave room for inference without hiding responsibility or uncertainty. |
+| `pacing` | **Movement.** Sketch the arc if useful. Follow the rising action to the crisis, when the outcome hangs in doubt. Locate the climax that decides it, the resolution of the difficulty and the consequences in the falling action. Compare space spent on each. Compress repetition and slow down at important turns. Avoid preset percentages. |
+| `viewpoint` | **Point of view, chapter 3.** Separate protagonist, observer and narrator. Who could see or know what at the time? Check the cast, grammatical person, physical position, distance, changes of observer and later knowledge. Who does “we” include? |
+| `voice` | **Voice and style, chapter 4.** Which truthful part of the writer speaks here? What role or interest should readers know about? Consider persona, institutional voice, first person, tone and restraint. How do details and rhythm shape the impression? When does the narrator step back to reflect or return to the action? |
+| `scene` | **Scenes and summary.** Where are we, who acts, what changes and why does this moment matter? Check the sources for details, dialogue, thoughts and feelings. Attribute recollections. When evidence runs out, suggest summary or further reporting. |
+| `abstraction` | **Scale and imagery.** Start with a concrete detail. What do readers gain and lose when time, place or population expands? Check the wider evidence and return to the detail. What would disappear without a metaphor? Test its effect and any implied cause separately. Identify where a teaching analogy holds and where it breaks. |
+| `ending` | **Ending and impact.** Does the closing answer the opening question or explain what remains unresolved? Distinguish an ongoing situation from a gap in the reporting. What can readers now infer without a stated lesson? |
+
+## After drafting
+
+| ID | What to consider |
+|---|---|
+| `evidence` | **Accuracy and fairness.** Trace important claims, people, dates, quotations, figures, units, denominators and qualifications to sources. Distinguish sequence, association and cause. Look for counterexamples, hindsight and omissions. Recheck what cuts may conceal. |
+| `revision` | **Revision and memorability.** Check the opening, middle, transitions and close before sentence clarity, excess words and rhythm. Preserve meaningful repetition and the writer’s degree of certainty. What might a reader remember tomorrow? Reserve detailed scoring for the requested review. |
+| `voice-review` | **Voice in the draft.** Compare the passage with the writer’s intent. Distinguish a deliberate shift from drift. Check the perspective promised to readers. A quoted “I” belongs to its speaker. Use a personal voice profile only for a requested comparison and report if it is missing. |
+| `final` | **Readiness.** For a publication decision, use the existing final checks for content, structure, clarity, style, polish and final tests. Report which citations, links and formatting you checked. Reading aloud requires audio or the writer’s account. Keep missing inputs visible. A separate review requires its own evidence. |
+
+## Examples of a single turn
+
+These examples use invented notes. Choose the one decision that matters now.
+
+**An idea.** A writer remembers waiting for the last bus with a neighbor who needed to get to work. The notes describe the wait but say nothing about the trip afterward. If the writer wants to follow the neighbor, ask “What did you see your neighbor do while you waited?” Use the answer before exploring an ending. Leave the neighbor’s thoughts open.
+
+**A technical explanation.** An outline promises to explain why a new search tool is faster. The comparison uses a smaller collection for the new tool. The times cannot separate the effect of the tool from the change in collection size. Ask whether both tools were timed on the same material. A scene and a dramatic turning point are outside scope.
+
+**A passage.** The writer asks if three repeated words sound awkward. Find what changes with each repetition and explain the effect on pace or emphasis. If that answers the question, stop there.
