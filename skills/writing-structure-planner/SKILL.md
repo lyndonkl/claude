@@ -1,80 +1,21 @@
 ---
 name: writing-structure-planner
-description: Guides writing architecture planning using McPhee's structural diagramming method, helping select from 8 structure types (list, chronological, circular, dual/triple profile, pyramid, parallel, custom), create visual diagrams, and place gold-coin moments for engagement. Use when planning or organizing writing structure, outlining before drafting, restructuring disorganized drafts, or when user mentions outlining, organizing ideas, structure planning, article architecture, narrative flow.
+description: Compares ways to organize a piece using John McPhee’s approach to diagrams. Use for an outline, section order, pacing or a draft whose argument is hard to follow. A full plan compares at least three arrangements.
 ---
 
-# Writing Structure Planner
+# Writing structure planner
 
-## Table of Contents
+Start with the writer’s material, intended reader, purpose, length and medium. Ask only about missing constraints that affect the choice. For unsorted research, use `mcphee-structure-derivation` first. For a single question about what to reveal or how to pace a narrative, use `story-arc-review` in chat and stop. The writer can ask about one decision without commissioning a full plan.
 
-- [Core Principles](#core-principles)
-- [Workflow](#workflow)
-- [Structure Types Overview](#structure-types-overview)
-- [Guardrails](#guardrails)
-- [Quick Reference](#quick-reference)
+## Full planning workflow
 
-**Related skills:** Use `mcphee-structure-derivation` first when you hold a raw research corpus and no structure yet. It runs McPhee's coding-and-sorting pass to derive and name a shape. It then hands the sorted components here, for diagramming and gold-coin placement. Use `writing-revision` for revising existing prose, `writing-stickiness` for memorable messaging, `writing-pre-publish-checklist` for final quality checks.
+Read the [diagramming guide](resources/structure-types.md) before planning. Stay within the output scope authorized by the caller. For an ordinary planning request use the two filenames below in the agreed directory. For chat-only work keep the analysis in the conversation. When working for the narrative architect, put it in the permitted architecture materials. Do not write a draft.
 
-## Core Principles
+1. **Inventory the material.** Read the supplied material and identify gaps in coverage. In `writer-structure-material-analysis.md`, record the key points, anecdotes, data, quotations, examples, themes and reader needs. Identify which facts belong together by time, place, importance or comparison. Present the result and check for omissions with the writer.
+2. **Compare at least three arrangements.** Read the analysis. Consider the [eight structures](resources/structure-types.md#structure-types). In `writer-structure-options.md`, give each option a name, diagram, placement of the writer’s material, advantages and limitations. Compare what each ordering lets a new reader understand, when they learn it and which relationships it may wrongly imply. Apply the [selection criteria](resources/structure-types.md#structure-selection-criteria). Explain your recommendation and let the writer choose unless they have delegated that choice. Return open decisions to the caller.
+3. **Refine the chosen diagram.** Revisit the options and mark key events, transitions, pacing and the recommended writing order. Distribute significant details and discoveries throughout the piece, including the middle. The guide calls these [gold coins](resources/structure-types.md#gold-coin-placement-strategy). State what question each detail answers and why it belongs there. Check that the ending addresses the opening question and that rearranging material preserves the facts. Present the annotated diagram and stop for review.
 
-1. **Structure arises from material**: Don't impose a structure - let the content suggest its natural organization
-2. **Blueprint before building**: Always plan structure before drafting
-3. **Invisible architecture**: Good structure is invisible to readers - they just experience flow
-4. **Three options minimum**: Always sketch at least 3 structural options before choosing
-5. **Gold-coin distribution**: Place reader rewards throughout, especially in the middle
-
-## Workflow
-
-Copy this checklist and track your progress:
-
-```
-Structure Planning:
-- [ ] Step 1: Analyze material thoroughly
-- [ ] Step 2: Explore structure options
-- [ ] Step 3: Select and refine structure
-```
-
-**Before starting:** Review [resources/structure-types.md](resources/structure-types.md) for the 8 structure types, diagramming method, and selection criteria.
-
-For analysis steps, output findings to analysis files in the current directory to ensure thorough coverage of all material. These analysis files remain in the project for your review.
-
-**Step 1: Analyze material thoroughly**
-
-Step 1.1: Gather and understand all material completely. Read everything the user has provided.
-
-Step 1.2: Create analysis file `writer-structure-material-analysis.md` and output: all key points, anecdotes, data, quotes, and examples found in the material. Identify themes and patterns. Determine what's most important vs. supporting detail. Identify the natural organizing principle (time, space, importance, comparison). Note reader considerations (busy? engaged? unfamiliar? expert?).
-
-Step 1.3: Present the material analysis to the user and confirm understanding is complete. Ask: "Did I miss any important material or themes?"
-
-See [resources/structure-types.md - Gather Your Material](resources/structure-types.md#step-1-gather-your-material) for detailed guidance.
-
-**Step 2: Explore structure options**
-
-Step 2.1: Read the analysis file. Review all [8 Structure Types](resources/structure-types.md#structure-types) with examples.
-
-Step 2.2: Create analysis file `writer-structure-options.md` and sketch 3 different structure options. For each option include: structure type name, diagram sketch, how user's material maps to it, pros and cons.
-
-Step 2.3: Test each option against [Structure Selection Criteria](resources/structure-types.md#structure-selection-criteria). Present all 3 options to the user with your recommendation.
-
-See [resources/structure-types.md - Sketch 3 Options](resources/structure-types.md#step-3-sketch-3-options) for detailed process.
-
-**Step 3: Select and refine structure**
-
-Step 3.1: Read the options file. Based on user's choice (or your recommendation if they defer), select the structure that best serves the material.
-
-Step 3.2: Create the final annotated structure diagram. Map key moments and transitions. Identify where to place [gold-coin moments](resources/structure-types.md#gold-coin-placement-strategy) throughout (especially middle sections). Annotate with pacing and transition notes.
-
-Step 3.3: Verify structure supports the through-line (promise -> delivery -> resonance). Test: Does this feel inevitable or forced? Present final annotated structure diagram for user review before drafting.
-
-See [resources/structure-types.md - Select and Refine](resources/structure-types.md#step-5-select-and-refine) for detailed guidance.
-
-**How to know if structure is working:**
-
-If working: Readers won't notice it, they'll just experience flow and feel the piece is "well-organized."
-
-If not working: Readers will feel lost, wonder "where is this going?", or abandon before the end.
-
-Validate using [resources/evaluators/rubric_structure.json](resources/evaluators/rubric_structure.json). **Minimum standard**: Average score >= 3.5.
+For a full plan, use the [structure rubric](resources/evaluators/rubric_structure.json). The minimum average is 3.5.
 
 ## Structure Types Overview
 
@@ -84,43 +25,15 @@ The 8 structure types available (see [resources/structure-types.md](resources/st
 |------|----------|
 | List | Multiple independent points, how-to guides |
 | Chronological | Narratives, historical accounts, processes |
-| Circular/Cyclical | Hooking readers with drama, then providing context |
+| Circular/Cyclical | Opening at a consequential moment and returning to it after establishing context |
 | Dual Profile | Character profiles, examining topic from multiple angles |
 | Triple Profile | Complex characters in multiple contexts |
 | Pyramid (Inverted) | News, executive summaries, busy readers |
 | Parallel Narratives | Comparing/contrasting, multi-threaded stories |
 | Custom Diagrams | Unique material that doesn't fit standard types |
 
-## Guardrails
+## Example
 
-**Requirements:**
+Using [the rescue covered by Stuart Tomlinson](https://press.uchicago.edu/books/hart/Tomlinson.html), compare a chronological plan that follows the officer’s changing task, a circular plan that returns to the moment of danger after showing how he arrived, and a parallel plan that follows the officer and the approaching firefighters. The third plan needs enough reporting on both positions. Ask what the switch would let readers learn that the first observer could not have known.
 
-1. **Material-first**: Always understand the material before suggesting structure. Never impose a structure without understanding content.
-2. **Three options**: Always generate at least 3 structural options. The second or third is often best.
-3. **User collaboration**: Present options and let the user choose. Don't dictate structure.
-4. **Gold-coin placement**: Every structure must include strategic placement of reader rewards, especially in the middle.
-5. **Test the structure**: Ask "does this feel inevitable or forced?" before finalizing.
-
-**Common pitfalls:**
-- Defaulting to chronological when another structure serves better
-- Front-loading all strong material in the opening
-- Ignoring the "saggy middle" problem
-- Imposing structure without understanding material
-- Skipping the 3-option comparison step
-
-## Quick Reference
-
-**Key resources:**
-- **[resources/structure-types.md](resources/structure-types.md)**: All 8 structure types, diagramming method, gold-coin strategy, selection criteria
-- **[resources/evaluators/rubric_structure.json](resources/evaluators/rubric_structure.json)**: Quality scoring criteria
-
-**Inputs required:**
-- User's material, ideas, or topic description
-- Target audience (if known)
-- Any constraints (length, format, publication)
-
-**Outputs produced:**
-- Material analysis document
-- 3 structure options with pros/cons
-- Final annotated structure diagram with gold-coin placement
-- Recommended writing order
+Choose the order that best serves the reader and respects the evidence. Use `writing-revision` for requested edits to existing prose, `writing-stickiness` for reviewing what readers might remember and `writing-pre-publish-checklist` for a final check.

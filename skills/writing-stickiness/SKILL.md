@@ -1,6 +1,6 @@
 ---
 name: writing-stickiness
-description: Applies the Heath brothers' SUCCESs model (Simple, Unexpected, Concrete, Credible, Emotional, Stories) to make messages memorable and persuasive, with systematic analysis, targeted improvements, and scoring (0-18 stickiness scorecard). Use when making messages more memorable or compelling, preparing presentations, crafting pitches or campaigns, or when user mentions stickiness, making ideas stick, persuasion, SUCCESs framework, or Heath brothers.
+description: Uses the Heath brothers’ SUCCESs framework to assess what readers may remember. Use for a pitch, essay or presentation when a writer wants to evaluate the main idea, examples, credibility or emotional impact.
 ---
 
 # Writing Stickiness Enhancement
@@ -18,12 +18,14 @@ description: Applies the Heath brothers' SUCCESs model (Simple, Unexpected, Conc
 ## Core Principles
 
 1. **Six dimensions of stickiness**: Simple, Unexpected, Concrete, Credible, Emotional, Stories
-2. **Diagnose before treating**: Score current stickiness first, then improve weakest areas
-3. **Not all principles are equal**: Some matter more for certain contexts - prioritize accordingly
-4. **Concrete beats abstract**: Brains think in images, not abstractions
-5. **Individuals beat statistics**: One person's story moves people more than millions in data
+2. Score the existing message and explain where readers may lose the main idea.
+3. Prioritize the criteria that fit the purpose and audience.
+4. Use a documented particular to help readers picture a process. Compare it with a larger pattern only when the evidence supports the comparison.
+5. One person’s experience can show the cost of a decision. Data about a defined group can show how common that experience was. Check each claim independently.
 
 ## Workflow
+
+For a Storycraft question, discuss what an unfamiliar reader might infer, remember or still wonder. Use `story-discovery` for coaching. Stop after the relevant advice without scoring, drafting, editing or creating files. For a full assessment, use the process below. Keep chat-only analysis in the conversation, and revise only when requested. Treat scores as editorial judgments. Do not claim measured reader reactions without reader feedback.
 
 Copy this checklist and track your progress:
 
@@ -40,7 +42,7 @@ Analyze the entire document first and output findings to an analysis file in the
 
 **Step 1: Analyze against SUCCESs framework**
 
-Step 1.1: Read entire draft. Create analysis file `writer-stickiness-analysis.md` assessing the document against all 6 SUCCESs principles:
+Step 1.1: Read entire draft. For file-based work, save the review as `writer-stickiness-analysis.md`. Assess the draft against all 6 SUCCESs principles:
 
 - **Simple** (0-3): Identify core message in 12 words or fewer. List competing messages. Rate clarity and focus.
 - **Unexpected** (0-3): Identify surprise elements or curiosity gaps. Note where expectations could be violated. Rate attention-getting power.
@@ -55,15 +57,15 @@ See each principle's section in [resources/success-model.md](resources/success-m
 
 **Step 2: Improve weak principles**
 
-Step 2.1: Read analysis file. Identify the 2-3 weakest principles (scored 0-1).
+Step 2.1: Read the analysis. Identify the 2-3 weakest principles (scored 0-1).
 
-Step 2.2: Work through entire draft making targeted improvements for each weak principle:
-- **Simple**: Refine core message to 12 words or fewer. Strip competing ideas.
-- **Unexpected**: Add surprise or curiosity gaps. Violate reader expectations.
-- **Concrete**: Add visualizable details and specific examples. Replace abstractions.
-- **Credible**: Add statistics (human-scale), testability ("try it yourself"), authority, or vivid details.
-- **Emotional**: Strengthen personal benefits and emotional connections. Focus on individuals, not masses.
-- **Stories**: Add narrative or human elements. Use challenge, connection, or creativity plots.
+Step 2.2: On a review-only request, report the recommended changes and stop before revision. If editing is authorized, address the relevant issues below.
+- **Simple**: Summarize the main idea in twelve words or fewer. Preserve qualifications needed to make it true.
+- **Unexpected**: Identify an expectation the evidence challenges. Avoid suspense that depends on hiding a material fact.
+- **Concrete**: Identify a sourced action readers can picture. Retain the context needed to interpret it.
+- **Credible**: Cite a reliable record or show how the reader can test the claim. A vivid detail alone cannot establish a fact.
+- **Emotional**: Explain the stakes for someone affected. Do not assign feelings without evidence.
+- **Stories**: Check what someone tried, what complicated their efforts and what happened. Preserve an unresolved outcome.
 
 Step 2.3: Present improved version to user with changes highlighted.
 
@@ -73,7 +75,7 @@ See [resources/success-model.md](resources/success-model.md) for specific techni
 
 Step 3.1: Score the revised message using the [Stickiness Scorecard](resources/success-model.md#stickiness-scorecard).
 
-Step 3.2: Aim for 12+/18 for good stickiness, 15+/18 for excellent. If score is below 12, identify the weakest 2 principles and do another improvement pass focusing on those.
+Step 3.2: For a score below 12, reassess the two weakest criteria once. Keep only changes supported by the evidence and consistent with the writer’s intent.
 
 Step 3.3: Present final scored version with before/after comparison.
 
@@ -108,7 +110,7 @@ Validate using [resources/evaluators/rubric_stickiness.json](resources/evaluator
 - Improving already-strong principles while ignoring weak ones
 - Adding surprise that's random rather than relevant to the core message
 - Using statistics that are too large to grasp (billions, trillions)
-- Focusing on masses instead of individuals for emotional appeal
+- Treating a single person as representative without a comparison
 - Telling instead of showing when adding stories
 
 ## Quick Reference
