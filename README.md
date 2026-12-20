@@ -146,11 +146,11 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | [**household-dashboard-designer**](agents/household-dashboard-designer.md) | Weekly static HTML dashboard with cognitive-design + storytelling + fallacy guard |
 | [**librarian**](agents/librarian.md) | Ingest + tag + index a Substack writer's corpus; topic ledger maintenance |
 | [**intuition-builder**](agents/intuition-builder.md) | 5 distinct framings (everyday / physical / contrarian / historical / counterfactual) per technical topic |
-| [**editor**](agents/editor.md) | Two-pass voice + structural review of drafts; voice gate before publish |
+| [**editor**](agents/editor.md) | Reviews structure, then voice, for the exact draft. Keeps earlier reports. |
 | [**distribution-translator**](agents/distribution-translator.md) | Turn published essays into Substack Note / X thread / LinkedIn post / cross-post blurb |
 | [**growth-analyst**](agents/growth-analyst.md) | Weekly Substack CSV → rolling baseline → attribution → per-section report |
 | [**trend-scout**](agents/trend-scout.md) | Weekly ML/systems signal digest from ~35 curated intuition-first sources |
-| [**technical-reviewer**](agents/technical-reviewer.md) | Pre-publish claim check — simplified / wrong / contested / overclaim classification with primary sources |
+| [**technical-reviewer**](agents/technical-reviewer.md) | Checks the claims in the [approved saved draft](docs/substack-workspace.md#technical-review-after-approval) against primary sources. |
 | [**curator**](agents/curator.md) | Every 4-6 weeks: section map maintenance; active + reactive; handles per-section voice overlays |
 | [**growth-strategist**](agents/growth-strategist.md) | Quarterly (rolling 13-week) strategic zoomout with uncomfortable questions and kill list |
 | [**biostat-tutor**](agents/biostat-tutor.md) | Socratic experiential (Kolb) tutor for one learning module; never summarizes — draws the claim out and routes it to an evergreen note |
@@ -745,7 +745,7 @@ Replace `decision-matrix` or `writing-assistant` with another name from the cata
 
 For valuation and World Cup orchestration, launch the coordinator as the main session before providing the task. See the [launch guide](docs/orchestrator-launches.md) for plugin/manual commands, worker names, and workspace prerequisites. An @-mention delegates a task; it does not transfer the main-session role.
 
-The writing assistant applies its preloaded methods and uses the `Skill` tool for additional methods. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
+The writing assistant starts with the checklist, reader guidance and revision in Claude Code. It loads additional methods when needed. Codex reads the selected methods from its enabled skills. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
 
 The scientific writing editor follows the same loading pattern, preserves supplied evidence, and reports checks it could not perform. See its [workflow and acceptance scenarios](docs/scientific-writing-workflow.md).
 
