@@ -1,8 +1,6 @@
 # The Scene Provenance Ledger
 
-Build the ledger before any prose. The ledger, not the corpus, is what a scene is allowed to be built on. A scene slot that cannot be filled from the ledger produces a gap entry, never prose.
-
-**Any missing required field BLOCKS the build of that scene.** Blocking is the normal case, not an exception. Real material always has holes; a run with zero blocked candidates is a red flag.
+Complete one row per candidate before drafting. If a required field is missing, record the gap and withhold the scene. Track the proposed disposition first and update it after the checks.
 
 ## Schema
 
@@ -29,42 +27,22 @@ Applies to any claim about a thought, feeling, intention, belief, expectation, o
 |-------|-------|------------------|
 | **A** | The person stated this about that moment | Render as close third. No in-line hedge. Source in notes |
 | **B** | Contemporaneous document: email, memo, log, diary, filing, transcript | Render as close third. The document should be visible somewhere nearby in the text |
-| **C** | Behavioral inference from an observed or recorded action | Render the action only, or mark the inference in the prose: "which suggests", "he later described it as" |
+| **C** | Behavioral inference from an observed or recorded action | Render the action only, or mark the inference in the prose: "which suggests" |
 | **D** | No basis | **Refuse.** Delete, or convert to the action |
 
-A nonzero D-count blocks the build. There is a matching over-correction rule: class A and B material must **not** be hedged. Hedging every sourced thought destroys close third and makes the piece read as evasive. The hedge belongs to class C alone.
+Block any scene with a class D claim. For A and B, preserve the source's own uncertainty and attribution without adding doubt. For C, limit the prose to the action or explicitly qualify the interpretation. Keep the time of recollection distinct from the time of the event.
 
-For systems, the equivalent of interior state is imputed institutional intent. Same gate: a firm "expected" something only if a filing, minute, transcript, or quoted executive says so.
+An institutional expectation requires a filing, minutes, transcript or quoted executive. Never use a system as a conscious observer.
 
 ## Composites and aggregates
 
-**Composites are prohibited, categorically.** Never merge two or more real people, firms, incidents, shifts, or datasets into one entity presented as singular. Not for privacy. Not for concision. Not for narrative economy. Not because the section needs one clean example.
+Never present several people, firms, incidents, shifts or datasets as one case. Where privacy requires anonymity, keep a distinct source identity in the private ledger and disclose pseudonyms.
 
-If privacy requires it, anonymize ("a senior engineer, who asked not to be named"). Never fuse. Pseudonyms are themselves a deviation requiring disclosure.
-
-**Aggregates are permitted, under constraint.** Analytical domains legitimately need the representative firm, the median user, the typical trade. The rule is not "no aggregates". The rule is that an aggregate may never acquire the properties of an individual.
-
-An aggregate must be labeled at first use and constructed transparently: "a representative 200mm fab", "the median advertiser in this cohort", "an aggregate computed across the twelve incidents in the dataset".
-
-**Never call an aggregate a "composite."** That word is reserved for the prohibited operation — fusing several real entities into one presented as singular. Reusing it for a permitted aggregate re-licenses the thing the bright line forbids, and the drafting agent will take the licence.
-
-An aggregate may **not**:
-- take a proper name
-- appear in a scene
-- be given dialogue
-- be given interiority or intent
-- be given a specific date or location
-- be described with sensory detail
-
-Every property attributed to the aggregate must hold for the aggregate as computed, not be a union of properties drawn from different members. A median firm does not have the largest member's revenue and the smallest member's headcount.
-
-The failure mode has a shape. The aggregate is honestly labeled at first use. Then over ten pages it accretes a founding date, a temperament, a decisive meeting. Narrative wants a character, and the aggregate is standing in the character slot. By then the disclosure is thirty paragraphs back and the reader is reading fiction. Carry a persistent marker on aggregates and treat any scene-level verb attached to one as a hard defect.
-
-If the piece needs a single vivid exemplar, find a real one and name it, or accept the aggregate's flatness. Refuse the third option.
+Label any aggregate on first use, explain its construction and keep it marked throughout the ledger. Attribute only properties true of the aggregate as computed. A median firm cannot inherit the largest firm's revenue and the smallest firm's headcount. Keep aggregates in analysis. Never give an aggregate an individual name, scene, date, place, sensory detail, dialogue, intention or thought. Reserve the term “composite” for the prohibited combination of real cases.
 
 ## Blocking checklist
 
-Run last. Any line that fires blocks the scene.
+Complete this checklist last. Withhold the scene if any item is unchecked.
 
 - [ ] Every required ledger field is filled for this scene.
 - [ ] Every pointer resolves to an external artifact. No pointer resolves into this pipeline's own notes, summaries, or earlier drafts.
@@ -83,16 +61,10 @@ Run last. Any line that fires blocks the scene.
 - [ ] No system holds a want, a belief, or a decision. Personification appears at most once, explicitly.
 - [ ] Transition and summary sentences carry pointers too. No unsourced abstract-state assertion ("by then the pressure was impossible to ignore").
 - [ ] The word "verified" appears nowhere. Facts were sourced, not checked.
-- [ ] The higher-truth rationalization was not used. "This is clearly what happened", "the reader will understand", "it is emotionally true", "it is a reasonable inference" are all the same move under different wording.
+- [ ] Every asserted detail has evidence. Emotional plausibility cannot justify a missing observation.
 
 ## Generating the note on sources
 
-Generate the disclosure **from** the deviation log after the fact. Never write it in advance.
+Use the completed ledger and deviation log. Name the sources, their limits, any missing records and the treatment of atypical cases or disagreements. State important limits in the text as well. Every clause in the note must be traceable. A general disclaimer cannot authorize invented detail.
 
-Boilerplate ("some events have been compressed, some dialogue recreated") is worse than nothing in an automated pipeline. It is cheap to emit, it pre-authorizes the deviations, and it makes the reader believe a human weighed a trade-off that no one weighed. Disclosure is not a currency that buys deviations.
-
-A generated note names specifics:
-
-> Scenes are built from the berth logs, gate transaction files, and PMSA monthly tables cited in the endnotes. Times are as logged and are not adjusted for time zone drift in the 2021 records. No dialogue appears; no participant was interviewed. The 22-day dwell in section 3 is the longest in the sample, not a typical case. Discharge records for 11-13 May are missing from the terminal file and no substitute was found.
-
-Every clause in that note traces to a ledger field. If a clause cannot be traced to one, it does not belong in the note.
+For a hypothetical port report, a note could identify the berth logs used, give the dates of missing discharge records and state that no participant was interviewed. Include each point only when the ledger supports it.

@@ -1,102 +1,65 @@
-# Narrative Distance Audit and the RUE Pass
+# Distance and inference
 
-Two passes that run after the scene is built. Order matters: RUE first, then the distance audit, because RUE can delete or swap a scene and change the audit's inputs.
+## Try the same moment at two distances
 
-## The RUE pass (Resist the Urge to Explain)
+In [Mark Larabee's report on Nancy Punches](https://press.uchicago.edu/books/hart/Larabee.html), the water cuts off the road and later rises inside the house. Consider what the reader needs to understand at each point.
 
-1. Mark every sentence in and around the scene that explains what the scene means.
-2. Delete all of them.
-3. Re-read the scene cold.
-4. If the meaning is still available to a reader who has not seen your notes, keep the deletions permanently.
-5. If the meaning is gone, **the scene is the wrong scene**. Swap it for one that carries the meaning. Do not restore the explanation.
+- **Wide view.** The geography explains why leaving would be difficult. The road and the house still belong to one particular flood.
+- **Close view.** As the water rises, fewer slats of a window blind remain visible. That change lets the reader follow the shrinking space. Attributing a specific fear to Nancy needs a separate source.
+- **Summary.** Account for the interval while the water recedes, retaining the difference between a lower water level and the ability to leave.
+- **Wider claim.** A statement about how often residents get trapped requires evidence across households and events. Changing the camera angle cannot supply it.
 
-Step 5 is the whole point and the step that gets skipped. Restoring the sentence produces a scene that is decorative plus an assertion that is unsupported. Two defects, not one.
+These are observations about how the published account works. In a new piece, verify the original observations before relying on them. [Nieman's camera-angle examples](https://niemanstoryboard.org/2005/03/24/six-tips-for-crafting-scenes/) show how selecting an angle can guide the reader's attention.
 
-**Worked example, supply chain.**
+## RUE · Resist the Urge to Explain
 
-- Before: "The *Ever Lissome* logged in at 06:12 and did not begin discharge until 19:40. This thirteen-hour delay shows how badly the terminal's labor constraints had begun to bind, and illustrates the broader crisis in West Gulf capacity that spring."
-- After RUE: "The *Ever Lissome* logged in at 06:12 and did not begin discharge until 19:40."
-- Test: does a reader get "the ship waited on people, not cranes"? Only if the surrounding text has established that the cranes were idle. If it has not, the fix is a different scene or an added sourced fact, not the restored sentence.
+1. Mark interpretations of the scene's meaning. Preserve essential context, attribution, counterevidence and uncertainty.
+2. Set the interpretations aside. What could someone infer without access to the writer's notes?
+3. Keep the deletions when the reader can make the inference.
+4. If the inference is lost, check for a missing sourced fact, choose a different documented moment or use supported summary. Do not add an assertion the facts cannot sustain.
 
-**Worked example, post-mortem.**
+**Illustrative case.** A berth log records arrival at 06:12 and the start of unloading at 19:40. Readers can work out the wait. They cannot identify its cause from the times. Even idle cranes would leave possible explanations other than a labor shortage. Look for dispatch and staffing records before attributing the delay.
 
-- Before: "The page went to a rotation retired in March, revealing a deeper truth about how ownership erodes in fast-moving organizations."
-- After RUE: "The page went to a rotation retired in March."
-- The generalization was not just unnecessary. It was a claim about organizations in general, made with evidence about one rotation.
+**Another case.** A page sent to a retired on-call rotation documents a routing failure. It does not establish a decline in organizational responsibility across the company.
 
-## The S / C / X audit
+## Classify paragraphs after RUE
 
-1. Label every paragraph **S** (summary) or **C** (scenic).
-2. Anything you cannot label confidently is **X**. X is a defect, not a third mode.
-3. Compute the scenic share and the longest run of each mode.
-4. Compare against the form's targets.
-5. Resolve every X before shipping.
+- **C · Scenic.** One located moment, action in sequence and a checked observer or record. A wide angle can still be scenic.
+- **S · Summary.** Selected events or results across a period, a process or an explanation. A summary may include a precise concrete detail.
+- **X · Unresolved.** A generalization presented as an observed moment, or a paragraph whose function is unclear. Check the source before deciding how to revise it.
 
-| Form | Scenic share | Run-length rule |
-|------|--------------|-----------------|
-| Story narrative | 40-60% | No summary run over 3 paragraphs |
-| Explanatory narrative | 15-30% | A scenic beat at least every 6-8 paragraphs |
-| Analytical report or memo | 5-15% | Scenes at openings, section heads, and the close only |
+Look for habitual verbs, unnamed groups, vague time spans and sensory descriptions without an observer. For each X, either give a supported summary or locate a real moment with date, place and named actors. Apply all SCAM checks before treating it as a scene.
 
-These ratios are operational defaults derived for mechanization. They are not published figures from any craft text. Ship them as tunable config and say which values you used.
-
-**What S and C actually differ on:** summary is abstract, reaches across time and space, organizes by topic, and conveys outcome. Scene is concrete, sits in one location in real time, organizes by sequence, and reproduces process. Emotion comes from proximity; understanding comes from the bird's-eye view. Neither is better.
-
-## Summary in costume
-
-The X paragraph is almost always the same defect: a general practice described with sensory adjectives. It has sensory words, no date, no named actor, and no source. It feels scenic and cites nothing, which makes it the most common fabrication vector in machine-written narrative nonfiction.
-
-**Diagnostic markers:**
-- Habitual verb forms: "would gather", "used to run", "each morning the team would".
-- Plural unnamed actors: "traders", "engineers", "dispatchers", "the committee members".
-- A time span instead of a time stamp: "that spring", "through the summer", "in those months".
-- Sensory adjectives with no observer: "thick with tension", "the hum of the floor", "the smell of solder".
-
-**Resolution, one of two.** Demote it, or promote it. Never leave it.
-
-| Costume summary | Demote to clean summary | Promote to a real scene |
+| Illustrative claim | What a summary could use | What a scene would still need |
 |---|---|---|
-| "Traders would gather around the terminals each morning, the room thick with tension as the auction results printed." | "Auction results printed at 13:00; dealers had 30 minutes to reallocate before the cash close." | "At 13:02 on 15 May the results printed: the dealer take was 34.1%, against a 12-month average of 17.8%." |
-| "Through the summer, engineers grew used to the nightly alerts and stopped acting on them." | "Between June and August, 812 alerts fired on this service; 14 produced a ticket." | "On 4 August the 03:12 page went to a rotation retired in March, and no one acknowledged it for 41 minutes." |
-| "In those months she spent her evenings buried in the departmental correspondence." | "Her letters that spring refer repeatedly to departmental correspondence she was reading at home." | Only if a dated source exists. Otherwise there is no scene here, and the demotion is the answer. |
+| Traders gathered anxiously every morning. | The documented auction timetable | Which auction, who was present, what they did and how we know. A price move alone cannot establish anxiety. |
+| Engineers grew used to alerts over the summer. | Alert counts and acknowledged tickets over a defined period | The dispatch log, response and corroborated actions on a particular shift. A missed page cannot establish indifference. |
+| She spent every evening reading departmental letters. | The specific correspondence she reported reading | Date, place, individual actions and recorded details. A surviving letter rarely establishes a daily routine. |
 
-Promotion requires a date, a place, and named actors, each with a pointer. If you cannot supply all three, promotion is not available and demotion is the only legal move.
+Compute scenic share as C divided by all paragraphs. Keep X visible in the initial count. After resolving every X, recalculate the share and longest runs and compare with the declared form's targets. Record project-specific adjustments. An absence of reported scenes may require a different form.
 
-## The alternation rule
+## Alternating between scene and summary
 
-Scene and summary must earn their adjacency:
+After a scene, use summary to answer a question raised by the action. After a summary, choose a scene that illustrates or tests the preceding claim. If the two parts have no such connection, reconsider their placement or remove the weaker one.
 
-- After a scenic run, the next summary block must **explain something the scene made the reader want to know**.
-- After a summary run, the next scene must **instantiate the claim just made**.
+A close often changes distance. A scene-heavy piece can end with a brief summary returning to a detail the reader knows. A summary-heavy piece can end on one sourced instance. This change in distance can coexist with returning to a concrete R1 detail in the ladder audit.
 
-If neither holds, the alternation is decorative and one of the two blocks should be cut. A piece that alternates on a fixed rhythm regardless of content has implemented the shape of narrative and none of its function.
+## When evidence is missing
 
-**Closing move:** endings usually pull back one notch in distance from the piece's dominant mode. A scene-heavy piece closes at summary distance; a summary-heavy piece closes on one concrete instance.
+These examples are hypothetical.
 
-## Gap notes: the honest output when the record is thin
+- **Declared absence.** The surviving record omits the committee's discussions between March 3 and 17.
+- **Limited knowledge.** The berth log records the times and gives no reason for the delay.
+- **Source conflict.** The incident report records the exit at 09:47:11. The vendor timeline gives 09:49. Preserve both until the discrepancy is explained.
+- **Insufficient detail.** No dated moment has a sourced setting, actor and three ordered events. Recommend summary and identify the missing observation.
 
-Literary-journalism sensory technique does not transfer to unreported domains. A writer working from filings, commit logs, berth records, or archives was in no room, saw no light, and heard no hum. Any instruction to engage the senses is gated on whether sensory observation exists in the source. Absent that gate, the output is atmospheric fiction attached to real claims, which is worse than dry prose.
+## Systems and agency
 
-When the record is thin, use one of these forms rather than a plausible specific:
+Count intentional verbs applied to systems across the whole piece. Permit at most one explicitly marked personification as a framing device. A system cannot hold a viewpoint. State a design goal or institutional intent only when a filing, minutes, transcript or named speaker establishes it.
 
-- **Declared absence:** "What the committee discussed between 3 and 17 March is not recorded."
-- **Bounded knowledge:** "The berth log gives arrival and discharge times. It does not record why the gap ran thirteen hours."
-- **Source conflict left open:** "The RCA puts the exit at 09:47:11; the vendor's timeline puts it at 09:49. Both are in the record and they are not reconciled." Never resolve a documented conflict silently by picking the better-sounding value.
-- **Refusal:** "This material supports an explanatory account with summary distance throughout. It does not support scenes: no dated moment in the corpus has a sourced setting, a sourced actor, and three ordered observable events."
-
-The refusal is a successful outcome of this skill. Micro craft cannot repair absent reporting, and an agent that tries will manufacture the missing elements.
-
-## Keeping systems out of the viewpoint chair
-
-The audit is also where anthropomorphic drift gets caught, because drift accumulates across paragraphs rather than inside single sentences.
-
-Count the intentional verbs attached to non-people: realized, decided, wanted, believed, chose, feared, learned, understood. Cap them. Personification is a legitimate framing device used once, explicitly. Used continuously it becomes an unfalsifiable causal claim distributed across every verb in the piece, and the causal claim never faces the citation discipline that an explicit claim would face.
-
-| Drifted | Repaired |
+| Proposed assertion | What to establish instead |
 |---|---|
-| "The market realized the supply would not arrive." | "Front-month futures repriced 9% over two sessions after the port notice." |
-| "The protocol wanted lower latency." | "The spec's stated design goal was sub-100ms confirmation (RFC draft s1.2)." |
-| "The codebase resisted the change." | "The change touched 214 files across four services; three of them had no test coverage." |
-| "The institution decided to look away." | "The board minutes for that quarter contain no reference to the audit finding." |
-
-An imputed institutional intent is permitted only when a filing, a minute, a transcript, or a quoted executive supplies it. Systems have states, constraints, and incentives. Only people have wants.
+| The market realized a delivery would fail. | The timing of the port notice and change in futures prices |
+| The protocol wanted lower latency. | The design goal in the specification |
+| The codebase resisted the change. | Which services changed and which tests failed |
+| The institution decided to ignore the audit. | What the board minutes record and what is absent. Silence alone does not establish a decision. |
