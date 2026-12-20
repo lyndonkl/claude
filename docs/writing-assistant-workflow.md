@@ -81,6 +81,13 @@ The table below describes those responsibilities for reference.
 | Before publishing any post in the Substack workflow | `editor` with the actual draft, profile and publication context |
 | Technical clearance for that version (required for Agent Workshop, optional for Kalshi Log) | `technical-reviewer` after editorial voice approval |
 
+The two nonfiction specialists start with reader guidance and the formal
+handoff rules in Claude Code. Both apps use the other methods at the step
+that needs them. A viewpoint question needs no validator. A formal plan
+requires its source ledger and form decision. A scene drafted from that plan
+requires fresh validation, even when the planner has already checked it.
+Missing required methods or evidence block the affected production work.
+
 ## Check a coaching conversation in either app
 
 Try this invented example with the writing assistant.
