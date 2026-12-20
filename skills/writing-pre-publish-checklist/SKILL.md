@@ -19,7 +19,7 @@ description: Reviews a finished piece for accuracy, organization, clarity, style
 
 1. Review the entire piece in all six sections.
 2. Identify anything a first-time reader would need explained.
-3. Record pass or fail for each test. Missing evidence or an unavailable test cannot pass. State what remains unchecked.
+3. Record pass or fail for completed tests. Mark unavailable checks UNASSESSED and explain what is missing. Withhold approval if a material question is unresolved.
 4. Report issues without silently editing the draft.
 5. Leave the decision to revise, share or publish to the writer.
 
@@ -43,7 +43,7 @@ Pre-Publishing Checklist:
 
 Step 1.1: Read the entire piece. Could a reader summarize its central claim or identify its main question?
 
-Step 1.2: Check all facts for accuracy. Flag any claims that need verification. Note any statistics, dates, names, or specific details that should be double-checked with the user.
+Step 1.2: Compare factual claims with the sources actually available. Mark any unsupported claim for verification and state which sources you checked. A citation alone cannot confirm the claim.
 
 Step 1.3: Check whether the examples support the claim. Distinguish context the reader needs from meaning the writer can leave implicit. Flag missing material evidence or an unexplained change of time or observer.
 
@@ -51,10 +51,10 @@ Present Content Check results:
 ```
 Content Check:
 - [ ] Central claim or question is clear
-- [ ] All facts checked for accuracy
+- [ ] Factual support and unresolved verification needs recorded
 - [ ] Examples relevant and appropriate
 - [ ] Arguments sound and complete
-- [ ] No missing information
+- [ ] No missing context that changes the reader’s understanding
 Issues found: [list any issues]
 ```
 
@@ -134,7 +134,7 @@ Issues found: [list any issues]
 
 ### Section 6: Final Tests
 
-Step 6.1: Read-aloud test. Read the piece aloud (or simulate reading aloud). Flag any sections that sound awkward, trip over themselves, or lose momentum.
+Step 6.1: Use actual audio or the writer’s account of reading aloud to assess cadence. If neither is available, mark this check UNASSESSED. Record any silent reading separately and identify the passages that may be difficult to follow.
 
 Step 6.2: Intent test. Does the piece achieve its stated intent? Does it satisfy the target audience's needs?
 
@@ -143,26 +143,26 @@ Step 6.3: Pride test. Present the overall assessment - is this piece ready for i
 Present Final Tests results:
 ```
 Final Tests:
-- [ ] Read aloud - sounds good
+- [ ] Actual read-aloud evidence reviewed
 - [ ] Achieves stated intent
 - [ ] Satisfies target audience needs
 - [ ] Ready for publication
-Overall assessment: [PASS / PASS WITH NOTES / NEEDS REVISION]
+Overall assessment: [PASS / PASS WITH NOTES / NEEDS REVISION / UNASSESSED]
 ```
 
 ### Final Summary
 
-Present the complete checklist results in a single summary:
+Summarize the six sections. Use NEEDS ATTENTION for unresolved material issues. Name unavailable checks explicitly, including inaccessible sources, untested links and missing audio.
 
 ```
 Pre-Publishing Checklist Summary:
 ================================
-Content:   [PASS/FAIL] - [brief note]
-Structure: [PASS/FAIL] - [brief note]
-Clarity:   [PASS/FAIL] - [brief note]
-Style:     [PASS/FAIL] - [brief note]
-Polish:    [PASS/FAIL] - [brief note]
-Final:     [PASS/FAIL] - [brief note]
+Content:   [PASS/FAIL/UNASSESSED] - [brief note]
+Structure: [PASS/FAIL/UNASSESSED] - [brief note]
+Clarity:   [PASS/FAIL/UNASSESSED] - [brief note]
+Style:     [PASS/FAIL/UNASSESSED] - [brief note]
+Polish:    [PASS/FAIL/UNASSESSED] - [brief note]
+Final:     [PASS/FAIL/UNASSESSED] - [brief note]
 
 Overall:   [READY TO PUBLISH / NEEDS ATTENTION]
 
@@ -189,14 +189,14 @@ Validate using [resources/evaluators/rubric_pre_publish.json](resources/evaluato
 **Requirements:**
 
 1. **Complete all 6 sections**: Run every section even if the writing seems good
-2. **Binary pass/fail**: Each checklist item gets a clear pass or fail, not "maybe"
+2. **Check coverage**: Record which tests ran. Do not score an unavailable test as a pass.
 3. **Flag to user**: Present issues for the user to address rather than silently fixing
 4. **Context-aware**: Adjust standards to context (blog post vs. academic paper vs. email)
 5. **Honest assessment**: Give genuine feedback even if it means more work is needed
 
 **Common pitfalls:**
 - Rubber-stamping everything as "pass" without careful review
-- Skipping the read-aloud test (it catches issues nothing else does)
+- Reporting a silent review as evidence of how a passage sounded aloud
 - Not adjusting standards for the specific publication context
 - Trying to do deep revision instead of flagging issues
 - Missing formatting inconsistencies in longer pieces

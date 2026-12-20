@@ -57,7 +57,7 @@ See each principle's section in [resources/success-model.md](resources/success-m
 
 **Step 2: Improve weak principles**
 
-Step 2.1: Read the analysis. Identify the 2-3 weakest principles (scored 0-1).
+Step 2.1: Read the analysis. Select up to three relevant principles scoring 0 or 1. If none need work, explain the result and stop.
 
 Step 2.2: On a review-only request, report the recommended changes and stop before revision. If editing is authorized, address the relevant issues below.
 - **Simple**: Summarize the main idea in twelve words or fewer. Preserve qualifications needed to make it true.
@@ -75,7 +75,7 @@ See [resources/success-model.md](resources/success-model.md) for specific techni
 
 Step 3.1: Score the revised message using the [Stickiness Scorecard](resources/success-model.md#stickiness-scorecard).
 
-Step 3.2: For a score below 12, reassess the two weakest criteria once. Keep only changes supported by the evidence and consistent with the writer’s intent.
+Step 3.2: For a score below 12, reassess up to two relevant weak criteria once. Keep only changes supported by the evidence and consistent with the writer’s intent.
 
 Step 3.3: Present final scored version with before/after comparison.
 
