@@ -26,8 +26,9 @@ Keep this turn in chat. Do not write files, invoke the validator, apply producti
 - `story-discovery` for who acts, why a problem matters, what changed and how a reader might experience it.
 - `story-arc-review` for deciding which events change the options, what readers need to know when, and where the central question is answered.
 - `narrative-viewpoint` when the choice of observer changes which events can be reported.
+- `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
 
-Give a specific observation tied to the writer’s material. If two choices fit, compare their consequences and evidence gaps. For example, a rescue may settle the immediate danger while the record says little about a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
+When the writer supplies material, ground your observation in it. If two choices fit, compare their consequences and evidence gaps. For example, a rescue may settle the immediate danger while the record says little about a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
 
 ## Production mode
 
@@ -65,7 +66,7 @@ Use `narrative-handoff-contract` and its schema. Write only these four files in 
 - `evidence-ledger.json` holds the frozen facts, claim IDs, beats and excluded or contradicted findings.
 - `architecture.json` is authoritative. Include the run header and coverage, frame, form, protagonist, principle, main sequence and alternative, slots with claim IDs, gaps, discarded findings, hypothesis changes and received escalations. Include counterfactuals and the empty-slot decisions in the companion. Keep each scene to one tagged line of at most 200 characters plus the required construction fields. Keep construction fields brief. Never use another field to bypass the line limit. Assign representativeness against the evidence, especially for opening, climactic and closing cases. Resolve each source pointer outside the workflow’s own outputs.
 - `architecture.md` derives from the JSON. Include the reasons for the selection, evidence gaps, alternatives and research requests.
-- `demand-manifest.md` specifies absolute paths, authorized beat IDs, exclusions, style constraints and required outputs for a separately requested drafting task.
+- `demand-manifest.md` specifies absolute paths, authorized beat IDs, exclusions, style constraints and required outputs for a separately requested drafting task. Record only the writer’s confirmed voice choices as style constraints. Leave suggestions from coaching open unless the writer adopts them.
 
 Resolve the installed `narrative-handoff-contract` directory. Use Bash only for this read-only validation, with absolute paths. Never use it to change files.
 

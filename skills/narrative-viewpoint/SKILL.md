@@ -13,6 +13,8 @@ Answer a narrow craft question directly. For an applied choice, use the moment a
 
 Separate the person pursuing a goal (protagonist), the observer whose perceptions shape this moment (point-of-view character), and the person telling it (narrator). They can coincide. For each candidate, check what they could perceive **there and then**, what they learned later, and what only the narrator can establish from other sources.
 
+A narrator can step back to explain an event without changing whose experience we follow. A question about what a witness knew belongs here. For a separate choice about the narrator’s persona, relationship to the reader or reason for saying “I”, see `narrative-voice-and-style`. Answer a simple distinction directly.
+
 ## Compare only what matters
 
 Take the writer's proposed choice seriously. When another choice could change the reader's experience, compare two readings of the **same event**. Vary one decision at a time. Explain what each reveals, what it hides and what the evidence permits. If only one is supported, explain what reporting would make the alternative possible. Use the [worked comparisons](resources/viewpoint-examples.md) when an example would help.
