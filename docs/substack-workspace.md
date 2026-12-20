@@ -14,8 +14,9 @@ or an automatically loaded plugin configuration. Pass its absolute path explicit
 ```text
 Use /absolute/project/publication-workspace.json as the workspace manifest.
 Run editor on corpus/drafts/example.md. Resolve all publication paths through
-that manifest. Check required inputs first; report missing paths instead of
-creating personal context or issuing a review verdict. Do not modify the draft.
+that manifest. Verify the saved draft against the immutable revision I supply.
+If the revision is missing, return partial findings and flag the missing evidence.
+Report missing paths and leave my draft unchanged.
 ```
 
 The input contract is:
@@ -49,7 +50,7 @@ All paths below are logical paths under the resolved publication root.
 | Role | Inputs to supply | Owned output area |
 |---|---|---|
 | Librarian | Requested inbox items or searchable corpus; topic ledger/vocabulary; existing ingest state when present | Seeds, topic ledger, processed inbox, librarian reports |
-| Editor | Draft (300–6000 words), voice profile, style guide, analogy catalog, glossary; section overlay when applicable; series scoreboard when needed | `ops/editor/` only |
+| Editor | Draft (300–6,000 words), revision, voice profile, style guide, analogy catalog, glossary, relevant overlay and source notes or confirmed absence. Supply records for any series tally. | New report under `ops/editor/` |
 | Intuition Builder | Topic/scope, analogy catalog, voice profile, glossary, topic ledger; overlay and prior search results when requested | `ops/intuition-builder/` only |
 | Technical Reviewer | Near-final draft, glossary, primary sources or permitted research access; any voice-check inputs if requested | `ops/technical-reviewer/` only |
 | Curator | Published bodies, section map, goals, audience notes, topic ledger, dated prior reviews; profile inputs for overlay derivation | Section map/profiles/overlays and `ops/curator/` |
@@ -86,6 +87,25 @@ manual aggregate exports when they are unavailable or manual mode is requested.
 Do not supply passwords in a manifest. Preserve source exports unless the caller
 explicitly requests a verified move or a retention action. Weeklies and quarterly
 cadences require a separate caller/scheduler; installing this plugin starts none.
+
+## Reviewing successive drafts
+
+Supply the saved draft and a stable identifier for its exact contents,
+including front matter. For example, use a commit containing that file
+and identify its path. Supply the corresponding snapshot so the reviewer
+can compare it with the draft. A filename alone can point to different
+text over time. Without a verified revision the editor can give partial
+feedback and must leave the review blocked.
+
+Every change reopens approval. For a small correction, the editor can
+recheck the change and its effects when the rest is verifiably unchanged.
+Keep each review. For a second review of the same post that day, use
+`YYYY-MM-DD-{slug}-v2.md`, then the next unused suffix. An inline critique
+cannot clear the saved file for technical review.
+
+For series posts, a missing required scoreboard means `no-go` after all
+other required checks finish. If the scoreboard is present but evidence
+is missing, the review is `blocked`. For an ordinary essay, skip that check.
 
 ## Check onboarding
 
