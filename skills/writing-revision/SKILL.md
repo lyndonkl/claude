@@ -1,6 +1,6 @@
 ---
 name: writing-revision
-description: Applies a systematic three-pass revision system (Zinsser, King, Pinker, Clark) to existing drafts — Pass 1 cuts clutter, Pass 2 reduces cognitive load, Pass 3 improves rhythm. Use when revising, editing, or polishing drafts, cutting word count, tightening prose, improving readability, or fixing flow, or when user mentions revision, editing, cut clutter, too wordy, improve readability, fix the flow, reduce word count.
+description: Reviews an existing draft for excess wording, difficult sentences and rhythm. Use for editing, tightening or improving flow. Protects sources, qualifications and the writer’s voice.
 ---
 
 # Writing Revision (Three-Pass System)
@@ -18,8 +18,8 @@ description: Applies a systematic three-pass revision system (Zinsser, King, Pin
 ## Core Principles
 
 1. **One focus per pass**: Each pass targets one dimension rather than fixing everything at once
-2. **Cut 10-25%**: King's formula - second draft equals first draft minus 10-25%
-3. **Every word earns its place**: If a word doesn't contribute, remove it
+2. Compare the word count before and after the first pass. The 10–25% target is a working guide for wordy drafts.
+3. Keep words that specify who acted, what changed, how it was measured and what remains uncertain.
 4. **First reading is correct reading**: Readers shouldn't need to re-read sentences (Pinker)
 5. **Rhythm creates engagement**: Varied sentence lengths and strong endings keep readers moving
 
@@ -36,21 +36,21 @@ Three-Pass Revision:
 
 **Before starting:** Review [resources/revision-guide.md](resources/revision-guide.md) for the complete three-pass system with examples and the full transformation demonstration.
 
-For each pass, analyze the entire draft first and output findings to an analysis file in the current directory, then read that file to make improvements. This ensures complete coverage.
+Analyze the requested draft or excerpt before each pass. Keep chat-only analysis in the response. For authorized file work, save the named analysis files in the agreed directory and consult them before editing. The filenames below apply only to file-based work. For diagnosis alone, report the observation and proposed change for each pass. Skip editing and report any unperformed checks. Follow this scope throughout.
 
 ### Pass 1: Cut Clutter (Zinsser/King)
 
-**Goal:** Cut 10-25% of word count. Make every word earn its place.
+**Goal.** Remove words that repeat an idea or obscure the action.
 
 Step 1.1 - Analysis: Read entire draft. Create analysis file `writer-pass1-clutter-analysis.md` identifying all instances of: adverbs (-ly words), qualifiers (very, really, quite, somewhat), passive voice, weak verbs (is, are, was, were, has/have/had), throat-clearing phrases, and cliches. Calculate word count and set target for 10-25% reduction.
 
-Step 1.2 - Improvement: Read analysis file. Work through entire draft making improvements: remove 70% of adverbs, delete qualifiers, convert passive to active voice, replace weak verbs with action verbs, eliminate throat-clearing, remove cliches. Verify word count reduction meets 10-25% target. Ensure every remaining word earns its place.
+Step 1.2 - Improvement: Review the findings before editing. Replace ornamental comparisons with the direct meaning, remove unnecessary modifiers and name the actor where the record permits it. The usual targets of cutting 10–25% of words and 70% of adverbs are secondary to accuracy and voice. Preserve qualifications such as “approximately” and “reportedly”. Compare the result with the original and explain any missed target.
 
 See [resources/revision-guide.md - Pass 1](resources/revision-guide.md#pass-1-cut-clutter-zinsserking) for detailed examples.
 
 ### Pass 2: Reduce Cognitive Load (Pinker)
 
-**Goal:** Make reading effortless. First reading should be correct reading.
+**Goal.** Help first-time readers understand each sentence on the first reading.
 
 Step 2.1 - Analysis: Read entire draft. Create analysis file `writer-pass2-cognitive-load-analysis.md` identifying all issues: garden-path sentences (temporarily mislead readers), buried topics, subject-verb-object separated by more than 7 words, ambiguous pronouns, broken topic chains, sentences requiring re-reading.
 
@@ -62,9 +62,9 @@ See [resources/revision-guide.md - Pass 2](resources/revision-guide.md#pass-2-re
 
 **Goal:** Create engaging flow through sentence variety and strong endings.
 
-Step 3.1 - Analysis: Read entire draft. Create analysis file `writer-pass3-rhythm-analysis.md` analyzing: sentence lengths for each paragraph (list actual lengths), monotonous patterns (5+ similar-length sentences in a row), last word of each sentence (mark weak endings), gold-coin placement (identify gaps), opportunities for ladder of abstraction (concrete -> general -> concrete), sections lacking variety.
+Step 3.1 - Analysis: Record sentence lengths by paragraph, runs of five or more similar lengths and sentence endings in `writer-pass3-rhythm-analysis.md`. Note where the writer introduces new information and where a specific detail might help explain a general claim.
 
-Step 3.2 - Improvement: Read analysis file. Work through entire draft: add short sentences for emphasis after longer ones, replace weak sentence endings with strong words, distribute gold-coin moments throughout (especially middle), apply ladder of abstraction, vary sentence lengths deliberately. Read aloud to verify flow. Confirm good mix of short, medium, and long sentences.
+Step 3.2 - Improvement: Use the analysis to check emphasis, clarity and rhythm. Read aloud if possible and report what was tested. For a shift in scope, use `ladder-of-abstraction`. Identify the place and period a pattern covers, the source that supports it and the detail that helps the reader understand it. Do not change the factual meaning to vary sentence length.
 
 See [resources/revision-guide.md - Pass 3](resources/revision-guide.md#pass-3-improve-rhythm-clark) for detailed examples.
 
@@ -83,14 +83,14 @@ Validate using [resources/evaluators/rubric_revision.json](resources/evaluators/
 **Requirements:**
 
 1. **Preserve meaning**: Keep the author's intended meaning intact while cutting or restructuring
-2. **Analyze before improving**: Always create the analysis file first, then make improvements based on findings
+2. **Analyze before improving**: Record findings first and keep them in the requested medium.
 3. **Complete coverage**: Analyze the entire draft in each pass, not just the first few paragraphs
 4. **Measure reduction**: Track actual word count reduction in Pass 1 (target 10-25%)
 5. **Read aloud**: After Passes 2 and 3, verify by reading aloud for stumbles and rhythm
 
 **Common pitfalls:**
 - Trying to fix everything in one pass (stick to one focus per pass)
-- Only revising the opening paragraphs and losing steam
+- Reviewing only the opening when the writer requested feedback on the entire piece
 - Cutting so aggressively that voice is lost
 - Not tracking actual word count reduction
 - Skipping the analysis phase and jumping straight to editing

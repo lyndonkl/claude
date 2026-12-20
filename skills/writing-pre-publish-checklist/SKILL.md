@@ -1,6 +1,6 @@
 ---
 name: writing-pre-publish-checklist
-description: Runs a comprehensive six-section quality checklist (content, structure, clarity, style, polish, final tests) before writing is shared or published, catching issues that revision and stickiness enhancement might miss. Use when performing final quality checks before sharing, publishing, or submitting writing, or when user mentions pre-publish, final check, ready to publish, last review, quality check, or about to share.
+description: Reviews a finished piece for accuracy, organization, clarity, style, polish and final checks. Use for a pre-publication assessment. Reports unresolved issues and leaves publication to the writer.
 ---
 
 # Writing Pre-Publishing Checklist
@@ -17,11 +17,11 @@ description: Runs a comprehensive six-section quality checklist (content, struct
 
 ## Core Principles
 
-1. **Systematic, not subjective**: Follow the checklist completely, don't skip sections
-2. **Fresh eyes perspective**: Read as if seeing the piece for the first time
-3. **Binary decisions**: Each check item is pass/fail, not "sort of"
-4. **Flag, don't fix**: Identify issues and present to user rather than silently fixing
-5. **Final gate, not revision**: This catches remaining issues, not does deep rewriting
+1. Review the entire piece in all six sections.
+2. Identify anything a first-time reader would need explained.
+3. Record pass or fail for each test. Missing evidence or an unavailable test cannot pass. State what remains unchecked.
+4. Report issues without silently editing the draft.
+5. Leave the decision to revise, share or publish to the writer.
 
 ## Workflow
 
@@ -41,16 +41,16 @@ Pre-Publishing Checklist:
 
 ### Section 1: Content Check
 
-Step 1.1: Read the entire piece. Identify the core message. Verify core message is crystal clear - could a reader state it back in one sentence?
+Step 1.1: Read the entire piece. Could a reader summarize its central claim or identify its main question?
 
 Step 1.2: Check all facts for accuracy. Flag any claims that need verification. Note any statistics, dates, names, or specific details that should be double-checked with the user.
 
-Step 1.3: Evaluate examples and evidence. Are examples relevant and appropriate for the audience? Are arguments sound and complete? Is there any missing information that would leave readers with unanswered questions?
+Step 1.3: Check whether the examples support the claim. Distinguish context the reader needs from meaning the writer can leave implicit. Flag missing material evidence or an unexplained change of time or observer.
 
 Present Content Check results:
 ```
 Content Check:
-- [ ] Core message crystal clear
+- [ ] Central claim or question is clear
 - [ ] All facts checked for accuracy
 - [ ] Examples relevant and appropriate
 - [ ] Arguments sound and complete
@@ -64,7 +64,7 @@ Step 2.1: Evaluate the opening. Does it hook readers? Would someone continue rea
 
 Step 2.2: Check flow and transitions. Is the logical flow smooth throughout? Do transitions between sections work? Are there any jarring jumps?
 
-Step 2.3: Examine the middle and ending. Does the middle section have gold-coin moments (rewards for the reader)? Does the conclusion satisfy - does it deliver on the promise of the opening?
+Step 2.3: Identify which events or discoveries change the reader’s understanding in the middle. Check whether the end answers the main question or makes the limits of the reporting clear. Can the last explanation be removed without obscuring a fact?
 
 Present Structure Check results:
 ```
@@ -72,7 +72,7 @@ Structure Check:
 - [ ] Opening hooks readers
 - [ ] Flow is logical and smooth
 - [ ] Transitions work smoothly
-- [ ] Middle section has gold coins
+- [ ] Middle develops the action or argument
 - [ ] Conclusion satisfies
 Issues found: [list any issues]
 ```
