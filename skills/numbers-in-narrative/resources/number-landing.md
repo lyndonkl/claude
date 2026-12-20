@@ -1,116 +1,55 @@
-# Number Landing: Making Quantities Land In Prose
+# Explaining a number in prose
 
-Reference matter for Step 3 of the workflow. The governing idea is old newsroom practice: a number alone has almost no meaning. Meaning comes from relative value.
+Give readers the comparison that helps them understand a change. Keep the population, denominator, time window and precision in view. The numerical examples below are illustrative unless a source is linked.
 
-## The caps, and where they come from
+## A reported example
 
-| Cap | Value | Status |
-|-----|-------|--------|
-| Numbers per narrative paragraph | 3 | Working default for narrative prose. Not a published figure. |
-| Numbers per sentence | 1 | Working default. |
-| Numerals per paragraph, reference matter | ~8 | Published newsroom guidance (KSJ Science Editing Handbook). A ceiling, not a target. |
+[Washington State's study of flood closures on Interstate 5](https://www.ezview.wa.gov/Portals/_1962/Documents/WSDOT_I5FloodReport_12192012.pdf#page=43) gives durations for a defined highway segment. The December 2007 closure lasted four days. The January 2009 closure lasted two. The second closure lasted half as long. That comparison concerns duration on this section of highway. It cannot establish that the second storm caused half as much damage or that every local road reopened sooner.
 
-Treat the caps as a trigger for a decision, not a law. Over cap, you choose: move to a table, move to an exhibit, move to a footnote, or cut. You never choose "spread them across two sentences".
+## How many figures belong together?
 
-## Rounding table
+For narrative prose, start with one number per sentence and three per paragraph. Reference passages can generally accommodate more, with about eight numerals as a working limit. Explain adjustments. Move extra comparisons to a table, chart or note. Do not split a long list across adjacent sentences to satisfy a count. Keep disputed figures and their respective sources together even if this requires a second figure in one sentence.
 
-| Source value | Prose | Why |
+## Rounding
+
+| Source | Possible wording | What to check |
 |---|---|---|
-| 105% increase | doubled | The reader holds "doubled". They do not hold 105%. |
-| 33.2% | one in three | Ratio beats percentage at low precision. |
-| 49.6% | about half | "About" is a precision claim: plus or minus the rounding unit. |
-| $1.043bn | about a billion | Unless the difference from $1.4bn is the argument. |
-| 4.7 days vs 3.2 days | nearly five days, up from three | Direction and human units. |
-| 0.9994 AUC vs 0.9989 | five ten-thousandths apart, inside seed noise | Here the digits ARE the claim and must survive. |
+| 105% increase from a positive base | More than doubled | The new value is 205% of the starting value. “Increased to 105%” would mean something else. |
+| 33.2% | About one in three | Keep the digits if the distinction affects a threshold. |
+| 49.6% | Just under half | “About half” can obscure which side of half the result falls on. |
+| $1.043 billion | About a billion dollars | Keep precision when comparing nearby amounts. |
+| 4.7 days compared with 3.2 days | Nearly five days, up from just over three | Preserve the same statistic and period definitions. |
+| AUC values of 0.9994 and 0.9989 | Difference of 0.0005 | The values alone say nothing about variability across runs. |
 
-**Hedge words are precision claims, not softeners.**
-- "about" means plus or minus the rounding unit.
-- "nearly" and "more than" assert a direction. They must be true in that direction.
-- "roughly" signals genuine estimate uncertainty, not a rounded exact figure.
+“Nearly” and “more than” imply a direction. Check it. “About” indicates an approximation. It does not specify an error interval. Keep uncertainty in an estimate distinct from rounding for display.
 
-Never use them decoratively. "Roughly 47.3%" is a contradiction on its face.
+## Convert to a familiar scale
 
-## Human-scale conversions
-
-Pick the denominator the reader already owns.
-
-| Domain | Raw | Human scale |
+| Observation | Defensible comparison | Unsupported extension |
 |---|---|---|
-| Public health | 44,000 deaths a year | a town the size of Wilkes-Barre, emptied, every year |
-| Supply chain | 18,412 containers dwelling over 72 hours | three in five boxes on the terminal |
-| ML evaluation | 3.2e22 training FLOPs | about eight times the compute of the previous release |
-| Market history | $47bn of new issuance | more paper in one quarter than the prior three years combined |
-| SRE | 99.92% availability | about seven hours down a year, or one bad afternoon a quarter |
-| Biography | 1,100 letters over 31 years | a letter every ten days for three decades |
+| 18,412 containers stayed over 72 hours | Give a share only if the total number of eligible containers is known. | Assuming those containers were three in five |
+| 3.2 × 10²² operations with a documented comparable baseline of 4 × 10²¹ | Eight times the baseline | Claiming the same factor for time or energy |
+| 99.92% time-based availability over a 365-day year | About seven hours unavailable in total | Assuming how often or when outages occurred |
+| 1,100 letters over 31 years | About one letter per ten days on average | Assuming a regular correspondence schedule |
+| $47 billion of issuance during a quarter | Compare with the same class of issue in a documented earlier period. | Comparing with prior years without collecting those totals |
 
-The conversion must not become a claim of its own. "A town emptied every year" is a scale device. It is not an assertion that the deaths were concentrated, simultaneous, or in one place. If a reader could take the device literally and be wrong, add the clause that stops them.
+A reduction in response time can matter more to a reader than a raw speed ratio. Where possible, use the time per request, journey or transaction. Identify the measurement before making a comparison.
 
-## Direction before magnitude
+## Introduce the comparison first
 
-The sign is the information. The size is the qualifier.
+**Detection time.** For a first-half median of 26 minutes and a second-half median of 41, begin by saying detection slowed. Keep both periods and identify the statistic as a median. The later six-month median cannot establish how long an incident took to detect on the last day of the year.
 
-- Bad: "Median time to detect was 41 minutes in the second half, against 26 minutes in the first."
-- Good: "Detection got slower. It took about forty minutes to notice an incident by year end, up from under half an hour."
+**Yield.** A measured yield of 61% becomes meaningful beside the facility's documented target or a comparable earlier run. Without a source for an economic threshold, leave it out.
 
-Bad forces the reader to do the subtraction and then infer the sign. Good gives the sign in three words and spends the rest on scale.
+## Keep the meaning of technical terms
 
-## Never open cold on a number
+“Spending” may clarify “expenditures” and “staff” may clarify “headcount” if the people counted are identified. Retain “revenue” when the measure is revenue. Income may be net of costs. Capital expenditure can include more than buildings and equipment. A rate of use needs its denominator. An adverse event does not by itself establish that an intervention caused harm. Define the measured quantity in the reader's terms without changing what it covers.
 
-A paragraph that opens on a figure the reader has no frame for is wasted. Build the frame in one clause, then land it.
+## Four checks before revising
 
-- Cold: "Yield at the new node ran at 61%."
-- Framed: "A new process node is considered economic somewhere above eighty percent yield. This one ran at sixty."
+- **Market history.** Volume rose from 143,600 lots in March 1997 to 412,000 in March 1998. “Nearly tripled” is a reasonable comparison. A smaller change in open interest does not establish which traders closed positions that day.
+- **Model evaluation.** A benchmark change from 84.1% to 87.4% is 3.3 percentage points. Without run-level evidence and a definition of variability, do not attribute a fraction of the gain to chance or claim a particular number of runs improved.
+- **Incident review.** If 2.3% of requests were affected during a 4-hour, 12-minute incident, keep the term “affected” until an error definition is available. Requests are distinct from users. Elapsed time alone cannot place an outage in the afternoon.
+- **Biography.** Of 47 articles, 12 appeared in journals circulating more than 10,000 copies. About a quarter met that criterion. Circulation alone cannot show who read the articles or whether the author was paid.
 
-The frame can be a threshold, a prior period, a peer, or a stated expectation. It cannot be a definition of the metric — that is a glossary, not a frame.
-
-## Bureaucratic number-words
-
-| Bureaucratic | Plain |
-|---|---|
-| expenditures | spending |
-| utilization | use |
-| headcount | staff, people |
-| revenue (in plain-audience prose) | income, sales |
-| remuneration | pay |
-| throughput degradation | slowdown |
-| attrition | people leaving |
-| capital expenditure | building and equipment |
-| adverse events | harms, side effects |
-| non-performing exposures | loans not being repaid |
-
-Keep the technical term when the audience uses it as a term of art, or when a defined accounting or clinical meaning is load-bearing. Swapping "revenue" for "income" inside a financial statement discussion introduces an error. Swapping it in a general-audience paragraph removes a barrier.
-
-## Worked pairs, four domains
-
-**Market history.**
-Bad: "Trading volume in the contract reached 412,000 lots in March 1998, a 187% increase over the 143,600 lots recorded in March 1997, while open interest grew 62.4% to 88,900."
-Good: "Volume in the contract nearly tripled in a year, to just over four hundred thousand lots a month. Open interest — the money actually left on the table overnight — grew far more slowly, which tells you most of the new activity went home flat."
-
-**ML evaluation.**
-Bad: "The model achieved 87.4% on the benchmark, up from 84.1%, with a variance across seeds of 1.2 points."
-Good: "The model gained about three points on the benchmark. Seeds move it more than a point on their own, so a third of the gain could be noise. Two of the three runs that ended above the old score also ended above it before fine-tuning."
-
-**Post-mortem.**
-Bad: "The incident lasted 4h12m, affecting 2.3% of requests, with p99 latency reaching 8,412ms against a baseline of 312ms."
-Good: "The outage ran most of an afternoon. One request in forty failed outright. For the slowest one percent of users the service went from a third of a second to more than eight seconds, which is past the point where people reload."
-
-**Biography.**
-Bad: "Between 1911 and 1918 she published 47 articles, 12 in journals with circulation above 10,000."
-Good: "She published something every other month for seven years. A quarter of it reached the large-circulation journals, which at the time was the only route to a paying readership."
-
-## The stat wall, and its mirror
-
-The stat wall packs figures in to demonstrate rigour. The eye slides off exactly where the evidence is strongest.
-
-The mirror failure is worse. Rounding away a distinction that materially mattered trades a stall for an error. "About a billion" is a defect when the difference between $1.04bn and $1.4bn is the argument. Test each rounding against the specific claim the sentence makes, not against a general readability preference.
-
-## Person and system variants
-
-| Move | Person protagonist | System protagonist |
-|---|---|---|
-| Human scale | per week of her life, per year of practice | per shipment, per wafer, per request, per enrolled patient |
-| Comparison | against her own earlier period, against a named peer | against the prior regime, a peer market, a design threshold |
-| Frame before the number | what she or her contemporaries expected | the stated threshold, the design spec, the regulatory limit |
-| Single case | her own figure IS the population — no repair needed | one case is a sample of one — the next sentence restores the distribution |
-
-The last row is the one that goes wrong. Framing a distributional finding through one quantified individual raises engagement precisely because it invites the reader to reason from a single case. When the real protagonist is a market, a protocol, or a cohort, the individualized opening is the most-remembered part of the piece and the least representative. If you use it, the next beat must restore the distribution and state what the case is and is not typical of.
+When the subject is one person, compare their earlier experience or an appropriate peer. When the subject is a whole system and the opening uses a single case, follow it immediately with the distribution and the limits of that case. If the distribution is missing, say so.
