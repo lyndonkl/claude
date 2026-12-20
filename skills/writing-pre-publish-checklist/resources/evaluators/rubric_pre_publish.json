@@ -10,8 +10,8 @@
         "1": "Fewer than 3 sections evaluated; major gaps in coverage",
         "2": "3-4 sections evaluated; some sections skipped entirely",
         "3": "5 sections evaluated; one section missing or superficial",
-        "4": "All 6 sections evaluated with clear pass/fail for each item",
-        "5": "All 6 sections evaluated thoroughly with specific evidence for each pass/fail decision"
+        "4": "All 6 sections reviewed, with pass, fail or unassessed recorded for each applicable item",
+        "5": "All 6 sections reviewed with specific evidence for each finding and reasons for missing checks and exclusions"
       }
     },
     {
@@ -52,17 +52,17 @@
     },
     {
       "name": "Read-Aloud and Final Tests",
-      "description": "Quality of the final tests including read-aloud simulation and intent verification",
+      "description": "Quality of intent verification, handling of read-aloud evidence and disclosure of limitations",
       "weight": 1.0,
       "scores": {
         "1": "Final tests skipped entirely",
         "2": "Cursory final assessment without read-aloud or intent check",
         "3": "Basic final tests performed but findings are vague",
-        "4": "Good final tests; read-aloud issues and intent alignment checked",
-        "5": "Thorough final tests; read-aloud issues precisely located, intent verified, overall assessment well-reasoned"
+        "4": "Intent assessed and actual read-aloud findings reported or missing evidence explicitly marked unassessed",
+        "5": "Intent assessed against the draft. Locate any observed cadence issues and explain how missing evidence affects readiness. A silent reading stays distinct from reading aloud."
       }
     }
   ],
   "threshold": 3.5,
-  "passing_note": "Average score must be >= 3.5 for pre-publishing check to be considered complete. Scores below 3 in 'Issue Identification Accuracy' require re-review."
+  "passing_note": "The weighted mean must be >= 3.5 for pre-publishing check to be considered complete. Scores below 3 in 'Issue Identification Accuracy' require re-review."
 }
