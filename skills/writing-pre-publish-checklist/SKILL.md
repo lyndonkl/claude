@@ -154,7 +154,7 @@ Final tests: [PASS / PASS WITH NOTES / NEEDS REVISION / UNASSESSED]
 
 Summarize the six sections for the version reviewed. Record FAIL for a known failure, UNASSESSED when an applicable test could not run and no failure is known, or PASS when all applicable tests pass. List every unavailable check and why, including missing audio, untested links and inaccessible sources. Explain any exclusions. In the summary, count PASS WITH NOTES as PASS with the notes retained and NEEDS REVISION as FAIL.
 
-Use NEEDS ATTENTION for unresolved material issues, including unavailable checks that could change the verdict or a required independent review missing for this version. A rubric score cannot clear these issues. A failed section also requires attention. If a limitation does not affect readiness, explain why.
+Use NEEDS ATTENTION for unresolved material issues, including unavailable checks that could change the verdict or a required independent review that is missing, stale, blocked or adverse for this version. A rubric score cannot clear these issues. A failed section also requires attention. If a limitation does not affect readiness, explain why.
 
 ```
 Pre-Publishing Checklist Summary:
