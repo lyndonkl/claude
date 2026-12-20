@@ -1,6 +1,6 @@
 ---
 name: mcphee-structure-derivation
-description: Derives a document's structure out of its own corpus instead of picking one off a menu, using John McPhee's coding-and-sorting procedure - cold read, short topic codes one per card, a strict chronology sort run against a strict theme sort, a logged list of every disagreement resolved toward chronology, candidate juxtapositions gated by a state-and-footnote test, a named shape, and an invisibility test. Use when you hold researched material and have no structure yet, when a draft has turned into concept-named sections full of time-scrambled evidence, when deciding whether a flashback is earned, or when user mentions McPhee, coding pass, index cards, deriving structure, chronology versus theme, structure from material, or "what shape is this piece".
+description: Finds a structure for researched nonfiction using John McPhee’s method of sorting source notes by time and topic. Use to compare arrangements, plan flashbacks, or check what readers could infer from neighboring details.
 ---
 
 # McPhee Structure Derivation
@@ -13,17 +13,14 @@ description: Derives a document's structure out of its own corpus instead of pic
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-**Related skills:** Use `narrative-form-triage` before this skill - it decides the FORM the corpus can support and owns the DO NOT NARRATE refusal, while this one derives the SHAPE once a narrative form has been declared. Use `writing-structure-planner` once components exist - that skill SELECTS among eight known shapes and diagrams the choice; this one DERIVES a shape from raw material and hands the named shape plus the card piles over to it. Use `writing-revision` on the prose after components are drafted, `writing-pre-publish-checklist` for the final gate.
+Start with the form decision from `narrative-form-triage`. If the verdict is DO NOT NARRATE, keep its selected non-narrative grouping and use `writing-structure-planner` to diagram it. Otherwise, compare arrangements here before giving the planner the chosen shape and its components. Leave revision and publication checks to `writing-revision` and `writing-pre-publish-checklist` when requested.
 
 ## Core Principles
 
-1. **Derive, do not select**: The shape is an output of sorting cards, not an input chosen before reading. If you named the shape before you coded the corpus, you imposed it.
-2. **Chronology wins by default**: McPhee's rule is that tension between chronology and theme is near-universal and chronology usually wins. Theme-sorting is the cheapest operation a language model performs, which is exactly why it must be the one that has to argue for itself.
-3. **One code per card, provenance on every card**: The sortable unit is a chunk of researched material with a source, not a heading you invented. A card with no source is not a card.
-4. **White space is a claim**: An inference produced by placing two cards side by side escapes citation discipline. Only juxtapose to imply something you would state outright and footnote.
-5. **Name the shape or keep sorting**: "Partly chronological, partly thematic, with some flashbacks" is not a name. If it cannot be named, the sort is unfinished.
-6. **Invisible bones**: Structure should be about as visible as someone's skeleton. If a reader can recite it after one read, you over-signposted.
-7. **Refusal is a result**: "This corpus has no derivable narrative shape; it is a set of independent findings" is a successful terminal output, not a failure.
+- Read the material before naming a structure. Give each piece of evidence a short topic code, date if known and source reference.
+- Compare chronological and thematic order. Prefer chronology unless a departure clarifies a comparison or answers a question at a more useful moment.
+- Check the inference a reader might draw from adjacent details. Keep the pairing only if the sources support that inference.
+- Identify the shape and test whether the reader can follow it without repeated explanations. If the sources support only independent findings, report that result.
 
 ## Workflow
 
@@ -36,16 +33,16 @@ McPhee Structure Derivation Progress:
 - [ ] Step 3: Resolve each disagreement toward chronology
 - [ ] Step 4: Test candidate juxtapositions against the footnote gate
 - [ ] Step 5: Name the shape, then run the invisibility test
-- [ ] Step 6: Write component by component, lede last, then hand off
+- [ ] Step 6: Prepare components for handoff and reserve the opening for last
 ```
 
 **Step 1: Cold read, then code the corpus onto cards**
 
-Step 1.1: Read the entire corpus once, marking nothing, annotating nothing, writing nothing. The purpose is to let patterns surface before your first classification freezes them. Record only the fact that you did it.
+Step 1.1. Read the full material once without notes or codes. Record completion of that pass only.
 
-Step 1.2: Read again. Assign every chunk a short topic code in airport-code style - `SMELTER-Q3`, `RETRY-STORM`, `LAB-MOVE-32`, `TARIFF-88`. Codes name what the chunk is about. Codes that name a document part (`BACKGROUND`, `ANALYSIS`, `CONTEXT`, `DISCUSSION`) are not topic codes and will silently reproduce a generic essay outline.
+Step 1.2. On the second pass, assign each piece of evidence a short topic code such as `SMELTER-Q3`, `RETRY-STORM` or `TARIFF-88`. A section heading like `BACKGROUND` would group unrelated details before you have compared them.
 
-Step 1.3: One code per card. Each card carries: code, one-line content, the date or date range the material belongs to, source reference, and a typicality label (median / tail / unique) against the corpus. Cards with an unknown date go to a dated-unknown pile, not to a guessed slot.
+Step 1.3. Give each card one code, a one-line summary, date or period, source reference and typicality label (median, tail or unique) relative to the material. Keep undated cards separate until their dates can be established.
 
 See [resources/coding-pass.md](resources/coding-pass.md) for the card schema, the code-quality tests, a worked corpus, and the discarded-card log format.
 
@@ -55,13 +52,13 @@ Step 2.1: Sort A - strict chronology. Order every card by its date. No thematic 
 
 Step 2.2: Sort B - strict theme. Group every card by topic, ignoring dates entirely. Write that sequence down too.
 
-Step 2.3: Produce the disagreement log: every place the two sorts put the same card in a materially different position. This log is a required artifact. A derivation that reports no disagreements did not run both sorts.
+Step 2.3. Log every material change in a card’s position between the two sequences. If the orders agree, show both sequences and record why. Never invent a disagreement.
 
 **Step 3: Resolve each disagreement toward chronology**
 
 Step 3.1: Walk the log row by row using [The Dual Sort and Its Resolution](#the-dual-sort-and-its-resolution). Default resolution is chronology.
 
-Step 3.2: Break chronology only where a theme is strong enough to justify a flashback, and only by naming the explicit re-entry point - the dated card the narrative returns to. A flashback with no named re-entry point is a rejected resolution.
+Step 3.2. For each proposed flashback, name the question it answers and the dated card where the reader returns to the main sequence. Reject a flashback if either is missing. Use the table below for comparisons across periods.
 
 Step 3.3: Maintain the discarded-card log with two separate columns: cards that did not support the emerging shape, and cards that contradicted it. The first column may be pruned. The second column must appear in the body of the finished piece.
 
@@ -69,46 +66,44 @@ Step 3.3: Maintain the discarded-card log with two separate columns: cards that 
 
 Step 4.1: Identify candidates: which two non-adjacent cards, placed side by side, generate an inference you currently have to assert in a sentence?
 
-Step 4.2: For each candidate, write the inference out as a margin note. Then answer one question: would you state this inference in the text and footnote it with the evidence you hold? If no, discard the juxtaposition. Do not keep it because it is elegant.
+Step 4.2. State the inference in the margin and identify the source that could support it in a footnote. Discard any pairing whose implication goes beyond that evidence.
 
-Step 4.3: Order surviving pairs so the second card REVISES the first rather than echoing it, and cap them at roughly one per major section (a derived working default, not a published figure).
+Step 4.3. Place the second card where it changes the interpretation of the first. Limit these pairs to roughly one per major section as a local default.
 
 See [resources/juxtaposition-discipline.md](resources/juxtaposition-discipline.md) for the gate, worked passes and failures, and the adjacency-as-causation cases.
 
 **Step 5: Name the shape, then run the invisibility test**
 
-Step 5.1: Draw the resolved sequence and NAME it from the [Shape Catalog](#shape-catalog). If nothing fits, keep sorting - do not invent a hybrid label to end the step.
+Step 5.1. Diagram the resolved sequence. Choose a name from the [Shape Catalog](#shape-catalog) and state which cards support that choice. If no shape fits, revisit the sorts or explain what is missing.
 
-Step 5.2: Invisibility test. Ask whether a reader could recite the structure after one read. If yes, delete roadmap sentences ("This piece has three parts", "Having examined X, we now turn to Y") until they cannot.
+Step 5.2. Invisibility test. Check whether a reader would remember the outline more readily than the events. Flag repeated announcements of sections for removal. Preserve dates, locations and transitions needed to follow the piece.
 
 Step 5.3: Write the shape contract: shape name, runner-up shape, why the runner-up lost, the flashbacks and their re-entry points, the surviving juxtapositions, and the contradicting-card list. The contract is immutable inside a draft. Changing shapes mid-draft requires an explicit logged restart.
 
-**Step 6: Write component by component, lede last, then hand off**
+**Step 6. Prepare components for handoff**
 
-Step 6.1: Write one component at a time, from that component's card pile only. No reaching into other piles for a better line. This is the point of the cards.
+Step 6.1. Group the cards for each component. In a planning-only role, stop at these notes and the handoff. Leave all drafting to the writer.
 
-Step 6.2: Write the lede last, after the shape is fixed and the components exist.
+Step 6.2. Only if the caller and role explicitly authorize drafting, write one component at a time from its own cards. Write the opening (lede) last, once the components exist.
 
-Step 6.3: Hand the named shape, the component piles, and the shape contract to `writing-structure-planner` for diagramming, gold-coin placement and pacing.
+Step 6.3. Supply the shape, component groups and contract to `writing-structure-planner` for diagramming, placement of memorable details and pacing. Observe the caller’s limits on output and delegation.
 
 Validate using [resources/evaluators/rubric_mcphee_structure_derivation.json](resources/evaluators/rubric_mcphee_structure_derivation.json). **Minimum standard**: Average score >= 3.5.
 
 ## The Dual Sort and Its Resolution
 
-Work the disagreement log with this table. Chronology is the default; every other resolution owes an artifact.
+Use chronology by default. Document the reason for each departure and supply the evidence listed below.
 
 | Disagreement pattern | Concrete instance | Resolve to | Required artifact |
 |---|---|---|---|
 | A theme collects events months or years apart with no causal dependency between them | Three port strikes in 1971, 1978 and 1984 that a theme sort files together as "labor disruption" | Chronology | None. Cards stay in date order. |
 | A later card is unintelligible without an earlier one that chronology puts far behind it | A 1994 retry-storm outage that only makes sense given a 1989 client-library default | Chronology, with the earlier card promoted as a short dated inset inside the later section | One sentence naming the inset and its date |
-| The meaning of a theme lives in a comparison across eras, not in either era alone | The same enzyme assay performed in 1957 and in 2003 with opposite conclusions | Theme, but only as a dual or triple profile on an explicitly named common denominator | The denominator, written as one noun phrase |
+| The comparison across periods explains the finding | The same assay in 1957 and 2003 yields opposite conclusions | Theme in a dual or triple profile | Name the common basis of comparison in one noun phrase |
 | The origin material precedes the reader's live interest by years | A protocol's 1996 design meetings versus the 2011 adoption fight the piece is actually about | Chronology beginning late, with one flashback | The named dated re-entry point |
-| Two independent contradictions each demand their own spine | A supply chain that is both cost-fragile and politically exposed, with separate evidence bases | Neither - braid or split into two deliverables | A written note of which contradiction was set aside and why |
+| Two independent problems have separate evidence | A supply chain faces rising costs and political instability | Braid the timelines or split the piece | Record any problem set aside and the reason |
 | Cards are independent findings with no causal chain at all | Six unrelated audit findings sharing only a fiscal year | Neither sort yields narrative | Terminal output: "no derivable narrative shape." Hand to `narrative-form-triage`, which owns the DO NOT NARRATE verdict and picks taxonomy versus chronicle, then to `writing-structure-planner` to diagram the grouped form |
 
-**Failure signature to watch for (theme-sort capture):** five sections named after concepts, each holding evidence from scrambled years, with no accumulating tension anywhere. If your draft looks like that, Sort B captured the derivation and Step 3 was skipped.
-
-**Opposite failure:** slavish chronology laid over material whose meaning genuinely is comparative, producing an undifferentiated timeline. Both failures are detectable from the disagreement log, which is why the log is required.
+Review the disagreement log in both directions. If themed sections obscure which event came first, restore dates and sequence. If a strictly chronological list hides the comparison, bring the relevant cases together and identify their periods.
 
 ## Shape Catalog
 
@@ -124,31 +119,16 @@ Name the resolved sequence as one of these. Full descriptions, diagrams and emer
 | Geographic traverse | Cards order naturally along a route or physical path | A walk along a fault line | Ore to smelter to cell to pack |
 | Braided | Two or three timelines advancing in parallel, cross-cutting | Two rivals, interleaved years | Regulation and market price, interleaved |
 
-Caveat on provenance: McPhee described and drew several of these shapes, but this seven-row list is a working taxonomy assembled by commentators on his 2013 essay, not a canon he codified. Treat the names as vocabulary for the naming step, not as an authoritative set.
-
-Caveat on tooling: McPhee mechanised this sort with purpose-built software - Structur, then Alpha, then a program he called Mac - which slotted coded chunks into their piles automatically. That matters because it tells you the procedure is mechanical by design. It is a filing operation, not an act of taste, and it should feel like one.
+These seven labels are working terms for this method. McPhee described and drew several arrangements. The selection here is an adaptation. Sorting can be done with physical cards or a list of coded records.
 
 ## Guardrails
 
-**Requirements:**
-
-1. **Cold read first**: The first pass produces no codes, no notes, no marks. Record that it happened before coding.
-2. **Both sorts, written down**: Sort A and Sort B must both exist as written sequences, and the disagreement log must be produced. Skipping Sort A and calling the theme sort "the structure" is the dominant failure this skill exists to prevent.
-3. **No card without provenance**: Every card cites a source. Never create a card to fill a hole in an emerging shape. A hole means the shape is wrong, not that you need one more fact.
-4. **Footnote gate on every juxtaposition**: The implied inference is written out, and kept only if you would state and cite it. Adjacency is not evidence of causation.
-5. **Contradicting cards surface in the body**: The discarded-card log separates "did not support" from "contradicted". The second category is never pruned silently.
-6. **Named shape or explicit refusal**: End with a shape name from the catalog, or with the finding that the corpus has none.
-7. **Immutable shape contract**: Once named, the shape does not change mid-draft. Structure shopping produces a document that opens as one thing and ends as another, which readers register as untrustworthiness.
-8. **Dated events, not periods disguised as moments**: For a system protagonist, a card's "moment" must be a dated filing, price print, release, incident or failed test. "Through the late 1990s" is a summary card, and label it as one.
-
-**Common pitfalls:**
-- Coding chunks with document-part labels (`BACKGROUND`, `IMPLICATIONS`) rather than topic codes, which reproduces a generic outline under a McPhee-shaped process.
-- Declaring a flashback without naming the re-entry point, so the piece leaves the timeline and never returns.
-- Keeping a juxtaposition because it is elegant after it failed the footnote test.
-- Flattening genuinely multi-causal material into one shape because a single mechanism is tidier, without logging what was set aside.
-- Writing the lede early, which quietly fixes the shape before the sorts are resolved.
-- Reaching outside a component's card pile while drafting it, which dissolves the piles back into an undifferentiated corpus.
-- Letting personifying verbs ("the market decided", "the protocol wanted") carry causal claims the cards do not support.
+- Keep evidence of the initial reading, both written sequences and the disagreement log.
+- Require a source for every card. Reconsider the proposed structure if the record cannot support a necessary event.
+- For a system, distinguish a dated event such as a filing, price change or failed test from a summary of a period. Name the people responsible for decisions where the sources permit it.
+- Record the implied claim for each deliberate juxtaposition. Two nearby events alone cannot establish a causal link.
+- Preserve contradicting cards in the body plan and document how they affect your confidence. If several explanations remain credible, keep those alternatives visible.
+- Return a named shape or an explicit finding that no shape fits. Changing an agreed shape requires a logged restart.
 
 ## Quick Reference
 
