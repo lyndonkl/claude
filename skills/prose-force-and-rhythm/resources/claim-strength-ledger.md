@@ -1,10 +1,6 @@
 # The Claim-Strength Ledger
 
-The guard that keeps the force and brevity passes from becoming an overclaiming machine.
-
-Hart's force rules were written for newspaper prose about events that happened, where a stronger verb is almost always a truer verb because the reporter watched the thing happen. Analytical prose is different. Its verbs carry epistemic weight, and "energy" and "calibration" pull in opposite directions. An unsupervised force pass trades the second for the first every time.
-
----
+Before changing a verb or cutting a qualifier, identify what the source establishes. Check the revised sentence against that evidence. An edit can change who made a claim, how certain it is, or how many cases it covers.
 
 ## The strength ladder
 
@@ -54,7 +50,7 @@ The left column is what a force pass reaches for. The right column is what it co
 | was reduced by the team | the team reduced | passive to active, actor named in material | **Yes** |
 | there was a decline of 12% in errors | errors fell 12% | expletive killed, strength held | **Yes** |
 | conducted an analysis of the logs | analyzed the logs | nominalization killed | **Yes** |
-| the implementation resulted in a reduction | after the clinic adopted it, median time fell from 19 days to 11 | abstract subject replaced with sourced particular | **Yes** |
+| after adoption, there was a decline in median time from 19 days to 11 | after adoption, median time fell from 19 days to 11 | sequence and figures preserved | **Yes** |
 
 ---
 
@@ -75,22 +71,22 @@ Strength changes without any verb changing. Treat each of these deletions as a s
 
 ## Anti-overcorrection
 
-The invariant is symmetric. Adding hedges to sourced facts is also a violation, and it is the failure mode of an agent that has been burned once.
+Preserve certainty when the source establishes a fact.
 
-- Bad: "The plant appears to have possibly closed in March" when the closure notice is in the filing.
+- Bad: "The plant appears to have possibly closed in March" when the filing confirms the plant closed in March.
 - Good: "The plant closed in March."
-- Bad: "Sources suggest she may have resigned on 12 June" when the resignation letter is dated 12 June.
+- Bad: "Sources suggest she may have resigned on 12 June" when the letter explicitly confirms that the resignation took effect on 12 June.
 - Good: "She resigned on 12 June."
 
-Hedging sourced material reads as evasive and, in narrative passages, destroys close third-person rendering.
+A date on a letter alone establishes when it was dated. Verify the effective date separately.
 
 ---
 
 ## Why List A and List B are different lists
 
-Hart's parasite list is correct for literary journalism, where "somewhat" and "virtually" genuinely dilute. It is catastrophic on technical, medical, legal, and financial writing, where "approximately", "in this cohort", "under these assumptions", and "as of [date]" are the difference between a defensible and an indefensible claim. Applying one list to both kinds of prose is the single most common way this method damages analytical work.
+Check what each word contributes in context. A narrator’s “a little” may express deliberate understatement. In a measurement it can limit the size of a change. Preserve both uses if removing the words would change the reader’s understanding.
 
-**List A: cut on sight**
+**List A: review for redundancy**
 rather, somewhat, generally, virtually, pretty, slightly, a bit, a little, quite, very, really, actually, basically, essentially, in order to, the fact that, it should be noted, it is important to note, needless to say
 
 **List B: protected, never auto-cut**
@@ -108,17 +104,28 @@ The same applies to "typically", "in most cases", "tends to", and "on average" w
 
 ## Worked ledger examples
 
-**Clinical.** Before: "It was found in the trial that the intervention was associated with a reduction in 30-day readmissions of approximately 18%." S3, markers "was associated with", "approximately."
-Force rewrite: "In the trial, 30-day readmissions fell about 18% in the intervention arm." Expletive gone, nominalization gone, "was found" gone. Association preserved by keeping the arm-scoped framing rather than making the intervention the grammatical subject of a transitive verb. S3, PRESERVED.
-Rejected rewrite: "The intervention cut 30-day readmissions 18%." S5, causal, and the estimate marker is gone. Two violations in eight words.
+These examples use hypothetical source material.
 
-**Supply chain.** Before: "There has been a significant deterioration in on-time delivery performance across the tier-two supplier base since the port closure." S3, marker "since."
-Force rewrite: "On-time delivery from tier-two suppliers has fallen since the port closed, from 91% to 74%." S3 preserved, expletive killed, two nominalizations killed, and the number came from the material, not from the rewrite.
-Rejected rewrite: "The port closure gutted tier-two delivery performance." Causal claim, unstated magnitude, and a verb that asserts an agent.
+**Clinical study.** “It was found in the trial that the intervention was associated with a reduction in 30-day readmissions of approximately 18%.” The revision keeps the association (S3) and the estimate.
 
-**Market history.** Before: "The 1907 panic is generally understood to have been arrested by Morgan's intervention." S2, markers "generally understood", "is ... to have been."
-Force rewrite: "Historians credit Morgan's intervention with arresting the 1907 panic." S2 preserved, actor named, passive gone, and the belief-holder is now visible instead of implied.
-Rejected rewrite: "Morgan's intervention arrested the 1907 panic." A live historiographical dispute rendered as settled fact.
+> In the trial, the intervention was associated with about an 18% reduction in 30-day readmissions.
 
-**ML writeup, system protagonist.** Before: "The scheduler wants to keep queue depth low, so it decided to evict the long-running jobs." Personification asserting intent.
-Rewrite: "The scheduler evicts jobs once queue depth passes 400. On 14 April it evicted the four longest-running jobs." State and rule, dated instance, no intent claimed.
+“The intervention cut readmissions 18%” would assert causation, drop the time window and make the figure sound exact.
+
+**Supply chain.** The source reports a decline in on-time deliveries from 91% to 74% among tier-two suppliers since a port closed.
+
+> On-time delivery from tier-two suppliers fell from 91% to 74% after the port closed.
+
+“After” preserves the timing. Blaming the port closure for the decline would require separate evidence.
+
+**Market history.** Suppose three historians quoted in the source credit Morgan’s intervention with stopping the panic of 1907. Keep the attribution.
+
+> The three historians credit Morgan’s intervention with stopping the panic of 1907.
+
+Omitting the historians would turn their interpretation into an assertion by the narrator.
+
+**Software.** A writer describes a scheduler as wanting to keep the queue short. Check the configured rule and the log. Suppose the rule triggers eviction when queue depth exceeds 400 and the log records the four longest-running jobs being evicted on 14 April.
+
+> The scheduler evicts jobs once queue depth exceeds 400. On 14 April it evicted the four longest-running jobs.
+
+Without the rule and log, flag the missing evidence. A metaphor about the scheduler’s intentions cannot supply a threshold or a date.

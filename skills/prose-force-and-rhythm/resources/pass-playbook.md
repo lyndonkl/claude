@@ -2,7 +2,7 @@
 
 Full procedure for each of the ten passes, with escalation targets and worked examples. Examples are drawn from clinical research, semiconductor and supply-chain reporting, ML writeups, incident post-mortems, market history, and biography, so that no single domain is assumed.
 
-Hart's diagnostic principle is what makes the order load-bearing: problems at any writing stage typically stem from the immediately preceding stage. That is why a pass that cannot fix a defect inside its own class reports upward instead of compensating downward.
+When a problem belongs to another pass, record it for that pass or return it to the writer. Preserve quotations and attribution throughout. Check figurative language for factual implications before deciding whether to keep it.
 
 ---
 
@@ -28,23 +28,25 @@ Hart's diagnostic principle is what makes the order load-bearing: problems at an
 
 **Procedure, per sentence:**
 1. Identify the main verb. Flag it if it is a form of "to be"; "has/have" as main verb; a light verb ("make a decision", "conduct an analysis", "give consideration to"); or a verb whose real action sits in a nominalization beside it.
-2. Flag passive constructions. **Do not auto-convert.** Ask: is the actor named in the material? If yes, convert with the real actor as subject. If no, the passive is correct, keep it, and log a reporting gap.
+2. Check whether the sources identify the actor. Name a documented actor if that helps readers follow responsibility. Keep the passive if the outcome matters first or the actor is unknown. Log an unknown actor as a reporting gap.
 3. Flag expletive openers: "There is/are/was/were", "It is/was ... that". Promote the real subject.
 4. Flag suffix clusters: two or more words per sentence ending in -tion, -ment, -ance, -ity, -ness. Convert one to a verb.
 5. Flag abstract-noun subjects. If the grammatical subject cannot physically act ("the increase", "the situation", "the framework", "the deterioration"), find the entity that can.
-6. **Claim-strength lock.** Record the S-level before the rewrite. Verify it after. Revert on any raise.
+6. Record the claim level before the rewrite. Verify it after. Revert any change in strength.
 
 **Escalates to:** reporting, whenever step 2 or step 5 cannot find a named actor.
 
 **Worked examples:**
 
-| Defect | Bad fix | Good fix | Why |
+These invented examples state what the editor knows. Any more specific claim would require more reporting.
+
+| Source wording | Risky edit | Supported choice | Reason |
 |---|---|---|---|
-| "There was a sharp increase in wafer scrap at the Hsinchu fab in March." | "Wafer scrap at Hsinchu exploded in March." | "Wafer scrap at Hsinchu rose 40% in March." | Expletive killed either way; the bad fix invents a magnitude the material does not state. |
-| "The alert was silenced at 02:14." (actor not in the incident log) | "An on-call engineer silenced the alert at 02:14." | Leave as written. Gap entry: "who silenced the 02:14 alert? Not in the log or the pager history." | Passive-voice elimination that invents an actor is the second failure mode of this pass. |
-| "The implementation of the new screening protocol resulted in a reduction in referral times." | "The new protocol slashed referral times." | "After the clinic adopted the screening protocol, median referral time fell from 19 days to 11." | Bad fix strengthens S3 to S5 and adds unstated magnitude. Good fix names the actor, kills two nominalizations, and holds the temporal claim. |
-| "The order book was characterized by significant fragmentation across venues." | "The order book fractured across venues." | "Between 2007 and 2012, trading in the name spread across nine venues from two." | Abstract subject replaced with a dated, countable fact. |
-| "It is believed by the team that the regression stems from the tokenizer change." | "The regression stems from the tokenizer change." | "The team believes the tokenizer change caused the regression; the ablation is not yet run." | Bad fix deletes the belief-holder and promotes S2 to S5. |
+| There was a sharp increase in wafer scrap at the Hsinchu fab in March. | Wafer scrap at Hsinchu rose 40% in March. | Wafer scrap at the Hsinchu fab rose sharply in March. | The account gives no percentage. |
+| The alert was silenced at 02:14. | An on-call engineer silenced the alert at 02:14. | Keep the passive. Ask who silenced the alert. | The log omits the actor. |
+| After the clinic adopted the screening protocol, there was a decline in median referral time from 19 days to 11. | The protocol cut referral times. | After the clinic adopted the screening protocol, median referral time fell from 19 days to 11. | Preserve the sequence, statistic and comparison. The record gives no cause. |
+| The order book was characterized by fragmentation across venues. | Trading spread from two venues to nine. | The order book was fragmented across venues. | A description of a state cannot supply a trend or venue counts. |
+| It is believed by the team that the regression stems from the tokenizer change. | The tokenizer change caused the regression. | The team believes the tokenizer change caused the regression. | Attribute the interpretation and leave the status of any tests open. |
 
 **System variant.** When the actor is a market, protocol, institution, or pipeline, use a state-change verb, never an intention verb.
 
@@ -60,11 +62,11 @@ Once a market decides or a model believes, the prose asserts intent, and therefo
 **Class of edit:** deletion and compression. No reordering, no verb changes.
 
 **Procedure:**
-1. Cut List A globally (see SKILL.md and claim-strength-ledger.md).
+1. Review List A for redundant language. Preserve words that convey degree, scope or the narrator’s attitude.
 2. For every List B instance, verify it is doing epistemic work, then leave it.
 3. Apply the scope exception: a List A word carrying scope gets replaced with the scope from the material, or kept plus a gap entry.
 4. For each sentence over 30 words, attempt a version at 20 or fewer that loses no proposition. Accept only if nothing is lost. List the propositions before and after when the sentence carries a claim.
-5. Redundancy sweep. Any claim stated twice keeps the instance closer to its evidence.
+5. Keep a repeated claim near its evidence. Check whether a recurring image has a new meaning on its return before treating it as redundant.
 6. Measure and report the cut, including zero. Record candidates examined, edits accepted, and edits declined to preserve meaning. No minimum cut proves completion. A cut over 30% prompts a proposition diff; it does not itself prove a loss.
 
 **Escalates to:** reporting, when a claim appears three times and the evidence appears once.
@@ -72,7 +74,7 @@ Once a market decides or a model believes, the prose asserts intent, and therefo
 **Worked examples:**
 
 - Bad: "The model generally outperformed the baseline, with approximately a 3-point gain in F1." to "The model outperformed the baseline with a 3-point gain in F1." Two violations: "generally" was scope (it did not win every run) and "approximately" was List B.
-- Good: "The model beat the baseline in 8 of 10 seeds, by about 3 F1 points."
+- Good: "The model generally beat the baseline by about 3 F1 points."
 - Bad: "Deaths in the treatment arm fell by roughly a third in this cohort." to "Deaths fell a third." Scope and estimate both deleted; the sentence now claims a general result.
 - Good: "In this cohort, deaths in the treatment arm fell by roughly a third."
 
@@ -105,7 +107,7 @@ A run dominated by type (a) fixes is healthy. A run dominated by type (b) fixes 
 2. Inspect low variance for a concrete reading problem. Split or merge only if meaning and clarity improve; no change is a valid result. Never shorten everything or edit merely to reach the diagnostic target.
 3. Merges are forbidden on any pair in the clarity split log. Rhythm must not undo clarity.
 4. Terminal emphasis: for each paragraph's last sentence, check that the last word is the most consequential one. Move prepositional tails, attributions, and dates off the end unless the date is the point.
-5. Paragraph openers: if more than a third open with the same construction, diversify one.
+5. If more than a third of paragraphs open with the same construction, check for an unintended distraction. Preserve repetition that supports the writer’s rhythm.
 6. Flag any sentence with four or more stacked prepositional phrases.
 
 **Worked example:** "Deaths in the treatment arm fell by a third, according to the 2019 trial report." to "According to the 2019 trial report, deaths in the treatment arm fell by a third." Same words, attribution moved off the terminal slot, and the claim lands last.
@@ -131,18 +133,19 @@ A run dominated by type (a) fixes is healthy. A run dominated by type (b) fixes 
 **Class of edit:** concrete and sensory detail.
 
 **Procedure:**
-1. Every detail must carry information, not decorate.
-2. Every detail must be traceable to the material. A detail you cannot source is deleted, not softened.
-3. Sensory instruction is gated on whether sensory observation exists in the source. A writeup built from filings, logs, and papers has no observed senses to report. Do not supply them.
-4. Test: could this passage have been written without the source material? If yes, it was generated rather than reported. Cut it.
+1. Identify the observation and its source. A transcript can support what someone recalled. A log of transactions cannot establish what a room sounded like.
+2. Separate the narrator’s comparison from the witness’s experience. Identify whose words the image uses. Treat any claim about what a person felt, inferred or intended as requiring evidence.
+3. Record a gap when a reported detail lacks support. Remove unsupported assertions only within the agreed edit. Leave the effect of a supported image for pass 8.
 
-**Worked example:** "The trading floor fell quiet as the print crossed the tape" is fabrication unless someone on that floor said so, on the record, about that moment. The honest version is either the sourced quote or the state change: "Volume in the front contract dropped by two thirds in the four minutes after the print."
+**Example.** A trading log records a drop in volume. It cannot tell us whether the trading floor fell quiet. Ask for a witness or a recording before describing the sound.
 
 ---
 
 ## Pass 8: VOICE
 
-Consistency against the register declared at run setup. Flag drift between sections. Do not add personality; do not level a deliberate register shift that the piece uses on purpose. Constant temperature across a long piece is itself a machine signature, so a single deliberate shift is a feature to preserve, not a defect to smooth.
+Compare the register with the writer’s purpose and any sample they provided. A careful witness may sound measured throughout. The same witness may grow more candid when looking back years later. Identify the words that signal the change. Flag a shift if it confuses the reader about who is speaking, when they learned something or whose judgment they express.
+
+For a metaphor, compare the image with its literal meaning. What does the image let readers see or hear in the narrator’s voice? Keep a supported comparison with a clear effect. If a flourish obscures the observation, explain the loss of precision. An image can work as style while the claim attached to it still needs reporting.
 
 ---
 

@@ -14,6 +14,16 @@ Ask where the reader first needs that second fact. Giving the entire biography u
 
 Ask what a reader could infer from the physical detail and what they might reasonably interpret differently.
 
+## One image, two uses
+
+In the [preface to *Storycraft*](https://press.uchicago.edu/books/hart/Storycraft_Introduction.html), Jack Hart says the magazine’s experiment in narrative journalism “caught a wave” of public interest. Later he returns to the wave as he recalls the years that followed.
+
+**Keep the image.** Hart gives the timing some of the credit. The return of the image connects one successful story to years of work. A list of publication dates would lose that sense of how he remembers the opportunity.
+
+**Flag the inference.** Suppose a reviewer used the same wave to argue that growing public interest caused the magazine’s readership gains. Hart reports that readership rose. His metaphor alone cannot establish how much of the increase came from that trend. Preserve the quotation and ask what evidence supports the reviewer’s explanation.
+
+In coaching, ask only what still needs deciding. For example, “What would readers miss about your experience if they knew only the dates?”
+
 ## A phrase that hides the claim
 
 Suppose a fictional transit log records six delayed departures on a Monday. An editor encounters the description “the timetable buckled under the weight of demand.” It suggests a cause and a system-wide breakdown. Neither follows from the count.

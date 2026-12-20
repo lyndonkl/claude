@@ -18,7 +18,8 @@ Identify the intended reader and what they can reasonably know. Read the supplie
 
 [Anthropic’s guidance on writing density](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#writing-density) describes how a flourish can replace a more precise statement. Use this test when the reader has to translate a phrase to work out what happened.
 
-- Say what happened in literal terms. Compare the meaning with the original. Remove a figure of speech that adds no information or introduces an unintended claim.
+- Compare the passage with its literal meaning. What would disappear with the image? A metaphor can convey scale, reveal a narrator’s judgment, change the rhythm or recall an earlier moment. Keep it when that effect matters and the reader can follow it. Suggest simpler language when the image obscures the point and the passage loses nothing by dropping it.
+- Separate what the writer observed from what the comparison suggests. Check implied causes, intentions and claims about someone else’s experience against the sources. Flag any unsupported inference even when the image works. Preserve quoted language and identify whose comparison it is.
 - Keep an explanatory analogy when it helps the reader understand a relationship. Identify what the comparison means where you introduce it and where it stops working. A camera can illustrate what a witness could see. A closer view cannot establish a private thought.
 - Preserve concrete detail, distinctive diction and deliberate rhythm. A specific object someone used can explain a choice more clearly than a general adjective.
 - In prose produced under this library’s style rules, replace em dashes and clipped “X. Not Y.” contrasts with a direct statement of the relationship. Preserve quotations, names and source material exactly. These punctuation preferences are local conventions.
@@ -31,4 +32,4 @@ Use `numbers-in-narrative` for quantitative checks, `prose-force-and-rhythm` for
 
 ## Worked checks
 
-See [examples of evidence, order and inference](resources/reader-examples.md) for examples from published accounts and hypothetical comparisons. In a complete pass, check every sentence for first-use context, literal meaning, evidence, qualifications, figures and punctuation. Re-read the paragraph after any authorized change. Report unresolved gaps and leave the writer’s files alone unless editing was requested.
+See [how the same metaphor can convey a judgment or imply a cause](resources/reader-examples.md#one-image-two-uses). In a complete pass, check every sentence for first-use context, literal meaning, evidence, qualifications, figures and punctuation. Re-read the paragraph after any authorized change. Report unresolved gaps and leave the writer’s files alone unless editing was requested.
