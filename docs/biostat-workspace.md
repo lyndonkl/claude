@@ -13,6 +13,11 @@ external inputs; the task must name any permitted output directory separately.
 A path mapping replaces the corresponding conventional folder below. Do not
 interpret a manifest's existence as permission to edit every file it names.
 
+The editor and scribe use the supplied material and vault. They flag a
+missing source for the writer. Neither searches the web. The editor returns
+suggestions in chat. The scribe checks for duplicates and asks for a different
+path if a requested note or draft already exists.
+
 | Work | Required inputs | Potential outputs, only within the agent's approval rules |
 |---|---|---|
 | Coach | Conventions, roadmap/modules, progress, existing assessment evidence | Proposed progress/module changes |
