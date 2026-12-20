@@ -32,9 +32,15 @@ available before depending on it.
 For writing, copy or refresh just `writing-assistant.toml` and enable the matching
 shared skills. The [writing guide](writing-assistant-workflow.md) explains the
 three starting methods, ten on-demand methods and optional reviewers.
-If you previously copied `storycraft-coach.toml`, check your personal and project agent folders
-for customizations and move that file outside discovery after migration.
+If you previously copied `storycraft-coach.toml`, check your personal and
+project agent folders for customizations and move that file outside discovery
+after migration.
 Copying the updated files leaves old names in place.
+
+For version 5.0.0, also refresh the roles you use from this list.
+The narrative specialists are `narrative-architect` and `scenewright`.
+Update `editor` and `technical-reviewer` together for [Substack reviews](substack-workspace.md#reviewing-successive-drafts).
+The affected learning roles are `biostat-editor` and `biostat-scribe`.
 
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex

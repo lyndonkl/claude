@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `4.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `5.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `4.0.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `5.0.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,31 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 5.0.0 — Writing and review updates
+
+All 85 agents and 275 skills keep their names. The major version signals a
+change for callers that pass a draft from the Substack editor to the technical
+reviewer. Ordinary writing sessions still start with `writing-assistant`.
+
+- **Writing.** Keep the [full set of writing methods](writing-assistant-workflow.md#using-the-methods-in-each-app)
+  installed and enabled. The writing assistant, narrative architect and
+  scenewright load more of them on demand. A manual install based only on
+  the shorter preload lists can miss required methods.
+- **Substack.** Supply the saved draft, its immutable revision and the current
+  editorial report. If the old report cannot identify that version, request
+  a fresh editorial review. Preserve the older report. Follow the
+  [approval and receipt requirements](substack-workspace.md#technical-review-after-approval)
+  for technical clearance. Neither reviewer edits the draft.
+- **Learning studio.** Give the editor and scribe the relevant local vault
+  material. They return evidence gaps to the writer. They do not research
+  missing claims online.
+
+Update the Claude plugin as described above. For a manual installation, refresh
+the roles you use along with the shared skills. For Codex, refresh the matching
+[TOML roles and enabled skills](codex-agents.md#installation). Keep local
+customizations and start a new session. An update cannot migrate old reports or
+change the permissions inherited from a Codex parent session.
 
 ### Version 4.0.0 — One writing assistant
 
