@@ -1,6 +1,6 @@
 ---
 name: voice-check
-description: Scans a substacker draft line-by-line against the canonical voice-profile.md don't-list and signature moves. Emits phrase-level flags with location, quoted phrase, violation type, voice-profile citation, and up-to-2 suggested rewrites per flag. Use as pass-2 skill (voice) after structural-review completes, when a draft reads competent but not in the writer's voice, or when the writer asks "does this sound like me?" Trigger keywords — voice check, delve, unpack, paradigm shift, sounds AI, does this sound like me, voice violation.
+description: Compares a draft with the supplied voice profile and section guidance. Use for a voice review after structural editing. Reports exact phrases, locations, applicable profile rules and up to two suggested revisions per flag.
 ---
 
 # Voice Check
@@ -12,16 +12,18 @@ description: Scans a substacker draft line-by-line against the canonical voice-p
 - [Worked example](#worked-example)
 - [Guardrails](#guardrails)
 
-**Related skills:** Called by the Editor after `structural-review`. Runs alongside `hedge-detector`, `slop-detector`, `citation-form-check`. Each skill owns a specific band of voice issues; this one handles explicit don't-list phrase matches.
+**Related skills:** Called by the Editor after `structural-review`. Runs alongside `hedge-detector`, `slop-detector`, `citation-form-check`. Check phrases against explicit profile rules. A preference for more direct language is not itself evidence of a profile violation.
 
 ## Workflow
+
+Use only the writer’s actual profile. If it is missing, identify the gap. For a question about narrative point of view, use `narrative-viewpoint` to discuss what the observer can know. A profile describes the writer’s language and cannot decide whose experience the story follows. If the writer requests diagnosis only, identify the effect of the wording and omit suggested rewrites.
 
 ```
 Voice check draft D:
 - [ ] Step 1: Load voice-profile.md (global) + voices/{section}.md (if applicable)
 - [ ] Step 2: Extract the don't-list as a regex bank
 - [ ] Step 3: Scan draft; match each regex with word boundaries
-- [ ] Step 4: For each match: record {line, quoted phrase, violation, voice-profile citation, 2 rewrite options}
+- [ ] Step 4: For each match, record the line, phrase, violation, profile citation and up to two rewrite options when requested.
 - [ ] Step 5: Emit phrase-flags table
 ```
 
