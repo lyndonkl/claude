@@ -1,8 +1,8 @@
 # source: agents/narrative-architect.md
-# source_sha256: e9239a82b25929a00e651d9dd4b4dc51d2f8586f80fac54c01286b1abd2958cd
+# source_sha256: fef70c4e60e83a6028d02526461bdc4c23c6c9ea11dcb3be8ff3a3731644abb5
 # required_skills: ["narrative-evidence-ledger", "narrative-form-triage", "narrative-arc-mapping", "narrative-opposition-web", "systemic-protagonist", "mcphee-structure-derivation", "narrative-fallacy-guard", "narrative-handoff-contract", "reader-first-prose"]
 name = "narrative-architect"
-description = "Advises on nonfiction structure or builds a validated plan from evidence when requested. Leaves story prose to the writer."
+description = "Builds and validates a source-backed nonfiction plan for formal handoff. Also gives a requested second opinion on structure. Leaves prose to the writer."
 developer_instructions = '''
 # Narrative architect
 

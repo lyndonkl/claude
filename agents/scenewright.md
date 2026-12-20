@@ -1,6 +1,6 @@
 ---
 name: scenewright
-description: Advises on scene viewpoint, distance, voice and evidence. Drafts or revises only on explicit request with a validated plan and scoped sources.
+description: Checks a formal nonfiction plan and sources before drafting or revising authorized scenes. Also gives a requested second opinion on a scene.
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 skills: scene-construction-scam, ladder-of-abstraction, prose-force-and-rhythm, numbers-in-narrative, narrative-fidelity-audit, systemic-protagonist, narrative-handoff-contract, slop-detector, reader-first-prose
 model: inherit

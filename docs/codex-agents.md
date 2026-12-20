@@ -1,6 +1,6 @@
 # Using the agents in Codex
 
-The 86 roles in `agents/` have native counterparts in `.codex/agents/`, with the
+The 85 roles in `agents/` have native counterparts in `.codex/agents/`, with the
 same names and skill dependencies. Claude keeps its Markdown definitions; Codex
 uses standalone TOML files with `name`, `description`, and
 `developer_instructions`. These are custom subagents, separate from repository
@@ -9,8 +9,8 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 ## Installation
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
-agents. In an isolated project, CLI `0.177.4` listed all 86 roles in its agent
-selector and all 274 enabled library skills through `skills/list`. This checks
+agents. In an isolated project, CLI `0.177.4` listed all 85 roles in its agent
+selector and all 275 enabled library skills through `skills/list`. This checks
 discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
@@ -29,11 +29,12 @@ that project's `.codex/agents/` instead. Keep worker roles needed by any selecte
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
-For Storycraft, add or refresh `storycraft-coach.toml`. If you use the related roles,
-refresh `narrative-architect.toml`, `scenewright.toml` and `writing-assistant.toml`.
-Enable the skills from the same revision, including `story-discovery`,
-`story-arc-review`, `narrative-viewpoint`, `narrative-voice-and-style` and
-`ladder-of-abstraction`.
+For writing, copy or refresh just `writing-assistant.toml` and enable the matching
+shared skills. The [writing guide](writing-assistant-workflow.md) explains the
+13 core methods, additional checks and optional reviewers. If you previously
+copied `storycraft-coach.toml`, check your personal and project agent folders
+for customizations and move that file outside discovery after migration.
+Copying the updated files leaves old names in place.
 
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex
@@ -75,11 +76,11 @@ separate inputs; it must not infer them from its installation path.
 
 Ask for a named role and a bounded deliverable in your normal Codex chat:
 
-> Use `storycraft-coach` to help me decide whose experience to follow.
-> Relay one question, wait for my answer and pass it back. Leave the writing to me.
+> Use `writing-assistant` in coaching only. Help me decide whose experience to
+> follow. Relay one question at a time. Carry my mode and answer into the next turn.
 
-> Ask `storycraft-coach` about a decision I helped make. What would a reader
-> need to know about my role if I tell the story in third person?
+> Use `writing-assistant` to check this draft. What am I missing? Keep the
+> review here in chat. Leave my files alone.
 
 > Use the `biostat-editor` agent to review this draft's structure. Return
 > suggestions and line references. Do not modify the draft.

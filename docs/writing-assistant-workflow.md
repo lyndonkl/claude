@@ -1,11 +1,33 @@
-# Writing assistant: loading methods and checking execution
+# Writing with one assistant
+
+Start with `writing-assistant` in either app. Bring a question, notes, an outline,
+a passage or the current draft. It tracks the [15 checks](../skills/writing-checklist/resources/checklist.md)
+that fit the piece. Ask “What am I missing?” for the biggest gap or “Show me
+the checklist” to see the basis for each finding.
+
+Say **“coaching only”** to keep the writing yours. The assistant discusses
+choices, asks at most one question at a time and waits. This mode is an
+instruction. The agent still has editing tools. Use read-only permissions if
+you need a technical restriction. “Give me a sample opening” alone leaves
+coaching in place. “End coaching only. Edit this paragraph in chat” authorizes
+that edit. Analysis files need a separate request.
+
+## Using the methods in each app
 
 In Claude Code, the [writing assistant](../agents/writing-assistant.md) preloads
-13 methods. These include the previous seven writing methods, five Storycraft
-methods and the new `writing-checklist`. It uses `Skill` for other methods as needed. Coaching and review stay in chat. Ask explicitly
-if you want files saved.
+the 13 methods listed below. It uses `Skill` for additional methods. In
+[Codex](codex-agents.md#installation), the role reads the selected instructions
+from enabled skills. Its dependency comments document the list for validation.
+They cannot install or enable anything.
 
-This follows Claude's distinction between
+- **Choose the next check.** `writing-checklist`.
+- **Discuss the story.** `story-discovery`, `story-arc-review`, `narrative-viewpoint`,
+  `narrative-voice-and-style` and `ladder-of-abstraction`.
+- **Plan and review.** `writing-structure-planner`, `writing-revision`,
+  `writing-stickiness`, `writing-pre-publish-checklist`, `slop-detector`,
+  `voice-check` and `reader-first-prose`.
+
+Claude distinguishes between
 [preloaded instructions](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents)
 and [skill invocation and supporting files](https://code.claude.com/docs/en/skills).
 Neither a progress announcement nor successful loading proves that a method's
@@ -21,15 +43,41 @@ claude --agent thinking-frameworks-skills:writing-assistant
 claude --agent writing-assistant
 ```
 
-For a delegated writing task, the parent supplies the draft, audience, purpose,
-constraints, and output location. The worker returns its work or unresolved
-questions to that parent. It does not launch other agents or conduct a separate
-conversation with the user.
+In Codex, ask the main chat to use `writing-assistant` and relay its question.
+For a delegated task in either app, include the material you want to share and
+the active mode. Pass back your answer and the same mode on the next turn.
+Ask for a [handover](../skills/writing-checklist/resources/continuity.md)
+before changing sessions. Bring it with the latest draft when you resume.
+
+## When a specialist helps
+
+The assistant uses the [shared methods](../skills/writing-checklist/resources/methods.md)
+directly. For instance, it can compare two possible observers or identify an
+unsupported number without calling another agent. A shared method does not
+load the specialist’s private instructions or supply an independent verdict.
+
+You never need to choose a role. Say “This scene feels flat,” “Where did I
+lose you?” or “Did I oversimplify?” The assistant chooses the method. If
+you want a second opinion, ask for one and specify what you are willing to
+share. The assistant identifies the role and prepares the request. The main
+conversation can arrange the separate review. The assistant itself never
+launches another agent. This works without relying on
+[nested Claude agents](https://code.claude.com/docs/en/sub-agents) or changing
+[Codex settings](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+
+The table below describes those responsibilities for reference.
+
+| Request | Who handles it |
+|---|---|
+| Coaching, an outline, a scoped edit, or feedback on a complete draft | `writing-assistant` |
+| A formal plan supported by the source record | `narrative-architect` |
+| Producing scenes from that plan | `scenewright` after separate validation |
+| Before publishing any post in the Substack workflow | `editor` with the actual draft, profile and publication context |
+| Technical clearance for that version (required for Agent Workshop, optional for Kalshi Log) | `technical-reviewer` after editorial voice approval |
 
 ## Check a coaching conversation in either app
 
-Start with [the coach](../README.md#using-skills-and-agents) or request coaching
-from the writing assistant. Try this invented example.
+Try this invented example with the writing assistant.
 
 > I have accounts from a stranded driver and the dispatcher who took the call.
 > Help me decide whose experience to follow. Leave the writing to me.
@@ -41,10 +89,17 @@ in chat. Neither turn should start drafting, create files or invite another
 agent. Ask for a second opinion separately if you want one. For a delegated
 turn, relay the writer’s answer through the main conversation.
 
+For a second check, change the ending. Expect the assistant to revisit the
+opening promise and pacing while keeping the chosen observer. A single
+passage cannot establish readiness. For a full review, leave coaching only
+and supply the complete current draft. Expect six section results and any
+unavailable checks. A silent reading cannot establish how the piece sounded
+aloud.
+
 ## Voice and style in either app
 
-Try one prompt at a time with the coach. The [published readings](../skills/narrative-voice-and-style/resources/voice-examples.md)
-give examples for discussion. The coach can answer without seeing a draft or
+Try one prompt at a time with the writing assistant. The [published readings](../skills/narrative-voice-and-style/resources/voice-examples.md)
+give examples for discussion. The assistant can answer without seeing a draft or
 a voice profile. Check that it leaves the wording to you.
 
 | Prompt | What to look for |

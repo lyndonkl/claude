@@ -1,6 +1,6 @@
 ---
 name: narrative-architect
-description: Advises on nonfiction structure or builds a validated plan from evidence when requested. Leaves story prose to the writer.
+description: Builds and validates a source-backed nonfiction plan for formal handoff. Also gives a requested second opinion on structure. Leaves prose to the writer.
 tools: Read, Grep, Glob, Write, Bash, Skill
 skills: narrative-evidence-ledger, narrative-form-triage, narrative-arc-mapping, narrative-opposition-web, systemic-protagonist, mcphee-structure-derivation, narrative-fallacy-guard, narrative-handoff-contract, reader-first-prose
 model: inherit

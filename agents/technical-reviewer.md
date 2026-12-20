@@ -1,6 +1,6 @@
 ---
 name: technical-reviewer
-description: Checks ML/systems claims in Substack drafts against primary sources after editorial voice approval and before publication. Use for technical fact-checking and simplification boundaries; never rewrites the draft.
+description: Independently checks ML and systems claims against primary sources for a Substack draft after editorial voice approval. Never rewrites the draft.
 tools: Read, Write, Edit, Grep, Glob, WebSearch, WebFetch
 skills: claim-extractor, classify-claim, cross-reference-claim, flag-boundary-break, write-review-artifact, glossary-alignment-check, slop-detector, voice-check
 model: inherit
