@@ -1,6 +1,6 @@
 ---
 name: voice-fitness-check
-description: Ranks a proposed set of framings against the writer's voice profile, especially the analogy-direction priority — biology > organizational > sports, with physics/military as voice violations. Produces a tier rating per framing and flags any framing that would break voice. Use in the Intuition Builder pipeline after generating framings, to order them by fit with the writer's register. Trigger keywords — voice fit, analogy direction, biology to AI, organizational to multi-agent, sports to calibration.
+description: Ranks five proposed framings against the writer’s voice profile and applicable section guidance. Use when choosing which analogies suit that writer after generation.
 ---
 
 # Voice Fitness Check
@@ -16,6 +16,8 @@ description: Ranks a proposed set of framings against the writer's voice profile
 **Related skills:** Called by the Intuition Builder in the pipeline (step 5). Reads `shared-context/voice-profile.md` and `shared-context/voices/{section}.md` if a target section is specified.
 
 ## Analogy direction priority
+
+Check the actual voice profile and any applicable section guidance before applying the priorities below. If either required input is missing, report the gap and leave the ranking open. If they conflict with the example, flag the difference and ask which guidance applies.
 
 From `voice-profile.md` section 9:
 
