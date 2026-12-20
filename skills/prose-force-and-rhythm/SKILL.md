@@ -1,194 +1,72 @@
 ---
 name: prose-force-and-rhythm
-description: Runs Jack Hart's Wordcraft line passes in strict order (Structure, Force, Brevity, Clarity, Rhythm, Humanity, Color, Voice, Mechanics) followed by a slop audit, one pass per edit class, with a claim-strength invariant that stops verb strengthening and hedge cutting from silently overclaiming. Enforces upward escalation instead of downward compensation, a protected-hedge list, a clarity split log the rhythm pass may not undo, and rhythm metrics reported as diagnostics rather than optimized. Use when line-editing a draft, tightening flabby prose, fixing weak verbs or monotonous sentence rhythm, de-slopping AI-sounding copy, or when user mentions line edit, force pass, punch it up, tighten this, passive voice, wordy, sentence variety, sounds like AI, burstiness, or Wordcraft.
+description: Reviews a draft in separate passes for structure, verbs, brevity, clarity, rhythm, concrete detail, voice and mechanics, then checks for formulaic language. Use for line editing or diagnosing dense, wordy or repetitive prose while preserving the writer's voice and the strength of each claim.
 ---
 
-# Prose Force and Rhythm
+# Prose force and rhythm
 
-## Table of Contents
-- [Core Principles](#core-principles)
-- [Workflow](#workflow)
-- [The Ten Passes](#the-ten-passes)
-- [The Claim-Strength Invariant](#the-claim-strength-invariant)
-- [List A and List B](#list-a-and-list-b)
-- [Diagnostics, Not Objectives](#diagnostics-not-objectives)
-- [Guardrails](#guardrails)
-- [Quick Reference](#quick-reference)
+A reader should be able to tell who did what, why a detail matters and how certain the writer can be. A stronger verb can imply a cause the reporting never established. A shorter sentence can omit the condition that made a claim accurate. Check meaning after each edit.
 
-**Related skills:** Use `writing-structure-planner` for the structural layer this skill escalates to, `writing-revision` for a lighter three-pass cleanup when the full pipeline is overkill, `slop-detector` for the machine-register signature scan Pass 10 delegates to.
+**For coaching**, address the specific question in chat. Identify the phrase or rhythm at issue and describe its effect. If the writer needs to choose between two effects, ask one question and wait. Leave the wording to the writer. Do not create files, draft alternatives or start the full edit.
 
-## Core Principles
+**For a full edit**, use the draft, audience, register, risk class and sources behind the claims. Follow the caller's editing permissions. Work through each pass separately and in order. Record what each pass changed and what it left to another pass. For a lighter review, `writing-revision` offers a shorter procedure.
 
-1. **One pass, one edit class**: Each pass may make only edits of its own kind. Running all passes in one prompt collapses them into "improve this writing" and implements none of them.
-2. **Escalate up, never compensate down**: A pass that cannot fix a defect inside its own class files an escalation record and moves on. It does not paper over a structural or reporting failure with prose polish.
-3. **Claim strength is invariant under editing**: Record each sentence's epistemic strength before rewriting and assert it survived. No pass may raise a claim's strength, because no pass has new evidence.
-4. **Two word lists, not one**: Cut List A on sight. Protect List B absolutely. Hart's parasite list was tuned for newspaper prose about events that happened; on technical, medical, legal, and financial material the qualifiers are the content.
-5. **Metrics diagnose, they do not command**: Report sentence-length mean, standard deviation, and cut percentage alongside the prose. An agent optimizing variance inserts one-word sentences.
-6. **Mechanics is last, always**: Never before Voice. Fixing commas in a paragraph that should not exist is the default LLM failure.
-7. **Thresholds are config, not canon**: Every number here is an operational default derived for mechanization, not a figure Hart publishes. Label it as such wherever it is reported.
+The first nine passes adapt the topics of chapters 3–11 in Jack Hart's [*Wordcraft*](https://press.uchicago.edu/ucp/books/book/chicago/W/bo68083988.html). The exact procedure, thresholds, claim checks and tenth pass are library conventions.
 
-## Workflow
+## Before editing
 
-Copy this checklist and track your progress:
+1. Declare the register (analytical, explanatory or narrative), intended audience and risk class. Medical, legal, financial, safety and scientific material is HIGH. Use LOW for ordinary low-stakes material. Both classes require the same factual care.
+2. Copy and adapt the [rhythm settings](resources/rhythm-diagnostics.md#config-block). State in the report that the thresholds are adjustable local defaults. Record any changes.
+3. Make a [claim ledger](resources/claim-strength-ledger.md). For every sentence containing a claim, record its ID, source, strength level and the exact words expressing that strength. If the evidence is missing, identify the gap. Preserve attribution, scope, timing, units and uncertainty.
 
-```
-Prose Force and Rhythm Progress:
-- [ ] Step 1: Configure the run and build the claim ledger
-- [ ] Step 2: Pass 1 STRUCTURE (gate: escalate or proceed)
-- [ ] Step 3: Passes 2-4 FORCE, BREVITY, CLARITY (separately)
-- [ ] Step 4: Passes 5-7 RHYTHM, HUMANITY, COLOR
-- [ ] Step 5: Passes 8-9 VOICE, then MECHANICS
-- [ ] Step 6: Pass 10 SLOP AUDIT, then the run report
-```
+## The ten passes
 
-**Step 1: Configure the run and build the claim ledger**
+Use the [pass guide](resources/pass-playbook.md) for techniques and examples. Each pass addresses only its own class of edits. For an issue beyond its scope, record the defect, its true class, why this pass cannot fix it and who can. Return the issue to the caller. A pass can find no problems.
 
-Step 1.1: Declare the register (analytical, explanatory, narrative), the audience, and the domain risk class. Claim-strength preservation and load-bearing List B protection are hard constraints in every domain, including newsletters and internal notes. Risk class HIGH (medical, legal, financial, safety, scientific) versus LOW controls escalation handling, not permission to overclaim.
+1. **Structure.** Is each paragraph in the right place? Does each section advance the central claim? Describe proposed moves for the writer or `writing-structure-planner`. Leave the order and wording intact. Stop a HIGH-risk run on unresolved structural problems. On LOW-risk work, include them in the report and continue.
+2. **Force.** Examine the subject and main verb in each sentence. Check forms of “to be,” verbs such as “make” attached to abstract nouns, nominalizations, empty openings and clusters of nouns ending in similar suffixes. Name the person acting when documented. If an alert was silenced and the log does not say by whom, keep the passive and record the missing actor. Describe systems through observable states and changes.
+3. **Brevity.** Remove redundancy and unnecessary List A expressions. Protect List B. For each sentence over 30 words, try a 20-word version. Accept it only if every proposition and qualification survives. Record the percentage cut. If repetition obscures a missing source, flag it.
+4. **Clarity.** Can the intended reader understand the sentence on one reading? Split ideas or identify a missing concrete referent from the sources. Preserve precise terminology. Record every split in a clarity split log. Ask for an example or consult `ladder-of-abstraction` when an explanation lacks one.
+5. **Rhythm.** Inspect sentence lengths, clause patterns, openings and the emphasis placed on paragraph endings. Vary the structure only for a specific reading benefit. Never merge sentences separated in the clarity pass. Refer any conflict back to that pass. Avoid inserting fragments to change a score.
+6. **Humanity.** Identify the people affected and the people responsible. Replace abstract subjects with supported people, objects or actions where useful. A system may be represented by an operator, dated state or constraint. Do not ascribe a wish, belief or choice to it.
+7. **Color.** Keep details that help the reader recognize something about this occasion. Remove unsourced sensations or decorative specifics. Request missing reporting when it matters.
+8. **Voice.** Check the declared register, any supplied voice guidance and the writer's own language. Preserve characteristic choices. Flag inconsistent tone and prefer a literal phrase where a flourish adds no information.
+9. **Mechanics.** Check grammar, usage and house style after voice. Return any substantive change to the appropriate earlier pass.
+10. **Formulaic language.** Apply `slop-detector` for its ten signatures, applicability and statuses. Supply the associated source notes and any caller-provided `hedge-detector` findings. Missing inputs leave S10 or S8 unassessed as applicable. Confirmed absence of source notes makes S10 not applicable. Report partial coverage. Do not claim a complete scan when an input or check is missing. Remove only rhetorical repetitions of uncertainty. Protect all List B words. Repeat mechanics on every changed line.
 
-Step 1.2: Write the tunable config. Copy the defaults from [resources/rhythm-diagnostics.md](resources/rhythm-diagnostics.md) and adjust for the register. Record in the config header: "thresholds are derived operational defaults, not published Hart figures."
+## Preserve the strength of each claim
 
-Step 1.3: Build the claim ledger before any edit. One row per sentence that carries a claim: sentence id, S-level (S1-S5), the exact words carrying the strength, source cited. See [resources/claim-strength-ledger.md](resources/claim-strength-ledger.md).
+| Level | What the wording supports |
+|---|---|
+| S5 | Dated, sourced fact |
+| S4 | Quantified finding with stated conditions |
+| S3 | Association or co-occurrence |
+| S2 | Inference or suggestion |
+| S1 | Possibility or disputed claim |
 
-**Step 2: Pass 1 STRUCTURE (gate)**
+Record the before and after level for each change. Undo changes in either direction, including exaggeration, unnecessary hedging of a documented fact and lost precision. Record the reason for every reversal. A changed verb can alter meaning even if a sentence still seems to occupy the same level.
 
-Step 2.1: Ask two questions only. Is each paragraph in the right place? Does each section advance the piece's central claim?
-
-Step 2.2: Defects here are not yours to fix. File an escalation record (defect, why it is structural, target layer) and hand it to the structural planner or the human. Do not proceed on a draft with unresolved structural escalations in HIGH risk class; in LOW class, proceed but carry the escalations into the run report.
-
-**Step 3: Passes 2-4 FORCE, BREVITY, CLARITY (separately)**
-
-Step 3.1: FORCE. Run the verb audit on every sentence: "to be" as main verb, light verbs, nominalized actions, expletive openers, suffix clusters, abstract nouns as subjects. Convert passive only where the actor is named in the material; otherwise leave the passive and log a reporting gap. Check S-level after every rewrite.
-
-Step 3.2: BREVITY. Cut List A. Protect List B. Attempt a 20-word version of every sentence over 30 words and accept only if no proposition is lost. Report the cut percentage.
-
-Step 3.3: CLARITY. One-reading test per sentence. Fix by splitting or by supplying the missing concrete referent, never by vaguer wording. Every split you make goes in the **clarity split log**, which the rhythm pass may not reverse.
-
-See [resources/pass-playbook.md](resources/pass-playbook.md) for each pass's full procedure, escalation targets, and worked before/after examples.
-
-**Step 4: Passes 5-7 RHYTHM, HUMANITY, COLOR**
-
-Step 4.1: RHYTHM. Compute the sentence-length series. Investigate low variance; split or merge only when it improves the passage while preserving meaning, never to hit a numeric target or by inserting fragments. A reasoned no-change result is valid. Merges are forbidden on any pair in the clarity split log. Check terminal emphasis: is the last word of each paragraph the most consequential one?
-
-Step 4.2: HUMANITY. Named people, concrete nouns, agentless abstractions removed as sentence subjects. When the protagonist is a system, the fix is a named operator, a dated state, or a named constraint, never a personified system.
-
-Step 4.3: COLOR. Every sensory or specific detail must carry information and must be traceable to the material. A detail you cannot source is deleted, not softened.
-
-**Step 5: Passes 8-9 VOICE, then MECHANICS**
-
-Step 5.1: VOICE. Check consistency against the register declared in Step 1.1. Flag drift; do not "add personality."
-
-Step 5.2: MECHANICS. Grammar, usage, house style. This runs last of the nine and never before Voice.
-
-**Step 6: Pass 10 SLOP AUDIT, then the run report**
-
-Step 6.1: Apply `slop-detector` for signature detection. It owns the ten signatures, applicability and status rules; do not use a competing local checklist. Supply the actual associated source notes and caller-provided `hedge-detector` findings when available. Missing inputs make S10/S8 unassessed, not clean; confirmed absence of source notes makes S10 not-applicable. Report partial coverage and do not claim a complete clean scan.
-
-Step 6.2: When revising a flagged hedge cluster, apply this skill's constraint: reduce only rhetorical hedge stacks. It may never remove a hedge reflecting genuine evidential uncertainty, and it may never touch a List B word. "It seems like it might possibly be the case that latency rose" is three rhetorical hedges on one claim; reduce it. "The estimate may understate exposure under these assumptions" is two epistemic hedges, both load-bearing; leave both.
-
-Step 6.3: Re-run MECHANICS on every line the slop pass changed, then produce the run report: claim ledger diff, escalation records, reporting gaps, cut percentage, rhythm diagnostics, and the config used.
-
-Validate using [resources/evaluators/rubric_prose_force_and_rhythm.json](resources/evaluators/rubric_prose_force_and_rhythm.json). **Minimum standard**: Average score >= 3.5.
-
-## The Ten Passes
-
-| # | Pass | May edit | May NOT touch | Escalates to |
-|---|------|----------|---------------|--------------|
-| 1 | Structure | Diagnosis and proposed moves only | Applying structural changes or wording edits | Structural planner / human |
-| 2 | Force | Verbs, subjects, voice | Claim strength, hedges | Reporting (missing actor) |
-| 3 | Brevity | List A words, redundancy, sentence length | List B, propositions | Reporting (claim stated twice, evidence once) |
-| 4 | Clarity | Sentence splits, missing referents | Terminology precision | Ladder of abstraction / reporting |
-| 5 | Rhythm | Length variance, terminal emphasis, openers | Clarity split log pairs | Pass 4 |
-| 6 | Humanity | Abstract subjects, named agents | Attribution of intent to systems | Reporting (who acted?) |
-| 7 | Color | Sourced detail, decoration | Unsourced sensory detail (delete it) | Reporting |
-| 8 | Voice | Register drift | Content | Step 1 config |
-| 9 | Mechanics | Grammar, usage, style | Everything above | None |
-| 10 | Slop audit | Machine-register signatures | Epistemic hedges, load-bearing claims | Reporting (specificity sweep) |
-
-An **escalation record** has four fields: the defect, the class it actually belongs to, why this pass cannot fix it, and the target layer. Escalations are successful outputs, not failures. Record checks and their results; zero escalations is valid when no out-of-class defect was found. Do not invent a gap or escalation to prove a pass ran.
-
-## The Claim-Strength Invariant
-
-The most important rule in this skill. Hart's force rules were tuned for reporting on events that happened. Applied to analytical claims they turn "was associated with" into "drove" and "suggests" into "shows."
-
-**The ladder:** S5 asserted fact (dated, sourced) / S4 quantified finding with stated conditions / S3 association or co-occurrence / S2 inference or suggestion / S1 possibility or disputed.
-
-**The rule:** record S-level before the rewrite, assert it after. Any rewrite that raises S-level is reverted, even when the stronger version is probably true. Only new evidence raises a claim, and an editing pass has none.
-
-| Rewrite | Delta | Verdict |
-|---|---|---|
-| "The rollout was associated with a 12% drop in errors" to "The rollout drove errors down 12%" | S3 to S5 | REVERT |
-| "The rollout was associated with a 12% drop in errors" to "Errors fell 12% after the rollout" | S3 to S3 | ACCEPT (expletive killed, strength held) |
-| "The assay suggests the compound binds" to "The assay shows the compound binds" | S2 to S5 | REVERT |
-| "Output declined 4% in Q3" to "Output collapsed in Q3" | S4 magnitude inflation | REVERT |
-| "According to the 2019 filing, reserves fell" to "Reserves fell" | attribution deleted | REVERT |
-
-Strength also moves silently through deletions: dropped attribution, dropped scope ("in this cohort"), dropped date ("as of Q2 2023"), and dropped units. Treat every deletion of those as a strength change.
-
-**Anti-overcorrection:** the invariant is symmetric. Do not add hedges to sourced facts. "The plant appears to have possibly closed" when the closure is in the filing is also a violation.
-
-**System variant:** when the actor is a market, a protocol, or a pipeline, the force pass must reach for a state-change verb, not an intention verb. "The auction cleared at $4.10" is force. "The auction chose $4.10" is an unfalsifiable causal claim distributed across the sentence. Systems have states, constraints, and incentives; only people have wants.
-
-See [resources/claim-strength-ledger.md](resources/claim-strength-ledger.md) for the full ledger format, the verb-swap danger table, and worked examples from clinical, supply-chain, and market-history drafts.
+| Candidate edit | Decision |
+|---|---|
+| Replace “was associated with” with “caused.” | Revert. The source establishes an association. |
+| Change “Output declined 4% in Q3” to “Output collapsed.” | Revert. The change loses the period and magnitude and adds a judgment. |
+| Remove “according to the filing.” | Revert if it changes who asserts the claim. Keep the attribution in the revised passage. |
+| Change “The team made a decision to pause” to “The team decided to pause.” | Accept when the record names the team and documents the decision. |
 
 ## List A and List B
 
-| List A: cut on sight | List B: protected, never auto-cut |
-|---|---|
-| rather, somewhat, generally, virtually, pretty, slightly, a bit, a little, quite, very, really, actually, basically, essentially, in order to, the fact that, it should be noted, it is important to note, needless to say | approximately, estimated, roughly, may, might, appears, suggests, is consistent with, in this sample, in this cohort, under these assumptions, as of [date], reported, alleged, preliminary |
+**List A** contains candidates for deletion when redundant. Check rather, somewhat, generally, virtually, pretty, slightly, a bit, a little, quite, very, really, actually, basically, essentially, in order to, the fact that, it should be noted, it is important to note, and needless to say.
 
-**The scope exception.** A List A word doing scope work is not a parasite. "Retail sales generally recover within two quarters" is a base-rate claim; deleting "generally" produces a universal law. The fix is neither to keep the vague word nor to cut it, but to replace it with the scope from the material: "In seven of the nine postwar recessions, retail sales recovered within two quarters." If the material does not supply the scope, keep the word and log a reporting gap.
+Check the work the word does first. In a claim about how often an event occurs, “generally” limits its scope. Replace it with a count and denominator if documented. Otherwise keep the qualifier and log the missing detail.
 
-## Diagnostics, Not Objectives
+**List B** protects words that convey evidence or uncertainty. Retain approximately, estimated, roughly, may, might, appears, suggests, is consistent with, in this sample, in this cohort, under these assumptions, as of [date], reported, alleged, and preliminary. Protect other necessary qualifications as well. Even a stylistic review must leave them intact.
 
-Report these alongside the prose. Never optimize them directly.
+## Diagnostics and delivery
 
-| Metric | Default | If it fails | Forbidden fix |
-|---|---|---|---|
-| Sentence-length mean | 15-20 words, general readership | Investigate, do not chop | Splitting sentences to hit the number |
-| Sentence-length SD | >= 7, or 60-70% of mean | Inspect clause structure; change only for a concrete reading benefit | Inserting fragments or one-word sentences |
-| Short-sentence presence | one under 8 words per 150 | Find a claim worth landing short | "It didn't." "Nobody knew." |
-| Consecutive similar lengths | no 3 within +/-2 words | Vary clause structure | Padding a sentence |
-| Brevity cut | 10-20% diagnostic range | Explain low/no cut using examined candidates; over 30% prompts a proposition diff | Cutting hedges to hit the target |
+Report the sentence-length series, mean and standard deviation by paragraph and for the piece, with the settings used. The defaults for general readers flag a mean outside 15–20 words, low variation (SD under the smaller of 7 words and 60% of the mean), a lack of sentences under 8 words per 150 words and three consecutive sentences within two words of one another. Explain any unusually long sentence. Keep a passage unchanged if it already reads clearly.
 
-All numeric thresholds above are operational defaults derived for mechanization. Hart publishes no such figures, and both Wordcraft and Storycraft are lending-restricted, so they could not be verified against the primary text. Ship them as tunable config with that provenance stated.
+The working range for the brevity pass is a 10–20% reduction. Explain a small or zero cut using candidates reviewed. Above 30%, compare each original proposition with the revision. Never remove evidence or add filler to achieve a target.
 
-## Guardrails
+Return the edited draft if authorized, the claim ledger with reversals, pass results, clarity split log, issues for other reviewers, missing evidence, rhythm and brevity measurements, settings and partial checks. Withhold the edited draft if any change in claim strength or loss of a required qualifier remains unresolved.
 
-**Requirements:**
-
-1. **Separate invocations**: Each pass runs as its own step with its own output. If you find yourself editing verbs and commas in the same reading, you are not running this skill.
-2. **Ledger before edits**: No FORCE pass begins before the claim ledger exists, in every risk class. An unresolved strength or load-bearing qualifier violation blocks delivery of the edited draft.
-3. **Passive stays when the actor is unknown**: "The alert was silenced at 02:14" stays passive and produces a reporting gap. Writing "An on-call engineer silenced the alert" invents an actor.
-4. **Clarity split log is binding**: The rhythm pass may not merge any pair the clarity pass split.
-5. **Attribution honesty**: Cite Hart, Wordcraft, or Storycraft. Do not cite "the Oregon Method" as a codified canon; it is a retrospective label for the Oregonian coaching practice Hart ran, not a system he branded. Do not attribute the SCAM acronym to Hart; it comes from journalism pedagogy at Dynamics of Writing.
-6. **Report, do not silently apply**: Every claim-strength revert, escalation, and reporting gap appears in the run report.
-
-**Common pitfalls:**
-- Running all nine passes in one prompt, producing generic polish and no escalation signal.
-- Strengthening a verb past the evidence because the stronger verb reads better.
-- Deleting "approximately," "in this sample," or "as of Q3" during the brevity pass.
-- Maximizing sentence-length variance with fragments, which reads as LinkedIn copy in an engineering or clinical register and destroys credibility faster than monotony did.
-- Merging short sentences to raise the mean, reintroducing the subordination the clarity pass removed.
-- Over-correcting the slop audit into a new uniformity: banned em dashes, sprinkled fragments, performed casualness. The cure for machine register is specificity and asymmetry, not affected roughness.
-- Letting the humanity pass personify a market, model, or institution to satisfy "concrete agent."
-- Fixing a middle-rung abstraction trap by swapping jargon for plainer jargon instead of supplying one particular from the material.
-
-## Quick Reference
-
-**Key resources:**
-- **[resources/pass-playbook.md](resources/pass-playbook.md)**: Per-pass procedures for Passes 1-9, escalation targets, worked before/after examples across clinical, supply-chain, ML, incident, and market-history drafts. Pass 10 applies `slop-detector` as the single signature owner
-- **[resources/claim-strength-ledger.md](resources/claim-strength-ledger.md)**: S1-S5 ladder, ledger format, verb-swap danger table, silent strength moves, List A/B rationale
-- **[resources/rhythm-diagnostics.md](resources/rhythm-diagnostics.md)**: Burstiness, 2-3-1 end-stress, right-branching, terminal emphasis, pace modulation at complexity, number landing, transitions, tunable config block
-- **[resources/evaluators/rubric_prose_force_and_rhythm.json](resources/evaluators/rubric_prose_force_and_rhythm.json)**: quality scoring
-
-**Inputs required:**
-- The draft, as text or a file
-- Register, audience, and domain risk class
-- The source material or citation set behind the draft (required to distinguish a reporting gap from a wording problem)
-
-**Outputs produced:**
-- The edited draft
-- Claim ledger with before/after S-levels and every revert
-- Escalation records (defect, class, target layer)
-- Reporting-gap register
-- Rhythm and brevity diagnostics, plus the config used and its provenance note
+Use the [full-edit rubric](resources/evaluators/rubric_prose_force_and_rhythm.json). Minimum average 3.5.
