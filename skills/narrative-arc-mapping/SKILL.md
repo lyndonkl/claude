@@ -1,6 +1,6 @@
 ---
 name: narrative-arc-mapping
-description: Maps researched evidence onto Truby's twenty-two structural steps without fabricating the steps the evidence cannot fill. Runs the designing-principle discrimination test, step-fit triage (PRESENT / ABSENT / NOT APPLICABLE), per-slot warrant cards, the empty-slot decision table, the moral-argument spine, and the revelation-intensity audit, then stops at a tagged scene weave. Use when architecting a long-form nonfiction piece from a research corpus, structuring a post-mortem, market history, biography, or science writeup, or when user mentions Truby, 22 steps, designing principle, moral argument, revelation sequence, scene weave, or step-fit triage.
+description: Tests a researched nonfiction story against John Truby’s 22 steps. Use for a sourced beat map after narrative-form-triage confirms a story narrative. Returns supporting evidence, gaps, changes of plan and a scene outline without drafting prose.
 ---
 
 # Narrative Arc Mapping
@@ -14,17 +14,16 @@ description: Maps researched evidence onto Truby's twenty-two structural steps w
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-**Related skills:** Use `narrative-form-triage` FIRST — do not run this skill on material that has not been declared STORY NARRATIVE. Use `research-claim-map` to assemble the claim corpus. Use `deliberation-debate-red-teaming` to generate the rival arcs in Step 3. Use `narrative-opposition-web` for opponent warranting, which it owns. Use `scene-construction-scam` to build the scenes this skill's weave only tags. Use `causal-inference-root-cause` when the question is what caused the outcome. Use `writing-structure-planner` when triage says the material has no arc.
+Run only after `narrative-form-triage` confirms STORY NARRATIVE. Use `research-claim-map` to assemble claims, `deliberation-debate-red-teaming` for rival arcs, and `narrative-opposition-web` to verify opponents. Use `causal-inference-root-cause` for causal analysis. If the material supports no arc, return that decision for `writing-structure-planner`. Leave scene construction to `scene-construction-scam` in a separate drafting task.
 
 ## Core Principles
 
-1. **Structure is discovered, not imposed**: The material decides which steps exist. You run a triage against evidence, not a fill-in-the-blanks template.
-2. **An empty slot is a finding**: "ABSENT — the record does not support this step" is a first-class, correct output. All twenty-two filled calls for careful warrant review, not an invented absence; completeness alone neither proves nor disproves fabrication.
-3. **Narrative order is permitted; narrative causation is not**: You may reorder scenes for structure. You may never imply anyone knew something before the sources show they could have.
-4. **Endpoint-first, contemporaneity-gated**: Derive the starting weakness backward from the known outcome, then require a source dated *before* the outcome that says the weakness was real. Backward derivation without that gate is hindsight determinism.
-5. **Theme is enacted, never narrated**: The moral argument is carried by who wins and what they became to win. Explicit moral language is allowed in exactly three positions (see [resources/slot-warrants.md](resources/slot-warrants.md)).
-6. **Intensity is course change, not adjectives**: A revelation's rating is the size of the change it forces in desire, motive, or plan. "Devastatingly" rates nothing.
-7. **The macro layer stops at the scene weave**: One tagged line per scene plus construction fields. If you write a paragraph of prose, you have overrun your job.
+- Assess each step independently. Record missing evidence. Review the sources if all 22 steps fit, and report the result even if all are supported.
+- Reordering scenes changes when the reader learns something. Keep the dates of the events and the participants’ knowledge intact.
+- Work backward from the outcome to identify possible starting weaknesses. Check each against a source available before the outcome.
+- Show the moral argument through the consequences of choices where the evidence supports it. See [the three permitted positions for explicit moral language](resources/slot-warrants.md).
+- A revelation matters when someone changes a goal, motive or plan. Explain what changed. A description of how someone felt cannot establish that change by itself.
+- Stop at a scene outline (the scene weave). Give each scene one tagged line and the required construction fields.
 
 ## Workflow
 
@@ -42,19 +41,19 @@ Narrative Arc Mapping Progress:
 
 **Step 1: Declare subject level, corpus, and selection rule**
 
-Step 1.1: State whether the protagonist is a PERSON, a NAMED ORGANIZATION, or a SYSTEM (a market, a protocol, an institution, a codebase, a supply chain). Hold it constant. Oscillating between "the standards committee" and "the protocol" is the first symptom of agency laundering.
+Step 1.1. Identify the protagonist as a PERSON, NAMED ORGANIZATION or SYSTEM. Keep the subject consistent. A standards committee can vote to change a protocol. Attribute the vote to the committee even if the protocol is the subject of the piece.
 
-Step 1.2: Tag every source: PRIMARY/CONTEMPORANEOUS or SECONDARY/RETROSPECTIVE, plus its interest (promotional, adversarial, regulatory, disinterested, unknown). A dated pre-outcome source is not automatically clean; trade press and analyst notes carry an in-progress halo. Never base a documented-mechanism claim on a purely secondary retrospective account.
+Step 1.2. Record source type, date and interest (promotional, adversarial, regulatory, disinterested or unknown). Distinguish primary and secondary accounts, and mark which were contemporaneous or retrospective. An early analyst note may still reflect a sponsor’s interests. A documented mechanism requires more than a secondary retrospective account.
 
 Step 1.3: Write the corpus selection rule in one sentence: "This corpus consists of X that survived / were written about / left logs / are still listed." If you cannot state it, you do not know what your evidence is a sample of.
 
 **Step 2: Derive endpoint-first**
 
-Step 2.1: Write the terminal claim: "By the end, the reader understands that ____." Split it into PSYCHOLOGICAL self-revelation (what the subject learns about what it was doing to itself) and MORAL self-revelation (what it was doing to others). If only one exists, say so; do not manufacture the other.
+Step 2.1. State what the reader should understand by the end. Check separately for PSYCHOLOGICAL self-revelation (what the subject learns about effects on themselves) and MORAL self-revelation (effects on others). If only one is supported, say so.
 
-Step 2.2: Invert each into a starting-state weakness. Then apply the **contemporaneity gate**: every claimed starting weakness needs a citation dated before the outcome that shows the deficiency was visible then. A weakness evidenced only by post-hoc commentary is confabulation and must be marked INFERRED.
+Step 2.2. For each supported realization, propose a starting weakness. Check that a source dated before the outcome identifies it. Mark a weakness supported only by later commentary INFERRED.
 
-Step 2.3: State NEED (internal, hidden, unrecognised at the start), PROBLEM (the concrete opening crisis, an outgrowth of the weakness), and DESIRE (external, visible). Desire test: name the specific moment at which a reader can tell whether the goal was reached. No nameable moment means it is not a desire.
+Step 2.3. Distinguish NEED (internal and initially unrecognized), PROBLEM (the difficulty that follows from the weakness) and DESIRE (the visible goal). Specify when readers could tell whether the person reached the goal. If that moment is unclear, refine the description of the desire.
 
 Step 2.4: Run the confusion check. If need and desire use the same verb, you have collapsed them.
 
@@ -64,7 +63,7 @@ See [resources/slot-warrants.md](resources/slot-warrants.md) for the hindsight-d
 
 Step 3.1: Write the premise line (one sentence: the event that starts it, the subject, the outcome). Then draft 4-6 one-line candidate designing principles, each starting with a process verb: trace, force, use, show, follow, invert, express.
 
-Step 3.2: Run all four gates on each candidate. A candidate must pass all four. Gate 3 (IT CUTS) requires you to **name three specific claims in the corpus the principle excludes**. A principle that excludes nothing organises nothing.
+Step 3.2. Require a candidate to pass all four checks. For Gate 3 (IT CUTS), identify three specific claims it would exclude. Preserve contradicting evidence in the record and explain its effect on the interpretation.
 
 Step 3.3: Generate at least three structurally distinct rival arcs before committing (tragedy / structure-decided / contingency / convergence). Rank by fewest inconsistencies with the corpus, not most consistencies. Name the runner-up and the evidence that would have favoured it in the delivered notes.
 
@@ -72,11 +71,11 @@ See [resources/designing-principle.md](resources/designing-principle.md) for the
 
 **Step 4: Triage all 22 steps**
 
-Step 4.1: Run every one of the twenty-two steps against the material and record PRESENT (with source) / ABSENT (material does not support) / NOT APPLICABLE (this domain or shape does not use it). Emit the table; it ships with the deliverable.
+Step 4.1. Return a table covering all 22 steps. Mark each PRESENT with a source, ABSENT with the missing evidence, or NOT APPLICABLE with the reason the step does not apply.
 
-Step 4.2: Check the MANDATORY SEVEN. Any ABSENT there is a stop-work condition, not a style choice.
+Step 4.2. Check all seven mandatory steps. If a mandatory step lacks support, stop and request a new form assessment. An adjacent event or an inference cannot establish a mandatory step.
 
-Step 4.3: Fill a warrant card for every PRESENT slot, including the question "name two other events a narrator working toward a different ending would have chosen for this slot." If you cannot name two, you have not searched the corpus.
+Step 4.3. Complete a warrant card for each PRESENT step. Name two other events a writer pursuing a different ending might select. If a search yields fewer than two, record the gap and leave the comparison incomplete. Never invent alternatives.
 
 Step 4.4: Declare the START TYPE (community / running / slow). If slow, report the structural risk before proceeding.
 
@@ -94,7 +93,7 @@ Step 5.3: Choose one dominant movement shape and at most one secondary. If not l
 
 Step 6.1: Build the moral-argument spine only where supported, mapping each element to evidence and leaving unsupported elements visibly EMPTY or NOT APPLICABLE. "No moral argument available" does not by itself change the frozen STORY form. If the non-moral mandatory story warrants still hold, retain that form without a moral thesis. If the evidence instead supports only an explanatory account, stop and return a re-triage request; do not continue this skill in an undeclared explanatory mode.
 
-Step 6.2: Extract every revelation onto its own line. Rate intensity 1-10 strictly by size of course change. Audit for monotonic climb and accelerating pace. Information that changes nothing is exposition; relabel it.
+Step 6.2. Record each revelation separately. Identify who learns what and when. Rate intensity from 1 to 10 by the size of the resulting change in goal, motive or plan. Check whether the changes grow and the intervals shorten, recording exceptions. These tests apply to this Truby sequence. A temporary gain or loss in the reader’s hope can occur at any point. Keep reader discoveries distinct from a participant’s decisions. Classify information that changes neither as exposition.
 
 Step 6.3: Emit the scene weave: ONE line per scene, max 200 characters, tagged with step, strand, and reveal, plus the construction fields (whose desire / opposition / plan / endpoint / twist). Re-check every reorder against source dates. Then stop. Do not write prose.
 
@@ -102,7 +101,7 @@ Validate using [resources/evaluators/rubric_narrative_arc_mapping.json](resource
 
 ## Step-Fit Triage
 
-**The mandatory seven.** Truby: a story "must have no fewer than the seven steps, because that is the least number of steps in an organic story." ABSENT on any of these means the material does not have this shape.
+**The mandatory seven.** In this application of Truby’s model, all seven steps require evidence. A story might follow a different structure if a step is missing.
 
 | Mandatory step | Person variant | System variant |
 |---|---|---|
@@ -111,65 +110,49 @@ Validate using [resources/evaluators/rubric_narrative_arc_mapping.json](resource
 | Opponent | Who wants the same thing | Competing faction or force pursuing the same goal by incompatible means |
 | Plan | How they intend to get it | The dominant strategy, standard, or consensus approach |
 | Battle | The decisive confrontation | The decisive contest: one vote, one quarter, one decision |
-| Self-revelation | What they learn | What the system now knows, evidenced by an observed behaviour change |
+| Self-revelation | What they learn | What participants learn, evidenced by a change in behavior |
 | New equilibrium | The changed steady state | The changed steady state, explicitly higher or lower than the start |
 
-**Commonly and legitimately ABSENT in analytical domains.** Expect these to be empty and do not patch them: ghost; fake-ally opponent; attack by ally; gate / gauntlet / visit to death; opponent's self-revelation; audience revelation. Truby calls the gate/gauntlet "the most moveable of the 22 steps," and practitioners note the fake-ally opponent is "not 100% essential to all stories."
+**Optional steps.** Report ABSENT where the record lacks evidence for a ghost, fake-ally opponent, attack by an ally, gate or gauntlet, opponent’s self-revelation or audience revelation.
 
-**Middle-weight check.** Count steps before the plan versus after. A front-loaded outline reproduces exactly the sagging middle the extra fifteen steps exist to prevent.
+**Pacing.** Compare the number of steps before and after the plan. If most of the outline concerns the setup, look for evidence of attempts, counteractions and discoveries during the struggle.
 
 ## The Empty-Slot Decision Table
 
 | Move | When | What it looks like |
 |---|---|---|
-| **1. DECLARE THE ABSENCE IN THE BODY** (default) | Any empty slot | "No source records what was decided in that room." / "The commit history is silent on why the timeout was set to 30 seconds." A named absence creates tension; it does not destroy it. |
+| **1. DECLARE THE ABSENCE IN THE BODY** (default) | Any optional empty slot | “No source records what was decided in that room.” |
 | **2. DOWNGRADE AND SUBSTITUTE** | An adjacent event exists but was not treated as pivotal at the time | "The nearest thing to a turning point in the record is the March supplier audit, though nobody then treated it as one." |
 | **3. CHANGE THE ARCHITECTURE** | Two or more major slots empty | Re-run rival arcs with shapes that do not need the missing slots: chronicle, braided comparison, taxonomy, single-question investigation. |
 
-**Illegal moves:**
-- Fill by inference and disclose only in an endnote, footnote, appendix, or methods block. Readers experience the body. Any inference occupying a structural slot must be disclosed **within two sentences of the inference, in the same typographic register as the surrounding prose**, and marked non-removable.
-- Fill by invention of any kind: an invented ghost, an invented betrayal, a supplier who changed terms promoted to fake-ally opponent.
+**Limits on inference**
 
-**Budget:** at most one inference-filled slot per piece, never at the climax. (This cap is a derived working default for research-narrative work, not a figure published by Truby or by any of the source disciplines.)
+- Label an inference within two sentences in the main text, in the same style as the surrounding prose. Mark the qualification as required. An endnote alone is insufficient.
+- Use at most one inference-filled slot per piece. Keep it out of the climax, revelations and thesis. This is a local limit.
+- Never invent an event or motive. A supplier changing terms cannot establish a betrayal by itself.
 
 ## Story-Movement Shapes
 
 | Shape | Select when | Typical fit |
 |---|---|---|
 | Linear | One subject, one intense desire, causal explanation | Biography, single-incident post-mortem, one-firm case |
-| Meandering | Desire exists but is not intense; broad territory; nobody is really fighting anyone | Landscape surveys, field reviews |
+| Meandering | A broad inquiry with modest stakes and little conflict | Landscape surveys, field reviews |
 | Spiral | The same event or claim re-examined at deeper levels each pass | Forensic accounting, replication analyses, root-cause retrospectives |
 | Branching | Paths splitting from central points, each a complete sub-world | Supply-chain tiers, protocol ecosystems, taxonomy explainers |
 | Explosive | Simultaneity itself is the argument, rendered by deliberate crosscutting | Systemic crises only |
 
-**Explosive is the cop-out shape.** Complex interconnected research invites the agent to declare simultaneity and thereby choose no shape at all, producing a piece where nothing builds. Explosive is the hardest form and requires crosscutting between named, seven-step-complete strands. **Default to linear or spiral** unless the designing principle genuinely demands otherwise, and write down why.
+Prefer linear or spiral structures unless another arrangement serves the designing principle better. Record the reason for the choice. Use the explosive shape only when the argument depends on simultaneous events. Name each strand, verify all seven steps in each, and specify where they alternate.
 
 ## Guardrails
 
-**Requirements:**
-
-1. **Absence is reportable**: The triage table must ship with the deliverable. Every PRESENT entry needs its warrant; every ABSENT or NOT APPLICABLE entry needs a reason. There is no absence quota. If all twenty-two are warranted, preserve them and record the review; never falsify an ABSENT entry to pass a gate.
-2. **Contemporaneity gate on every weakness**: A starting weakness with no pre-outcome citation is marked INFERRED and cannot occupy the climax or the thesis sentence.
-3. **Opponent warrant before promotion**: Opponent slots are warranted by `narrative-opposition-web`; an unwarranted opponent may not be marked PRESENT.
-4. **Agency audit on every abstraction**: Flag every intentional verb attached to a system. "The market realised," "the industry learned," "the protocol wanted." Rewrite each one to named actors, or cash it out into a collective mechanism (a vote, a standard, a price) in the same sentence.
-5. **Date check on every reorder**: Structural reordering that implies anyone knew something before they could have is a defect regardless of how well it reads. Evidence overrides structure. Keep a reorder log with one line per departure from chronology.
-6. **No moral argument is legitimate**: Do not manufacture one for neutral material. A change to EXPLANATORY requires a logged re-triage and new frozen contract; this skill stops at that request and does not silently switch modes.
-7. **Justify from the material, not from film canon**: Do not cite Truby's stock examples (The Godfather, Casablanca, Tootsie) as justification for a structural choice. They import single-protagonist, decisive-battle, terminal-revelation assumptions that do not hold in most analytical domains.
-8. **Consider the agency reading**: For each major outcome, state the strongest skill-and-intent explanation you considered and why you did or did not adopt it. Over-attributing to luck and structure is also a bias.
-9. **Stop at the weave**: One tagged line per scene, 200 characters max. No paragraphs, no prose, no draft.
-
-**Common pitfalls:**
-- Filling all 22 slots because empty ones look like unfinished work. This is the single highest-frequency failure of this method.
-- The retrofitted weakness: a starting deficiency that exists only to make the known ending look inevitable.
-- The strawman opponent: assigning the role to whoever lost and backfilling stupidity. Bad craft and bad analysis at once.
-- The decorative fourth corner: padding a real two-sided conflict with generic "regulators" and "users." Delete the corner; if no argument breaks, it was decoration.
-- Two-part opposition sneaking back: corners C and D appear in the setup and vanish from the drive section.
-- Manufactured escalation: inflating adjectives instead of sequencing genuinely larger findings.
-- The moralizing narrator: building a correct moral spine and then also stating the lesson in prose.
-- The flat drive: five quarters of declining margin or five failed experiments described identically. If you can swap any two drive actions without changing the argument, they are one beat.
-- Multiple apparent defeats: there is exactly one, everything else is a setback.
-- Turning every check into a delete rule. These are label-and-disclose devices. An agent that gates on all of them ships a chronicle, and a chronicle informs nobody.
-- Epistemic apparatus crowding out the subject. If disclosures, hedges, and contingency nodes exceed roughly one per 250 words, the material is too thin for this architecture: change the architecture rather than spending more disclosure budget.
+- Keep the full assessment table, including reasons for all absent or inapplicable steps. Never invent a gap to meet a quota.
+- Verify opponents with `narrative-opposition-web`. A losing party’s motives cannot be deduced from the outcome. Check that additional parties have documented effects after the plan begins.
+- For each major outcome, consider the strongest evidence for individual skill and intent. Explain why you accepted or rejected that reading. Replace claims of system intent with a named actor or an observed mechanism, such as a vote or a price change.
+- Log every departure from chronology. Check source dates and record when each person could have known the relevant fact.
+- Support structural decisions with evidence from this case. Examples from films illustrate a technique but cannot establish a real person’s motive or a decisive confrontation.
+- When repeated actions can trade places without changing the argument, combine them into one beat. Distinguish setbacks from the single apparent defeat.
+- Preserve necessary qualifications. If the plan needs more than roughly one disclosure, hedge or alternative explanation per 250 words, reassess the structure. This is a local review threshold.
+- Never force a moral conclusion. A change to EXPLANATORY requires a logged return to triage and a new frozen contract. Stop at the request for that review.
 
 ## Quick Reference
 
@@ -191,6 +174,6 @@ Validate using [resources/evaluators/rubric_narrative_arc_mapping.json](resource
 - One designing principle plus the three claims it excludes, and the named runner-up arc
 - The 22-step triage table: PRESENT (source) / ABSENT (reason) / NOT APPLICABLE
 - Warrant card per PRESENT slot; empty-slot log with the move chosen for each
-- Moral-argument spine with visible EMPTY elements, or an explanatory-mode declaration
+- Moral-argument spine with unsupported elements marked EMPTY or NOT APPLICABLE. If the form needs to change, return the re-triage request and stop.
 - Revelation sequence with intensity ratings justified by course change
 - Tagged scene weave, one line per scene, and nothing beyond it

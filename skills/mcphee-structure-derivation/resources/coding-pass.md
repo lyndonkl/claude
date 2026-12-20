@@ -18,7 +18,7 @@ Reference matter for Steps 1-3: the card schema, code-quality tests, log formats
 
 The first read produces nothing. No codes, no highlights, no notes. This is not ceremony. The moment you begin classifying, your first three classifications become the categories that the rest of the corpus is forced into, and everything that does not fit one of them becomes invisible. McPhee's account is that he read his notes until patterns emerged - the patterns arrive from the whole, not from the first ten pages.
 
-For an agent the failure is sharper than for a human. An agent that codes on the first pass will produce codes that mirror the order the material was fetched in, so the "derived" structure ends up being the retrieval order with topic names painted on it.
+Coding on the first read can make retrieval order determine the outline before you compare the events.
 
 Record the cold read as a completed step. If the corpus is too large to read whole, read a stratified sample whole, and say in the shape contract that you did.
 
@@ -76,21 +76,21 @@ Required output of Step 2. One row per card that the two sorts place materially 
 
 | Card | Sort A position (chronological) | Sort B position (thematic) | Nature of the disagreement | Resolution | Artifact |
 |---|---|---|---|---|---|
-| `LICENSE-DENIAL` | 4th, between two 2011 cards | 11th, grouped with regulation | Theme pulls it forward by seven years | Chronology | none |
+| `LICENSE-DENIAL` | 4th, between two 2011 cards | 11th, grouped with regulation | Grouping by theme moves it seven places later | Chronology | none |
 | `DESIGN-MTG-96` | 1st | 6th, grouped with architecture | Origin material precedes reader interest | Chronology starting late + one flashback | Re-entry: `ADOPTION-VOTE` (2011-06-09) |
 
-A derivation reporting zero disagreements did not run both sorts. Near-total agreement is possible only when the corpus is a single unbroken process; say so explicitly if you claim it.
+If the two sorts agree, include the two sequences and explain why the same order works for both. For example, dates and topics may coincide when each stage in a process happens only once. The log can record zero disagreements.
 
 ### Discarded-card log
 
-Two columns, always separate. This separation is the guard against the quiet failure where structural discipline eats disconfirming evidence, since evidence that contradicts the emerging shape is by definition evidence that does not serve it.
+Use separate categories for irrelevant material and evidence against the proposed interpretation. The distinction matters when deciding which cards can be left out.
 
 | Card | Reason | Category |
 |---|---|---|
 | `TRADE-SHOW-04` | Interesting, no bearing on the spine | did-not-support |
 | `YIELD-RECOVERY-05` | Yield recovered a year before the fix shipped, against the causal reading | **contradicted** |
 
-Rule: `did-not-support` cards may be pruned without mention. `contradicted` cards must appear in the body of the finished piece, not in an endnote and not stacked in a qualifications paragraph at the end.
+Omit `did-not-support` cards if appropriate. Include `contradicted` cards in the main text where the affected claim appears. A closing qualification or endnote alone is insufficient.
 
 ## Worked derivation A: a system protagonist
 
@@ -113,15 +113,15 @@ Rule: `did-not-support` cards may be pruned without mention. `contradicted` card
 | `PRICE-FLOOR` | 12th | 3rd, with contracts | Theme pulls a 2021 instrument next to 2017 offtakes | Chronology |
 | `MINE-EXPAND` | 1st | 13th, with alternatives | Theme reads a 2016 expansion as an alternative-supply story | Chronology |
 | `AUDIT-FINDING` | 14th | 10th, with policy | Theme groups it with the 2020 export rule | Chronology |
-| `RECYCLE-PILOT` | 7th | 14th | Theme treats it as an epilogue | Chronology |
+| `RECYCLE-PILOT` | 7th | 12th, with alternatives | Groups the 2019 pilot with a 2016 expansion and a 2020 recall | Chronology |
 
-Every row resolves to chronology. No theme here is strong enough to buy a flashback. That is the ordinary outcome, and it is the point of the default. Adopting Sort B would have given the piece four concept-named sections: Contracts, Disruption, Prices, Policy. Each would hold evidence from 2016 through 2022 in scrambled order. No tension would accumulate anywhere.
+The topic sort separates the 2019 price spike from the 2020 export rule. Keep the sequence clear so a reader can see that the later policy could not have caused the earlier price change.
 
-**Step 4 - juxtapositions.** One candidate survives the footnote gate: `OFFTAKE-A` (the contract language guaranteeing volume irrespective of route availability) beside `RAIL-CLOSURE` (the route closing fourteen months later). The implied inference - the contract priced volume risk and ignored route risk - is one you would state and cite to both documents. A rejected candidate: `EXPORT-RULE` beside `SPOT-SPIKE`, which would imply the rule moved the price when the spike preceded it by five months. That is adjacency-as-causation and it fails the gate on the dates alone.
+**Step 4. Juxtapositions.** Pair `OFFTAKE-A` with `RAIL-CLOSURE`. A contract guaranteeing volume regardless of route availability places an obligation alongside a later obstacle to meeting it. Cite the contract and closure records. Neither source alone proves an actual breach or establishes what risk the parties priced.
 
-**Step 5 - shape.** Linear, with one white-space argument in the third section. Runner-up: geographic traverse (mine to smelter to cell to pack), rejected because the corpus's disruptions are dated events rather than located stages, so a traverse would have forced date-scrambling to hold the route order.
+**Step 5. Shape.** Use a linear sequence. A geographic traverse would obscure the order of the disruptions because they occurred at different stages along the route.
 
-**Contract:** shape = linear; runner-up = geographic traverse; flashbacks = none; juxtapositions = 1 (`OFFTAKE-A` | `RAIL-CLOSURE`); contradicted cards to surface in body = `YIELD-RECOVERY-05`.
+**Contract.** The linear sequence uses one pairing, `OFFTAKE-A` and `RAIL-CLOSURE`, and no flashbacks. The alternative was a geographic traverse. If the piece discusses the claim that the export rule caused the spike, retain both `SPOT-SPIKE` and `EXPORT-RULE` in the main text to show why the dates contradict it.
 
 ## Worked derivation B: a person protagonist
 

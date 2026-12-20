@@ -1,6 +1,6 @@
 # Opponent Warrant, the Seven-Gate Audit, and the Empty Slot
 
-Everything here answers one question: has this entity earned the opponent slot, or is it just the party that lost?
+Use the evidence below to distinguish documented opposition from a rivalry, constraint or coincidence.
 
 ## Table of Contents
 - [The warrant evidence test](#the-warrant-evidence-test)
@@ -14,7 +14,7 @@ Everything here answers one question: has this entity earned the opponent slot, 
 
 ## The warrant evidence test
 
-Real evidence frequently contains competitors, constraints, and coincidences but no opponent. An agent that needs an opponent to complete a shape will find one, and the cheapest one available is an inferred intention.
+A party may have influenced an outcome without directing any action at the protagonist. Look for what each party knew when making its decision.
 
 For each candidate, gather three independent evidence types.
 
@@ -26,11 +26,11 @@ For each candidate, gather three independent evidence types.
 
 Scoring: 3/3 opponent, 2/3 rival, 0-1/3 environmental pressure.
 
-The tell of a fabricated warrant is a transitive verb with no dated source for the because. Grep your own draft for "in response to," "to counter," "aimed at," "in order to block." Each hit must resolve to a document.
+Check phrases such as “in response to,” “to counter” and “aimed at.” Each claim of intent needs a dated source.
 
-The mirror failure is over-application. A thin archive that lacks awareness evidence does not turn a documented rivalry into weather. Two of three plus an explicit note naming the missing type is honest and usable.
+When two tests pass, record RIVAL and identify the missing evidence type.
 
-Worked scoring, three domains:
+Illustrative classifications
 
 | Case | Competition | Awareness | Directed action | Tier |
 |---|---|---|---|---|
@@ -74,11 +74,11 @@ Run in order on corner B. A gate that fails sends you back to candidate selectio
 
 **4. VALUE CONFLICT.** Three to five values per side, stated as goods, each cited. Verify they conflict directly rather than merely differ. "One valued speed, the other valued documentation" is a difference. "One held that a released artifact is a promise, the other that a released artifact is a draft" is a conflict, because both cannot govern the same repository.
 
-**5. THE DOUBLE.** Name what the opponent shares with the protagonist. In what way is each the other's mirror? Two parties with nothing in common are strangers. The shared thing is usually a value neither will state aloud, or a weakness both have.
+**5. THE DOUBLE.** Identify a documented value or vulnerability shared by both parties. Explain how the same concern led each party to choose a different course of action. Leave an unreported motive open.
 
 > **System variant.** A constraint has no mirror. Name instead the constraint or incentive **both** A and B are subject to, with a citation. A yield ceiling that binds only one side is asymmetric pressure, not a double.
 
-**6. POWER PARITY.** Does the opponent have real power, status, and ability? An opponent weaker than the protagonist produces no story and, in analytical work, usually signals hagiography. If your opponent is outmatched, you are probably writing a defence of the protagonist and should say so.
+**6. POWER PARITY.** Compare each party’s authority, resources and ability to affect the result. If B could not affect the outcome, reconsider its role.
 
 > **System variant.** A constraint has no status. Ask instead whether it actually **binds inside the window**, with the evidence that it did. A constraint that never binds is environment, not corner B — route it to the constraint inventory.
 
@@ -88,20 +88,19 @@ Run in order on corner B. A gate that fails sends you back to candidate selectio
 
 ## Writing the justification paragraph
 
-A paragraph in which the opponent makes a strong, coherent, defensible case for what they did, in their own voice, first person, present tense of their own moment. Not a confession. Not a concession. Not a villain speech.
+Write a first-person paragraph in the present tense from the party’s position at the time. Label it as an exercise in the worksheet. A first-person reconstruction is never a source, interview quotation or statement of someone’s private thoughts.
 
-Rules:
-
-- No self-incrimination. Nobody narrates their own guilt. "We knew the risk and shipped anyway" is a writer's sentence, not an opponent's.
-- No hedging on their own behalf. They believe this.
-- Every factual assertion in it must be one the opponent actually made or could have made from what they knew at the time.
-- It must be a good argument. If yours is easy to refute, you have not found the real one.
+- Cite the basis for each claim. Use only evidence the party had at that time.
+- Present the strongest defensible account without invented admissions or evasions. Do not suppress evidence against that account.
+- If a source cannot establish a motive, leave it out. Where the remaining facts are insufficient, report that the test is incomplete.
 
 **RECOGNITION TEST.** Would a competent person holding this position read it and say "yes, that is why I did it"? If not, rewrite until they would. If you cannot, you do not yet understand the opposition and should return to the material.
 
 **FALSIFICATION PASS.** If B's justification is more persuasive than A's position, you have assigned the roles backwards. Swap and re-derive. Do not weaken B.
 
 ### Strawman versus steelman, three domains
+
+These are invented examples of arguments for training purposes. None of the speakers is being quoted.
 
 **Public-health logistics, corner B is the ministry directorate.**
 
@@ -161,11 +160,11 @@ Common types by domain, as a prompt list rather than a taxonomy:
 - Latency: settlement time, review time, procurement time, the delay in a feedback loop
 - Yield: the fraction of attempts that survive to output, and how it scales
 
-A constraint acquires narrative force through **binding**, not through motive. The dramatic moment is the first time it sets the outcome, staged at a specific timestamp, in a specific place, with a specific number, witnessed by a specific named person.
+Find the first moment when the constraint actually limited a choice. Record any available time, place, measurement and named witness. Flag what remains unknown.
 
-**Responsibility check, run in both directions.** For every systemic attribution, ask whether a specific named actor had the authority and the information to do otherwise. If yes, name them. "The system failed" is often a sentence written to avoid naming a person, and a constraint-based opponent slot makes that evasion easy to write and hard to see. Systemic explanation is additive to individual accountability, never a substitute for it. The reverse also holds: naming a person where a binding constraint did the work is the original error this skill exists to prevent.
+**Responsibility check.** Identify anyone who had both the authority and the information to act differently. Preserve documented constraints on those decisions, including cases where the outcome was outside the person’s control.
 
-**Do not let the frame become the finding.** The stance that institutions are the larger forces is powerful because it is a stance. Adopted as a default, it concludes that every system is unreformable, which is inevitability with the sign flipped. Include at least one documented partial success, or state explicitly the conditions under which this system has changed before.
+Look for documented partial successes and prior changes to the system. If the sources describe only failed attempts, state that limit before generalizing.
 
 ## The mystery substitute
 

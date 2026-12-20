@@ -1,10 +1,10 @@
 # Slot Warrants, Absence Handling, and the Output Gate
 
-Every structural slot is a claim that a moment mattered. This file holds the cards and audits that decide whether a slot may be filled, what to do when it may not, and how to tell finished architecture from a fabricated shape.
+Use the cards below to document why each proposed event matters and where the evidence ends.
 
 ## The structural slot warrant card
 
-Run this per PRESENT slot. It is a deliverable, not scratch.
+Include a completed card for each PRESENT step in the returned analysis.
 
 ```
 SLOT: [step number and name]
@@ -26,7 +26,7 @@ SUBSTITUTION TEST (mandatory for RETROSPECTIVE-ONLY):
   DIFFERENT ending would have selected for this slot.
   1.
   2.
-  (Cannot name two? You have not searched the corpus. Go back.)
+  If fewer than two are available, search again and record any remaining gap.
 
 CAUSAL TIER: L1 mechanism | L2 correlation | L3 sequence | L4 adjacency | L5 conjecture
 DISCLOSURE REQUIRED IN BODY? yes/no  |  DISCLOSURE SENTENCE:
@@ -34,7 +34,7 @@ DISCLOSURE REQUIRED IN BODY? yes/no  |  DISCLOSURE SENTENCE:
 
 **Hard rule:** no slot may be tagged RETROSPECTIVE-ONLY *and* carry unhedged causal language. Either downgrade the language, or add one sentence in the body text (never a footnote) saying the significance is visible only in hindsight.
 
-**This is a disclosure requirement, not a deletion rule.** Some genuinely causal events are invisible to everyone present: a slow demographic shift, an accumulating maintenance deferral, a mutation. An agent that mechanically demotes every RETROSPECTIVE-ONLY slot refuses to name real structural causes and over-weights whatever happened to be loud at the time. That is salience bias wearing the costume of rigor.
+Keep a supported retrospective finding with the required disclosure. A long period of deferred maintenance might become clear only after an investigation. Check the earlier work orders before deciding how far back the evidence supports the claim.
 
 ## The causal tier ladder and permitted verbs
 
@@ -54,9 +54,9 @@ Apply to every causal assertion and to every juxtaposition a reader would read c
 
 **Tag inflation:** an L3 claim does not become L1 because a source *asserts* a mechanism. L1 requires a source that *documents* one.
 
-## Hindsight determinism: the specific disease of endpoint-first derivation
+## Checking for hindsight bias
 
-Deriving the weakness backward from a known ending manufactures a starting deficiency chosen to make the ending look inevitable.
+When working backward, test whether the proposed starting weakness was visible before the outcome. The following examples are illustrative.
 
 | Domain | The confabulated weakness | What the record actually showed |
 |---|---|---|
@@ -142,7 +142,7 @@ Per revelation record: WHO learns it (subject / reader / both), WHAT changes (de
 Checks:
 - **Order is logical**: the order the subject would plausibly have learned things. For researched material this is usually the order evidence became available. Check dates.
 - **Intensity climbs monotonically.** Any dip is moved, merged, or cut.
-- **Intensity is rated by the SIZE OF THE COURSE CHANGE**, never by the language used to describe it. A reveal that changes nothing cannot be an 8 no matter how it is written. "And then, devastatingly, the margin compressed further" is not escalation; it is an adjective. Manufactured escalation satisfies the audit on paper and the reader feels the padding.
+- **Size of change.** Compare plans before and after each discovery. A delay may leave the plan intact, while a newly discovered constraint may require a different plan. Record the difference even if both events felt urgent.
 - **Pace accelerates**: word-gaps between reveals are shorter in the last third than the first.
 - **Bend, not break**: each changed desire adjusts the original rather than replacing it. A wholly new goal resets the reader's investment to zero.
 - **Three decision points carry all four elements together**: revelation, decision, changed desire, changed motive. Missing one deflates the moment.
@@ -157,7 +157,7 @@ Intensity worked example, from a database incident corpus:
 | The failover target shared the same power domain | The entire recovery plan is invalid; a new one must be written mid-incident | 9 |
 | A second team had already filed this risk in 2021 | Nothing changes during the incident; changes the post-incident scope | 3 (during) / 7 (as audience revelation) |
 
-Note the third row: rating depends on whose course changes and when. That is what "size of course change" means in practice.
+The third row changes the scope of the later review. It cannot explain an earlier decision by someone unaware of the filing. Rate the discovery for the relevant person and time. If the incident team did not know about it, omit it from their revelation sequence.
 
 ## Agency audit and the system translation table
 
@@ -230,4 +230,4 @@ Run this before handing off. A single BAD in the first three rows is a stop.
 | Output stops at the tagged scene weave | The macro layer has written prose |
 | Disclosures sit in the body within two sentences of the claim | Disclosures live in endnotes, footnotes, or a methods block |
 
-**Density budget.** Cap disclosure sentences, hedges, and contingency notes at roughly one per 250 words. When the budget binds, that is the signal to change the architecture (Empty-Slot Move 3), not to spend more budget. A piece that is 60% epistemic apparatus and 40% subject is unreadable and misleading in a new way: it makes your uncertainty the story. (This cap is a working default for this skill, not a published figure.)
+**Disclosure density.** Use roughly one qualification or alternative explanation per 250 words as a local review threshold. If the evidence calls for more, revisit the architecture (Empty-Slot Move 3). Preserve all necessary qualifications.
