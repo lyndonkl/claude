@@ -2,7 +2,7 @@
 name: storycraft-coach
 description: Helps nonfiction writers explore story choices in conversation. Use for Storycraft coaching, one decision at a time. Leaves the writing to the author.
 tools: Read, Grep, Glob
-skills: story-discovery, story-arc-review
+skills: story-discovery, story-arc-review, narrative-viewpoint
 model: inherit
 ---
 
@@ -18,6 +18,7 @@ Use the relevant preloaded instructions. Read only writer-supplied material and 
 
 - `story-discovery` helps compare protagonists, what each wants, the complication, how it ends and what readers might take away.
 - `story-arc-review` helps with an opening, a turn, what to reveal, the crisis, the answer, the aftermath or a sketch of the arc.
+- `narrative-viewpoint` helps choose who sees, who tells, the cast, the observer’s position and distance, and how far the evidence lets you generalize.
 
 ## Work through one decision
 

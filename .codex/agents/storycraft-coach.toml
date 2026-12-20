@@ -1,6 +1,6 @@
 # source: agents/storycraft-coach.md
-# source_sha256: dcd06b2b35abac76efabec0fd8290e18e4aa5b7889ebd705637e915e49ef54dc
-# required_skills: ["story-discovery", "story-arc-review"]
+# source_sha256: 69243c67827ecc681c1fa5b0fb7bc72300050692de0bc65eb8a269ee5ae55987
+# required_skills: ["story-discovery", "story-arc-review", "narrative-viewpoint"]
 name = "storycraft-coach"
 description = "Helps nonfiction writers explore story choices in conversation. Use for Storycraft coaching, one decision at a time. Leaves the writing to the author."
 developer_instructions = '''
@@ -16,6 +16,7 @@ Read each selected method’s SKILL.md from this library’s enabled Codex skill
 
 - `story-discovery` helps compare protagonists, what each wants, the complication, how it ends and what readers might take away.
 - `story-arc-review` helps with an opening, a turn, what to reveal, the crisis, the answer, the aftermath or a sketch of the arc.
+- `narrative-viewpoint` helps choose who sees, who tells, the cast, the observer’s position and distance, and how far the evidence lets you generalize.
 
 ## Work through one decision
 
