@@ -1,183 +1,82 @@
 ---
 name: ladder-of-abstraction
-description: Moves prose deliberately between the concrete and the abstract and stops it stranding in the middle rung where bureaucratic prose lives. Tags every paragraph R1 (named particulars) to R4 (meaning), enforces run rules, detects the middle-rung trap, repairs it by climbing down to a real particular rather than simplifying vocabulary, gates the top rung with a counter-sentence test, and closes with an A-frame descent. Use when a draft reads as dense, vague, or jargon-heavy, when a conclusion feels grandiose or unearned, when technical material will not land for a general reader, or when user mentions ladder of abstraction, too abstract, too vague, concrete example, middle rung, dead zone, jargon, altitude, zoom in, zoom out, and thus capitalism.
+description: Audits a draft or outline for movement between specific events, explanations, patterns and meaning. Use when a passage feels abstract or dense, an ending overstates the evidence, or the writer wants to connect one experience to a broader claim across space and time.
 ---
 
-# Ladder Of Abstraction
+# Ladder of abstraction
 
-## Table of Contents
-- [Core Principles](#core-principles)
-- [Workflow](#workflow)
-- [The Four Rungs](#the-four-rungs)
-- [Run Rules and Violations](#run-rules-and-violations)
-- [Readability Routing](#readability-routing)
-- [Guardrails](#guardrails)
-- [Quick Reference](#quick-reference)
+Jack Hart [describes how a writer can move between experience and explanation](https://niemanstoryboard.org/2011/10/20/jack-hart-storycraft-narrative-nonfiction-interview/). At the bottom, readers can follow what happened to someone at a particular place and time. As the account includes more people, places or years, it leaves out individual differences. Readers gain context and, with enough evidence, can see a pattern they could never observe in one scene.
 
-**Related skills:** Use `writing-structure-planner` for section order and shape, `hedge-detector` when repairs threaten epistemic hedges, `abstraction-concrete-examples` for building explanatory ladders from scratch rather than auditing a draft, `systemic-protagonist` for the full agency-repair ledger when the subject is a system.
+Choose the scope deliberately. A wide photograph can show one very particular valley on one day. A close observation of one resident cannot establish what usually happens there. Evidence determines how far the claim can extend.
 
-## Core Principles
+**For a craft question or coaching request**, explain the relevant move in chat. If useful, compare one possible change of scope with staying close to the event. Identify what the reader gains, what disappears and what evidence is missing. Ask at most one question and wait. Use the [worked flood example](resources/space-and-time.md) if helpful. Leave the writing to the author. Do not start the audit or create files for this conversation.
 
-1. **The middle rung is a transit lane, not a parking space**: prose the reader can neither see nor understand is usually stuck halfway up, not too technical.
-2. **Climb down, never simplify**: the only real fix for an abstract paragraph is one particular instance from the material. Swapping jargon for plainer jargon leaves the reader without an example.
-3. **No particular, no paragraph**: if the material contains no instance, that is a reporting gap to log, not a detail to invent.
-4. **The honest ceiling is set by the material**: if your top-rung claim could be attached to any story in the domain, it is generic. A piece is allowed to mean something small.
-5. **Alternation constrains runs, not paragraphs**: rung-switching every beat produces jerky text where no idea is developed.
-6. **One move per step**: R1 to R4 in a single jump is what produces the "and thus, capitalism" reading. Land on R2 or R3.
-7. **The tags are planning instruments**: rung labels, altitude talk, and "as we saw above" must never appear in the delivered prose.
+**For a full audit**, use the draft or beat outline, its source material, and the intended audience. Obtain missing inputs or identify the parts you cannot assess. An audit alone does not authorize editing the writer's files.
 
-## Workflow
+## The four rungs
 
-Copy this checklist and track your progress:
+These are this library's working categories. The distinction between a pattern and an interpretation, the numerical limits and the tests below are local editing conventions.
 
-```
-Ladder Audit Progress:
-- [ ] Step 1: Declare the honest ceiling from the material
-- [ ] Step 2: Tag every paragraph R1-R4
-- [ ] Step 3: Run the run-rule audit and list violations
-- [ ] Step 4: Repair traps by climbing down; log gaps; escalate
-- [ ] Step 5: Gate the top rung and build the A-frame close
-- [ ] Step 6: Diagnose unclear passages; strip structural residue
-```
+| Rung | What the writer does | What to check |
+|---|---|---|
+| R1 · Particular | Locate one action, object, document or measurement in time and space. | Where in the record can I find it? What could someone observe then? |
+| R2 · Explanation | Describe the class, role, rule or mechanism that helps readers understand this instance. | Which specifics establish how it works? |
+| R3 · Pattern | Compare instances across a defined set of people, places or periods. | Which cases differ? Where does the pattern stop? |
+| R4 · Meaning | Explain a consequence of the pattern for an identified party. | What alternative explanation did the evidence rule out? |
 
-**Step 1: Declare the honest ceiling from the material**
+To **climb**, begin with an observed change. Name what connects it to another case. Widen one dimension at a time, preserving who, where and when in the scope of the comparison. Seek exceptions and distinguish independent evidence from repeated accounts of one event. Stop at the strongest supported claim. A sequence of events alone cannot establish cause.
 
-Step 1.1: Before tagging anything, write one sentence naming the highest rung the material earns, and list the specific evidence under it. Do this from the source record, not from the draft.
+To **descend**, choose a detail readers have already encountered. What could they now understand about that detail that they could not see on first reading? Restore the original time, place and limits of knowledge. Leave the reader room to recognize the connection.
 
-Step 1.2: If the material contains two or three independent findings, do not force one covering abstraction. Give each its own section with its own ascent, or change the form.
+## Full audit
 
-Step 1.3: Record the ceiling as R2, R3, or R4. Most analytical material tops out at R3. Ending at R2 is a legitimate outcome for a status report or a mechanism explainer.
+### 1. Establish the highest supported rung
 
-**Step 2: Tag every paragraph R1-R4**
+Before reviewing the draft, state the strongest claim the sources support in a sentence and list the evidence. Record the ceiling for each section. A traced mechanism in one case can support R2. R3 requires comparison and a search for exceptions. R4 also needs documented consequences. If all you have is an observation, keep it at R1 and record the missing evidence. Give independent findings separate sections unless the record establishes a shared mechanism. See the [decision table and counterexamples](resources/top-rung-discipline.md).
 
-Step 2.1: Assign exactly one rung per paragraph (or per planned beat, if working from an outline). Ambiguous is not a rung. Force a decision, then note why it was hard.
+### 2. Map the passage
 
-Step 2.2: For each R3 and R4 paragraph, name by pointer the R1 evidence it rests on. An R3 with no pointer is unsupported altitude.
+Assign each paragraph or planned beat one dominant rung. Explain difficult classifications. Record the paragraph number, rung, brief subject and source pointer. For every R3 or R4 claim, identify the R1 evidence behind it, including evidence that limits the claim. Use the [tagging examples](resources/rung-tagging.md) for edge cases.
 
-Step 2.3: Produce the rung map as a table: paragraph number, rung, one-phrase content, R1 pointer.
+For a system, start with a dated measurement, artifact or action. Attribute intent only to documented decision makers. At R2, describe the mechanism, selection pressure or observed response. Check that edits preserve the responsible actor. Use `systemic-protagonist` for detailed agency checks.
 
-See [resources/rung-tagging.md](resources/rung-tagging.md) for the full rung definitions, the person and system variants, and worked tagging examples.
+### 3. Report all violations before revising
 
-**Step 3: Run the run-rule audit and list violations**
+| Rule | Violation | Repair |
+|---|---|---|
+| 1 | STALLED RUN · More than two consecutive R2 or R3 paragraphs in any combination | Use a sourced instance or merge explanations. |
+| 2 | UNGROUNDED ASCENT · An R3/R4 sequence starts without an R1 in the preceding two beats | Move a supporting particular earlier. |
+| 3 | MIDDLE-RUNG TRAP · No R1 within two paragraphs on either side of an R2 | Find an example of that mechanism in the sources. |
+| 4 | ALTITUDE JUMP · Direct move from R1 to R4 | Explain the mechanism or comparison that connects them. |
+| 5 | FLOATING OPENER · The piece opens above R1, or a section exceeds its declared ceiling | Open with an observation and restrict each section to what its evidence supports. |
+| 6 | MISSING A-FRAME · The close fails to return to a known R1 | Return to a particular the reader can now interpret differently. |
 
-Step 3.1: Apply the six run rules in [Run Rules and Violations](#run-rules-and-violations) against the rung map. Output every violation with its paragraph range and rule number.
+List rule numbers and paragraph ranges. Separately count R2 sentences and divide by all sentences in the passage. Flag a share above roughly 40%. If more than half of the paragraphs change rung from their predecessor, check whether repeated changes interrupt an idea. Group related material, then repeat the checks. State any project adjustments to these defaults.
 
-Step 3.2: Compute the middle share: R2 sentences as a fraction of total sentences in the passage. Above roughly 40 percent the passage is parked in the dead zone. Treat this as a tunable default, not a published figure.
+### 4. Repair missing connections
 
-Step 3.3: Do not fix anything yet. A full violation list first prevents local patching that creates a new trap two paragraphs down.
+For each rule 3 violation, find a particular in the record and place it beside the explanation. If the most vivid example is atypical, say how unusual it is in the text or choose another. A new synonym cannot supply missing evidence.
 
-**Step 4: Repair traps by climbing down; log gaps; escalate**
+When the record lacks an example, log the mechanism, the artifact needed and where you looked. Retain only supported summary. Never invent or combine cases. Report gaps to the caller. At three gaps in one section, stop repairing that section and identify the missing material. Escalate structural problems separately.
 
-Step 4.1: For each MIDDLE-RUNG TRAP, go to the source material and find one particular instance of the mechanism the paragraph describes. Replace or precede the abstract statement with it.
+### 5. Test meaning and check the close
 
-Step 4.2: Check the particular for representativeness. If it is the most extreme case you found rather than a typical one, either flag it as extreme in the prose or do not use it in a load-bearing position.
+For every R4, record a credible opposing sentence and assess both against the same evidence. Remove the claim if the opposite is equally or better supported. Remove generic claims that would fit any piece on this subject or narrow them to a supported R3. Return to a previously established R1 detail in the close. See [worked endings](resources/top-rung-discipline.md#the-a-frame-close).
 
-Step 4.3: If no particular exists in the material, write a GAP entry: what mechanism needs an instance, what kind of artifact would supply it, where you looked. Leave the paragraph as honest summary. Never fill it with a plausible specific.
+### 6. Check clarity and meaning
 
-Step 4.4: If a section accumulates three or more gaps, stop repairing and escalate: report that the defect is missing material, not missing prose, and that it cannot be fixed at this layer.
+First diagnose each unclear passage for the audience. Record the class and check each change against the original meaning.
 
-See [resources/rung-tagging.md](resources/rung-tagging.md) for the trap repair table and before-and-after repairs in three domains.
+- **(a) Long sentence with concrete content.** Split it without breaking a causal or qualifying connection.
+- **(b) Dense abstract nouns.** Find a particular in the material. If this class predominates, check for gaps before further line editing.
+- **(c) Necessary technical term.** Keep the precise term and define it with a concrete clause on first use.
 
-**Step 5: Gate the top rung and build the A-frame close**
+Report the count per class. Undo any clarity edit that alters the claim, scope, precision, uncertainty or attribution. Remove audit labels and explanations of the structure from reader-facing prose.
 
-Step 5.1: State each R4 claim out loud, then write its counter-sentence. If the counter-sentence is equally supported by the evidence, delete the R4 beat.
+## Return the audit
 
-Step 5.2: Apply the generic test: could this abstraction be attached to any story in this domain? If yes, cut it or drop to R3.
+Return the supported ceiling and evidence, the rung map, violations with ranges, both measures from step 3, counter-sentences, clarity checks, gaps and escalations. Label repairs by type. When revision is requested, include the revised passages. For review only, describe the proposed moves and leave wording to the author.
 
-Step 5.3: Build the A-frame close: restate the surviving abstraction through one R1 particular the reader has already met and now sees differently. The close descends; it does not summarize.
+Apply the [audit rubric](resources/evaluators/rubric_ladder_of_abstraction.json) to a full audit. The minimum average is 3.5. Record any unassessed criteria.
 
-See [resources/top-rung-discipline.md](resources/top-rung-discipline.md) for the counter-sentence test, the meaning-inflation catalogue, and A-frame closes in four domains.
-
-**Step 6: Diagnose unclear passages; strip structural residue**
-
-Step 6.1: Read each paragraph for the declared audience. For any passage that is hard to follow, classify it (a), (b), or (c) using [Readability Routing](#readability-routing) before editing a single word.
-
-Step 6.2: After every repair, compare the meaning with the original. If the propositional content changed, the fix failed and must be reverted.
-
-Step 6.3: Sweep out structural residue: rung vocabulary, "zooming out", "at a high level", "as we saw above", and signposted section labels. Readers must not be able to recite the scaffolding.
-
-Validate using [resources/evaluators/rubric_ladder_of_abstraction.json](resources/evaluators/rubric_ladder_of_abstraction.json). **Minimum standard**: average score >= 3.5.
-
-## The Four Rungs
-
-| Rung | Holds | Test it passes | Person protagonist | System protagonist |
-|------|-------|----------------|--------------------|--------------------|
-| R1 | Named particulars: a person, a date, an object, a number with a unit, a quoted line | Could be photographed, timestamped, or cited to a line in a document | "On 3 March 1988 Kilby signed the memo declining the second fab" | "At 09:41:02 the order book showed 4 lots bid at 88.25" |
-| R2 | Category, mechanism, process, policy | Names a class or a how, with no instance attached | "She had authority over capital approvals" | "Fee schedules pay more for blocks confirmed inside 400ms" |
-| R3 | System pattern: what the case is an instance of, across cases | Holds for more than one instance and could be falsified by a counter-case | "Founders who kept signing authority slowed their own expansion" | "Contract markets reprice slower than spot in every episode in the sample" |
-| R4 | Meaning and stakes: trust, risk, obsolescence, scarcity, accountability | Survives the counter-sentence test in Step 5.1 | "Control was the thing she could not delegate" | "Latency became the price of admission" |
-
-**Rung scheme caveat**: the ladder is Hayakawa's, operationalized for prose by Roy Peter Clark. The four-rung split used here separates pattern (R3) from meaning (R4); Hart and Clark work with three rungs. Treat R3/R4 as this skill's operational refinement, not as anyone's published taxonomy.
-
-**System-specific R2 rule**: a system's mechanism sentence must not take an intentional verb. "The market decided", "the protocol wanted", "the model learned to hide" are causal claims wearing a sentence. Relocate agency onto the entity that has it: name the actor, the mechanism, the selection pressure, or the quoted human. Do not overcorrect into agentless passive, which obscures causation worse. Full repair table in `systemic-protagonist`.
-
-## Run Rules and Violations
-
-| # | Rule | Violation name | Repair |
-|---|------|----------------|--------|
-| 1 | No more than 2 consecutive R2 or R3 paragraphs | STALLED RUN | Insert an R1 instance, or merge the two abstractions into one |
-| 2 | Every R3/R4 run must be preceded within 2 beats by an R1 | UNGROUNDED ASCENT | Move an existing R1 earlier; do not write a new one from imagination |
-| 3 | Any R2 paragraph with no R1 within plus-or-minus 2 paragraphs | MIDDLE-RUNG TRAP | Climb down: supply one particular from the material (Step 4) |
-| 4 | Never move R1 to R4 in one step | ALTITUDE JUMP | Land on R2 or R3 first: name the mechanism or the pattern the particular belongs to |
-| 5 | The piece opens on R1; each section lands at or below its declared ceiling | FLOATING OPENER | Replace the opening abstraction with the particular that made you believe it |
-| 6 | The close descends through an R1 the reader already met | MISSING A-FRAME | Build the descent (Step 5.3) |
-
-**Sawtooth fatigue** is the counter-failure. Rules 1 through 3 are ceilings on runs, not a metronome. An R1 paragraph followed by R2, R1, R2, R1, R2 satisfies every rule and reads as a stutter where no idea is developed. If more than half the paragraphs change rung from their neighbor, the ladder is being climbed too fast; consolidate.
-
-**Numeric caveat**: the plus-or-minus-2 window, the 2-paragraph run ceiling, and the 40 percent middle share are operational defaults derived for mechanization. Ship them as tunable config, not as figures anyone published.
-
-## Readability Routing
-
-Diagnose why a passage is hard for its intended audience to follow. Classify the problem before editing, and preserve precise terms and the claim's meaning.
-
-| Class | Symptom | Correct fix | Health signal |
-|-------|---------|-------------|---------------|
-| (a) | Long sentences, concrete content | Split. Safe, mechanical | A run dominated by (a) is healthy |
-| (b) | Short sentences, dense abstract nouns | MIDDLE-RUNG TRAP. Supply a concrete R1 example, which may require returning to the material | A run dominated by (b) "fixed" without new material is a warning sign |
-| (c) | Necessary technical terms | Do not simplify. Define once, in one clause, concretely, on first use | The reader can follow the term from its definition |
-
-**Forbidden fixes, in every class:**
-- Replacing a precise term with a vaguer one
-- Deleting a qualifier ("approximately", "in this sample", "under these assumptions", "as of [date]") to shorten a sentence
-- Splitting a sentence in a way that severs a causal link
-- Swapping jargon for plainer jargon without explaining the underlying concept
-
-## Guardrails
-
-**Requirements:**
-1. **Gap over invention**: a trap with no particular in the material produces a GAP entry, never prose. A nonzero gap count is reportable output, not a failure to hide.
-2. **Ceiling declared before drafting**: the top rung is decided from the material in Step 1. A ceiling discovered while writing the last paragraph is meaning inflation.
-3. **Counter-sentence on every R4**: no meaning claim ships without its opposite written down and judged less supported.
-4. **Meaning-diff every readability repair**: record the class (a/b/c) of each fix and confirm the propositional content survived.
-5. **Escalate rather than compensate**: when the defect is missing material or a wrong structure, report upward. Do not paper over it with prose polish.
-6. **Representativeness flagged**: any R1 used in a load-bearing position that is the extreme case rather than the typical one must say so.
-7. **Scaffolding invisible**: rung tags, altitude language, and roadmap sentences are stripped before delivery.
-
-**Common pitfalls:**
-- Crowning a modest finding with universal significance: a chip-supply analysis that "is really a story about human ambition". Not every worm story is about justice (Sabrina Imbler, via The Open Notebook).
-- Fixing a middle-rung trap by simplifying vocabulary while leaving the paragraph without a concrete example.
-- Generating the missing particular. Concrete sensory specificity is the easiest thing to fabricate and the hardest thing to detect afterward.
-- Forcing one unifying abstraction onto material containing three independent findings.
-- Skipping R2 and R3 entirely, so the reader gets particulars and then meaning with no visible path between them.
-- Over-alternating until the piece stutters (sawtooth fatigue).
-- Letting a system hold intentional verbs at R2, which smuggles in causation the analysis never established.
-
-## Quick Reference
-
-**Key resources:**
-- **[resources/rung-tagging.md](resources/rung-tagging.md)**: rung definitions with edge cases, person and system variants, worked tagging of three passages, the trap repair table, before-and-after repairs, gap log format
-- **[resources/top-rung-discipline.md](resources/top-rung-discipline.md)**: counter-sentence test, meaning-inflation catalogue, honest-ceiling decision table, A-frame closes in four domains, attribution caveats
-- **[resources/evaluators/rubric_ladder_of_abstraction.json](resources/evaluators/rubric_ladder_of_abstraction.json)**: quality scoring
-
-**Inputs required:**
-- The draft or beat outline to audit
-- Access to the source material (the record the particulars must come from)
-- Declared audience and any necessary background knowledge
-
-**Outputs produced:**
-- Rung map table: paragraph, rung, content phrase, R1 pointer
-- Violation list keyed to rules 1-6, with paragraph ranges
-- Declared ceiling with its evidence, and the counter-sentence for every surviving R4
-- Repaired passages, each labelled with the repair type
-- Gap log: mechanisms lacking a particular, artifact sought, where searched
-- Escalation note when the defect is material or structure rather than prose
+Related methods include `writing-structure-planner` for arrangement, `hedge-detector` for uncertainty and `abstraction-concrete-examples` for designing a new explanation.
