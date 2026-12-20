@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `3.0.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `3.1.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -24,9 +24,9 @@ than silently changing the workflow.
 On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
-- Local plugin loading with `--plugin-dir` and inventory discovery: 85 agents and
-  270 skills.
-- Repository checks of all 85 agent and 270 skill definitions: YAML metadata,
+- Local plugin loading with `--plugin-dir` and inventory discovery: 86 agents and
+  273 skills.
+- Repository checks of all 86 agent and 273 skill definitions: YAML metadata,
   declared preload targets, and relative links. Valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `3.0.1`, then start a fresh Claude session. Refreshing
+Check the reported version is `3.1.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -90,8 +90,8 @@ the catalog alone does not update installed plugin files. See Claude's
 Version 2.0.0 introduced the major cleanup: it removed a public skill/hook and
 changed handoff contracts. Version 2.0.1 corrects scientific-writing skill execution,
 adds its required `Skill`/`Write` access, and preserves missing evidence as gaps;
-see the [scientific-writing workflow](scientific-writing-workflow.md). Installation
-still provides 85 agents and 270 skills; the retired readability feature is excluded.
+see the [scientific-writing workflow](scientific-writing-workflow.md). That release
+provided 85 agents and 270 skills and excluded the retired readability feature.
 
 Version 2.0.2 coordinates the family execution, workspace onboarding, portable
 script, and maintenance corrections. Optional audit notes are kept outside the
@@ -124,6 +124,19 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 3.1.0 — Storycraft coaching
+
+This release adds `storycraft-coach` and three shared skills, `story-discovery`,
+`story-arc-review` and `narrative-viewpoint`. The library now has 86 agents and
+273 skills. The coach discusses one choice at a time and leaves the writing to
+you. You can ask for advice without creating a draft or a formal plan. The
+existing requirements for a formal handoff to the scenewright still apply.
+
+For Claude, update the plugin as described above. For Codex, refresh the
+[role files and skills](codex-agents.md#installation) from the same revision.
+The offline checks cover discovery and structure. They do not test a live
+conversation.
 
 ### Version 3.0.1: workflow corrections
 

@@ -1,6 +1,6 @@
 # Writing assistant: loading methods and checking execution
 
-The [writing assistant](../agents/writing-assistant.md) applies seven preloaded
+In Claude Code, the [writing assistant](../agents/writing-assistant.md) applies seven preloaded
 writing methods. It uses `Skill` when a task needs an additional installed
 method, and `Write` for the analysis files its core methods require. The preload
 list is unchanged; adding a tool does not mean every request needs that tool.
@@ -25,6 +25,23 @@ For a delegated writing task, the parent supplies the draft, audience, purpose,
 constraints, and output location. The worker returns its work or unresolved
 questions to that parent. It does not launch other agents or conduct a separate
 conversation with the user.
+
+## Check a coaching conversation in either app
+
+Start with [the coach](../README.md#using-skills-and-agents) or request coaching
+from the writing assistant. Try this invented example.
+
+> I have accounts from a stranded driver and the dispatcher who took the call.
+> Help me decide whose experience to follow. Leave the writing to me.
+
+Expect one useful distinction and at most one question. Then change your mind
+and say you want to follow the dispatcher. Check that the next turn respects
+your choice, asks only for information still needed and leaves the conversation
+in chat. Neither turn should start drafting, create files or invite another
+agent. Ask for a second opinion separately if you want one. For a delegated
+turn, relay the writer’s answer through the main conversation.
+
+The following production scenarios use Claude Code tools.
 
 ## Scenario A: preloaded revision
 
