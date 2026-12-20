@@ -1,6 +1,6 @@
 ---
 name: check-analogy-novelty
-description: Cross-references each proposed analogy in a 5-framing set against substacker shared-context/analogy-catalog.md to flag reuse. Classifies each analogy as new, reused-from-catalog (and which entry), or adjacent-to-catalog (close to an existing entry but not identical). Prevents the writer from recycling "imagine a library" for the twentieth time. Use after generate-analogy-set and before presenting framings to the writer. Trigger keywords — novelty, catalog, analogy reuse, already used, imagine a library.
+description: Compares five proposed framings with the writer’s analogy catalog. Use after generating them to identify new, reused and closely related comparisons before presenting the set.
 ---
 
 # Check Analogy Novelty
@@ -15,6 +15,8 @@ description: Cross-references each proposed analogy in a 5-framing set against s
 **Related skills:** Called by the Intuition Builder after `generate-analogy-set` and before presenting framings. Reads `shared-context/analogy-catalog.md`. Does NOT write to the catalog — that's `update-analogy-catalog`'s job, fired on publish.
 
 ## Workflow
+
+If the catalog is missing, report the comparison as unassessed. A missing catalog cannot establish that a framing is new.
 
 ```
 For each of the 5 framings:

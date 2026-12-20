@@ -1,6 +1,6 @@
 ---
 name: structural-review
-description: Performs pass-1 structural review of a substacker essay draft — argument flow, out-of-order moves, buried topic sentences, missing pivots, weak signposting, paragraph-logic issues. Emits the "Argument flow" and "Structural blockers" sections of the Editor artifact. Use when reviewing a draft's macro-structure before addressing voice, when a draft feels like it meanders, or when the user asks whether the argument lands. Trigger keywords — structure, argument flow, outline, signposting, meandering, pivot, macro edit, substantive edit.
+description: Reviews a Substack draft’s argument before the voice pass. Use to locate missing transitions, buried points and sections that feel out of order. Returns paragraph-level findings.
 ---
 
 # Structural Review
@@ -12,7 +12,7 @@ description: Performs pass-1 structural review of a substacker essay draft — a
 - [Worked example](#worked-example)
 - [Guardrails](#guardrails)
 
-**Related skills:** Called by the Editor as the first structural skill. Runs before voice-check, hedge-detector, slop-detector. Pairs with `paragraph-rhythm-check` (paragraph logic) and `opener-critique` / `closer-critique`.
+**Related skills:** The editor uses these findings in the Argument flow and Structural blockers sections after checking the opener and before reviewing voice. Pairs with `paragraph-rhythm-check` (paragraph logic) and `opener-critique` / `closer-critique`.
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 ---
 name: strategist-voice
-description: Provides the house style for analyst-grade strategist writing — third-person register with sparing first-person, no em dashes, no "not X, not Y, not Z" negation cascades, numbered footnote citations rather than inline source parentheticals, specific opinion-signaling phrases, and topic-forward paragraph structure modeled on voice patterns observed in Damodaran's Musings on Markets and Thompson's Stratechery. Use when consolidating working notes into a finished long-form strategist or analyst report that must read as written by a senior human analyst rather than an AI assistant.
+description: Applies the publication’s analyst style to a long-form strategy report. Use when turning working notes into a final report with a clear argument and numbered source notes.
 ---
 
 # Strategist voice

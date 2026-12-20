@@ -1,6 +1,6 @@
 ---
 name: search-corpus
-description: Answers "what have I already thought about X?" by searching the substacker corpus (seeds, drafts, published) for seeds matching a topic, keyword, analogy, or author. Returns a ranked list of seeds with id, title, status, density score, and a one-line excerpt. Use when another agent (Intuition Builder, Editor) needs prior thinking before generating new material, or when the writer asks "have I written about X." Trigger keywords — search, find, what have I, already thought, prior work, precedent, have I written about.
+description: Searches the writer’s existing Substack notes, drafts and published posts. Use to find prior work by topic, keyword, analogy or author. Returns ranked matches without changing files.
 ---
 
 # Search Corpus
@@ -13,7 +13,7 @@ description: Answers "what have I already thought about X?" by searching the sub
 - [Worked example](#worked-example)
 - [Guardrails](#guardrails)
 
-**Related skills:** Called by `intuition-builder` (before generating framings), `editor` (before reviewing a draft to surface prior thinking), writer directly. Read-only — no writes.
+Use this read-only search when the writer asks “Have I written about this?” or a caller requests prior work for `intuition-builder` or `editor`. Search only the supplied corpus. Return the results to the caller without changing the files.
 
 ## Workflow
 
@@ -45,7 +45,7 @@ Exclude `corpus/dead/` always unless query includes `include_dead: true`.
 
 ## Output format
 
-Top 10 matches, one per line:
+Return up to ten matches, one per line. Include the title after the ID when the record supplies one. The examples below use records with IDs only.
 
 ```
 N. {id} | {status} | density={score} | "{first-sentence excerpt, ≤120 chars}"
