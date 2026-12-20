@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `3.1.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `3.2.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -25,8 +25,8 @@ On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 86 agents and
-  273 skills.
-- Repository checks of all 86 agent and 273 skill definitions: YAML metadata,
+  274 skills.
+- Repository checks of all 86 agent and 274 skill definitions: YAML metadata,
   declared preload targets, and relative links. Valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `3.1.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `3.2.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,20 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 3.2.0 — Voice and style
+
+The 86 agents now share 274 skills. The Storycraft coach adds
+[`narrative-voice-and-style`](../skills/narrative-voice-and-style/SKILL.md)
+for decisions about who is speaking, what to disclose and what an image
+contributes. Bring an idea, two passages or just a question. The coach leaves
+the writing to you. A formal profile comparison still needs your profile.
+
+For Claude Code, update the plugin as described above. For Codex, refresh the
+[writing roles you use and the shared skills](codex-agents.md#installation).
+Try the [voice questions](writing-assistant-workflow.md#voice-and-style-in-either-app)
+in a fresh session. The first-person check now considers what the writer promised
+readers. Earlier S5 counts may differ for the same essay.
 
 ### Version 3.1.0 — Storycraft coaching
 
