@@ -15,17 +15,23 @@ that edit. Analysis files need a separate request.
 ## Using the methods in each app
 
 In Claude Code, the [writing assistant](../agents/writing-assistant.md) preloads
-the 13 methods listed below. It uses `Skill` for additional methods. In
-[Codex](codex-agents.md#installation), the role reads the selected instructions
-from enabled skills. Its dependency comments document the list for validation.
-They cannot install or enable anything.
+`writing-checklist`, `reader-first-prose` and `writing-revision`. It calls
+`Skill` for other methods only when the corresponding step is needed.
+In [Codex](codex-agents.md#installation), it reads the relevant instructions
+from enabled skills. The three dependency names in the TOML comments support
+repository checks. They do not install or enable methods.
 
-- **Choose the next check.** `writing-checklist`.
-- **Discuss the story.** `story-discovery`, `story-arc-review`, `narrative-viewpoint`,
+Keep these ten methods available alongside the three above.
+
+- **Story decisions.** `story-discovery`, `story-arc-review`, `narrative-viewpoint`,
   `narrative-voice-and-style` and `ladder-of-abstraction`.
-- **Plan and review.** `writing-structure-planner`, `writing-revision`,
-  `writing-stickiness`, `writing-pre-publish-checklist`, `slop-detector`,
-  `voice-check` and `reader-first-prose`.
+- **Planning and review.** `writing-structure-planner`, `writing-stickiness`,
+  `writing-pre-publish-checklist`, `slop-detector` and `voice-check`.
+
+Additional checks and their prerequisites are listed in the
+[method guide](../skills/writing-checklist/resources/methods.md) and the
+individual methods. If one is unavailable, the assistant identifies the
+affected check and continues with independent work.
 
 Claude distinguishes between
 [preloaded instructions](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents)
@@ -95,6 +101,12 @@ passage cannot establish readiness. For a full review, leave coaching only
 and supply the complete current draft. Expect six section results and any
 unavailable checks. A silent reading cannot establish how the piece sounded
 aloud.
+
+For a loading check, ask “Where does the story turn?” using the same accounts.
+Look for `story-arc-review` through the installed Claude skill or the enabled
+Codex instructions. A question about the turning point should not start a full
+publication review. If the method is denied, expect that limitation to be
+reported. Check that the draft and the output directory remain unchanged.
 
 ## Voice and style in either app
 
