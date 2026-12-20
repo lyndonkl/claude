@@ -1,129 +1,86 @@
 ---
 name: narrative-handoff-contract
-description: Defines and validates the machine-readable contract that passes a narrative architecture between a structural agent and a drafting agent — architecture.json with evidence-backed slots, capped scene tags, gap dispositions, a DEAD column, and an escalation object for sending defects back upward. Ships a validator script so the rules are enforced rather than requested. Use when two agents or two sessions must hand narrative work to each other, when an architecture needs checking before drafting begins, when a draft must report a defect it cannot fix at its own layer, or when the user mentions handoff, contract, schema, validator, architecture.json, escalation, or "the outline and the draft have drifted apart".
+description: Creates or checks architecture.json for a formal nonfiction handoff. Use before drafting from an approved plan, when revising the structure or when reporting a defect to the planner. Conversational advice requires no contract or validation.
 ---
 
 # Narrative Handoff Contract
 
-## Table of Contents
-
-- [Core Principles](#core-principles)
-- [Workflow](#workflow)
-- [The three fields that carry the weight](#the-three-fields-that-carry-the-weight)
-- [The escalation object](#the-escalation-object)
-- [Guardrails](#guardrails)
-- [Quick Reference](#quick-reference)
-
-**Related skills:** Use `narrative-evidence-ledger` to build the claim set this contract points at, `narrative-arc-mapping` to fill the slots, and `narrative-fidelity-audit` to check the prose that comes back.
-
 ## Core Principles
 
-1. **A pipeline whose interface is prose has no interface.** Two agents that hand each other paragraphs cannot enforce anything. The handoff is a file.
-2. **The evidence array is the validated field, not the value.** A slot with a confident sentence and no claim ID fails here rather than reading well downstream.
-3. **ABSENT is a passing state when dispositioned.** There is no absence quota. Review each filled slot against its source; completeness alone is neither evidence of fabrication nor proof of fidelity.
-4. **Enforce with a cap, not a request.** "Never draft prose" decays as context fills. A length limit on scene lines does not.
-5. **The channel runs both ways.** Without an escalation object the drafting layer has no way to report a structural defect, so it papers over it with polish.
-6. **Pointers resolve outward.** A citation resolving into the pipeline's own earlier output is circular, invisible to reading, and a hard failure.
+Apply this method only to production work. For a question about a story decision, stay in conversation. Do not create files, run the validator or certify a plan. A separate request for a production handoff requires every check below.
+
+- `architecture.json` is authoritative. Generate its Markdown companion from the JSON. Keep `contract_version` and `spine_version` so the recipient knows which revision to use.
+- Build claim IDs with `narrative-evidence-ledger`. Trace each supported slot and scene through the ledger to material outside the workflow’s output directory.
+- Record missing evidence and the decision for each gap. A fully supported plan may have no gaps. Never add or hide one to change a validation result.
+- Only the architect may revise the plan. The writer controls the authorized scope. Return defects using [the escalation object](#the-escalation-object). Use `narrative-fidelity-audit` for a separate review of completed prose.
 
 ## Workflow
 
-Copy this checklist and track your progress:
+### 1. Prepare the plan or inspect the supplied version
 
-```
-Handoff Contract Progress:
-- [ ] Step 1: Emit the architecture object
-- [ ] Step 2: Validate before handing off
-- [ ] Step 3: Write the demand manifest
-- [ ] Step 4: Receive and route escalations
-```
+When creating a handoff, follow [the schema and worked example](resources/schema.md). Save the JSON incrementally as each slot is settled. When checking an existing plan, inspect the supplied version and report defects to its owner. Do not silently change a plan received for drafting.
 
-**Step 1: Emit the architecture object**
+Record the model, source collection, timestamp and claim IDs actually consulted in `run_header`. Identify skipped claims when coverage is partial. Include the frame, form, protagonist, designing principle, selected structure, alternatives, slots, gaps and excluded claims. For the formal story arc, use the results of `narrative-arc-mapping`. The table below distinguishes its working labels from contract values.
 
-Step 1.1: Write `architecture.json` with the fields in [resources/schema.md](resources/schema.md). Start from the worked example there rather than from an empty file.
+### 2. Validate every production handoff
 
-Step 1.2: Stamp the run header — model, corpus reference, timestamp, and the list of claim IDs actually consulted. A run over a corpus too large to read linearly must record which claims it did **not** see. Silent partial coverage reported as full coverage defeats every audit downstream.
+Run the installed [validator](resources/validate_architecture.py) before releasing the plan and again when receiving it for drafting. Repeat after any correction. Resolve `SKILL_DIR` to the installed folder containing this `SKILL.md`. Ask the caller for a missing path. Use the consumer project’s absolute paths for the plan, original evidence and output directory.
 
-Step 1.3: Write incrementally. Append each slot as you settle it, so a run that dies partway loses one slot rather than the whole pass.
-
-**Step 2: Validate before handing off**
-
-Step 2.1: Resolve `SKILL_DIR` to this skill's installed directory (the directory containing this `SKILL.md`), confirm the validator exists, and run it from the consumer project. Keep the architecture, corpus, and output paths in that project; quote absolute paths when delegating. If the installed directory is unknown, ask the caller rather than guessing. The validator reports every problem, not just the first:
-
-```
-python3 "$SKILL_DIR/resources/validate_architecture.py" path/to/architecture.json \
-    --corpus-root path/to/corpus --output-root path/to/pipeline/output
+```sh
+python3 "$SKILL_DIR/resources/validate_architecture.py" "/absolute/output/architecture.json" \
+    --corpus-root "/absolute/corpus" --output-root "/absolute/output"
 ```
 
-Step 2.2: Fix errors and review warnings. Independently inspect the evidence behind every filled slot, including an all-filled architecture. Do not fabricate an ABSENT entry to satisfy a validator; the script checks the contract fields it implements, not the truth of the sources.
+- Record the command, exit status and diagnostics. Exit 0 means the implemented checks passed. Review warnings. Exit 1 indicates a contract violation. Exit 2 indicates missing or unreadable input or invalid JSON. Use `--strict` in CI to reject warnings. Leave it off while drafting.
+- Withhold the handoff if validation cannot run or returns a nonzero status. The planner must correct errors and rerun the checks.
+- Inspect the sources separately. The script can flag paths into the output directory, but it cannot establish that a claim ID points to a real source or that the source supports the claim. Resolve IDs through the ledger. Missing or circular support blocks handoff.
 
-Step 2.3: Use `--strict` in CI, where a warning should stop the build. Leave it off while drafting.
+### 3. Specify what the recipient may do
 
-**Step 3: Write the demand manifest**
+Only `narrative-architect` creates or updates `demand-manifest.md`. Include absolute paths, the authorized beat IDs, explicit exclusions, style requirements and expected outputs. Read it back without relying on earlier conversation. Resolve any ambiguity before handing off.
 
-Step 3.1: Give the drafting agent absolute paths, an explicit scope in beat IDs, an explicit out-of-scope statement, the style contract, and the required return shape.
+The receiving `scenewright` reads the manifest without modifying it. Check it against the caller’s explicit request and validated plan. If it is missing, inconsistent or unclear, stop and return the issue to the caller. Never create a replacement, expand the scope or treat receipt as permission to draft or delegate.
 
-Step 3.2: Read it back as a stranger. If it only makes sense to someone who saw the previous conversation, it will fail. The downstream agent inherits nothing else.
+### 4. Receive and route escalations
 
-**Step 4: Receive and route escalations**
+Record defects in `escalations_received`. An `architecture` defect needs a change to the plan. A `reporting` gap requires evidence. If the structure changes, increment `spine_version`, invalidate the prior draft and repeat the scene plan and all later checks. Revalidate before another handoff.
 
-Step 4.1: An escalation naming layer `architecture` is a defect in the spine or the slot. An escalation naming layer `reporting` means the corpus lacks something — route it to research, not to redrafting.
+## Slot, scene and gap checks
 
-Step 4.2: A spine change is legal but never local. Bump `spine_version`, invalidate the draft, and re-pass from the scene weave down. Patching one section into a different structure while the rest keeps the old one is what readers register as untrustworthy without being able to say why.
+| Field | What to check |
+|---|---|
+| `slots[].status` | Use `FILLED` for supported steps marked PRESENT in planning, `INFERRED` for a disclosed inference and `ABSENT` for a missing step. Keep NOT APPLICABLE and its reason in the working assessment. It is not a contract status. |
+| `slots[].evidence[]` | Require claim IDs for every FILLED or INFERRED slot. Record why they support it and the causal tier. Only L1 supports causal wording. |
+| `slots[].empty_slot_move` | Each ABSENT slot requires DECLARE, DOWNGRADE or REDESIGN. |
+| `gaps[].disposition` | Assign exactly one of RESEARCH, REDESIGN, DECLARE or CUT per gap. Never draft unsupported details for later review. |
+| `scenes[].tagged_line` | One label per scene, at most 200 characters. Keep construction fields brief and free of story prose. |
+| `scenes[].provenance[]` | Trace each scene to its claims and check that its `slot_id` exists. |
+| `scenes[].representativeness` | The planner compares each example to the source collection. Mark the opener, climax and closer as `median`, `tail` or `unique` as appropriate. |
+| `dead_column[]` | Retain excluded findings. Distinguish `did_not_support` from `CONTRADICTED`. The reader must see contrary evidence. |
 
-## The three fields that carry the weight
-
-| Field | Rule | What it prevents |
-|---|---|---|
-| `slots[].evidence[]` | Non-empty for any slot not marked ABSENT | A fluent sentence standing in for a finding |
-| `slots[].status` | `ABSENT` needs a disposition; every filled slot needs evidence | Missing evidence hidden behind fluent slot text |
-| `scenes[].tagged_line` | Hard character cap | The structural agent quietly drafting, leaving the craft agent editing text instead of executing architecture |
-
-Two more matter almost as much. `dead_column[]` keeps every killed finding, distinguishing `did_not_support` from `CONTRADICTED` — the second always reaches the reader, and its absence is how cherry-picking becomes undetectable. And `scenes[].representativeness` is assigned upstream against the corpus, never by the drafting agent, because a vivid case in the opener is selected for energy and energy correlates with being atypical.
+An example of the difference between the two decisions is a missing witness account. The planner can mark the slot ABSENT with `empty_slot_move: DECLARE` and assign `disposition: RESEARCH` to the reporting gap if the writer intends to seek the account. Record both decisions. Do not infer what the witness saw.
 
 ## The escalation object
 
 ```json
 {
   "beat_id": "b14",
-  "layer": "architecture",
-  "defect": "No particular exists anywhere in the corpus for this beat; the ladder audit finds an R2 run with no R1 within two paragraphs.",
-  "what_would_resolve_it": "Either a dated artifact from the 1998 filings, or a redesign that does not require a scene here."
+  "layer": "reporting",
+  "defect": "The plan calls for a scene, but no dated record identifies what happened at the meeting.",
+  "what_would_resolve_it": "Obtain the meeting minutes or an attributed account from a participant."
 }
 ```
 
-`layer` is `architecture` when only the spine can resolve it, and `reporting` when the material itself is missing. Both are successful outputs. Neither is a request for permission to invent.
+For an `architecture` example, a plan may present the meeting as the cause of a decision that was recorded earlier. Request a revised sequence and a supported account of the decision.
 
 ## Guardrails
 
-**Requirements:**
-
-1. **Validate before every handoff.** An unvalidated contract is a suggestion.
-2. **Absolute paths only.** Relative paths across an agent boundary are a documented recurring failure.
-3. **Version the contract.** A run that cannot say which contract it was written against cannot be re-derived or diffed.
-4. **Every gap carries exactly one disposition** — RESEARCH, REDESIGN, DECLARE or CUT. There is no "draft and flag": flagged prose survives review at high rates because it reads well.
-5. **Gap counts do not prove quality.** Record actual gaps; zero is legitimate only after evidence review, and never a reason to invent one.
-
-**Common pitfalls:**
-
-- Treating the markdown companion as the artifact. Generate it from the JSON; never edit it by hand and expect the JSON to follow.
-- Letting the drafting agent widen its own scope because "the next section obviously follows."
-- Recording coverage as the whole corpus when the agent read the first N chunks.
-- Deleting killed findings to tidy the file.
-- Escalating by writing a note into the prose instead of emitting the object, where nothing will route it.
+- Allow at most one INFERRED slot, never at the climax or thesis. Require disclosure within two sentences of the claim in the main text.
+- Inspect every filled slot, even when all are populated. Do not treat a successful validator run as source verification.
+- Use only the authorized output directory and beat IDs. Distinguish the planner’s proposed work from the writer’s permission to draft.
 
 ## Quick Reference
 
-**Key resources:**
-- **[resources/schema.md](resources/schema.md)**: full field list, types, and a worked example for a system protagonist
-- **[resources/validate_architecture.py](resources/validate_architecture.py)**: the validator; exit 0 pass, 1 violated, 2 unreadable
-- **[resources/evaluators/rubric_narrative_handoff_contract.json](resources/evaluators/rubric_narrative_handoff_contract.json)**: quality scoring
+**Inputs.** A claim set or evidence ledger with stable IDs, chosen structure and slots, corpus and output roots, and the relevant scope or contract version.
 
-**Inputs required:**
-- A claim set or evidence ledger with stable claim IDs
-- A chosen structure and its slots
-- The output directory, for the circular-citation check
-
-**Outputs produced:**
-- `architecture.json`, validated
-- A demand manifest a stranger could execute
-- Escalation objects routed by layer
+**Outputs.** The architect returns the validated plan and demand manifest or the blocking issue with diagnostics. A recipient reports validation results and any escalation naming the affected beat, layer, defect and resolution. Consult the [quality rubric](resources/evaluators/rubric_narrative_handoff_contract.json) for review.
