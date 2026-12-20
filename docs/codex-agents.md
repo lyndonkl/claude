@@ -31,8 +31,8 @@ available before depending on it.
 
 For writing, copy or refresh just `writing-assistant.toml` and enable the matching
 shared skills. The [writing guide](writing-assistant-workflow.md) explains the
-13 core methods, additional checks and optional reviewers. If you previously
-copied `storycraft-coach.toml`, check your personal and project agent folders
+three starting methods, ten on-demand methods and optional reviewers.
+If you previously copied `storycraft-coach.toml`, check your personal and project agent folders
 for customizations and move that file outside discovery after migration.
 Copying the updated files leaves old names in place.
 
