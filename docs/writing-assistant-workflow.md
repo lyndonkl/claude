@@ -78,8 +78,8 @@ The table below describes those responsibilities for reference.
 | Coaching, an outline, a scoped edit, or feedback on a complete draft | `writing-assistant` |
 | A formal plan supported by the source record | `narrative-architect` |
 | Producing scenes from that plan | `scenewright` after separate validation |
-| Before publishing any post in the Substack workflow | `editor` with the actual draft, profile and publication context |
-| Technical clearance for that version (required for Agent Workshop, optional for Kalshi Log) | `technical-reviewer` after editorial voice approval |
+| Before publishing any post in the Substack workflow | `editor` with the actual draft, its revision, profile and publication context |
+| Technical clearance for that version (required for Agent Workshop, optional for Kalshi Log) | `technical-reviewer` after [approval of the saved version](substack-workspace.md#technical-review-after-approval) |
 
 The two nonfiction specialists start with reader guidance and the formal
 handoff rules in Claude Code. Both apps use the other methods at the step

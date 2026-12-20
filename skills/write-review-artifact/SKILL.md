@@ -1,23 +1,26 @@
 ---
 name: write-review-artifact
-description: Composes the final Technical Reviewer artifact at ops/technical-reviewer/YYYY-MM-DD-{slug}-review.md. Enforces frontmatter schema, section order (Summary → Blockers → Claims → Boundary-Break Suggestions → Glossary Alignment → Could-Not-Verify → Research Log), go/no-go decision rule, and never-modify-draft principle. Use exactly once per Technical Reviewer run as the last step. Trigger keywords — write review, technical review artifact, compose review, claim review output.
+description: Creates a new technical review report for an editorially approved Substack draft. Use after claim checks to record the evidence, incomplete checks and verdict for the exact revision. Use the editor for voice review.
 ---
 
 # Write Review Artifact
 
 ## Output schema
 
+Fill in the actual paths, revision, counts, date, time and verdict before saving. The template starts with no digest receipt.
+
 ```yaml
 ---
 agent: technical-reviewer
 version: 1.0
-draft_path: corpus/drafts/{slug}.md
-draft_sha256: {64 lowercase hex characters or null}
-draft_digest_status: computed | caller-supplied | unavailable
-draft_digest_source: {observed command/result or caller receipt, or null}
-draft_revision: {caller-supplied immutable revision identifier or null}
+draft_path: "corpus/drafts/{slug}.md"
+draft_sha256: null                     # 64 lowercase hex characters with a matching receipt
+draft_digest_status: unavailable       # caller-supplied | unavailable for this role
+draft_digest_source: null              # receipt reference if supplied
+draft_revision: "{caller-supplied immutable revision identifier}"
+editor_review_path: "{workspace-relative path of the approval report}"
 reviewed_at: ISO8601
-topic_hint: {string or null}
+topic_hint: null                       # topic if supplied
 total_claims: N
 counts:
   simplified-correct: N
@@ -26,10 +29,10 @@ counts:
   contested: N
   overclaim: N
 unverified_claims: N                     # pending or could-not-verify claims
-blocked_checks: []                      # required checks not completed
+blocked_checks: ["draft identity unverified"] # all incomplete checks, [] if none
 blockers: N                              # count of source-verified wrong claims
 glossary_alignment_notes: N
-go_no_go: GO | GO-WITH-HEDGES | NO-GO | REVIEW-INCOMPLETE
+go_no_go: REVIEW-INCOMPLETE           # GO | GO-WITH-HEDGES | NO-GO | REVIEW-INCOMPLETE
 timebox_used_hours: N.N
 ---
 ```
@@ -38,11 +41,13 @@ timebox_used_hours: N.N
 
 ## Draft identity and destination
 
-Use a real digest of the exact reviewed file bytes, including frontmatter, only if it was computed by an available authorized tool or supplied by the caller with a receipt identifying the same draft path and immutable revision/snapshot. Record its provenance; never claim a caller-supplied digest was computed or independently verified here. A valid-looking hex string alone is not a receipt. The Technical Reviewer does not have Bash, so request that receipt from its caller; do not simulate hash computation or add tools implicitly.
+Before saving, reread the draft and check the current editor report at `editor_review_path`. It must record `agent: editor`, `verdict: go`, `blockers: 0` and `blocked_checks: []` for this saved `draft_path` and immutable `draft_revision`. Require the caller’s binding of that revision to the reviewed text. A null path, superseded decision, conflicting receipt or changed text invalidates the handoff. Stop without saving or issuing a verdict and return the discrepancy to the caller.
 
-If the digest or its binding to the reviewed revision is unavailable, write `draft_sha256: null`, `draft_digest_status: unavailable`, and add `draft identity unverified` to `blocked_checks`. Still deliver the evidence review with NO-GO if a proven blocker exists, otherwise REVIEW-INCOMPLETE. A changed draft requires a new review; a prior GO applies only to its recorded revision.
+Use only the caller’s SHA-256 receipt bound to the exact reviewed file bytes including front matter, path and immutable revision. Record `draft_digest_status: caller-supplied` and the receipt source. Never compute a digest here, treat a bare string as a receipt or claim independent verification. If the editor recorded a digest, compare it to the current receipt. Stop on disagreement.
 
-Resolve the review directory under the caller's workspace mapping. Read existing artifacts before choosing a destination. Use `{date}-{slug}-review.md` if free; otherwise choose the next unused `-vN` suffix (v2, v3, ...), including when identity is unavailable. Reuse an existing path only when the caller explicitly identifies that review for resume/replacement and its recorded draft identity matches. Do not overwrite a previous revision or assume `-v2` is free. Read the written artifact back before returning its actual path.
+If the receipt is unavailable for an otherwise approved snapshot, record `draft_sha256: null`, `draft_digest_status: unavailable`, `draft_digest_source: null` and `draft identity unverified` in `blocked_checks`. Report NO-GO for a proven blocker or REVIEW-INCOMPLETE otherwise. A changed draft needs fresh editorial and technical reviews.
+
+Resolve `ops/technical-reviewer/` under the caller’s workspace mapping. Check for existing reports. Use `YYYY-MM-DD-{slug}-review.md` if unused. On collision, check `YYYY-MM-DD-{slug}-review-v2.md`, then v3 and so on. Create one new report, even for a resumed or incomplete review. Recheck the destination before creation. Never replace a file. If a safe new path cannot be established, return the findings in chat and say no report was saved. Read back the new report before returning its actual path.
 
 ## Body sections (exact order, no exceptions)
 
@@ -52,7 +57,7 @@ Resolve the review directory under the caller's workspace mapping. Read existing
 4. `## Boundary-Break Suggestions` — for every source-verified `simplified-boundary`.
 5. `## Glossary Alignment` — terms where writer's glossary diverges from field. Empty if zero.
 6. `## Could-Not-Verify` — every unverified claim and blocked required check, with missing evidence and next owner/action. Include unfinished checks after the timebox, even when a wrong claim already makes the verdict NO-GO.
-7. `## Research Log` — queries run, sources fetched, time spent. Audit trail.
+7. `## Research Log` — actual queries, sources retrieved or supplied, time spent and limits encountered.
 
 ## Go/no-go rule (mechanical)
 
@@ -67,8 +72,8 @@ For example, an annotated false claim backed by a refuting primary source is sti
 ## Guardrails
 
 1. Never emit a positive verdict with a proven wrong claim, an unverified claim, or a blocked required check. Returning the artifact for writer review does not authorize publishing.
-2. Never omit Could-Not-Verify section, even empty — an empty section is the positive signal.
+2. Include the Could-Not-Verify section even when it is empty.
 3. Never modify the draft. Only write to the review path.
-4. Record the actual digest and its provenance, or null plus the blocked identity check; never fabricate a hash.
+4. Record the caller’s receipt or the blocked identity check. Never fabricate a hash.
 5. Body sections in the exact order above. No interleaving.
-6. Preserve prior reviews using the destination policy above; date and slug alone do not establish draft identity or authorize replacement.
+6. Preserve every previous report. Never identify a draft by date and slug alone.
