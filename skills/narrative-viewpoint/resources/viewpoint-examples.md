@@ -26,6 +26,15 @@ Consider an interview with someone who was on the road. These are choices about 
 
 [Kim Cross on reconstructing scenes](https://niemanstoryboard.org/2024/07/25/interviews-narrative-nonfiction-cinematic-scenes-details/) gives examples of checking a reporter's interpretation with the person who lived through the moment.
 
+## Same observer, a shift to reflection
+
+[Mark Kramer describes David Quammen’s “Strawberries Under Ice”](https://niemanstoryboard.org/1995/01/01/breakable-rules-for-literary-journalists/). Quammen recalls winter camping, pauses to explain glaciers and consider his own reactions, then returns to the outing.
+
+- **Viewpoint.** What could the camper have observed at that moment? An explanation written afterward cannot establish what he was thinking then.
+- **Voice.** What does the reader gain when the camper looking back takes time to explain? A pause can make him feel like a guide even while the reader follows the same person.
+
+Choose the question that fits the writer’s concern. The narrator can move from recollection to explanation while the reader stays with the same observer.
+
 ## Same place, different distances
 
 In [Mark Larabee's flood report](https://press.uchicago.edu/books/hart/Larabee.html), compare three choices.
