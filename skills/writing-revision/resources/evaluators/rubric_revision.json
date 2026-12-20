@@ -4,14 +4,14 @@
   "criteria": [
     {
       "name": "Clutter Reduction (Pass 1)",
-      "description": "Effectiveness of cutting adverbs, qualifiers, passive voice, weak verbs, and throat-clearing",
+      "description": "Whether the review removes needless wording while preserving qualifications, attribution and expressive details",
       "weight": 1.0,
       "scores": {
-        "1": "No clutter reduction; draft unchanged or worse",
-        "2": "Minimal cutting; most clutter remains, less than 5% reduction",
-        "3": "Moderate cutting; some clutter removed but significant waste remains (5-10% reduction)",
-        "4": "Good cutting; most clutter removed with 10-20% word count reduction",
-        "5": "Excellent cutting; all clutter eliminated, 10-25% reduction, every word earns its place"
+        "1": "Clutter went unchecked or cuts changed the meaning",
+        "2": "Most avoidable repetition remains or useful imagery was removed to hit a target",
+        "3": "Some redundancies addressed but several avoidable distractions remain",
+        "4": "Most redundancies addressed, with voice and qualifications intact",
+        "5": "All relevant passages examined, with the word count change reported and specific reasons for cuts or for keeping the text intact"
       }
     },
     {
@@ -22,20 +22,20 @@
         "1": "No cognitive load improvements; sentences still require re-reading",
         "2": "Minimal improvements; most garden-paths and buried topics remain",
         "3": "Some improvements; obvious issues fixed but subtle problems remain",
-        "4": "Good improvements; most sentences parse correctly on first reading",
-        "5": "Excellent improvements; all sentences clear on first reading, topics signaled early, pronouns unambiguous"
+        "4": "Most sentences are clear on first reading, with a few remaining ambiguities",
+        "5": "Every sentence is clear on first reading. Give full credit when topics and pronouns were already clear."
       }
     },
     {
       "name": "Rhythm and Flow (Pass 3)",
-      "description": "Quality of sentence variety, strong endings, and gold-coin distribution",
+      "description": "How well pacing, emphasis and recurring details serve the writer’s purpose",
       "weight": 1.0,
       "scores": {
-        "1": "Monotonous rhythm; all sentences similar length, weak endings throughout",
-        "2": "Slight variety; some length variation but still feels flat",
-        "3": "Moderate variety; some short punchy sentences and strong endings",
-        "4": "Good variety; deliberate length variation, mostly strong endings, some gold-coins placed",
-        "5": "Excellent rhythm; strategic variety, strong endings, gold-coins throughout, reads aloud beautifully"
+        "1": "Rhythm went unchecked or the edit invented details for effect",
+        "2": "Mechanical changes to sentence length obscure emphasis or voice",
+        "3": "Pacing considered but some distracting repetition or misplaced emphasis remains",
+        "4": "Pacing and emphasis generally support the intended reading, with deliberate repetition preserved",
+        "5": "Specific evidence explains how the rhythm and endings serve the passage, including any reason for keeping a steady rhythm"
       }
     },
     {
@@ -44,10 +44,10 @@
       "weight": 0.8,
       "scores": {
         "1": "No analysis performed; edits made without systematic review",
-        "2": "Partial analysis; only first section analyzed",
-        "3": "Moderate analysis; most of draft covered but gaps exist",
-        "4": "Good analysis; entire draft analyzed with specific findings documented",
-        "5": "Comprehensive analysis; complete draft analyzed, all issues catalogued in analysis files"
+        "2": "Only part of the agreed text examined",
+        "3": "Most of the agreed text examined with some gaps",
+        "4": "Entire requested draft or excerpt examined with specific findings",
+        "5": "Each pass covers the agreed text and records findings in the requested medium, distinguishing actual checks from unavailable ones"
       }
     },
     {
