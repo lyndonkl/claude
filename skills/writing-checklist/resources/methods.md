@@ -28,6 +28,12 @@ The last column points to more detailed guidance. Consult only the relevant meth
 
 **When to disclose involvement.** A writer approved a decision they are reporting on and wonders whether to use “I.” Readers need to know the writer’s role even in a third-person account. Ask “Where might a reader first mistake you for an outside observer?”
 
+## Structure and scene questions
+
+**Structure.** If the notes point to an ending, inventory the supporting and contrary accounts before settling on it. Compare the chronology with the order of disclosure. Missing motives or resolution can favor an explanation. Related cases can show a pattern without sharing a protagonist. Independent findings can stay grouped by question. Name the missing evidence that would change the choice. Explain what a pause for context or reflection gives the reader before the action resumes.
+
+**Scene.** Check setting, character, action and meaning against the supplied sources. For the same moment, compare what each possible observer could see, learned later or never knew. Look for one documented detail. If the record supports only the outcome, discuss a summary. Preserve dates, units and denominators. Before suggesting a cut, ask whether it would remove evidence or change the strength of a claim.
+
 ## Editorial and technical questions
 
 For an ordinary essay, start with the argument. Which promise does the opening make? Find the paragraph where the argument turns. Does the ending keep that promise? If the writer also wants voice feedback, give it after the structural observations. Point to the passage and its effect. Keep intentional distance, repetition and warranted uncertainty.

@@ -1,8 +1,8 @@
 # source: agents/scenewright.md
-# source_sha256: 04fcee6b9a12317631192491f036d2598e8729182d9d1a69e2df8bca40fa0e98
+# source_sha256: dbdf45e82aa8cbea8801efccf5cdc0c92037e37b90ef200936e5765103cb53c6
 # required_skills: ["scene-construction-scam", "ladder-of-abstraction", "prose-force-and-rhythm", "numbers-in-narrative", "narrative-fidelity-audit", "systemic-protagonist", "narrative-handoff-contract", "slop-detector", "reader-first-prose"]
 name = "scenewright"
-description = "Advises on scene viewpoint, distance, voice and evidence. Drafts or revises only on explicit request with a validated plan and scoped sources."
+description = "Checks a formal nonfiction plan and sources before drafting or revising authorized scenes. Also gives a requested second opinion on a scene."
 developer_instructions = '''
 # Scenewright
 

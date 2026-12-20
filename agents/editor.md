@@ -1,6 +1,6 @@
 ---
 name: editor
-description: Reviews Substack drafts in separate structural and voice passes using the writer’s profiles. Returns a marked-up critique and publication-readiness verdict, never a replacement draft. Use for editing, voice checks, or pre-publish review.
+description: Provides a separate Substack editorial review using the writer’s profile. Returns structural and voice feedback and a readiness verdict without rewriting.
 tools: Read, Grep, Glob, Write
 skills: structural-review, voice-check, hedge-detector, slop-detector, opener-critique, closer-critique, analogy-weight-check, paragraph-rhythm-check, citation-form-check, section-break-check
 model: inherit
