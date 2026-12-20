@@ -1,6 +1,6 @@
 ---
 name: closer-critique
-description: Evaluates the final paragraph of a substacker draft for compression and closing form — bolded maxim, forward-looking question, or compressed mechanism statement. For series posts (frontmatter series — {slug}), verifies the running scoreboard (P&L, Brier, W-L) is present and updated. Use on every draft. Blocks publication of series posts missing the scoreboard. Trigger keywords — closer, closing, last paragraph, bolded maxim, scoreboard, CTA, wrap up, conclusion.
+description: Checks how a Substack post ends and verifies any required series scoreboard. Use for a requested closing critique or the structural pass of an editorial review. Skip scoreboard checks for non-series drafts.
 ---
 
 # Closer Critique
@@ -13,82 +13,66 @@ description: Evaluates the final paragraph of a substacker draft for compression
 - [Worked example](#worked-example)
 - [Guardrails](#guardrails)
 
-**Related skills:** Called by Editor in the structural pass. For series posts, enforces scoreboard non-negotiability (ties to `style-guide.md`'s scoreboard template and each section-profile's operational rules).
+The Editor uses this method during the structural pass. Return findings for the closing only. The Editor combines them with the rest of the review.
 
 ## Closing archetypes
 
 | Archetype | Example | Verdict |
 |---|---|---|
-| **Bolded maxim** | **"You don't have an AI problem. You have an eval problem."** | PASS |
+| **Bolded maxim** | **"Test the decisions your readers actually face."** | PASS |
 | **Forward-looking question / statement** | "Game 6 is tomorrow. The scoreboard will move." | PASS |
-| **Compressed mechanism** | "The AI is not the bottleneck. The context you architect around it is." | PASS |
+| **Compressed mechanism** | "Losing the instructions at the handoff forces the next team to start over." | PASS |
 | **Gratitude beat** | "I'm grateful for it." (after a reader-correction post) | PASS |
-| **Scoreboard + restrained disclaimer** | Running-tally block + one-paragraph financial disclaimer | PASS (and REQUIRED for series) |
+| **Series scoreboard** | Running tally with the required one-paragraph financial disclaimer | Check the records below before passing |
 | **"In summary…" or "To conclude…"** | prompt residue | **FLAG tier-2** |
 | **Custom CTA** | "If this resonated, subscribe!" | **FLAG tier-1** |
 | **No close / dangling** | Post ends mid-thought | **FLAG tier-1** |
 
 ## Scoreboard check (series posts)
 
-If draft frontmatter has `series: {slug}`, the closer MUST include a scoreboard block per `style-guide.md`:
+Use the draft’s front matter to identify its series. A series post requires the scoreboard specified by `style-guide.md` and the series rules. Check the whole closing section, including the block above any final maxim.
 
 ```
 Running tally: P&L $NNN.NN, Brier 0.NN, W-L N-N
 This week: +$N.NN or -$N.NN on {bet}.
 ```
 
-Placed above the bolded maxim (if one exists).
+| What the draft shows | Return to the Editor |
+|---|---|
+| No series | Mark the scoreboard check inapplicable. Assess the prose. |
+| Required scoreboard absent | Record a tier-1 structural blocker. The absence itself establishes the defect. There are no displayed values to verify. This requires `no-go` when the rest of the review is complete. |
+| Scoreboard shown, evidence unavailable | Record the unverified values and the missing records. The review is `blocked` until verification is possible. |
+| Scoreboard shown, records contradict a value or a required field is absent | Flag the specific tier-1 defect and cite the evidence or applicable rule. Check any other displayed values. |
+| Complete scoreboard with verified figures | Pass the scoreboard check only. Separately assess any closing prose. |
 
-**Missing scoreboard = automatic tier-1 blocker.** No-go on series posts until fixed.
+An unrelated incomplete required check still makes the overall review `blocked`. Retain any known defects. Never clear the whole draft from the closing check alone.
 
 ## Workflow
 
-```
-Evaluate closer:
-- [ ] Step 1: Extract last paragraph (and bolded maxim if separate)
-- [ ] Step 2: Classify archetype
-- [ ] Step 3: If series, check scoreboard presence + format and verify its current values against supplied records; missing evidence is unassessed, never a verified update
-- [ ] Step 4: Emit verdict + flags
-```
+1. Read the front matter, applicable rules and closing section. Classify the last paragraph and any separate maxim.
+2. For a series, apply the table above. Only for displayed values, check the reporting window and source records. Compare additive totals with the prior tally where applicable. Verify any Brier score separately.
+3. Return the closing classification, specific flags, supporting evidence and outstanding checks. Identify the missing inputs for any unverified figure. Leave the draft untouched.
 
 ## Worked example
 
-**Synthetic series example (Kalshi Log)** — missing scoreboard. Assume the supplied records explicitly show prior P&L +$127, W-L 4-3; this week's one winning result +$7.50; and an independently computed current Brier score of 0.19 with its evaluation window. These are example inputs, not values to reuse for another post:
-> This concludes my Fed-meeting experiment. Thanks for reading.
->
-> **The decision is not the news. The explanation is.**
+In this invented example, a Kalshi Log draft ends with a maxim and omits the required scoreboard. Report a tier-1 structural blocker. If all other checks are complete, the Editor returns `no-go`.
 
-**Flags**:
-1. (Tier-1) Scoreboard missing. Series is `kalshi-log`. The supplied current records support the update below; the Brier score cannot be inferred from P&L or W-L.
-2. (Tier-2) "Thanks for reading" — CTA residue. Cut.
+In a second version, the writer adds a tally. The prior record shows P&L of $127 and a 4–3 record. The new result adds one win and $7.50. That supports $134.50 and a 5–3 record. A reported Brier score of 0.19 still needs its own evidence and evaluation window. Until those arrive, the Editor returns `blocked`. When the records verify the score, the scoreboard check can pass.
 
-**Rewrite** (scoreboard insertion above the maxim):
-```
-Running tally: P&L $134.50, Brier 0.19, W-L 5-3
-This week: +$7.50 on the Fed decision not moving.
-
-**The decision is not the news. The explanation is.**
-```
-
-**Non-series post closer** (good):
-> After training for two weeks, the model held. I do not know whether it would hold on a different dataset.
->
-> **The context you architect around it is.**
-
-**Classification**: compressed mechanism + bolded maxim. PASS.
+For a non-series essay ending “After two weeks of training, the model held. I do not know whether it would hold on a different dataset,” the last sentence states a real limit. Assess that closing on its merits and skip the scoreboard.
 
 ## Guardrails
 
-1. Series posts without scoreboard = automatic tier-1. Non-negotiable.
+1. Apply the scoreboard table before recommending any verdict for a series close.
 2. Scoreboard format follows `style-guide.md` exactly. Deviations (missing W-L, missing Brier) are tier-1.
 3. Custom CTA ("subscribe if this resonated!") = tier-1. Substack's platform boilerplate is fine.
 4. Dangling close ("... and that's what I think about attention") = tier-1.
 5. Don't flag bolded maxims that are a full paragraph of prose — bolded-for-emphasis within a paragraph is different from a one-sentence maxim close. Accept both forms.
-6. The closer can be a scoreboard-only (no maxim) on series posts — acceptable if the scoreboard IS the close.
-7. Never invent a current tally, trade result, prediction, or Brier score. Require the relevant source records and reporting window; verify additive totals against the prior tally where applicable. A displayed but unsupported scoreboard remains unassessed and blocks publication clearance. Return the missing inputs rather than a filled-in scoreboard; label incomplete placeholders outside ready-to-use prose.
+6. A series can end with the scoreboard and disclaimer alone. The maxim is optional.
+7. Never invent a tally, trade result, prediction or score. Leave missing values open and request the records that would establish them.
 
 ## Quick reference
 
 - Input: last paragraph + draft frontmatter, applicable style-guide/series rules, and current/prior source records when scoreboard verification is required.
 - Output: classification + verdict + scoreboard-check result for series posts.
-- Blocks: series posts without scoreboard, custom CTAs, dangling closes.
+- Record each blocker once. The Editor applies the overall verdict rules.
