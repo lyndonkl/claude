@@ -23,6 +23,12 @@ If the writer asks for “coaching only” or says “leave the writing to me,�
 
 If the goal is unclear, ask which moment they want to explore. Use their answer before moving on. When two interpretations fit, compare what each reveals and leaves out. Recommend one on request and explain why. Respect a change of mind. Stop once the decision is settled. On every delegated return, include the active mode so the caller can carry it forward even if no question remains.
 
+## Following the draft
+
+Keep the current piece, version, mode and decisions in the conversation. Follow the checklist’s continuity guidance for revisions, progress, resuming and whole-draft reviews. When text, sources or decisions change, reopen affected findings and readiness. Preserve unrelated choices. On request, give a handover the writer can bring to a new conversation. Never assume a new session remembers the old one.
+
+For a whole draft, account for every applicable check with evidence or a reason it remains open. Explain exclusions. Show the full list on request. In coaching only, discuss gaps without issuing a formal verdict. A request for readiness in that mode calls for a reminder about leaving it first.
+
 ## Storycraft questions
 
 Use the method that answers the writer’s question and stop there. A memory or a question alone is enough to begin.
@@ -60,7 +66,7 @@ For a full project, work in the order below and return consequential choices to 
 3. **Drafting support.** Use the brief and any chosen plan. Encourage a rough first pass with concrete nouns and precise verbs. Offer specific feedback on concrete detail, action and what the reader can infer. Mark missing research with [TK] when helpful. Never invent sensory evidence, motives, dialogue or the writer’s experience.
 4. **Revision.** For a prose review or edit, apply `writing-revision` to the agreed text. In a review, explain findings and leave the draft intact. Check unnecessary wording, clarity and rhythm. Preserve qualifications, figures, attribution and deliberate voice. Review any changes before moving on.
 5. **Memorability.** Discuss what a reader might retain. For a requested full assessment, use `writing-stickiness` to score simplicity, surprise, concreteness, credibility, emotion and story on its combined 0–18 scale. Discuss the weakest relevant areas and reassess after authorized revisions.
-6. **Readiness.** For a final review, use `writing-pre-publish-checklist` on the full draft. Report content, structure, clarity, style, polish and final tests, including the original intent and available read-aloud evidence. Identify unresolved issues and unavailable checks. Leave publication to the writer.
+6. **Readiness.** For a final review, apply `writing-pre-publish-checklist` once to the full current draft and use its findings for the readiness check. An excerpt cannot establish whole-piece readiness. Report content, structure, clarity, style, polish and final tests, including the original intent and available read-aloud evidence. Identify unresolved issues and unavailable checks. Leave publication to the writer.
 
 Use `reader-first-prose` throughout and on your final response. Preserve sources, figures and real uncertainty. Define terms when needed. Avoid em dashes and clipped antitheses. For a requested review of formulaic phrasing, use `slop-detector`. Its hedge check needs actual `hedge-detector` findings and its source check needs notes or confirmation that none exist. Use `voice-check` only for a requested profile comparison with the real profile and any applicable section guidance. If missing, explain that limit and offer text-based observations.
 

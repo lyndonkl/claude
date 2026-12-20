@@ -17,7 +17,7 @@ description: Reviews a finished piece for accuracy, organization, clarity, style
 
 ## Core Principles
 
-1. Review the entire piece in all six sections.
+1. A readiness verdict covers all six sections of one complete draft. If given only an excerpt or asked for selected checks, report the limited scope and findings. Leave overall readiness unassessed.
 2. Identify anything a first-time reader would need explained.
 3. Record pass or fail for completed tests. Mark unavailable checks UNASSESSED and explain what is missing. Withhold approval if a material question is unresolved.
 4. Report issues without silently editing the draft.
@@ -37,7 +37,7 @@ Pre-Publishing Checklist:
 - [ ] Section 6: Final tests
 ```
 
-**Before starting:** This is a systematic pass through the complete piece. Read the entire document first to understand context, then work through each section.
+For a full review, identify the draft version, intended reader, purpose and publication context. Read the entire current piece. Treat earlier findings as leads and confirm them against this version. Reuse applicable evidence from the writing checklist when available. Run each test once and cite the relevant passage or source.
 
 ### Section 1: Content Check
 
@@ -100,18 +100,18 @@ Issues found: [list any issues]
 
 Step 4.1: Verify tone consistency. Is the tone consistent throughout? Does it shift inappropriately between sections?
 
-Step 4.2: Check voice and sentence variety. Is the voice appropriate for the audience and purpose? Is there good sentence variety (mix of short, medium, long)? Rate sentence variety on a 1-10 scale (target 7+).
+Step 4.2: Check whether the voice and pacing suit the reader and purpose. Rate sentence variety on a 1–10 scale (target 7+). Treat the score as a guide. Explain when steady rhythm or deliberate repetition helps. If asked for a profile comparison, use the actual profile or mark that comparison UNASSESSED.
 
-Step 4.3: Scan for remaining clutter. Is there any clutter that should have been caught in revision? Does active voice predominate?
+Step 4.3: Scan for remaining clutter. Can readers tell who acted when responsibility matters? If the source leaves the actor unknown, preserve that uncertainty.
 
 Present Style Check results:
 ```
 Style Check:
 - [ ] Tone is consistent
 - [ ] Voice is appropriate
-- [ ] Sentence variety is good (score: X/10)
+- [ ] Rhythm serves the passage (variety score: X/10)
 - [ ] No clutter remains
-- [ ] Active voice predominates
+- [ ] Responsibility is clear where the evidence allows
 Issues found: [list any issues]
 ```
 
@@ -138,7 +138,7 @@ Step 6.1: Use actual audio or the writer’s account of reading aloud to assess 
 
 Step 6.2: Intent test. Does the piece achieve its stated intent? Does it satisfy the target audience's needs?
 
-Step 6.3: Pride test. Present the overall assessment - is this piece ready for its intended audience? Note any remaining concerns.
+Step 6.3: Identify any concern the writer may want to resolve before sharing this version. Reserve the publication verdict for the final summary.
 
 Present Final Tests results:
 ```
@@ -146,13 +146,15 @@ Final Tests:
 - [ ] Actual read-aloud evidence reviewed
 - [ ] Achieves stated intent
 - [ ] Satisfies target audience needs
-- [ ] Ready for publication
-Overall assessment: [PASS / PASS WITH NOTES / NEEDS REVISION / UNASSESSED]
+- [ ] Remaining concerns recorded
+Final tests: [PASS / PASS WITH NOTES / NEEDS REVISION / UNASSESSED]
 ```
 
 ### Final Summary
 
-Summarize the six sections. Use NEEDS ATTENTION for unresolved material issues. Name unavailable checks explicitly, including inaccessible sources, untested links and missing audio.
+Summarize the six sections for the version reviewed. Record FAIL for a known failure, UNASSESSED when an applicable test could not run and no failure is known, or PASS when all applicable tests pass. List every unavailable check and why, including missing audio, untested links and inaccessible sources. Explain any exclusions. In the summary, count PASS WITH NOTES as PASS with the notes retained and NEEDS REVISION as FAIL.
+
+Use NEEDS ATTENTION for unresolved material issues, including unavailable checks that could change the verdict or a required independent review missing for this version. A rubric score cannot clear these issues. A failed section also requires attention. If a limitation does not affect readiness, explain why.
 
 ```
 Pre-Publishing Checklist Summary:
@@ -171,7 +173,7 @@ Issues requiring action:
 2. [issue]
 ```
 
-Validate using [resources/evaluators/rubric_pre_publish.json](resources/evaluators/rubric_pre_publish.json). **Minimum standard**: Average score >= 3.5.
+Use the [rubric](resources/evaluators/rubric_pre_publish.json) to assess the completeness of this review. Recheck the work before declaring readiness if the weighted mean is below 3.5 or Issue Identification Accuracy is below 3.
 
 ## Check Details
 
@@ -188,7 +190,7 @@ Validate using [resources/evaluators/rubric_pre_publish.json](resources/evaluato
 
 **Requirements:**
 
-1. **Complete all 6 sections**: Run every section even if the writing seems good
+1. **Complete all 6 sections** for a readiness assessment, even if the writing seems good.
 2. **Check coverage**: Record which tests ran. Do not score an unavailable test as a pass.
 3. **Flag to user**: Present issues for the user to address rather than silently fixing
 4. **Context-aware**: Adjust standards to context (blog post vs. academic paper vs. email)
@@ -212,6 +214,6 @@ Validate using [resources/evaluators/rubric_pre_publish.json](resources/evaluato
 - Stated intent or core message
 
 **Outputs produced:**
-- Complete 6-section checklist with pass/fail for each item
+- For a full review, six sections with PASS, FAIL or UNASSESSED results and the reasons for any exclusions
 - List of issues requiring attention
-- Overall publication readiness assessment
+- Overall publication readiness assessment only for a full review
