@@ -9,8 +9,9 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 ## Installation
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
-agents. Offline discovery was checked with CLI `0.169.0-alpha.11.1`; this is a
-tested version, not a proven minimum.
+agents. In an isolated project, CLI `0.177.4` listed all 86 roles in its agent
+selector and all 273 enabled library skills through `skills/list`. This checks
+discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
 `.codex/agents/`. To use them across projects, run these commands **from this
@@ -28,6 +29,11 @@ that project's `.codex/agents/` instead. Keep worker roles needed by any selecte
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
+For Storycraft, add `storycraft-coach.toml`. If you use the related roles,
+refresh `narrative-architect.toml`, `scenewright.toml` and `writing-assistant.toml`.
+Enable the skills from the same revision, including `story-discovery`,
+`story-arc-review`, `narrative-viewpoint` and `ladder-of-abstraction`.
+
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex
 subagents inherit that skill catalog; each role explicitly reads its required
@@ -38,8 +44,9 @@ using this repository's `skills/` collection. Avoid installing duplicate copies
 when the plugin already supplies them.
 
 Codex may abbreviate the initial skill list even when more skills are installed
-and enabled. This collection's full 270-skill catalog was available in an offline
-`skills/list` check, while the default prompt listed only part of it. If needed,
+and enabled. In an earlier offline check with CLI `0.169.0-alpha.11.1`,
+`skills/list` included all 270 skills in that release, while the default prompt
+listed only part of the collection. If needed,
 OpenAI documents an [initial-list budget setting](https://learn.chatgpt.com/docs/build-skills)
 you can opt into in your Codex `config.toml`:
 
@@ -50,7 +57,7 @@ max_context_tokens = 10000
 
 Merge this key into an existing `[skills]` table rather than duplicating it.
 This raises the initial catalog's context budget; it does not enable disabled
-skills or preload their bodies. The isolated check listed all 270 with this
+skills or preload their bodies. The earlier check listed all 270 with this
 setting. You can also keep a smaller enabled collection. When a required method
 is omitted, the agent must resolve an actually enabled catalog entry or ask the
 caller for its verified path; file presence alone does not establish enablement.
@@ -66,6 +73,9 @@ separate inputs; it must not infer them from its installation path.
 ## Working with a role
 
 Ask for a named role and a bounded deliverable in your normal Codex chat:
+
+> Use `storycraft-coach` to help me decide whose experience to follow.
+> Relay one question, wait for my answer and pass it back. Leave the writing to me.
 
 > Use the `biostat-editor` agent to review this draft's structure. Return
 > suggestions and line references. Do not modify the draft.

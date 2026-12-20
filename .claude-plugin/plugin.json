@@ -1,7 +1,7 @@
 {
   "name": "thinking-frameworks-skills",
-  "description": "Collection of 273 skills for strategic thinking, decision-making, research methods, architecture design, and problem-solving. Includes frameworks like Bayesian reasoning, kill criteria, layered reasoning, information architecture, and more.",
-  "version": "3.0.1",
+  "description": "273 skills and 86 agents for decision-making, research, writing, software design and other work. Includes conversational Storycraft coaching for nonfiction writers.",
+  "version": "3.1.0",
   "author": {
     "name": "Kushal D'Souza"
   },

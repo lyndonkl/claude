@@ -90,10 +90,10 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | Agent | Domain |
 |---|---|
 | [**storycraft-coach**](agents/storycraft-coach.md) | Explore one decision at a time. The writer chooses and writes. |
-| [**writing-assistant**](agents/writing-assistant.md) | Any writing task — structure, revision, stickiness, pre-publish gate |
+| [**writing-assistant**](agents/writing-assistant.md) | Discuss a story decision, plan a piece or review your draft. Drafting and editing require an explicit request. |
 | [**scientific-writing-editor**](agents/scientific-writing-editor.md) | Manuscripts, grants, letters, reviewer responses, career docs |
-| [**narrative-architect**](agents/narrative-architect.md) | Researched corpus → validated narrative architecture. Evidence ledger, form triage, designing principle, opposition web, beat map. Selects the structure (or reports that the material has none) and never drafts |
-| [**scenewright**](agents/scenewright.md) | Executes an architecture into prose. SCAM scenes, POV and distance, ladder of abstraction, number handling, Hart's nine line passes. Source-bound, and escalates what it cannot fix at its own layer |
+| [**narrative-architect**](agents/narrative-architect.md) | Ask for advice about a story’s structure or request a formal plan supported by sources. Leaves prose to the writer. |
+| [**scenewright**](agents/scenewright.md) | Ask about one scene, viewpoint or detail. For a separate drafting request, supply the validated plan and sources. |
 | [**superforecaster**](agents/superforecaster.md) | Forecasting and probability via 5-phase calibrated pipeline |
 | [**cognitive-design-architect**](agents/cognitive-design-architect.md) | Cognitive design, information architecture, D3 viz, fallacy check |
 | [**geometric-deep-learning-architect**](agents/geometric-deep-learning-architect.md) | Symmetry discovery → group ID → equivariant architecture |
@@ -314,7 +314,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[strategist-voice](skills/strategist-voice/SKILL.md)** — Apply the analyst-grade house style for long-form strategist reports: no em dashes, footnoted citations, opinion via phrasing.
 - **[markdown-to-pdf](skills/markdown-to-pdf/SKILL.md)** — Render a finished markdown report to PDF via pandoc and xelatex with analyst-style typography. *Requires `pandoc` and a LaTeX engine installed locally — see [Optional native dependencies](#optional-native-dependencies).*
 
-### Narrative architecture & craft (17)
+### Narrative architecture & craft (18)
 
 *Storycraft coaching in chat*
 
@@ -322,31 +322,31 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[story-arc-review](skills/story-arc-review/SKILL.md)** sketches how events change the action and what the reader knows. Explore pacing, crisis, resolution and aftermath.
 - **[narrative-viewpoint](skills/narrative-viewpoint/SKILL.md)** compares observers, grammatical person, stance, distance and the limits of the evidence.
 
-The toolkit behind [`narrative-architect`](agents/narrative-architect.md) and [`scenewright`](agents/scenewright.md). Built on Truby (structure), Hart (scene and line craft), and McPhee (arrangement), and hardened against the failure they share — a fluent model filling every empty slot whether the evidence supports it or not. Works when the protagonist is a person and when it is a system: a market, a protocol, an institution, a supply chain.
+The [coach](agents/storycraft-coach.md) helps you explore one question at a time. For a second opinion, ask the main conversation to share a specific question and the notes you choose with the [narrative architect](agents/narrative-architect.md) or [scenewright](agents/scenewright.md). You decide what to use.
 
-*Macro — deciding the shape:*
+*Choosing a structure*
 
-- **[narrative-evidence-ledger](skills/narrative-evidence-ledger/SKILL.md)** — Build the ledger before any structure is chosen. Frame lock, evidence classes, causal triage L1–L5, one-way finding→claim→beat promotion, and a DEAD column that keeps what the story is not.
-- **[narrative-form-triage](skills/narrative-form-triage/SKILL.md)** — The refusal gate. Six questions and a thirteen-structure table decide story, explanatory, gathering, or *do not narrate*. "This material has no story" is a passing verdict.
-- **[narrative-arc-mapping](skills/narrative-arc-mapping/SKILL.md)** — Truby's steps mapped onto evidence, with step-fit triage and the empty-slot protocol. Every slot filled is a defect, not a triumph.
-- **[narrative-opposition-web](skills/narrative-opposition-web/SKILL.md)** — Four-corner opposition, the best-possible-opponent audit, and the warrant rule that stops whoever lost being cast as the villain.
-- **[mcphee-structure-derivation](skills/mcphee-structure-derivation/SKILL.md)** — McPhee's coding-and-sorting pass: code every chunk, sort by chronology and by theme, resolve the disagreements, name the shape. Derives a structure when no dramatic engine exists; hands off to `writing-structure-planner`.
-- **[systemic-protagonist](skills/systemic-protagonist/SKILL.md)** — Render a market, protocol, or institution as a protagonist without faking agency. POSIWID character sheet, the agency ledger's four verb repairs, gateway proxies, climax by constraint violation.
+- **[narrative-evidence-ledger](skills/narrative-evidence-ledger/SKILL.md)** records what each source supports, where accounts disagree and which claims to leave out.
+- **[narrative-form-triage](skills/narrative-form-triage/SKILL.md)** asks whether the material supports a story, an explanation or more reporting.
+- **[narrative-arc-mapping](skills/narrative-arc-mapping/SKILL.md)** tests each proposed turn against the evidence. Leave a step open when the record cannot support it.
+- **[narrative-opposition-web](skills/narrative-opposition-web/SKILL.md)** compares what the people involved wanted and what stood in their way.
+- **[mcphee-structure-derivation](skills/mcphee-structure-derivation/SKILL.md)** compares chronological and thematic arrangements of your notes.
+- **[systemic-protagonist](skills/systemic-protagonist/SKILL.md)** traces how a market or institution changed and identifies who made the decisions.
 
-*Micro — executing it:*
+*Scenes and sentences*
 
-- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** — SCAM scene qualification with a provenance gate, scene floor and ceiling, the 1-of-20 detail cut. An unfillable slot demotes to summary rather than being invented.
-- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** — Rung tagging R1–R4, the middle-rung trap, and the honest ceiling. Grounds abstract prose in concrete examples from the source material.
-- **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** — Hart's nine Wordcraft passes in strict order with upward escalation, the claim-strength invariant, and a protected-hedge list so brevity never deletes the uncertainty.
-- **[reader-first-prose](skills/reader-first-prose/SKILL.md)** — Rewrites for a reader meeting the subject for the first time: introduce every term before use, ground or cut each metaphor, plain over clever, no em dash and no terse "X. Not Y." antithesis. Keeps inference marked as inference so the prose never out-claims its source.
-- **[term-interrogation](skills/term-interrogation/SKILL.md)** — Walks a finished document line by line, finds every word standing in for a concept, and unpacks each one recursively until it bottoms out in plain language. Targets the assumed-knowledge phrase ("moat", "flywheel", "at scale") that sounds ordinary while hiding the argument. Emits a term ledger and a plain-language glossary.
-- **[numbers-in-narrative](skills/numbers-in-narrative/SKILL.md)** — Land a quantity in a sentence without overstating it. Denominator lock, uncertainty routing, the likelihood/confidence lexicon, chart-beat contracts.
+- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** checks whether a scene can be reconstructed from reporting and what its details let a reader infer.
+- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow one household through a flood](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
+- **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** checks sentence choices while preserving uncertainty and attribution.
+- **[reader-first-prose](skills/reader-first-prose/SKILL.md)** identifies what needs explaining and where an image helps the reader understand a fact.
+- **[term-interrogation](skills/term-interrogation/SKILL.md)** asks what key terms mean in the document and where their meaning changes.
+- **[numbers-in-narrative](skills/numbers-in-narrative/SKILL.md)** checks units, comparisons and what a figure means for the people in the story.
 
-*Gates — used by both:*
+*Checking a formal plan or draft*
 
-- **[narrative-fidelity-audit](skills/narrative-fidelity-audit/SKILL.md)** — The bright lines an agent must refuse to cross, the interior-state provenance ladder, an LLM-specific fabrication scan, and the "how do you know?" pass at sentence, paragraph and passage level.
-- **[narrative-fallacy-guard](skills/narrative-fallacy-guard/SKILL.md)** — Stops a true set of facts becoming a false story. Retrospective slot audit, outcome-blind rewrite, inevitability audit, survivorship, proportion and omission. Labels and discloses; never deletes.
-- **[narrative-handoff-contract](skills/narrative-handoff-contract/SKILL.md)** — The machine-readable contract between the two agents, plus a validator that enforces it. Evidence arrays over values, ABSENT as a passing state, and an escalation object for sending defects back upward.
+- **[narrative-fidelity-audit](skills/narrative-fidelity-audit/SKILL.md)** traces claims, quotations and descriptions of private thoughts to sources.
+- **[narrative-fallacy-guard](skills/narrative-fallacy-guard/SKILL.md)** asks what was knowable at the time and what omitted evidence might change the interpretation.
+- **[narrative-handoff-contract](skills/narrative-handoff-contract/SKILL.md)** defines how the architect shares a validated plan with a writer and how to report missing evidence.
 
 ### Scientific & academic writing
 
@@ -836,5 +836,5 @@ Skills draw on established frameworks and practitioners:
 - **Research:** Jobs-to-be-done (Christensen), design of experiments (Box, Taguchi), user research (Torres, Ulwick)
 - **Decision-making:** Multi-criteria analysis, expected value, risk analysis
 - **Corporate finance:** Damodaran's valuation curriculum
-- **Writing:** Story structure (McKee, McPhee), clarity (Zinsser, Pinker, King), SUCCESs (Heath)
+- **Writing:** Narrative nonfiction (Jack Hart, [*Storycraft*](https://press.uchicago.edu/books/hart/)), story structure (McKee, McPhee), clarity (Zinsser, Pinker, King), SUCCESs (Heath)
 - **Culinary:** Technique (Pépin, Child, López-Alt), food science (McGee, Sharma), cultural cooking (Bourdain, Chang, Ottolenghi)
