@@ -22,33 +22,13 @@ Three-Pass Revision:
 
 **Before starting:** Review [Why Three Passes?](#why-three-passes) to understand the philosophy and [Complete Three-Pass Example](#complete-three-pass-example) to see full transformation from draft to polished prose.
 
-**IMPORTANT:** For each pass, analyze the ENTIRE draft first and output findings to an analysis file in the current directory, then read that file to make improvements. This ensures complete coverage of the document. These analysis files remain in the project for your review.
+Analyze the entire agreed draft or excerpt before each pass. Keep feedback in chat unless the writer authorizes files. For file work, consult the analysis files specified in `SKILL.md` in the agreed directory. Give findings only for a diagnosis. Apply changes only when asked to edit.
 
-**Pass 1: Cut clutter (analyze → improve)**
+1. Identify redundancy and what would disappear with each cut.
+2. Identify where a reader might misunderstand the action or who is speaking.
+3. Check pacing and emphasis. Preserve the writer’s deliberate choices.
 
-**Analysis phase:** Read ENTIRE draft. Create analysis file `writer-pass1-clutter-analysis.md` identifying ALL instances: adverbs (-ly words), qualifiers (very, really, quite), passive voice, weak verbs (is, are, was, were, has/have/had), throat-clearing phrases, clichés. Calculate word count and target 10-25% reduction.
-
-**Improvement phase:** Read analysis file. Work through ENTIRE draft making improvements: remove 70% of adverbs, delete qualifiers, convert passive to active, replace weak verbs with action verbs, eliminate throat-clearing, remove clichés. Verify 10-25% word count reduction. Ensure every remaining word earns its place.
-
-See [Pass 1: Cut Clutter](#pass-1-cut-clutter-zinsserking) for detailed examples and guidance.
-
-**Pass 2: Reduce cognitive load (analyze → improve)**
-
-**Analysis phase:** Read ENTIRE draft. Create analysis file `writer-pass2-cognitive-load-analysis.md` identifying ALL issues: garden-path sentences, buried topics, subject-verb-object separated >7 words, ambiguous pronouns, broken topic chains, sentences requiring re-reading.
-
-**Improvement phase:** Read analysis file. Work through ENTIRE draft making improvements: fix garden-paths, signal topic at start of each sentence, keep subject-verb-object close, clarify pronouns, repair topic chains, break overly complex sentences. Read aloud to verify no stumbles. Ensure first reading is correct reading.
-
-See [Pass 2: Reduce Cognitive Load](#pass-2-reduce-cognitive-load-pinker) for detailed examples and guidance.
-
-**Pass 3: Improve rhythm (analyze → improve)**
-
-**Analysis phase:** Read ENTIRE draft. Create analysis file `writer-pass3-rhythm-analysis.md` analyzing patterns: list sentence lengths for each paragraph, identify monotonous patterns (5+ similar-length in a row), list last word of each sentence marking weak endings, map gold-coin placement identifying gaps, note opportunities for ladder of abstraction (concrete → general → concrete), mark sections lacking variety.
-
-**Improvement phase:** Read analysis file. Work through ENTIRE draft making improvements: add short sentences for emphasis after longer ones, replace weak sentence endings with strong words, distribute gold-coin moments throughout (especially middle), apply ladder of abstraction, vary sentence lengths deliberately. Read aloud to verify flow. Assess variety: confirm good mix of short, medium, and long sentences.
-
-See [Pass 3: Improve Rhythm](#pass-3-improve-rhythm-clark) for detailed examples and guidance.
-
-See detailed examples and guidance in [Pass 3 section](#pass-3-improve-rhythm-clark).
+If you review a reading aloud, describe what you heard or what the writer reported. Otherwise record a silent review and leave the read-aloud check unassessed.
 
 ---
 
@@ -61,7 +41,7 @@ Trying to fix everything at once overwhelms your critical faculties. Each pass h
 2. **Pass 2: Reduce Cognitive Load** (Pinker) - Make it readable
 3. **Pass 3: Improve Rhythm** (Clark) - Make it flow
 
-**Note:** Message stickiness (Heath's SUCCESs model) is handled separately in resources/success-model.md
+For a separate review of what readers will remember, use `writing-stickiness`.
 
 ---
 
@@ -69,9 +49,7 @@ Trying to fix everything at once overwhelms your critical faculties. Each pass h
 
 ### Goal
 
-Cut 10-25% of the word count. King's formula: **2nd draft = 1st draft - 10-25%**
-
-This forces you to tighten sentences, remove tangents, and strengthen what remains.
+Remove wording that repeats an idea or obscures the action. The library’s 10–25% guideline can help with a wordy draft. A clear passage may need no cuts. Before deleting an image, ask what it contributes to the narrator’s voice, the reader’s understanding or the rhythm of the passage.
 
 ### What to Cut
 
@@ -79,27 +57,27 @@ This forces you to tighten sentences, remove tangents, and strengthen what remai
 
 **Before:** "He walked very slowly across the room."
 **After:** "He shuffled across the room."
-**Analysis:** "Shuffled" conveys slow walking more precisely than "walked very slowly."
+**Analysis.** Use “shuffled” only if the source documents that gait. Slow walking alone does not establish how he moved his feet.
 
 **Before:** "The data clearly shows that..."
 **After:** "The data shows that..."
-**Analysis:** If the data shows it, it's already clear. "Clearly" adds nothing.
+**Analysis.** Check whether the evidence supports the conclusion. An adverb cannot settle that question.
 
 **Before:** "She was extremely tired after the race."
 **After:** "She was exhausted after the race."
-**Analysis:** "Exhausted" is stronger than "extremely tired."
+**Analysis.** Use “exhausted” only if it matches the runner’s account. Preserve her exact words in a quotation.
 
 #### 2. Qualifiers
 
 **Before:** "This is somewhat concerning for our project."
 **After:** "This is concerning for our project."
-**Analysis:** Either it's concerning or it isn't. "Somewhat" hedges unnecessarily.
+**Analysis.** Check with the writer before strengthening a judgment. “Somewhat” may express a measured degree of concern.
 
 **Before:** "The results were quite impressive."
 **After:** "The results were impressive."
-**Analysis:** "Quite" dilutes impact.
+**Analysis.** “Quite” can express either restraint or enthusiasm. Cut it only if the degree of praise and the writer’s tone stay the same.
 
-**Qualifier words to eliminate:**
+**Qualifiers to examine**
 - very, really, quite, rather, somewhat, fairly
 - kind of, sort of, type of
 - just, actually, basically, essentially
@@ -108,11 +86,10 @@ This forces you to tighten sentences, remove tangents, and strengthen what remai
 
 **Before:** "The report was written by the committee."
 **After:** "The committee wrote the report."
-**Analysis:** Active voice is direct and clear. Actors act.
+**Analysis.** Lead with the committee when responsibility matters. Keep the report first if it is already the subject of the paragraph.
 
 **Before:** "Mistakes were made in the analysis."
-**After:** "We made mistakes in the analysis."
-**Analysis:** Passive voice obscures responsibility. Active voice is honest.
+**Analysis.** Identify who made the mistakes before assigning responsibility. Use “we” only if the writer belongs to the group and the record supports the claim.
 
 **Before:** "The system is being upgraded by our team."
 **After:** "Our team is upgrading the system."
@@ -126,7 +103,7 @@ This forces you to tighten sentences, remove tangents, and strengthen what remai
 
 **Before:** "The storm had an impact on our schedule."
 **After:** "The storm delayed our schedule."
-**Analysis:** "Had an impact on" is bureaucratic. "Delayed" is direct.
+**Analysis.** “Delayed” is accurate only if the schedule actually slipped.
 
 **Before:** "We will make a decision about the proposal."
 **After:** "We will decide about the proposal."
@@ -135,8 +112,8 @@ This forces you to tighten sentences, remove tangents, and strengthen what remai
 #### 5. Throat-Clearing
 
 **Before:** "It should be noted that there are several factors to consider in this situation."
-**After:** "We must consider several factors."
-**Analysis:** Cut the wind-up, get to the point.
+**After:** "There are several factors to consider in this situation."
+**Analysis.** Removing the introduction preserves the scope and avoids imposing an obligation on a new actor.
 
 **Before:** "In my personal opinion, I believe that..."
 **After:** "I believe that..."
@@ -148,17 +125,11 @@ This forces you to tighten sentences, remove tangents, and strengthen what remai
 
 ### Complete Example: Pass 1
 
-**Before (86 words):**
-"In my opinion, the project that we have been working on is extremely important and really deserves to be given our full attention. There are several factors that need to be very carefully considered. The budget was exceeded by nearly 20%, which is quite concerning. Actually, this kind of overrun has been seen before in similar projects. It is basically essential that we really focus on getting things back on track as quickly as possible."
+**Original** “In my personal opinion, I believe the fact that the project is nearly 20% over budget is somewhat concerning.”
 
-**After (44 words - 49% reduction):**
-"This project is important and deserves our full attention. We must consider several factors. The budget exceeded 20% - concerning. Similar projects show this pattern. We must get back on track quickly."
+**Edited** “I find it somewhat concerning that the project is nearly 20% over budget.”
 
-**What Changed:**
-- Removed: "In my opinion," "that we have been working on," "extremely," "really," "kind of," "basically," "actually," "as quickly as possible"
-- Changed passive to active: "was exceeded by" → "exceeded"
-- Replaced weak constructions: "There are several factors that need to be considered" → "We must consider several factors"
-- Simplified: "essential that we really focus on getting things" → "must get"
+The shorter version preserves the identity of the speaker, the approximate overrun and the degree of concern.
 
 ---
 
@@ -192,11 +163,11 @@ Garden-path sentences temporarily mislead readers, forcing them to backtrack and
 Lead with what the sentence is about. Don't bury the topic.
 
 **Buried topic:** "In the report that was submitted yesterday by the research team, several critical issues were identified."
-**Topic early:** "The research team identified several critical issues in yesterday's report."
-**Analysis:** "Research team" is the topic - lead with it.
+**Topic early:** "The report the research team submitted yesterday identifies several critical issues."
+**Analysis.** Lead with the report. The record tells us who submitted it but leaves open who discovered the issues.
 
 **Buried topic:** "Among the many factors contributing to the project's success, effective communication stands out."
-**Topic early:** "Effective communication contributed most to the project's success."
+**Topic early:** "Effective communication stands out among the factors behind the project's success."
 **Analysis:** Get to "effective communication" immediately.
 
 #### 3. Keep Subject-Verb-Object Close
@@ -208,7 +179,7 @@ Don't insert long clauses between key sentence elements.
 **Analysis:** Breaking into two sentences keeps elements close.
 
 **Distant:** "The developer who had been working on the feature for weeks despite numerous setbacks completed it."
-**Close:** "The developer completed the feature. She had worked on it for weeks despite setbacks."
+**Close:** "The developer completed the feature after weeks of work despite numerous setbacks."
 **Analysis:** Subject-verb separation causes cognitive load.
 
 #### 4. Ensure Pronoun Clarity
@@ -216,39 +187,31 @@ Don't insert long clauses between key sentence elements.
 Make sure every pronoun has one clear antecedent.
 
 **Ambiguous:** "John told Mark that he needed to revise his proposal."
-**Clear:** "John told Mark, 'You need to revise your proposal.'"
-**Or:** "John told Mark to revise the proposal."
-**Analysis:** "He" and "his" could refer to either John or Mark.
+**Analysis.** Ask who must revise whose proposal. Check the source before clarifying either pronoun. Only a record of the exact words supports a direct quotation.
 
 **Ambiguous:** "The team reviewed the code and the documentation. It had several errors."
 **Clear:** "The team reviewed the code and the documentation. The code had several errors."
-**Analysis:** "It" is ambiguous - what had errors?
+**Analysis.** Use this revision only if the source identifies the code as the problem.
 
 #### 5. Map Topic Chains
 
 Ensure each sentence connects to the previous one. Readers follow topics through a piece.
 
 **Broken chain:**
-"Mozart was a prolific composer. Austria produced many famous musicians. The classical period saw great innovation."
+"A school bought six violins. The cases were waterproof. The violins came with cases."
 
 **Coherent chain:**
-"Mozart was a prolific composer. His works span every genre of his time. The operas, particularly, show his genius."
+"A school bought six violins. The violins came with cases. The cases were waterproof."
 
-**Analysis:** Second version maintains topic: Mozart → His works → The operas
+**Analysis.** Reordering the same facts introduces the cases before describing them.
 
 ### Complete Example: Pass 2
 
-**Before (after Pass 1):**
-"This project is important and deserves our full attention. We must consider several factors. The budget exceeded 20% - concerning. Similar projects show this pattern. We must get back on track quickly."
+**After Pass 1** “I find it somewhat concerning that the project is nearly 20% over budget.”
 
-**After Pass 2 (improved readability):**
-"This project deserves our full attention. Three factors require consideration: budget, timeline, and quality. Our budget exceeded 20% - a concerning pattern shown in similar projects. We must get back on track."
+**After Pass 2** “The project is nearly 20% over budget. I find that somewhat concerning.”
 
-**What Changed:**
-- Topic signaling: Made each sentence topic clear
-- Concrete details: "Three factors" more specific than "several"
-- Coherence: Connected "budget" across sentences
-- Combined last two sentences for better flow
+The split gives readers the figure before the writer’s reaction. Keep the original order if the reaction matters most.
 
 ---
 
@@ -256,109 +219,65 @@ Ensure each sentence connects to the previous one. Readers follow topics through
 
 ### Goal
 
-Create engaging flow through sentence variety. Add gold-coin moments. End sentences with strong words.
+Listen for the pace of the passage and where the reader’s attention settles. Variation can signal a change, while repetition can hold attention on a pattern.
 
 ### Techniques
 
 #### 1. Vary Sentence Length
 
-Monotonous rhythm disengages readers. Mix short, medium, and long sentences.
-
-**Monotonous (all ~15 words):**
-"The team completed the project on schedule. The results exceeded our expectations significantly. We learned valuable lessons from the experience. Our clients expressed satisfaction with the outcome."
-
-**Varied:**
-"The team completed the project on schedule. The results exceeded our expectations. We learned valuable lessons - about collaboration, about time management, about quality. Our clients were delighted."
-
-**Analysis:** Added a very short sentence ("The results exceeded our expectations"), a longer complex sentence, and ended with impact.
+In a hypothetical meeting record, “Ana voted yes. Mo voted no.” gives the decisions equal emphasis. Changing one sentence merely to vary length would shift that balance.
 
 #### 2. Power of the Short Sentence
 
-After several longer sentences, a short one creates emphasis.
-
-**Example:**
-"We reviewed the data carefully, analyzing trends over the past five years and comparing our performance to industry benchmarks. We consulted experts. We ran simulations. The conclusion was inescapable: we needed to pivot our strategy immediately."
-
-**Analysis:** "We consulted experts. We ran simulations." - short sentences build momentum toward the conclusion.
+A short sentence after a longer one can give a single choice more emphasis. Check the [project example](#complete-example-pass-3) for a case where a change in pace also affects the tone.
 
 #### 3. End Sentences with Strong Words
 
-The last word carries weight.
+Consider the effect of the last word in context.
 
-**Weak ending:** "This is something we should think about carefully."
-**Strong ending:** "This demands careful thought."
-**Analysis:** Ends with the noun "thought" (strong) vs. adverb "carefully" (weak).
+- “The storm was approaching rapidly.” Cutting “rapidly” would lose the observation about speed.
+- “Revenue increased significantly last quarter.” Check what “significantly” means in the source. A statistical finding alone cannot support a more vivid claim about the size of the increase.
 
-**Weak ending:** "The storm was approaching rapidly."
-**Strong ending:** "The storm approached."
-**Analysis:** "Approached" is stronger than "rapidly."
+#### 4. Details and images
 
-**Weak ending:** "Revenue increased significantly last quarter."
-**Strong ending:** "Last quarter, revenue soared."
-**Analysis:** "Soared" is more vivid than "increased significantly."
+Consider what a quotation, surprising fact or metaphor contributes where it appears. If the opening contains every vivid detail, check whether one would help readers understand a turn in the middle. Preserve the timing of events.
 
-#### 4. Gold-Coin Moments
-
-Place rewards throughout to keep readers engaged.
-
-**Gold coins include:**
-- Surprising facts
-- Good quotes
-- Vivid examples
-- Humor
-- Beautiful metaphors
-- Fresh insights
-- Anecdotes
-- Intriguing details
-
-**Strategy:** Don't front-load all your best material. Distribute it evenly, especially in the middle section.
-
-**Example:**
-Instead of: [All good examples in opening paragraph]
-Better: Opening example → mid-section surprising fact → closing anecdote
+Suppose a narrator describes a vacant seat after a funeral as a hole in the room. The image may convey grief after the reader already knows who is absent. Ask whose grief the account can support. A narrator’s impression cannot tell us what everyone else in the room felt.
 
 #### 5. Ladder of Abstraction
 
-Move between concrete and general: concrete → general → concrete
-
-**Example:**
-"She drove a battered 2015 Subaru Outback [concrete], one of those reliable station wagons that just keep going [general]. Her particular car had 180,000 miles and a dent in the rear bumper shaped like Texas [concrete]."
+When moving from an incident to a pattern, check the broader claim against a source covering the group and period in question. Return to a particular detail the wider evidence helps readers interpret.
 
 ### Complete Example: Pass 3
 
-**Before (after Pass 2):**
-"This project deserves our full attention. Three factors require consideration: budget, timeline, and quality. Our budget exceeded 20% - a concerning pattern shown in similar projects. We must get back on track."
+**After Pass 2** “The project is nearly 20% over budget. I find that somewhat concerning.”
 
-**After Pass 3 (improved rhythm):**
-"This project deserves our full attention. Why? Three factors: budget, timeline, and quality. Our budget exceeded 20%. Similar projects show this pattern. The Acme redesign? Over budget. The Phoenix rollout? Same story. We must get back on track immediately."
-
-**What Changed:**
-- Added very short sentence: "Why?"
-- Added concrete examples (gold coins): "Acme redesign" and "Phoenix rollout"
-- Varied sentence length deliberately
-- Ended with strong word: "immediately"
-- Created rhythm: medium, short, medium, short, short, short, medium
+The short second sentence may sound understated or ironic. If the writer wants a measured assessment, check whether that pause helps before changing it. Keeping the sentence intact is a valid decision.
 
 ---
 
 ## Complete Three-Pass Example
 
-**Original (250 words):**
-"It has come to our attention that there are several significant issues that need to be addressed regarding the software development project that our team has been working on for the past several months. The project timeline has been considerably extended beyond what was originally planned, and we are currently experiencing budget overruns that are quite substantial and concerning. In my personal opinion, based on my experience with similar projects, I really think that we need to very carefully reconsider our approach and make some important changes to how we're managing things going forward. There are basically three main areas where improvements could potentially be made. First of all, the communication between the various teams involved in the project has been somewhat lacking and could definitely be improved significantly. Secondly, the scope of the project seems to have expanded quite a bit from what was initially agreed upon, which has obviously had an impact on both our timeline and our budget. Thirdly, and perhaps most importantly in my view, we haven't been doing a very good job of tracking our progress and identifying problems early enough to actually do something about them before they become major issues. If we want to successfully complete this project and deliver results that meet our stakeholders' expectations, we really need to take immediate action to address these concerns and get things back on track."
+This invented example assumes the writer wants an edit. Count words separated by spaces.
 
-**After Pass 1 - Cut Clutter (155 words, 38% reduction):**
-"Several significant issues need attention regarding our software development project. The timeline extended beyond our plan, and budget overruns are substantial. We must reconsider our approach and change how we manage the project. Three areas need improvement. First, communication between teams is lacking. Second, scope expanded from our initial agreement, impacting timeline and budget. Third, we haven't tracked progress effectively or identified problems early. We need to complete this project successfully and deliver results that meet stakeholder expectations. We must take immediate action."
+**Original, 35 words**
 
-**After Pass 2 - Reduce Cognitive Load (145 words):**
-"Our software development project faces significant issues. The timeline extended beyond plan. Budget overruns are substantial. We must change our approach. Three areas need improvement. First, team communication is lacking. Teams don't share updates or coordinate effectively. Second, scope expanded from our initial agreement. New features keep appearing. Third, we fail to track progress. Problems grow until they're crises. Our stakeholders expect results. We must act now. How? Three steps: establish daily standups, freeze scope immediately, and implement weekly progress tracking. Other teams tried this. The Phoenix project recovered using these exact steps. They delivered on time and 5% under budget. We can too."
+> While Ana drove the trucks kept passing us. I made a record of every single one by drawing a vertical line in my notebook for each truck. My page was a picket fence by dusk.
 
-**After Pass 3 - Improve Rhythm (142 words):**
-"Our software development project is failing. The timeline? Blown. The budget? 30% over. We must change our approach. Why? Three problems. First, teams don't communicate. Updates are rare. Coordination is nonexistent. Second, scope keeps expanding. New features appear weekly. No one says no. Third, we don't track progress. Small problems become crises. How do we fix this? Three steps: daily standups, frozen scope, and weekly tracking. Sound simple? It is. Sound effective? Ask the Phoenix team. They faced the same problems last year - 25% over budget, three months late. They implemented these three steps. Result? Delivered on time, 5% under budget. We can do this."
+**Pass 1, 27 words**
 
-**Summary:**
-- Words: 250 → 142 (43% reduction)
-- Reading ease: Improved significantly
-- Sentence variety: Added short punchy sentences
-- Impact: Message is now clearer, more engaging, and flows better
+> While Ana drove the trucks kept passing us. I drew a vertical line in my notebook for each truck. My page was a picket fence by dusk.
 
-**Note:** For message stickiness enhancement (SUCCESs model), see resources/success-model.md
+Removing the repeated description of keeping a record saves eight words, about 23%. Keep the fence. It lets readers see how the marks accumulate on the page. It supplies no exact traffic count.
+
+**Pass 2, 27 words**
+
+> While Ana drove, the trucks kept passing us. I drew a vertical line in my notebook for each truck. My page was a picket fence by dusk.
+
+The comma prevents a momentary misreading that Ana drove the trucks.
+
+**Pass 3, 27 words**
+
+> While Ana drove, the trucks kept passing us. I drew a vertical line in my notebook for each truck. By dusk my page was a picket fence.
+
+Moving the time to the start of the last sentence leaves readers with the shape of the marks. The comparison is the narrator’s. Attributing it to Ana would need her account.
