@@ -1,6 +1,6 @@
 # Using the agents in Codex
 
-The 85 roles in `agents/` have native counterparts in `.codex/agents/`, with the
+The 86 roles in `agents/` have native counterparts in `.codex/agents/`, with the
 same names and skill dependencies. Claude keeps its Markdown definitions; Codex
 uses standalone TOML files with `name`, `description`, and
 `developer_instructions`. These are custom subagents, separate from repository

@@ -1,10 +1,10 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-270-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-271-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **270 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **271 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
 
-The same 85 roles also have native **Codex** definitions in `.codex/agents/`.
+The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
 for project/personal setup, conversational use, delegation, and runtime differences.
 
@@ -38,6 +38,7 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Run my household finances from PDF statements (drop in, briefing + dashboard out) | [`household-cfo`](agents/household-cfo.md) + 8 household specialists |
 | Write a paper / grant / recommendation letter | [`scientific-writing-editor`](agents/scientific-writing-editor.md) |
 | Improve any piece of writing (blog, memo, essay) | [`writing-assistant`](agents/writing-assistant.md) |
+| Explore a true story while writing it yourself | [`storycraft-coach`](agents/storycraft-coach.md) |
 | Turn a pile of research into structured long-form nonfiction (find the shape, then write it) | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md), with [`writing-assistant`](agents/writing-assistant.md) |
 | Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
 | Design a dashboard, viz, or UI grounded in cognition | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
@@ -58,6 +59,7 @@ flowchart LR
     U([What do you need?]) --> D{Task}
     D -->|Value / analyze a company| CA[valuation-orchestrator<br/>+ 14 finance specialists]
     D -->|Analyze a product| PS[product-strategist]
+    D -->|Explore a story| SC[storycraft-coach]
     D -->|Write something| WA[writing-assistant<br/>scientific-writing-editor]
     D -->|Structure + write research| NA[narrative-architect<br/>scenewright]
     D -->|Forecast / decide| SF[superforecaster]
@@ -73,7 +75,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(270 skills)]
+    CA & PS & WA & SC & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(271 skills)]
     SK --> S
 ```
 
@@ -87,6 +89,7 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 
 | Agent | Domain |
 |---|---|
+| [**storycraft-coach**](agents/storycraft-coach.md) | Explore one decision at a time. The writer chooses and writes. |
 | [**writing-assistant**](agents/writing-assistant.md) | Any writing task — structure, revision, stickiness, pre-publish gate |
 | [**scientific-writing-editor**](agents/scientific-writing-editor.md) | Manuscripts, grants, letters, reviewer responses, career docs |
 | [**narrative-architect**](agents/narrative-architect.md) | Researched corpus → validated narrative architecture. Evidence ledger, form triage, designing principle, opposition web, beat map. Selects the structure (or reports that the material has none) and never drafts |
@@ -201,7 +204,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**270 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**271 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -297,7 +300,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 </details>
 
 <details>
-<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (30 skills)</summary>
+<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (31 skills)</summary>
 
 ### General writing
 
@@ -311,7 +314,11 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[strategist-voice](skills/strategist-voice/SKILL.md)** — Apply the analyst-grade house style for long-form strategist reports: no em dashes, footnoted citations, opinion via phrasing.
 - **[markdown-to-pdf](skills/markdown-to-pdf/SKILL.md)** — Render a finished markdown report to PDF via pandoc and xelatex with analyst-style typography. *Requires `pandoc` and a LaTeX engine installed locally — see [Optional native dependencies](#optional-native-dependencies).*
 
-### Narrative architecture & craft (14)
+### Narrative architecture & craft (15)
+
+*Storycraft coaching in chat*
+
+- **[story-discovery](skills/story-discovery/SKILL.md)** helps you choose a protagonist, trace a complication and consider what readers may take away.
 
 The toolkit behind [`narrative-architect`](agents/narrative-architect.md) and [`scenewright`](agents/scenewright.md). Built on Truby (structure), Hart (scene and line craft), and McPhee (arrangement), and hardened against the failure they share — a fluent model filling every empty slot whether the evidence supports it or not. Works when the protagonist is a person and when it is a system: a market, a protocol, an institution, a supply chain.
 
@@ -676,7 +683,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 270 skills and 85 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 271 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
@@ -717,6 +724,8 @@ These commands copy supporting resources with each skill and replace files with 
 The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
+
+For **Storycraft** coaching, give the coach an incident or a question. Try “Help me decide whose experience to follow. Ask one question at a time and leave the writing to me.” In Claude Code, start with `claude --agent thinking-frameworks-skills:storycraft-coach` or `claude --agent storycraft-coach` for a manual install. In Codex, ask the main chat to use `storycraft-coach` and relay its question. A delegated coach returns one turn to the caller. Keep the conversation there and pass the writer’s answer back.
 
 Describe your task and Claude can select a skill or delegate to an agent. To select one explicitly, use the name for your installation method:
 
