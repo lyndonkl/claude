@@ -38,11 +38,9 @@ Stickiness Enhancement:
 
 **Before starting:** Review [resources/success-model.md](resources/success-model.md) for the complete SUCCESs framework with all 6 principles, stickiness scorecard, and before/after examples.
 
-Analyze the entire document first and output findings to an analysis file in the current directory, then read that file to make improvements. This ensures complete coverage.
-
 **Step 1: Analyze against SUCCESs framework**
 
-Step 1.1: Read entire draft. For file-based work, save the review as `writer-stickiness-analysis.md`. Assess the draft against all 6 SUCCESs principles:
+Step 1.1: Read the entire draft. Keep the review in chat unless the writer requests a file. If authorized, save it as `writer-stickiness-analysis.md`. Assess the draft against all 6 SUCCESs principles:
 
 - **Simple** (0-3): Identify core message in 12 words or fewer. List competing messages. Rate clarity and focus.
 - **Unexpected** (0-3): Identify surprise elements or curiosity gaps. Note where expectations could be violated. Rate attention-getting power.

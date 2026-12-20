@@ -38,7 +38,7 @@ Three-Pass Revision:
 
 **Before starting:** Review [resources/revision-guide.md](resources/revision-guide.md) for the complete three-pass system with examples and the full transformation demonstration.
 
-Analyze the requested draft or excerpt before each pass. Keep chat-only analysis in the response. For authorized file work, save the named analysis files in the agreed directory and consult them before editing. The filenames below apply only to file-based work. For diagnosis alone, report the observation and proposed change for each pass. Skip editing and report any unperformed checks. Follow this scope throughout.
+Analyze the requested draft or excerpt before each pass. Keep analysis in chat unless the writer explicitly requests analysis files. Permission to edit the draft covers only the requested text. If analysis files are requested, use the filenames below in the agreed directory and consult them before editing. For diagnosis alone, report the observation and proposed change for each pass. Skip editing and report any unperformed checks. Follow this scope throughout.
 
 ### Pass 1: Cut Clutter (Zinsser/King)
 
