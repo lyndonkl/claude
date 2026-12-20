@@ -1,8 +1,10 @@
 ---
 name: translation-reframing-audience-shift
-description: Adapts content for different audiences while preserving core accuracy, changing tone, depth, emphasis, and framing to match audience expertise and goals. Use when technical content needs business framing, strategic vision needs tactical translation, expert knowledge needs simplification, formal content needs casual tone, long-form needs summarization, internal content needs external framing, or cross-cultural adaptation is needed. Use when user mentions "explain to", "reframe for", "translate for [audience]", "adapt for [executives/engineers/customers]", or "same content, different audience".
+description: Adapts an existing message for new readers while preserving its claims. Use to change tone, technical depth, emphasis, length or cultural framing when the source and intended audience are known.
 ---
 # Translation, Reframing & Audience Shift
+
+For “reframe this for executives” or “explain the same decision to engineers and customers,” start from the supplied message. If the writer has raw findings and still needs to decide what to say, use `communication-storytelling`.
 
 ## Workflow
 
@@ -35,7 +37,7 @@ Self-assess using [resources/evaluators/rubric_translation_reframing_audience_sh
 
 **Step 5: Refine and deliver**
 
-Create `translation-reframing-audience-shift.md` with source, target audience, translated content, and translation rationale. See [Delivery Format](#delivery-format).
+Return the requested version in chat. Use the [delivery format](#delivery-format) for a full comparison of the source, intended audience, result and rationale. Save a file only on explicit request and within the permitted directory. Use the requested name or `translation-reframing-audience-shift.md`. If the destination is occupied, ask for a new path. Read back the new file before reporting its location. Leave sending to the writer.
 
 ---
 
@@ -183,7 +185,7 @@ Before finalizing, check:
 
 ## Delivery Format
 
-Create `translation-reframing-audience-shift.md` with:
+For a full comparison, include the following sections in the reply or requested file.
 
 **1. Source Analysis**
 - Original audience: [Expertise, goals, context]

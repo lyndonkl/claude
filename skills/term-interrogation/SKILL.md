@@ -1,6 +1,6 @@
 ---
 name: term-interrogation
-description: Walks a finished document line by line, finds every word and phrase standing in for a concept, and breaks each one down until a reader with no background can follow it. Targets the assumed-knowledge phrase, the kind that sounds ordinary while hiding everything that matters ("moat", "flywheel", "product-market fit", "at scale"), not merely the rare word. Explains each term where it is used, then re-reads its own explanation and unpacks any new term that explanation introduced, repeating until every word bottoms out in ordinary language. Produces a term ledger recording what was flagged, how it was handled, where each explanation came from, and how many passes it took. Use after drafting any report, explainer or analysis for a non-expert audience, or when asked to explain something from first principles, assume the reader knows nothing, cross-question the jargon, define every term, or make a document readable by a beginner.
+description: Checks a finished draft for terms a beginner might misunderstand. Use for a line-by-line explanation of jargon and hidden assumptions. Rechecks each explanation and records the result in a term ledger.
 ---
 
 # Term interrogation
@@ -17,6 +17,8 @@ competitors cannot take these customers away, and that argument was never made.
 This skill finds those words and makes them explain themselves.
 
 ## What this skill is for, and what it is not
+
+Use this pass for a report, explainer or analysis when a reader asks to “define every term” or “explain this from first principles.”
 
 It runs **after** a draft exists. It is an audit and repair pass over finished prose, not a
 drafting style.

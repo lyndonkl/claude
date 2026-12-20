@@ -1,6 +1,6 @@
 ---
 name: career-document-architect
-description: Guides the creation of career documents for academic advancement including research statements, teaching statements, diversity statements, CVs, and biosketches. Combines strategic positioning, narrative coherence, and institutional alignment with authentic representation of contributions and vision. Use when writing or reviewing faculty applications, fellowship statements, promotion packages, award applications, or when user mentions research statement, teaching philosophy, diversity statement, biosketch, academic CV, or career narrative.
+description: Drafts or reviews academic research, teaching and diversity statements, CVs and biosketches against the application requirements. Use for faculty positions, fellowships, promotion or awards.
 ---
 
 # Career Document Architect

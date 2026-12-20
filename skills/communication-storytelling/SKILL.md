@@ -1,6 +1,6 @@
 ---
 name: communication-storytelling
-description: Transforms analysis, data, and complex information into clear, persuasive narratives tailored to specific audiences — executives, customers, investors, or non-technical stakeholders. Provides story structures (Hero's Journey, Problem-Solution-Benefit, Situation-Complication-Resolution) and audience adaptation techniques. Use when presenting findings, explaining technical concepts to non-technical audiences, writing announcements, or when user mentions "write this for", "explain to", "present findings", "make this compelling", or "audience is".
+description: Builds a clear message from findings, data or technical material. Use when a presentation, announcement or update needs a central point, supporting evidence and a next step for its audience.
 ---
 
 # Communication Storytelling
@@ -14,6 +14,8 @@ description: Transforms analysis, data, and complex information into clear, pers
 - [Quick Reference](#quick-reference)
 
 ## Overview
+
+For “present these findings” or “explain this to a customer,” identify what the audience needs to understand or decide. If the writer already has a complete message and only needs to adapt it for different readers, use `translation-reframing-audience-shift`.
 
 This skill crafts compelling stories using a structured framework: (1) Headline — single clear statement capturing the essence, (2) Key Points — 3-5 supporting ideas with logical flow, (3) Proof — evidence, data, examples that substantiate, (4) Call-to-Action — what audience should think, feel, or do.
 
@@ -44,19 +46,26 @@ Ask user for the message (analysis, data, information to communicate), audience 
 
 **Step 2: Choose appropriate narrative structure**
 
-For standard communications (announcements, updates, presentations) → Use [resources/template.md](resources/template.md) quick template. For complex multi-stakeholder communications requiring different versions → Study [resources/methodology.md](resources/methodology.md) for audience segmentation and narrative adaptation techniques. To see what good looks like → Review [resources/examples/](resources/examples/).
+Start with the [template](resources/template.md) for announcements, updates or presentations. For several audiences, use the [methodology](resources/methodology.md) to decide which details each group needs. For a worked example, choose the [product launch](resources/examples/product-launch-announcement.md) or [incident postmortem](resources/examples/technical-incident-postmortem.md).
 
 **Step 3: Craft the narrative**
 
-Create `communication-storytelling.md` with: (1) Compelling headline that captures essence in one sentence, (2) 3-5 key points arranged in logical flow (chronological, problem-solution, importance-ranked), (3) Concrete proof for each point (data, examples, quotes, stories), (4) Clear call-to-action stating what audience should do next. Use storytelling techniques: specificity over generality, show don't tell, human stories over abstract concepts, tension/resolution arcs. See [Story Structure](#story-structure) for narrative patterns.
+Write a one-sentence headline, then arrange three to five points by time,
+importance or problem and solution. Support each point with the supplied
+data, examples or quotations. When the material includes a personal account,
+use a specific action and its consequences to show what was at stake.
+Explain what the audience should do next.
+Choose a [story structure](#story-structure) that fits the evidence.
 
 **Step 4: Validate quality and clarity**
 
-Self-assess using [resources/evaluators/rubric_communication_storytelling.json](resources/evaluators/rubric_communication_storytelling.json). Check: headline is clear and compelling, key points are distinct and well-supported, proof is concrete and relevant, flow is logical, tone matches audience, jargon is appropriate for expertise level, call-to-action is clear and achievable, length matches time constraints. Read aloud to test clarity. Test with "so what?" question—does each point answer why audience should care? Minimum standard: Average score ≥ 3.5 before delivering.
+Self-assess using [resources/evaluators/rubric_communication_storytelling.json](resources/evaluators/rubric_communication_storytelling.json). Check: headline is clear and compelling, key points are distinct and well-supported, proof is concrete and relevant, flow is logical, tone matches audience, jargon is appropriate for expertise level, call-to-action is clear and achievable, length matches time constraints. Use a recording or the writer’s account for a read-aloud test. Mark it unassessed if neither is available. Test with "so what?" question—does each point answer why audience should care? Minimum standard: Average score ≥ 3.5 before delivering.
 
 **Step 5: Deliver and adapt**
 
-Present the completed `communication-storytelling.md` file. Highlight how narrative addresses audience's key concerns. Note storytelling techniques used (data humanized, tension-resolution, specificity). If user has feedback or needs adaptations for different audiences, use [resources/methodology.md](resources/methodology.md) for multi-version strategy.
+Return the message in chat. Save a file only on explicit request and within the permitted directory. Use the requested name or `communication-storytelling.md`. If the destination is occupied, ask for a new path. Read back the new file before reporting its location. Leave sending to the writer.
+
+Highlight how narrative addresses audience's key concerns. Note storytelling techniques used (data humanized, tension-resolution, specificity). If user has feedback or needs adaptations for different audiences, use [resources/methodology.md](resources/methodology.md) for multi-version strategy.
 
 ## Story Structure
 
@@ -162,12 +171,13 @@ Present the completed `communication-storytelling.md` file. Highlight how narrat
 **Resources:**
 - **[resources/template.md](resources/template.md)** - Quick-start template with headline, key points, proof structure
 - **[resources/methodology.md](resources/methodology.md)** - Advanced techniques for multi-stakeholder communications, narrative frameworks, persuasion principles
-- **[resources/examples/](resources/examples/)** - Worked examples showing different story structures and audiences
+- [Product launch announcement](resources/examples/product-launch-announcement.md) shows how to move from a customer’s current problem to the benefit of a new feature and the next step.
+- [Technical incident postmortem](resources/examples/technical-incident-postmortem.md) shows how to explain an outage, its impact and prevention to executives.
 - **[resources/evaluators/rubric_communication_storytelling.json](resources/evaluators/rubric_communication_storytelling.json)** - 10-criteria quality rubric with audience-based thresholds
 
 **When to use which resource:**
 - Standard communication → Start with template.md
 - Multiple audiences for same message → Study methodology.md multi-version strategy
 - Complex persuasion (board pitch, investor update) → Study methodology.md persuasion frameworks
-- Unsure what good looks like → Review examples/ for your scenario
+- For an example, choose the launch for customer benefits or the postmortem for accountability.
 - Before delivering → Validate with rubric (score ≥ 3.5 required)

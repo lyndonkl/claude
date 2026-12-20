@@ -1,6 +1,6 @@
 ---
 name: spoken-draft-cleanup
-description: Turns a raw dictation transcript into a clean, editable draft while preserving the writer's voice and form exactly. MECHANICAL ONLY — removes fillers and false starts, restores sentence-boundary punctuation and paragraph breaks, and FLAGS likely transcription errors as questions rather than silently fixing them. It does NOT restructure, restyle, reword, or improve. Produces the cleaned draft plus a cleanup log of every change and every flag. This is the strict intake bridge from "speak out my article" to an editable draft, run before the advisory-edit passes. Use when cleaning a dictation/voice transcript, prepping a spoken draft for editing, or doing transcript intake. Trigger keywords — clean up transcript, dictation cleanup, spoken draft, transcript intake, remove fillers, flag transcription errors.
+description: Cleans a raw dictation transcript before editing. Use for mechanical cleanup of fillers, false starts, punctuation and paragraph breaks. Preserves wording, flags uncertain terms and logs every change.
 ---
 
 # Spoken-draft cleanup
