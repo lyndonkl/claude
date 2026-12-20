@@ -42,7 +42,7 @@ Analyze the requested draft or excerpt before each pass. Keep chat-only analysis
 
 **Goal.** Remove words that repeat an idea or obscure the action.
 
-Step 1.1 - Analysis: Read entire draft. Create analysis file `writer-pass1-clutter-analysis.md` identifying all instances of: adverbs (-ly words), qualifiers (very, really, quite, somewhat), passive voice, weak verbs (is, are, was, were, has/have/had), throat-clearing phrases, and cliches. Calculate word count and set target for 10-25% reduction.
+Step 1.1 - Analysis: Read the requested draft or excerpt. Record findings in `writer-pass1-clutter-analysis.md` identifying all instances of: adverbs (-ly words), qualifiers (very, really, quite, somewhat), passive voice, weak verbs (is, are, was, were, has/have/had), throat-clearing phrases, and cliches. Calculate word count and set target for 10-25% reduction.
 
 Step 1.2 - Improvement: Review the findings before editing. Replace ornamental comparisons with the direct meaning, remove unnecessary modifiers and name the actor where the record permits it. The usual targets of cutting 10–25% of words and 70% of adverbs are secondary to accuracy and voice. Preserve qualifications such as “approximately” and “reportedly”. Compare the result with the original and explain any missed target.
 
@@ -52,9 +52,9 @@ See [resources/revision-guide.md - Pass 1](resources/revision-guide.md#pass-1-cu
 
 **Goal.** Help first-time readers understand each sentence on the first reading.
 
-Step 2.1 - Analysis: Read entire draft. Create analysis file `writer-pass2-cognitive-load-analysis.md` identifying all issues: garden-path sentences (temporarily mislead readers), buried topics, subject-verb-object separated by more than 7 words, ambiguous pronouns, broken topic chains, sentences requiring re-reading.
+Step 2.1 - Analysis: Read the requested draft or excerpt. Record findings in `writer-pass2-cognitive-load-analysis.md` identifying all issues: garden-path sentences (temporarily mislead readers), buried topics, subject-verb-object separated by more than 7 words, ambiguous pronouns, broken topic chains, sentences requiring re-reading.
 
-Step 2.2 - Improvement: Read analysis file. Work through entire draft: fix garden-path sentences, signal topic at start of each sentence, keep subject-verb-object close, clarify pronouns, repair topic chains, break overly complex sentences. Read aloud to verify no stumbles.
+Step 2.2 - Improvement: Use the analysis to revise only the agreed text: fix garden-path sentences, signal topic at start of each sentence, keep subject-verb-object close, clarify pronouns, repair topic chains, break overly complex sentences. Check the transitions aloud if possible. Otherwise report a silent review and leave the read-aloud check unassessed.
 
 See [resources/revision-guide.md - Pass 2](resources/revision-guide.md#pass-2-reduce-cognitive-load-pinker) for detailed examples.
 
@@ -84,9 +84,9 @@ Validate using [resources/evaluators/rubric_revision.json](resources/evaluators/
 
 1. **Preserve meaning**: Keep the author's intended meaning intact while cutting or restructuring
 2. **Analyze before improving**: Record findings first and keep them in the requested medium.
-3. **Complete coverage**: Analyze the entire draft in each pass, not just the first few paragraphs
+3. **Complete coverage**: Cover the entire agreed draft or excerpt in each pass.
 4. **Measure reduction**: Track actual word count reduction in Pass 1 (target 10-25%)
-5. **Read aloud**: After Passes 2 and 3, verify by reading aloud for stumbles and rhythm
+5. **Read aloud**: After passes 2 and 3, report any actual read-aloud test separately from a silent review. Mark unavailable tests unassessed.
 
 **Common pitfalls:**
 - Trying to fix everything in one pass (stick to one focus per pass)
@@ -107,6 +107,6 @@ Validate using [resources/evaluators/rubric_revision.json](resources/evaluators/
 - Any constraints (word count target, tone preferences)
 
 **Outputs produced:**
-- Analysis files for each pass (clutter, cognitive load, rhythm)
+- Findings for each pass in the agreed medium (clutter, cognitive load, rhythm)
 - Revised draft with tracked word count reduction
 - Summary of changes made in each pass
