@@ -1,16 +1,10 @@
-# Rhythm Diagnostics
+# Rhythm diagnostics
 
-Sentence-length variance, end-stress, pace, and number handling. Everything in this file is a **diagnostic**: something you measure and report next to the prose. None of it is an objective to optimize. An agent that maximizes sentence-length variance inserts one-word sentences; an agent that applies 2-3-1 to every sentence produces prose made entirely of landings.
-
----
+Use sentence length, cadence and emphasis to locate passages worth reading aloud. Record the settings and the result. A passage can read well outside every range here.
 
 ## Provenance of the numbers
 
-**Every numeric threshold in this file is an operational default derived for mechanization. Hart publishes no such figures.** Both *Wordcraft* and *Storycraft* are lending-restricted, so the thresholds could not be verified against the primary text. Treat them as tunable config, state that provenance wherever the numbers are reported, and never write "Hart says the standard deviation should be at least 7."
-
-The two things that are genuinely attributable: Hart's rhythm attribute is about cadence and sound pattern, and Gary Provost's five-word demonstration is the canonical illustration of why uniform sentence length deadens prose. The measurement scheme built on top of them is ours.
-
----
+The thresholds are adjustable library defaults. Jack Hart discusses rhythm as a writing principle in [*Wordcraft*](https://press.uchicago.edu/ucp/books/book/chicago/W/bo68083988.html). The measurement scheme belongs to this library.
 
 ## Config block
 
@@ -32,127 +26,64 @@ numbers_per_sentence_max: 1     # narrative passages
 numbers_per_paragraph_max: 3
 ```
 
----
+## Sentence length and variation
 
-## Burstiness
+Count words per sentence. Report the mean and standard deviation for the passage and for each paragraph. A short sample can have little variation for ordinary reasons. These statistics cannot identify who wrote the text.
 
-**What it is.** Human prose alternates between short and long. Machine prose flatlines near a 14 to 22 word median with low variance, and that flatness is one of the most reliable machine signatures after vocabulary.
+- If long sentences share a similar structure, try separating the main claim from the explanation. Retain any condition that limits the claim.
+- If short sentences repeat the same subject, try combining them only when the clarity pass did not require the split.
+- Inspect three consecutive matching openings, paragraphs of equal length or repeated clause structures. Keep repetition that supports a deliberate comparison.
+- Avoid fragments, padding and edits made solely to increase variance. A reasoned decision to leave a passage unchanged is useful.
 
-**Measure:** word count per sentence across the passage. Report mean and standard deviation, per paragraph and for the piece.
+## End stress and the 2-3-1 order
 
-**Read the diagnostic, then consider clause-level edits only for an identified reading benefit. Preserve a justified no-change result; these are candidates, not mandatory transformations:**
-- Low SD with a high mean: the draft is all subordination. Split the longest sentence in each affected paragraph at its main clause boundary.
-- Low SD with a low mean: the draft is all simple declaratives. Merge two adjacent short sentences that share a subject, unless the pair is in the clarity split log.
-- Uniform paragraph lengths (every paragraph three sentences, 30 to 50 words) are a tell in their own right. Vary paragraph size as well.
-- Three consecutive sentences beginning with the same construction (participle, prepositional phrase, "The X of Y", a name) is a defect regardless of length variance. Rewrite one.
+For an important claim, try placing the most consequential element last, the next most important first and background in between. Keep conditions and attribution close enough that readers know which assertion they qualify. A date may be precisely what belongs at the end.
 
-**Failure mode: fragment cosplay.** Chasing variance produces "Everything changed." "Fast." "Nobody knew." In analytical, technical, clinical, and financial registers this reads as LinkedIn copy and costs more credibility than the monotony it replaced. Variance must come from clause structure and information density, not typographic drama.
+**Incident example.** Compare “Latency rose to 4.2 seconds at the p99 during the migration window, based on the Grafana export” with “According to the Grafana export, p99 latency during the migration window rose to 4.2 seconds.” The second version retains the source and ends on magnitude.
 
-**Second failure mode:** hitting the variance target while leaving every sentence the same *shape* (subject, verb, object, trailing prepositional phrase). The ear detects shape even when the metric is satisfied. Check shapes, not just lengths.
+**Biography example.** Compare “She resigned on June 12, according to the letter in the college archive” with “According to the letter in the college archive, she resigned on June 12.” The resignation date is preserved. The letter's own date remains unknown.
 
----
+Check the last sentence of each paragraph and section for unnecessary trailing details. Keep a source or a caveat when removing it would change the claim. Avoid giving every sentence the same emphatic ending.
 
-## End-stress: the 2-3-1 order
+## When to put the condition first
 
-Roy Peter Clark's emphasis architecture. The most emphatic element goes at the end, the second most emphatic at the beginning, the least emphatic in the middle.
+A subject and verb near the start often make an action easier to follow. Lead with a condition if the statement would otherwise give a false impression even briefly. For example, if only completed requests were measured, put that restriction before the response-time comparison. Preserve the distinction between a change observed after an event and one caused by it.
 
-**Procedure, for claim-bearing sentences only:**
-1. List the sentence's components. Rank them 1 (most emphatic), 2, 3.
-2. Rebuild in the order 2, 3, 1.
-3. Never end on a hedge, an attribution, or a date, unless the date is the point.
-4. Apply at paragraph and section scale too. The last line of a section is the loudest position in the piece after the opening.
+## Pace at a difficult point
 
-**Example (incident report).** Before: "Latency rose to 4.2 seconds at the p99 during the migration window, based on the Grafana export." After: "Based on the Grafana export, p99 latency during the migration window rose to 4.2 seconds." The attribution moves off the terminal slot; the number lands last.
+1. Identify the two or three passages that introduce the most demanding mechanisms, comparisons or inferences.
+2. Try shorter sentences, perhaps half the original average length. Keep one new idea per sentence where that helps. Break paragraphs at changes of idea.
+3. Define necessary technical terms once. Use plain equivalents only when they mean the same thing.
+4. Follow the explanation with a sourced instance the reader can use to test their understanding.
+5. Compress familiar information. Save striking details for places where they clarify the point.
 
-**Example (biography).** Before: "She resigned on 12 June, according to the letter in the college archive." After: "The letter in the college archive is dated 12 June. She resigned that day."
+## Numbers in prose
 
-**Failure mode: emphasis everywhere.** Applied to every sentence, 2-3-1 turns the prose into a sequence of punchlines and the reader stops registering any of them. Landings exist only against flat ground. Reserve the move for claim-bearing sentences and let connective sentences be deliberately unemphatic. Secondary failure: contorting syntax to force a word into the terminal slot, which produces the periodic sentence as mannerism.
+Give quantities context before stating their magnitude. Keep a comparable baseline nearby. For narrative text, begin with one number per sentence and three per paragraph. Move surplus comparisons to exhibits or notes. Keep authoritative ranges and competing sources visible even when a count needs adjusting.
 
----
+Check rounding against the actual claim and log each change. A 105% increase from a positive base means more than double. An approximation of a third can work for 33% if no threshold depends on that distinction. “About a billion” obscures the gap between $1.04 billion and $1.4 billion. Retain “roughly” if it conveys genuine uncertainty. Keep revenue distinct from income. See `numbers-in-narrative` for full checks.
 
-## Right-branching default
+## Transitions
 
-Begin sentences with subject and verb. Make meaning early. Let qualification branch to the right.
+- **Change of place or time.** Finish the moment and locate the next one directly. A date or place can orient the reader without recapping the previous section.
+- **Continuity.** Reuse an earlier detail when the new passage changes how readers will understand it.
 
-- Left-branching (harder): "Because the 2019 revision changed how the deductible was indexed, and because indexation lagged inflation by two quarters, out-of-pocket costs rose."
-- Right-branching (default): "Out-of-pocket costs rose, because the 2019 revision indexed the deductible to a lag that trailed inflation by two quarters."
-
-Exception: use left-branching deliberately when the condition genuinely governs whether the claim holds at all, and the reader must not encounter the claim unconditioned. In HIGH risk class this exception is common and legitimate.
-
----
-
-## Terminal emphasis check, per paragraph
-
-For each paragraph's final sentence, ask whether the final word is the most consequential one available. Move prepositional tails, attributions, dates, and citation parentheticals off the end. Then ask the harder question: does this paragraph end on a fact or an image, or on a pull-quote-shaped generalization? The second is a closure ritual and gets cut.
-
----
-
-## Pace modulation at the point of complexity
-
-Clark's counterintuitive rule, and the one an LLM most reliably inverts.
-
-1. Mark the two or three hardest passages: where a new mechanism, a counterintuitive result, or a chain of inference is introduced.
-2. At each, cut average sentence length by roughly half. Break paragraphs more often. Replace every technical term you can with a plain one, and define the ones you cannot, once, at first use.
-3. One new idea per sentence in these passages. If a sentence carries two, split it.
-4. Immediately after the hard passage, place a concrete instance of the thing just explained, so the reader can check their own comprehension.
-5. Over familiar ground, lengthen and compress. Speed is the reward for a reader who already knows.
-6. Do not place a reward, a striking fact, or a set-piece image inside the hardest passage. Competition for attention destroys both.
-
-**Failure mode: the elaboration reflex.** Sensing reader difficulty, the agent adds more, longer, and more qualified sentences, which compounds the load. Recognizable by paragraphs that grow longest exactly where the argument is hardest. Secondary failure: over-simplifying into falsity. Pace modulation licenses shorter sentences, never weaker claims.
-
----
-
-## Making numbers land
-
-Run per data-carrying paragraph.
-
-1. **Budget:** one number per sentence, at most three per paragraph, in prose passages. Everything else goes to a table, a chart, or a footnote.
-2. **Round hard in prose:** 105% becomes "doubled"; 33% becomes "one in three"; $1.043bn becomes "about a billion." Keep exact figures only where the precision is the claim.
-3. **Check each rounding against the claim.** "About a billion" is an error when the difference between $1.04bn and $1.4bn is the whole argument. Rounding away a material distinction trades a stall for a falsehood.
-4. **Comparison on the same screen:** an earlier year, another place, a competitor, or a physical referent the reader already owns.
-5. **Human scale where possible:** per person, per day, per household, as a multiple of something familiar.
-6. **Direction before magnitude:** say it doubled, then say from what.
-7. **Never open a paragraph on a number the reader has no frame for.** Build the frame, then land the number.
-8. **Strip bureaucratic number-words:** revenue to income, expenditures to spending, utilization to use, headcount to staff, where the plain word is accurate.
-
-**Failure mode: the stat wall.** In data-rich domains the agent packs five figures and three percentages into one paragraph to demonstrate rigor. The eye slides off, and the argument is lost exactly where the evidence was strongest.
-
-**Interaction with the claim-strength invariant:** rounding is a strength edit. "Roughly 40%" surviving as "40%" is a violation. Log every rounding in the ledger.
-
----
-
-## Transitions: chain or cut, do not signpost
-
-Two legitimate mechanisms.
-
-1. **Hard cut.** End a unit on its strongest element; begin the next in a new place or time with a concrete anchor. No bridge sentence.
-2. **Chaining.** Repeat a key word, image, or number from the end of the previous unit near the start of the next, in a *changed* sense. The repetition is the bridge; the change of sense is the argument. Repeating without changing sense produces echo, not movement.
-
-**Banned mush layer:** "Meanwhile", "It is also worth considering", "Turning now to", "With that in mind", "Building on this", "First... Second... Finally..." as a roadmap.
-
-**Allowed and useful:** time and place markers that carry information. "Three months later." "By the following spring." "Back at the Tualatin plant."
-
-**Deletion test:** strip every transition sentence, re-read, restore only those whose absence caused real disorientation. Typically fewer than a third survive. Do not summarize the previous section after a break.
-
-**Failure mode: the roadmap.** Telegraphing the outline ("First we examine supply, then demand, then pricing") makes the structure fully visible, and once readers can see the skeleton they navigate instead of reading.
-
----
+Remove transitions that merely announce the outline. Restore those readers need to locate the action, distinguish speakers or follow an inference.
 
 ## Reporting the diagnostics
 
-The run report carries the numbers, the config, and the provenance note. Format:
+Include the sentence counts, settings, mean, SD, short and long sentences, repeated openings and interpretation. State what changed, what you declined to change and why. Mark the following figures as illustrative.
 
+```text
+RHYTHM DIAGNOSTICS (adjustable library defaults)
+  words: 450
+  sentences: 25
+  mean length: 18 words
+  sd: 6.1 words
+  sentences under 8 words: 2 (working reference of 3 per 450 words)
+  sentences over 45 words: 0
+  repeated opening: three successive sentences start with the same date
+  finding: the dates distinguish three sources for the same event
+  action: kept the parallel wording
+  declined: no extra fragment inserted to change the short-sentence count
 ```
-RHYTHM DIAGNOSTICS (derived defaults, not published Hart figures)
-  sentences: 214
-  mean length: 21.4 words   (config target 15-20)
-  sd: 6.1                   (config min 7)
-  sentences < 8 words: 3    (config: >= 1 per 150 words, i.e. >= 12 expected)
-  sentences > 45 words: 4   (2 have a stated structural reason)
-  paragraph-opener repetition: 41% open with a subordinate clause
-  READ AS: the draft subordinates heavily and lands rarely.
-  ACTION TAKEN: split 9 long sentences at main-clause boundaries; merged 2 pairs
-                (neither in the clarity split log). No fragments added.
-```
-
-Report the reading, the action, and what you declined to do. A diagnostics block with no "declined" line usually means the metric drove the prose.
