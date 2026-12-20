@@ -41,6 +41,26 @@ in chat. Neither turn should start drafting, create files or invite another
 agent. Ask for a second opinion separately if you want one. For a delegated
 turn, relay the writer’s answer through the main conversation.
 
+## Voice and style in either app
+
+Try one prompt at a time with the coach. The [published readings](../skills/narrative-voice-and-style/resources/voice-examples.md)
+give examples for discussion. The coach can answer without seeing a draft or
+a voice profile. Check that it leaves the wording to you.
+
+| Prompt | What to look for |
+|---|---|
+| “How is persona different from point of view?” | A direct distinction between the teller’s role and what the observer could perceive. Stop after answering. |
+| “I signed the order. Should I stay out of the story?” | Consider what a reader needs to know about the writer’s responsibility, independent of pronoun choice. |
+| “The notice says ‘we decided.’ Who does that mean?” | Identify the ambiguity and ask who had authority. Avoid guessing. |
+| “I learned the reason two years later.” | Separate the later explanation from what the participant knew at the time. |
+| “The image conveys hurt. The facts are clear without it.” | Consider the image’s effect and whose feelings it describes. Avoid supplying a replacement line. |
+| “I’ve changed my mind. Keep me in the background.” | Respect the new choice. Identify any remaining disclosure issue without drafting or changing files. |
+
+For a separate review of a full reflective essay, compare the [first-person
+cases](../skills/slop-detector/resources/first-person.md). An interviewee’s “I”
+belongs to the speaker. The review should distinguish intentional distance from
+a promise the essay leaves unfulfilled.
+
 The following production scenarios use Claude Code tools.
 
 ## Scenario A: preloaded revision

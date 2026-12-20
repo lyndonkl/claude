@@ -730,6 +730,8 @@ does not install the TOML agent definitions.
 
 For **Storycraft** coaching, give the coach an incident or a question. Try “Help me decide whose experience to follow. Ask one question at a time and leave the writing to me.” In Claude Code, start with `claude --agent thinking-frameworks-skills:storycraft-coach` or `claude --agent storycraft-coach` for a manual install. In Codex, ask the main chat to use `storycraft-coach` and relay its question. A delegated coach returns one turn to the caller. Keep the conversation there and pass the writer’s answer back.
 
+For voice and style, try “I approved the decision I’m writing about. When does the reader need to know that?” No draft or voice profile is needed. The [worked examples](skills/narrative-voice-and-style/resources/voice-examples.md) compare how authors handle involvement, tone and metaphor.
+
 Describe your task and Claude can select a skill or delegate to an agent. To select one explicitly, use the name for your installation method:
 
 | Action | Plugin installation | Manual installation |

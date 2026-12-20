@@ -10,7 +10,7 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
 agents. In an isolated project, CLI `0.177.4` listed all 86 roles in its agent
-selector and all 273 enabled library skills through `skills/list`. This checks
+selector and all 274 enabled library skills through `skills/list`. This checks
 discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
@@ -29,10 +29,11 @@ that project's `.codex/agents/` instead. Keep worker roles needed by any selecte
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
-For Storycraft, add `storycraft-coach.toml`. If you use the related roles,
+For Storycraft, add or refresh `storycraft-coach.toml`. If you use the related roles,
 refresh `narrative-architect.toml`, `scenewright.toml` and `writing-assistant.toml`.
 Enable the skills from the same revision, including `story-discovery`,
-`story-arc-review`, `narrative-viewpoint` and `ladder-of-abstraction`.
+`story-arc-review`, `narrative-viewpoint`, `narrative-voice-and-style` and
+`ladder-of-abstraction`.
 
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex
@@ -76,6 +77,9 @@ Ask for a named role and a bounded deliverable in your normal Codex chat:
 
 > Use `storycraft-coach` to help me decide whose experience to follow.
 > Relay one question, wait for my answer and pass it back. Leave the writing to me.
+
+> Ask `storycraft-coach` about a decision I helped make. What would a reader
+> need to know about my role if I tell the story in third person?
 
 > Use the `biostat-editor` agent to review this draft's structure. Return
 > suggestions and line references. Do not modify the draft.
