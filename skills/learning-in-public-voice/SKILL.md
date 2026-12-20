@@ -1,6 +1,6 @@
 ---
 name: learning-in-public-voice
-description: House style for learning-in-public essays — a curious practitioner thinking out loud while learning a hard technical subject (here, ML-driven crop genetics / genomic selection). First-person, concrete-first, honest about the edge of understanding, mechanism over vocabulary. Provides the register, the hook patterns, the anti-slop hard rules, and the rule for reading a per-writer voice-profile.md so the voice stays the writer's own. Use when drafting a vault-style post from evergreen notes, or as the lens an advisory editor critiques against. This skill never imposes voice; it describes defaults and defers to the writer's profile.
+description: Guides first-person essays about learning a technical subject. Use when drafting from evergreen notes or reviewing a post’s voice. The writer’s own profile takes precedence over house defaults.
 ---
 
 # Learning-in-public voice
@@ -8,6 +8,8 @@ description: House style for learning-in-public essays — a curious practitione
 This is the house style for essays that a data scientist writes *while learning* a technical subject in public — short pieces that turn a day's reading and a small experiment into one earned claim. The model is a practitioner thinking out loud, not an authority lecturing. The reference voices are people who write to understand: they start from a thing they observed, follow the confusion honestly, and land on one idea they can now defend.
 
 This skill is a **lens, not a cage.** The writer's actual idiolect lives in `writing/voice-profile.md` in their vault. That file always wins. This skill supplies sensible defaults and a vocabulary for talking about voice so an editor can flag a deviation as a *suggestion* without ever overwriting the writer's words. When this skill and the profile disagree, follow the profile and note the difference.
+
+The examples draw on machine learning in crop genetics, including genomic selection. For another subject, start with the writer’s own observations.
 
 ## The register
 

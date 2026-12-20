@@ -49,6 +49,8 @@ Email Polishing Progress:
 
 Identify the purpose and any requested action. For informational updates or thanks, explicitly allow no action required and no response deadline. For requests, use the caller's actual timing constraints; do not invent urgency. Collect the facts needed for the selected correspondence type. For submissions, author approval, conflicts/disclosures, prior publication, concurrent submission, attachments, and reviewer identities require caller confirmation or supplied records. For reviewer responses, require the comments and actual revision/experiment status. Unknown facts remain placeholders or questions, never completed attestations.
 
+Consult the [correspondence guide](resources/methodology.md) for tone, the order of a response to reviewers or when to follow up.
+
 **Step 2: Draft Subject Line**
 
 Subject should preview content and signal urgency/type. Be specific: "Meeting request: Collaboration on X project" not "Quick question". See [resources/template.md](resources/template.md#subject-lines) for examples.
