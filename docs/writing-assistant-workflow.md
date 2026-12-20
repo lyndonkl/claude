@@ -1,9 +1,9 @@
 # Writing assistant: loading methods and checking execution
 
-In Claude Code, the [writing assistant](../agents/writing-assistant.md) applies seven preloaded
-writing methods. It uses `Skill` when a task needs an additional installed
-method, and `Write` for the analysis files its core methods require. The preload
-list is unchanged; adding a tool does not mean every request needs that tool.
+In Claude Code, the [writing assistant](../agents/writing-assistant.md) preloads
+13 methods. These include the previous seven writing methods, five Storycraft
+methods and the new `writing-checklist`. It uses `Skill` for other methods as needed. Coaching and review stay in chat. Ask explicitly
+if you want files saved.
 
 This follows Claude's distinction between
 [preloaded instructions](https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents)

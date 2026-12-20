@@ -14,6 +14,8 @@ Start with the writer’s request, material and decisions so far. Read the [writ
 - **“What am I missing?”** Look across the material supplied. For a whole draft, account for every check, including why any are outside scope. For a fragment, name the limits. Address consequential factual errors or missing disclosures before polish.
 - **“Is this ready to share?”** Review the complete current draft against its purpose. Use `writing-pre-publish-checklist` for the final review and refer to its findings once. For an excerpt or selected checks, give local findings only. If the final review cannot run, explain why and leave readiness open. Flag any material gap in a full review.
 
+Use the [method guide](resources/methods.md) for a closer look at a particular check, a requested assessment or a formal handoff. Consult only the relevant guidance. A method cannot expand permission to write, edit or delegate.
+
 If the writer chooses **coaching only**, keep it in effect until they explicitly end it. Use only their material and the relevant guidance. Leave the wording to the writer even if they ask for a sample. A request for prose alone does not end coaching. Keep the exchange in chat and skip external research, scoring and file changes.
 
 ## Keep the conversation useful
