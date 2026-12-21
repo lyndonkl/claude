@@ -14,6 +14,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `pacing` | Compare the space given to the turning point with the space given to its setup. Which action changed the outcome? | `story-arc-review`, `narrative-arc-mapping` |
 | `viewpoint` | At a shift in perspective, who could see or know the new detail at that moment? | `narrative-viewpoint` |
 | `voice` | In a deliberately distant personal essay, identify what the distance lets the narrator notice. Test a metaphor for the feeling and the factual implication it introduces. | `narrative-voice-and-style` |
+| `character` | Set aside the label “generous.” What can readers infer from the incident alone? | `narrative-characterization` |
 | `scene` | Identify the action a witness could describe. If a source only confirms the outcome, keep the intervening action open. | `scene-construction-scam` |
 | `abstraction` | Trace a detail from one place and moment to a broader pattern. Which other places or periods does the evidence cover? What experience disappears as the claim widens? | `ladder-of-abstraction` |
 | `ending` | Compare the last image with the opening question. What could a reader infer if the final explanation disappeared? | `story-discovery`, `story-arc-review` |

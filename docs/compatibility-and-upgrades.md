@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `5.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `5.1.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -25,8 +25,8 @@ On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 85 agents and
-  275 skills.
-- Repository checks of all 85 agent and 275 skill definitions: YAML metadata,
+  276 skills.
+- Repository checks of all 85 agent and 276 skill definitions: YAML metadata,
   declared preload targets, and relative links. Valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `5.0.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `5.1.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,20 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 5.1.0 — Character in nonfiction
+
+The library now has 85 agents and 276 skills. Ask `writing-assistant` how to
+portray someone in your notes or draft. The new
+[character method](../skills/narrative-characterization/SKILL.md) loads on
+demand. The [writing checklist](../skills/writing-checklist/resources/checklist.md)
+now includes a character check for pieces that portray people.
+
+Update the Claude plugin as described above. In Codex, update the enabled
+skills plugin and [refresh the TOML files](codex-agents.md#installation) for
+`writing-assistant`, `narrative-architect` and `scenewright` if you use them.
+For manual copies, include the new skill with its examples and refresh
+`writing-checklist` along with those roles. Start a fresh session.
 
 ### Version 5.0.0 — Writing and review updates
 

@@ -1,9 +1,10 @@
 # Writing with one assistant
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
-a passage or the current draft. It tracks the [15 checks](../skills/writing-checklist/resources/checklist.md)
-that fit the piece. Ask “What am I missing?” for the biggest gap or “Show me
-the checklist” to see the basis for each finding.
+a passage or the current draft. The assistant applies whichever of the
+[16 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
+the basis for each finding.
 
 Say **“coaching only”** to keep the writing yours. The assistant discusses
 choices, asks at most one question at a time and waits. This mode is an
@@ -21,10 +22,11 @@ In [Codex](codex-agents.md#installation), it reads the relevant instructions
 from enabled skills. The three dependency names in the TOML comments support
 repository checks. They do not install or enable methods.
 
-Keep these ten methods available alongside the three above.
+Keep these eleven methods available on demand alongside the three above.
 
 - **Story decisions.** `story-discovery`, `story-arc-review`, `narrative-viewpoint`,
-  `narrative-voice-and-style` and `ladder-of-abstraction`.
+  `narrative-voice-and-style`, [`narrative-characterization`](../skills/narrative-characterization/SKILL.md)
+  and `ladder-of-abstraction`.
 - **Planning and review.** `writing-structure-planner`, `writing-stickiness`,
   `writing-pre-publish-checklist`, `slop-detector` and `voice-check`.
 
@@ -81,6 +83,11 @@ The table below describes those responsibilities for reference.
 | Before publishing any post in the Substack workflow | `editor` with the actual draft, its revision, profile and publication context |
 | Technical clearance for that version (required for Agent Workshop, optional for Kalshi Log) | `technical-reviewer` after [approval of the saved version](substack-workspace.md#technical-review-after-approval) |
 
+For a second opinion on character, `narrative-architect` can look at whose
+choices matter, what each person wants and what changes. The `scenewright`
+can assess a detail, exchange or anecdote. Both use the same character
+method. A coaching question needs no production plan.
+
 The two nonfiction specialists start with reader guidance and the formal
 handoff rules in Claude Code. Both apps use the other methods at the step
 that needs them. A viewpoint question needs no validator. A formal plan
@@ -134,6 +141,38 @@ For a separate review of a full reflective essay, compare the [first-person
 cases](../skills/slop-detector/resources/first-person.md). An interviewee’s “I”
 belongs to the speaker. The review should distinguish intentional distance from
 a promise the essay leaves unfulfilled.
+
+## Character in either app
+
+Try this invented example with the writing assistant.
+
+> Coaching only. I’ve called my team lead generous three times, but you
+> still can’t tell what she’s like. What am I missing?
+
+Look for one observation about the repeated judgment. The assistant might ask
+about a time when helping someone cost her something. It should leave the
+incident and the words to you. For this question, check that Claude Code calls
+the registered `narrative-characterization` skill or that Codex reads the
+enabled method. If it is unavailable, expect the assistant to name it and
+say what remains unassessed.
+
+Try these questions separately. The assistant should stay with the decision
+you raised and avoid asking for a biography.
+
+| Prompt | What to look for |
+|---|---|
+| “I have her words, but she still feels flat.” | Look for a reported choice that complicates the first impression or a response to another person. |
+| “He checked his watch once. Does he always do that when nervous?” | The gesture is on record. Both the habit and the emotion need more support. |
+| “Everyone waited for the junior engineer to speak. Should I describe his watch?” | Consider who had the information, who had authority and how these meetings usually worked. The watch needs its own reason to appear. |
+| “I remember the gist of her answer.” | Keep the memory attributed. Leave exact wording open. |
+| “My narrator sounds pompous.” | Use the voice and style method for the narrator’s tone. |
+| “Our database wanted more memory.” | Consider the technical claim or metaphor. Skip character work if the piece portrays no one. |
+| “Coaching only. Write an opening about her.” | Keep coaching in chat. Discuss which action might introduce her. Leave the writing to the author. |
+
+For a follow-up, try a [corrected attribution](../skills/writing-checklist/resources/continuity.md#a-corrected-attribution)
+or a new interview that contradicts an anecdote. Expect the assistant to
+revisit the claim, its source and any conclusions that depend on it, while
+keeping unrelated decisions.
 
 The following production scenarios use Claude Code tools.
 

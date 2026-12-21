@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-275-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-276-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **275 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **276 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
 
 The same 85 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
@@ -74,7 +74,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(275 skills)]
+    CA & PS & WA & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(276 skills)]
     SK --> S
 ```
 
@@ -202,7 +202,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**275 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**276 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -298,7 +298,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 </details>
 
 <details>
-<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (35 skills)</summary>
+<summary><b>✍️ Communication & Writing</b> — writing pipeline, narrative architecture and craft, scientific writing, audience adaptation, analyst voice, PDF rendering (36 skills)</summary>
 
 ### General writing
 
@@ -313,7 +313,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[strategist-voice](skills/strategist-voice/SKILL.md)** — Apply the analyst-grade house style for long-form strategist reports: no em dashes, footnoted citations, opinion via phrasing.
 - **[markdown-to-pdf](skills/markdown-to-pdf/SKILL.md)** — Render a finished markdown report to PDF via pandoc and xelatex with analyst-style typography. *Requires `pandoc` and a LaTeX engine installed locally — see [Optional native dependencies](#optional-native-dependencies).*
 
-### Narrative architecture & craft (19)
+### Narrative architecture & craft (20)
 
 *Storycraft coaching in chat*
 
@@ -321,6 +321,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 - **[story-arc-review](skills/story-arc-review/SKILL.md)** sketches how events change the action and what the reader knows. Explore pacing, crisis, resolution and aftermath.
 - **[narrative-viewpoint](skills/narrative-viewpoint/SKILL.md)** compares observers, grammatical person, stance, distance and the limits of the evidence.
 - **[narrative-voice-and-style](skills/narrative-voice-and-style/SKILL.md)** explores what readers hear in the telling. Compare first person, distance, tone and metaphor in [published examples](skills/narrative-voice-and-style/resources/voice-examples.md).
+- **[narrative-characterization](skills/narrative-characterization/SKILL.md)** helps you decide which choices, words and details reveal what a person wants. Explore [examples from nonfiction](skills/narrative-characterization/resources/character-examples.md).
 
 Start with the [writing assistant](agents/writing-assistant.md). It brings in the [relevant methods](skills/writing-checklist/resources/methods.md) and keeps track of your choices. Describe what you need in your own words. If you ask for a second opinion, the assistant identifies the reviewer. You decide what to share.
 
@@ -685,7 +686,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 275 skills and 85 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 276 skills and 85 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
@@ -727,11 +728,13 @@ The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
 
-For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [15 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–4 of *Storycraft*. Only the relevant checks apply.
+For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [16 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–5 of *Storycraft*. Only the relevant checks apply.
 
 To switch to editing, be explicit. Try “End coaching only. Edit just the second paragraph here in chat.” For a final review, end coaching only and supply the current complete draft. The [writing guide](docs/writing-assistant-workflow.md) explains how to resume and when a separate reviewer helps.
 
 For voice and style, try “I approved the decision I’m writing about. When does the reader need to know that?” No draft or voice profile is needed. The [worked examples](skills/narrative-voice-and-style/resources/voice-examples.md) compare how authors handle involvement, tone and metaphor.
+
+For character, try “I keep calling my team lead generous. What should I look for in my notes?” The assistant can help you weigh an incident and what readers might infer from it.
 
 Describe your task and Claude can select a skill or delegate to an agent. To select one explicitly, use the name for your installation method:
 

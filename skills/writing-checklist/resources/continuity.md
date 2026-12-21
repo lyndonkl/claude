@@ -27,6 +27,10 @@ If asked for progress, a partial view of the revised outline might look like thi
 
 If the writer later adds the rescue, recheck the actual ending before clearing that gap. Do not ask them to choose the central question again.
 
+## A corrected attribution
+
+A draft says a daughter wanted to leave town. When the writer checks the interview, only her father says he wanted her to go. Her own wishes remain unknown. Revisit `character` and `evidence` for that claim. If the `ending` treats her departure as a wish fulfilled, reopen it too. Keep the chosen observer unless the correction affects that choice.
+
 ## Review and resume
 
 For an excerpt, confine findings to the supplied span. For a whole draft, give each item a finding with its basis, an open choice or a reason the check could not run or does not apply. Keep unresolved concerns visible. Lead with the most consequential finding, especially a misleading claim or missing disclosure. Show the full record on request.

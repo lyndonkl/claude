@@ -10,7 +10,7 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
 agents. In an isolated project, CLI `0.177.4` listed all 85 roles in its agent
-selector and all 275 enabled library skills through `skills/list`. This checks
+selector and all 276 enabled library skills through `skills/list`. This checks
 discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
@@ -29,18 +29,23 @@ that project's `.codex/agents/` instead. Keep worker roles needed by any selecte
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
-For writing, copy or refresh just `writing-assistant.toml` and enable the matching
-shared skills. The [writing guide](writing-assistant-workflow.md) explains the
-three starting methods, ten on-demand methods and optional reviewers.
+For writing, copy or refresh `writing-assistant.toml` and enable the matching
+shared skills, including the updated `writing-checklist` and the new
+`narrative-characterization`. If you use the two narrative specialists,
+refresh `narrative-architect.toml` and `scenewright.toml` as well.
+The [writing guide](writing-assistant-workflow.md) covers the three starting
+methods, eleven on-demand methods and optional reviewers. Try its
+[character questions](writing-assistant-workflow.md#character-in-either-app)
+to check that the assistant can read the enabled method.
+
 If you previously copied `storycraft-coach.toml`, check your personal and
 project agent folders for customizations and move that file outside discovery
 after migration.
 Copying the updated files leaves old names in place.
 
-For version 5.0.0, also refresh the roles you use from this list.
-The narrative specialists are `narrative-architect` and `scenewright`.
-Update `editor` and `technical-reviewer` together for [Substack reviews](substack-workspace.md#reviewing-successive-drafts).
-The affected learning roles are `biostat-editor` and `biostat-scribe`.
+When upgrading from a release before 5.0.0, refresh `editor` and
+`technical-reviewer` together if you use [Substack reviews](substack-workspace.md#reviewing-successive-drafts).
+For the learning workflow, refresh `biostat-editor` and `biostat-scribe` too.
 
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex
