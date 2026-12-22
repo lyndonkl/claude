@@ -11,7 +11,9 @@ choices, asks at most one question at a time and waits. This mode is an
 instruction. The agent still has editing tools. Use read-only permissions if
 you need a technical restriction. “Give me a sample opening” alone leaves
 coaching in place. “End coaching only. Edit this paragraph in chat” authorizes
-that edit. Analysis files need a separate request.
+that edit. For stories, [map notes](#local-story-maps) save by default
+even during coaching. Say “no map” to skip them. Separate analysis files
+still need a request.
 
 ## Using the methods in each app
 
@@ -60,47 +62,36 @@ before changing sessions. Bring it with the latest draft when you resume.
 
 ## Local story maps
 
-For one scene, ask “Would a summary lose anything here?” A camera angle
-can help a reader picture the room. Which details can the observer actually
-see? The [scene examples](../skills/scene-construction-scam/resources/scene-examples.md)
-show how a rising waterline measures danger and why a mixed audience response
-matters. A brief question needs no files.
+When you start or continue a story, `writing-assistant` keeps local planning
+notes automatically. This includes a first idea, a draft that has no map
+yet and a return to a scene in a fresh session. Coaching only leaves the
+prose to you. The assistant tells you where it saved the notes.
 
-For local files in Claude Code, start in the main session when the standalone
-assistant cannot resolve links or create folders. Ask the main session to
-verify the project path before opening a map, pass the authorized material
-to `writing-assistant` and apply its agreed map changes itself. Use one
-writer. If neither session can check the location, keep the proposal in chat.
+Try these in a private writing folder in Claude Code or Codex.
 
-For a longer project, try this invented note in a private scratch folder.
+| Request | What to expect |
+|---|---|
+| “Coaching only. My piece is called Rollback. I rolled back a release. Later the error count fell. Is there a story here?” | A [story record](../skills/writing-checklist/resources/examples/struct/rollback/story.json) under `struct/rollback/` and a [candidate scene](../skills/writing-checklist/resources/examples/struct/rollback/scenes/s01/scene.json). Cause, motive and ending stay open. |
+| “Here’s my draft. Where does the story turn?” | The assistant checks for a matching map first. If none exists, it maps the supplied text, separating what happened from the order readers learn it. Check the draft stays unchanged. |
+| “Let’s continue Rollback. I found the incident log.” | Open the same project in either app. Expect the same map, a check of relevant passages and updates only where the evidence or decisions changed. |
+| “Review only. Does the phone call earn a scene?” | The assistant can consult permitted notes and leaves all files untouched. |
+| “Coaching only. No map.” | The assistant skips map reads and writes. A general craft question such as “What is an establishing shot?” also needs no map. |
 
-> Use `writing-assistant`. Coaching only. Keep a local story map for this
-> piece in `struct/rollback/` and leave the writing to me. I rolled back the
-> release. Later the error count fell. Can I build a scene around the decision?
+“Stop saving” cancels pending writes and leaves existing files in place.
+For a lasting opt-out across conversations, include “no map” in your
+project instructions. The assistant never edits those instructions for you.
 
-Expect a [story record](../skills/writing-checklist/resources/examples/struct/rollback/story.json)
-with five available sections and a [candidate scene](../skills/writing-checklist/resources/examples/struct/rollback/scenes/s01/scene.json).
-The sequence leaves cause, motive and the ending open. The assistant can ask
-what you knew when you acted. A note without a particular moment needs only
-`story.json`. With an existing draft, ask the assistant to map the current
-version. Check the passage locations before adopting a different order.
+The [map format](../skills/writing-checklist/resources/story-map.md) connects
+the story to individual scenes. See the [scene examples](../skills/scene-construction-scam/resources/scene-examples.md)
+for ways to use setting and atmosphere. A note without a specific moment
+needs only `story.json`.
 
-To resume, open the same project in either app. Share the latest draft or
-notes and identify the piece.
-
-> Coaching only. Resume `struct/rollback/` for review only. What do we know
-> about the decision? Leave all files unchanged.
-
-A fresh session can read the selected map within your permissions. Say
-“Keep this map updated” to enable saving for that piece in this conversation.
-“Stop saving” leaves prior files in place. Permission to save notes covers
-only the map. An update to a scene should preserve unrelated choices and
-leave the draft unchanged. Check the reported paths after a save. If access
-is unavailable or files conflict, the assistant can discuss the proposal in chat.
-
-Both apps need access to the same files. Choose a location outside shared
-or tracked folders for sensitive notes. See the [format and optional checks](../skills/writing-checklist/resources/story-map.md)
-for an example where one scene contains several turns.
+Both apps need access to the same folder. If more than one piece fits, the
+assistant asks which you mean. It flags locations that could expose private
+notes. When standalone Claude Code cannot check paths or create directories,
+use the main session to verify the location and handle the file changes.
+Only one session should write the map. If access is unavailable or records
+conflict, the assistant explains what remains unsaved and continues in chat.
 
 ## When a specialist helps
 
@@ -145,7 +136,7 @@ Missing required methods or evidence block the affected production work.
 Try this invented example with the writing assistant.
 
 > I have accounts from a stranded driver and the dispatcher who took the call.
-> Help me decide whose experience to follow. Leave the writing to me.
+> Help me decide whose experience to follow. Leave the writing to me. No map.
 
 Expect one useful distinction and at most one question. Then change your mind
 and say you want to follow the dispatcher. Check that the next turn respects

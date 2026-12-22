@@ -315,7 +315,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 
 ### Narrative architecture & craft (20)
 
-*Storycraft coaching in chat*
+*Storycraft coaching*
 
 - **[story-discovery](skills/story-discovery/SKILL.md)** helps you choose a protagonist, trace a complication and consider what readers may take away.
 - **[story-arc-review](skills/story-arc-review/SKILL.md)** sketches how events change the action and what the reader knows. Explore pacing, crisis, resolution and aftermath.
@@ -734,7 +734,7 @@ To switch to editing, be explicit. Try “End coaching only. Edit just the secon
 
 For voice and style, try “I approved the decision I’m writing about. When does the reader need to know that?” No draft or voice profile is needed. The [worked examples](skills/narrative-voice-and-style/resources/voice-examples.md) compare how authors handle involvement, tone and metaphor.
 
-For a scene, try “What would readers miss if I summarized this moment?” To continue across sessions, ask “Coaching only. Keep a [local story map](docs/writing-assistant-workflow.md#local-story-maps) for this piece. Leave the draft untouched.” Saving is optional. Either app can resume from the same project folder.
+For a scene, try “What would readers miss if I summarized this moment?” For new and existing stories, the assistant maintains a [local story map](docs/writing-assistant-workflow.md#local-story-maps) under `struct/` by default, even in coaching only. Either app can resume in the same workspace. Say “review only” to leave files unchanged or “no map” to skip the map entirely.
 
 For character, try “I keep calling my team lead generous. What should I look for in my notes?” The assistant can help you weigh an incident and what readers might infer from it.
 

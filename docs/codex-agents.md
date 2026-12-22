@@ -37,7 +37,9 @@ The [writing guide](writing-assistant-workflow.md) covers the three starting
 methods, twelve on-demand methods and optional reviewers. Try its
 [scene and map examples](writing-assistant-workflow.md#local-story-maps)
 in a scratch folder. Updating a skills plugin leaves separately copied
-agent files unchanged.
+agent files unchanged. For a new or existing story the writing assistant
+now maintains a local map under `struct/` by default. If you want no map
+access, include “no map” in the request you pass to the agent.
 
 If you previously copied `storycraft-coach.toml`, check your personal and
 project agent folders for customizations and move that file outside discovery
