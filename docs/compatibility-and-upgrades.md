@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `6.1.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.2.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `6.1.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.2.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,21 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 6.2.0 — Dialogue and everyday examples
+
+The [writing assistant](writing-assistant-workflow.md#dialogue-in-either-app)
+can help with an exchange, a remembered conversation or an internal monologue.
+Optional notes in [scene maps](../skills/writing-checklist/resources/story-map.md#speech-and-internal-monologue)
+preserve who said or thought something and when. V1 maps need no migration.
+Only the bundled practice folders change. Leave existing private maps in place.
+
+Refresh the Claude plugin or update the manual copies of the agents and skills
+with their resources. In Codex, update the skills plugin and separately refresh
+[the agent TOMLs](codex-agents.md#installation) for `writing-assistant`,
+`narrative-architect` and `scenewright`. The `wc-fixture-analyst` also gets a wording
+change. Preserve local edits. Tool permissions and saving preferences are unchanged.
+Start a fresh session after updating.
 
 ### Version 6.1.0 — Action and exposition
 

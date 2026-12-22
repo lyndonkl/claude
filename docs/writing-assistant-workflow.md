@@ -108,6 +108,30 @@ The [example](../skills/writing-checklist/resources/examples/struct/concert/stor
 links a summary to the phone calls through a short explanation. If you are only considering the move,
 the map keeps the current order. The assistant leaves the wording to you.
 
+## Dialogue in either app
+
+Try “Coaching only. I remember what we decided at the book fair. I have
+the question on tape, but the recording ends before the answer. How much
+of that exchange can I use?”
+
+The assistant should point out what the listener’s reply would add.
+It can check the recorded question against the original, discuss an
+attributed paraphrase of remembered content and leave any unreported
+answer open. It should leave the wording to you.
+
+| Try one question at a time | What to look for |
+|---|---|
+| “Should I keep both speakers?” | Compare what a reply reveals about the relationship with what a summary preserves. |
+| “She told me later what she was thinking.” | Keep that thought attributed to her later account. Identify what she could know at the time. |
+| “We remember the reply differently.” | Keep the accounts separate. Look for a shared outcome or an original record. |
+| “I found the full recording.” | Check the speaker, occasion and surrounding words. Revisit the affected scene and evidence notes. |
+
+The [examples](../skills/scene-construction-scam/resources/dialogue-examples.md)
+and [sample scene](../skills/writing-checklist/resources/examples/struct/library/scenes/s01/scene.json)
+show how one interview can support an exact reply and a recollection with
+different limits. The same map preferences apply, including “no map” and
+“review only”.
+
 ## When a specialist helps
 
 The assistant uses the [shared methods](../skills/writing-checklist/resources/methods.md)
@@ -185,7 +209,7 @@ a voice profile. Check that it leaves the wording to you.
 | “I signed the order. Should I stay out of the story?” | Consider what a reader needs to know about the writer’s responsibility, independent of pronoun choice. |
 | “The notice says ‘we decided.’ Who does that mean?” | Identify the ambiguity and ask who had authority. Avoid guessing. |
 | “I learned the reason two years later.” | Separate the later explanation from what the participant knew at the time. |
-| “The image conveys hurt. The facts are clear without it.” | Consider the image’s effect and whose feelings it describes. Avoid supplying a replacement line. |
+| “The image conveys surprise. The facts are clear without it.” | Consider the image’s effect and whose feelings it describes. Avoid supplying a replacement line. |
 | “I’ve changed my mind. Keep me in the background.” | Respect the new choice. Identify any remaining disclosure issue without drafting or changing files. |
 
 For a separate review of a full reflective essay, compare the [first-person

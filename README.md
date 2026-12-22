@@ -336,7 +336,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 
 *Scenes and sentences*
 
-- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** helps you choose and report a scene. Compare [worked examples](skills/scene-construction-scam/resources/scene-examples.md) of setting, texture and atmosphere. See [how to pause for background and return to the action](skills/scene-construction-scam/resources/action-examples.md). The production workflow checks what you can reconstruct from sources.
+- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** helps you choose and report a scene. Compare [worked examples](skills/scene-construction-scam/resources/scene-examples.md) of setting, texture and atmosphere. See [how to pause for background and return to the action](skills/scene-construction-scam/resources/action-examples.md). Compare [dialogue with remembered speech and internal monologue](skills/scene-construction-scam/resources/dialogue-examples.md). The production workflow checks what you can reconstruct from sources.
 - **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow a library display across branches and weeks](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** checks sentence choices while preserving uncertainty and attribution.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** identifies what needs explaining and where an image helps the reader understand a fact.
@@ -728,7 +728,7 @@ The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
 
-For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [16 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–7 of *Storycraft*. Only the relevant checks apply.
+For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [16 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–8 of *Storycraft*. Only the relevant checks apply.
 
 To switch to editing, be explicit. Try “End coaching only. Edit just the second paragraph here in chat.” For a final review, end coaching only and supply the current complete draft. The [writing guide](docs/writing-assistant-workflow.md) explains how to resume and when a separate reviewer helps.
 
