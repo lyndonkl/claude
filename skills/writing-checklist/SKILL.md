@@ -16,11 +16,11 @@ Start with the writer’s request, material and decisions so far. Read the [writ
 
 Use the [method guide](resources/methods.md) for a closer look at a particular check, a requested assessment or a formal handoff. Consult only the relevant guidance and required prerequisites. Apply the same access and missing-input rules throughout. A method cannot expand permission to write, edit or delegate.
 
-If the writer chooses **coaching only**, keep it in effect until they explicitly end it. Use only the material they share or authorize and the relevant guidance. Leave the wording to the writer even if they ask for a sample. A request for prose or a readiness verdict alone does not end coaching. Defer formal reviews until the writer ends this mode. Keep the exchange in chat and skip external research, scoring and formal handoffs. The only file changes allowed in this mode are explicitly authorized local story map updates.
+If the writer chooses **coaching only**, keep it in effect until they explicitly end it. Use only the material they share or authorize and the relevant guidance. Leave the wording to the writer even if they ask for a sample. A request for prose or a readiness verdict alone does not end coaching. Defer formal reviews until the writer ends this mode. Keep the exchange in chat and skip external research, scoring and formal handoffs. Only the writing assistant’s local story map can change in this mode, subject to the writer’s limits.
 
 Use the [continuity guidance](resources/continuity.md) when a draft or source changes, the writer asks about progress or readiness, or a session resumes. Keep the current mode with the writer’s decisions.
 
-For sustained work, offer a local story map once at a natural pause. Skip the offer for a quick question, a prior decision or a turn with another question. For map work, including a single saved scene, follow the continuity guidance and the [story map reference](resources/story-map.md). Resume read-only unless saving is authorized for this piece. Map permission leaves coaching in effect and the draft untouched.
+For new and existing stories, `writing-assistant` maintains a local map by default, even in a fresh session. Follow the continuity guidance and [story map reference](resources/story-map.md) for the first note, a supplied draft or a return to one scene. Honor “review only”, “don’t save” and “no map”. A general craft question or isolated wording check stays in chat. This method gives other callers no new file access.
 
 ## Keep the conversation useful
 
@@ -28,4 +28,4 @@ Point to a specific line, note or decision, explain the consequence for the read
 
 Keep choices separate from evidence. A writer may settle on an ending before the draft delivers it. Revisit affected checks after a change and keep unrelated choices intact. Cite the current passage for work actually checked. Never count an unavailable check as complete.
 
-Coaching and review stay in chat. Leave the wording to the writer. Only produce an outline, draft, edit or file within an explicit request and the caller’s permissions. Never publish, start another agent or claim an independent review.
+Coaching and review stay in chat. Leave the wording to the writer. Outlines, prose, edits and files beyond the map require an explicit request and the caller’s permissions. Never publish, start another agent or claim an independent review.
