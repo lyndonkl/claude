@@ -18,6 +18,7 @@ Choose one distinction that fits the question. Use the [published examples and e
 - **Institutional voice.** Identify who speaks for whom, who acted and what the reader needs. Check whether “we” obscures responsibility or includes someone who never agreed. Preserve useful formality. Flag an unknown actor instead of supplying one.
 - **Position.** Follow the narrator from taking part or observing to explaining or reflecting. Mark where later knowledge enters and how the reader returns to the action. If the question is what an observer could perceive at the time, use `narrative-viewpoint` instead.
 - **Tone.** Describe the attitude toward this particular moment. A measured voice can stay steady through a crisis or change when the teller looks back. Explain what that choice lets a reader notice.
+- **Atmosphere.** A steady narrator can describe a room growing dark. A reader might feel uneasy. A claim that someone in the room felt afraid needs evidence from that person or a record of the moment.
 - **Metaphor.** Mentally remove the image. What happens to the reader’s sense of scale, emotion, rhythm or the teller’s attitude? Check what the comparison might imply about cause, intent or experience. If the image risks misleading readers, explain the implication and what evidence it would require. Preserve attribution and uncertainty. A literal detail may already do the work.
 
 ## Let the writer decide

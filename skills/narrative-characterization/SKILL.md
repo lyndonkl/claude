@@ -23,6 +23,7 @@ Choose only what helps now. Skip this method if the piece portrays no people. Tr
 - **Appearance.** Look for a detail readers can picture as the person acts. Avoid judging character from clothing, disability or body shape.
 - **Movements and expressions.** Notice what a gesture prompts someone else to do. Look for repetition before calling it a mannerism. Establish the usual behavior before calling it a departure. A look alone cannot establish a feeling.
 - **Status.** Look for a local custom, who can challenge it and how others respond. Distinguish someone’s authority from the standing they want or others grant them. Consider other explanations for a possession or a silence.
+- **Collective detail.** When a group comes into view, identify who did what on this occasion and who responded differently. Check the basis for words such as “most.” A crowd’s reaction cannot supply one person’s motive.
 - **Speech.** What would a summary lose about the speaker’s word choice, change of register or effect on a listener? Preserve the speaker’s language even when it differs from the narrator’s voice. Quote only words supported by a verbatim record. If the writer remembers just the gist, keep it attributed and unquoted. Never invent dialogue, exaggerate dialect or judge intelligence from grammar.
 - **Anecdote.** Trace the situation, the response and the result. Would losing the incident change how readers understand a later choice? Look for a counterexample before treating one episode as typical.
 

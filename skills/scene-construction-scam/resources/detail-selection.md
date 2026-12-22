@@ -7,7 +7,7 @@ Before drafting, list 15–20 candidate details. Record a source reference and t
 | Test | Question | Action |
 |---|---|---|
 | Provenance | Does a source place this detail in this moment? | Cut if missing, however plausible the detail seems. |
-| Inference | What could a reader recognize from it? | Omit if it adds no understanding. |
+| Inference | What could a reader recognize from it? Where would they miss it later? | Omit if it adds no understanding. |
 | Specificity | What distinguishes this subject or occasion? | Remove generic description. |
 | Redundancy | Does a nearby detail already convey this? | Keep the more informative one. |
 | Explanation | Does the inference survive without the writer's interpretation? | Remove the explanation and reassess the detail. |

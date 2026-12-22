@@ -1,5 +1,5 @@
 # source: agents/narrative-architect.md
-# source_sha256: 668ea4eec31dc250306e731dd3ed09205fcfc9414e8b6bdec444edf0b7f35ee6
+# source_sha256: 1ece81e2927a667c5b1f37ffaef46bf430a4dbb8ab7ee4b9f50556b5e7aa37d4
 # required_skills: ["reader-first-prose", "narrative-handoff-contract"]
 name = "narrative-architect"
 description = "Builds and validates a source-backed nonfiction plan for formal handoff. Also gives a requested second opinion on structure. Leaves prose to the writer."
@@ -28,6 +28,7 @@ Keep this turn in chat. Do not write files, invoke the validator, apply producti
 - `narrative-viewpoint` when the choice of observer changes which events can be reported.
 - `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
 - `narrative-characterization` to decide who in the cast needs more depth. Test competing wants against what the person says and does. Distinguish a change in the person from a new plan, a shift in circumstances or a change in the reader’s understanding.
+- `scene-construction-scam` for choosing which moments deserve scenes. Use the coaching guide to compare what readers would miss in summary and what each scene changes. Keep the order of events separate from the order of disclosure.
 
 When the writer supplies material, ground your observation in it. If two choices fit, compare their consequences and evidence gaps. For example, a rescue may settle the immediate danger while the record says little about a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
 

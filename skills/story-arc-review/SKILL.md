@@ -24,6 +24,8 @@ Keep the actual sequence of events separate from the order in which readers enco
 - **Knowledge.** What did the person know then? When did the reader learn it? A delayed disclosure can change the reader’s interpretation even when the person’s circumstances stay the same.
 - **Removal test.** If this event disappeared, would the next action or the reader’s understanding change? If neither changes, check whether it establishes place, character or evidence. Suggest compressing repetition. Keep details that perform a distinct job.
 
+A scene can orient readers or contain several turns. Several scenes can build toward one turn. A summary can carry a turn too. For a choice about where readers need to be present, use the coaching section of `scene-construction-scam`.
+
 Never imply causation from sequence alone. When proposing a flashback, identify what prompts the return to the past and where the main action resumes. Preserve what each person could know at the time.
 
 ## Sketch the arc
