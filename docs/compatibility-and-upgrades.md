@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `5.2.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.0.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `5.2.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.0.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -125,12 +125,27 @@ updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
 
+### Version 6.0.0 — Story maps save by default
+
+The major version flags a change to what happens when callers request
+coaching. For a new or existing story, `writing-assistant` now creates or
+updates [planning notes](writing-assistant-workflow.md#local-story-maps) in
+`struct/<piece-id>/` by default, including on resume. Coaching only still
+leaves the manuscript untouched. Pass “no map” to skip map access or
+“review only” to allow reading without saving. Existing v1 maps need no
+migration. Tool permissions stay the same.
+
+Update the Claude plugin or refresh the manual agent and `writing-checklist`
+with its resources. In Codex, update the enabled skills plugin and refresh
+[`writing-assistant.toml`](codex-agents.md#installation). Preserve your
+customizations and start a fresh session.
+
 ### Version 5.2.0 — Scenes and local story maps
 
-The 85 agents and 276 skills keep their names. The [writing assistant](writing-assistant-workflow.md#local-story-maps)
-can coach a scene and, on request, save planning notes under `struct/`.
-Existing projects need no migration. Without permission to save, coaching
-stays in chat. Private story files belong in the writer’s chosen workspace.
+Version 5.2.0 introduced scene coaching and opt-in story maps for the
+[writing assistant](writing-assistant-workflow.md#local-story-maps).
+Version 6.0.0 changes that default. Private story files belong in the
+writer’s chosen workspace.
 
 Update the Claude plugin or refresh your manual copies with their resources.
 In Codex, refresh the enabled skills and the [TOML files](codex-agents.md#installation)
