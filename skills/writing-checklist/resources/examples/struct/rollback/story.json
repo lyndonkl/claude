@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "piece_id": "rollback",
+  "revision": 1,
+  "draft_version": "note-1",
+  "title": "The rollback",
+  "basis": "Invented workshop note. The writer reports two events. The proposed outline is open.",
+  "sources": {
+    "note": {
+      "title": "Writer’s recollection",
+      "locator": "Note 1, sentences 1–2"
+    }
+  },
+  "story": {
+    "question": null,
+    "protagonist": "writer",
+    "resolution": null,
+    "consequences": "Errors fell later. The cause is unknown.",
+    "basis": "note"
+  },
+  "defaults": {},
+  "characters": {
+    "writer": {
+      "name": "Writer",
+      "role": "Participant",
+      "source": "note"
+    }
+  },
+  "structure": {
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [
+      {
+        "id": "p01",
+        "phase": null,
+        "when": "First",
+        "label": "Rollback",
+        "before": "A release is in place.",
+        "after": "The writer rolls it back.",
+        "source": "note sentence 1"
+      },
+      {
+        "id": "p02",
+        "phase": null,
+        "when": "Later",
+        "label": "Error count falls",
+        "before": "The count is higher.",
+        "after": "The writer reports fewer errors.",
+        "source": "note sentence 2"
+      }
+    ],
+    "climax_point": null,
+    "scenes": {
+      "s01": "The rollback decision"
+    },
+    "telling": [
+      {
+        "id": "b01",
+        "form": "candidate",
+        "scene_id": "s01",
+        "point_ids": ["p01"],
+        "job": "Find out whether the decision can be reconstructed."
+      },
+      {
+        "id": "b02",
+        "form": "summary",
+        "point_ids": ["p02"],
+        "job": "Report the later count without attributing a cause."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "subject": "structure",
+      "state": "open",
+      "basis": "The writer has yet to choose the question or ending."
+    }
+  ],
+  "checks": [
+    {
+      "subject": "scene",
+      "scope": "s01",
+      "state": "needs_evidence",
+      "basis": "note sentence 1",
+      "finding": "The writer recalls an action. What prompted it is missing."
+    }
+  ]
+}

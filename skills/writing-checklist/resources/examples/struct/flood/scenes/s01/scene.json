@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "piece_id": "flood",
+  "scene_id": "s01",
+  "status": "active",
+  "revision": 1,
+  "draft_version": "published-2007-12-12",
+  "setting": "Sunday evening near Nancy’s home.",
+  "orientation": "Place the river below the road by the house.",
+  "entry": "How close has the river come?",
+  "exit": "Nancy goes home. Readers have a reference height.",
+  "overrides": {
+    "distance": "Widen to include the river, road and house."
+  },
+  "override_reason": "The route home will soon be impassable.",
+  "characters": {
+    "nancy": "Checks the water before returning home."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "The river is still below the road.",
+      "source": "article ¶1",
+      "use": "Give the later flood a scale."
+    },
+    {
+      "id": "d02",
+      "observation": "Longtime neighbors recall no crossing here, even in 1996.",
+      "source": "article ¶2",
+      "use": "Put the return home in context.",
+      "limit": "This recollection covers the neighbors cited and this stretch of road. Other residents’ accounts are unknown."
+    }
+  ],
+  "question": "What would readers lose if we opened inside the house?"
+}

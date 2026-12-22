@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "piece_id": "flood",
+  "scene_id": "s03",
+  "status": "active",
+  "revision": 1,
+  "draft_version": "published-2007-12-12",
+  "setting": "Overnight into Tuesday morning. Debris blocks the doors.",
+  "orientation": "Follow Nancy’s view from inside the house.",
+  "entry": "Can she get out?",
+  "exit": "The door opens. A neighbor calls for help.",
+  "overrides": {
+    "distance": null
+  },
+  "override_reason": "How closely to follow Nancy during the rescue remains open.",
+  "characters": {
+    "nancy": "Calls to a girl outside.",
+    "neighbor": "Breaks down the door and calls an ambulance."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Nancy hears helicopters while the doors are blocked.",
+      "source": "article ¶13",
+      "limit": "The sound cannot tell us whether anyone aboard saw her."
+    },
+    {
+      "id": "d02",
+      "observation": "A girl gets a neighbor after Nancy calls out.",
+      "source": "article ¶14",
+      "limit": "The account does not establish what Nancy could see once the girl left."
+    },
+    {
+      "id": "d03",
+      "observation": "The neighbor breaks down the door and calls an ambulance.",
+      "source": "article ¶14",
+      "use": "Resolve the question of escape."
+    }
+  ],
+  "sequence": ["d01", "d02", "d03"],
+  "question": "How far past the open door does this story need to go?"
+}
