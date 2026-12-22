@@ -30,18 +30,15 @@ What will this study address? Be specific:
 - "We investigated whether..."
 ```
 
-### Example
+### Illustrative example with invented study data
 
 ```markdown
-Cancer remains a leading cause of mortality worldwide, with metastasis
-accounting for the majority of cancer-related deaths [BROAD CONTEXT].
-Epithelial-to-mesenchymal transition (EMT) has been identified as a key
-process enabling tumor cell invasion and dissemination, with transcription
-factor X shown to be overexpressed in aggressive tumors [NARROW FOCUS].
-However, the molecular mechanisms by which X promotes metastasis remain
-incompletely understood [KNOWLEDGE GAP]. Here, we test the hypothesis
-that X drives metastasis through direct transcriptional activation of
-pro-migratory genes Y and Z [HYPOTHESIS].
+Text spacing can change how easily readers follow lines on a page
+[BROAD CONTEXT]. Previous work measured reading time at fixed widths
+[NARROW FOCUS]. It remains unclear whether spacing affects the ability
+to return to the next line in wide columns [KNOWLEDGE GAP]. We tested
+whether extra space reduces skipped lines in wide columns [HYPOTHESIS].
+
 ```
 
 ---
@@ -68,13 +65,12 @@ This result indicates that [biological/clinical meaning]...
 ### Example
 
 ```markdown
-To determine whether compound X inhibits tumor cell migration, we performed
-transwell migration assays using MDA-MB-231 breast cancer cells [QUESTION +
-APPROACH]. Treatment with compound X (10 µM) reduced cell migration by 65%
-compared to vehicle control (p<0.001, n=6; Figure 2A) [FINDING]. Furthermore,
-this inhibition was dose-dependent, with IC50 = 2.3 µM (Figure 2B). These
-results indicate that compound X is a potent inhibitor of tumor cell
-migration at pharmacologically relevant concentrations [INTERPRETATION].
+We compared the same 24 readers using two line spacings in a
+counterbalanced reading task [QUESTION + APPROACH]. With extra spacing,
+readers skipped 12 of 240 lines compared with 24 of 240 at standard
+spacing (Figure 2A) [FINDING]. The observed difference was five
+percentage points in this sample [INTERPRETATION].
+
 ```
 
 ---
@@ -126,11 +122,10 @@ These results are significant because [why this matters].
 ### Example
 
 ```markdown
-In this study, we demonstrated that compound X inhibits tumor cell migration
-through direct binding to receptor Y, leading to reduced downstream signaling.
-This finding supports our hypothesis that the X-Y interaction represents a
-druggable node in the metastatic cascade. These results are significant because
-they identify a novel therapeutic target for preventing cancer metastasis.
+In this example, readers skipped fewer lines at the wider spacing.
+These results are consistent with our hypothesis for wide columns.
+A study with other column widths could test how far the finding extends.
+
 ```
 
 ---

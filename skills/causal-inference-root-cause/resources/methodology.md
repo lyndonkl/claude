@@ -235,9 +235,9 @@ X and Y correlate because Z causes both, but X doesn't cause Y.
 ```
     Hot weather (Confounder)
       ↙              ↘
-Ice cream sales   Drownings
+Ice cream sales   Sun umbrella rentals
 ```
-Ice cream doesn't cause drownings; both caused by hot weather/summer season.
+Hot weather can increase both ice cream sales and demand for sun umbrellas. A sales correlation alone cannot show that one causes the other.
 
 ---
 

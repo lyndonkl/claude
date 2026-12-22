@@ -195,13 +195,13 @@ Comparing "AI startup in 2024" to "Software startups 2010-2020" reference class:
 
 **Examples:**
 - First moon landing
-- First pandemic of a novel pathogen
+- First large rollout of a new display format
 - First AGI system
 
 **Solution:**
 1. **Widen the class** - Go up one abstraction level
    - "First moon landing" → "First major engineering projects"
-   - "Novel pandemic" → "Past pandemics of any type"
+   - "Launch of a new display format" → "Past launches of new media formats"
 2. **Component decomposition** - Break into parts that have reference classes
    - "Moon landing" → Rocket success rate × Navigation accuracy × Life support reliability
 3. **Expert aggregation** - When no data, aggregate expert predictions (but with humility)

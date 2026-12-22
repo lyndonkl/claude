@@ -57,7 +57,7 @@
 - The territory doesn't care about your loyalty
 - Reality punishes inaccuracy
 
-**Scouts get promoted. Soldiers die in wrong positions.**
+**An accurate map gives everyone a better route.**
 
 ---
 
@@ -385,7 +385,7 @@ Every time you state a belief, add: "...and I could be wrong."
 - Updates: Rarely
 - Confidence: Overconfident
 
-**For forecasting:** Be a scout. Soldiers get killed by reality.
+**For forecasting** update the map as new observations arrive.
 
 ---
 

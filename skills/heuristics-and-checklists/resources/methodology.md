@@ -249,7 +249,7 @@ Based on research in aviation, surgery, construction:
 **Definition**: Judge frequency/probability by ease of recall. Recent, vivid events seem more common.
 
 **How it misleads heuristics**:
-- Plane crash on news → Overestimate flight risk
+- A headline about a canceled concert can inflate estimates of how often programs change.
 - Recent fraud case → Overestimate fraud rate
 - Salient failure → Avoid entire category
 

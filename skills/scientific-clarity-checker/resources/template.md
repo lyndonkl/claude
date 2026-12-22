@@ -78,7 +78,7 @@ Check each category for vague vs. precise language:
 |-------|---------|
 | "Expression was dramatically increased" | "Expression increased 12-fold (p<0.001, n=6)" |
 | "Most patients responded" | "78% of patients (32/41) achieved clinical response" |
-| "The treatment was highly effective" | "Treatment reduced tumor volume by 65% (95% CI: 52-78%)" |
+| "The layout was highly effective" | "In this practice sample, the new layout reduced skipped lines by 65% (95% CI 52–78%)." |
 | "Cells were treated for an extended period" | "Cells were treated for 72 hours" |
 | "A large cohort was studied" | "We analyzed data from 2,847 participants" |
 

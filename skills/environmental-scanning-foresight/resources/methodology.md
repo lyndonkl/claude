@@ -104,8 +104,8 @@ Techniques for identifying early indicators of change before they become mainstr
 
 **Wildcard brainstorming**: Imagine low-probability, high-impact events. Categories:
 - **Technological breakthroughs**: Fusion power, AGI, quantum computing at scale
-- **Geopolitical shocks**: War, regime change, alliance collapse, resource conflict
-- **Natural disasters**: Pandemic, earthquake, climate tipping point
+- **Policy changes.** A new trade agreement changes the relative cost of two suppliers.
+- **Seasonal changes.** A longer growing season alters the timing of a market.
 - **Social tipping points**: Value shifts, trust collapse, mass movement
 
 ### Validation Framework
@@ -173,7 +173,7 @@ Mapping how trends interact to identify system dynamics and critical uncertainti
 - System effect: Tension, tradeoffs, oscillation between competing forces
 
 **Cascading (→)**: Trend A triggers Trend B
-- Example: Pandemic (**→**) remote work (**→**) office demand collapse (**→**) urban exodus
+- A new railway station increases foot traffic, which raises demand for bicycle racks and changes the use of the square.
 - System effect: Sequential causation, time lags, amplification chains
 
 **Independent (0)**: Trends do not significantly interact
@@ -282,7 +282,7 @@ Wild cards (low probability, high impact) don't fit neatly into scenarios but sh
 
 **Approach 1**: Create 3 core scenarios + 1 wild card scenario to explore extreme
 **Approach 2**: List wild cards separately with triggers and contingency responses
-**Approach 3**: Use wild cards to stress-test strategies ("Would our plan survive pandemic + war?")
+**Approach 3.** Use a wild card to test the plan. Would it still work if a free alternative appeared next month?
 
 ---
 

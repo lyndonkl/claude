@@ -132,7 +132,7 @@ Validate using [resources/evaluators/rubric_heuristics_and_checklists.json](reso
 | **Recognition** | Choose what you recognize | Detroit > Milwaukee (size) | Stable correlations between recognition and quality |
 | **Take-the-best** | Use single most important criterion | Hire based on track record alone | One dominant factor predicts outcome |
 | **Satisficing** | First option meeting threshold | Candidate meets 80% requirements → hire | Time pressure, search costs high |
-| **Availability** | Judge frequency by ease of recall | Plane crashes seem common (vivid) | Recent, vivid events (WARNING: bias) |
+| **Availability** | Judge frequency by ease of recall | A widely shared demo glitch seems common | Recent, vivid cases can bias the estimate. |
 | **Representativeness** | Judge by similarity to prototype | "Looks like successful startup founder" | Stereotypes exist (WARNING: bias) |
 | **Anchoring** | Adjust from initial value | First price shapes negotiation | Numerical estimates (WARNING: bias) |
 
@@ -140,9 +140,9 @@ Validate using [resources/evaluators/rubric_heuristics_and_checklists.json](reso
 
 | Format | When to Use | Process | Example |
 |--------|-------------|---------|---------|
-| **READ-DO** | Novices, unfamiliar, high-stakes | Read step → Do step → Repeat | Surgery (WHO checklist) |
+| **READ-DO** | Novices, unfamiliar procedures | Read one step, do it, then continue | Set up a stage lighting console |
 | **DO-CONFIRM** | Experts, routine, familiar | Do from memory → Confirm with checklist | Aviation pre-flight |
-| **Challenge-Response** | Two-person verification | One reads, other confirms | Nuclear launch procedures |
+| **Challenge-Response** | Two-person verification | One reads, the other confirms | Stage cues before the curtain rises |
 
 **Checklist design principles:**
 
@@ -167,7 +167,7 @@ Validate using [resources/evaluators/rubric_heuristics_and_checklists.json](reso
 
 | Bias | Heuristic | Failure Mode | Mitigation |
 |------|-----------|--------------|------------|
-| **Availability** | Recent/vivid events judged as frequent | Overestimate plane crashes (vivid), underestimate heart disease | Use base rates, statistical data |
+| **Availability** | Vivid events judged frequent | Overestimate projector faults and overlook schedule overruns | Check rates across all talks |
 | **Representativeness** | Judge by stereotype similarity | "Looks like successful founder" ignores base rate of success | Check against actual base rates |
 | **Anchoring** | First number shapes estimate | Initial salary offer anchors negotiation | Set own anchor first, adjust deliberately |
 | **Confirmation** | Seek supporting evidence | Only notice confirming data | Actively seek disconfirming evidence |

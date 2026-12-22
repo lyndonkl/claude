@@ -113,7 +113,7 @@ Highlight how narrative addresses audience's key concerns. Note storytelling tec
 2. **Complication** - What changed or what's at stake (creates tension)
 3. **Resolution** - Your path forward (release tension)
 
-**Example:** "Situation: We budgeted $5M for customer acquisition in 2024. Complication: iOS 17 privacy changes killed our primary ad channel—50% drop in conversion overnight. Resolution: Shifting $2M to content marketing (3-month ROI), $1M to partnerships (immediate distribution), keeping $2M in ads for testing new channels. Risk: content takes time to scale, but partnerships derisk timeline."
+**Example:** "Situation: We budgeted $5M for customer acquisition in 2024. Complication: conversion on our primary ad channel fell by half overnight. Resolution: Shifting $2M to content marketing (3-month ROI), $1M to partnerships (immediate distribution), keeping $2M in ads for testing new channels. Risk: content takes time to scale, but partnerships derisk timeline."
 
 ## Common Patterns
 

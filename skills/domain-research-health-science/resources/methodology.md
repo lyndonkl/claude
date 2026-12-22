@@ -200,11 +200,11 @@ Synthesize findings using [8. Knowledge Translation](#8-knowledge-translation) e
 **1. Large Effect**
 - **Upgrade +1**: RR > 2 or < 0.5 (based on consistent evidence, no plausible confounders)
 - **Upgrade +2**: RR > 5 or < 0.2 ("very large effect")
-- **Example**: Smoking → lung cancer (RR ~20) upgraded from low to moderate or high
+- **Practice example.** A large association between stand design and reading comfort merits a check for confounding and measurement bias before upgrading.
 
 **2. Dose-Response Gradient**
 - **Upgrade +1**: Increasing exposure associated with increasing risk/benefit in consistent pattern
-- **Example**: More cigarettes/day → higher lung cancer risk
+- **Practice example.** A graded association across three levels of glare can prompt a check for a dose response.
 
 **3. All Plausible Confounders Would Reduce Observed Effect**
 - **Upgrade +1**: Despite confounding working against finding effect, effect still observed
@@ -342,7 +342,7 @@ Synthesize findings using [8. Knowledge Translation](#8-knowledge-translation) e
 - **Design effect**: Effective sample size reduced: Deff = 1 + (m-1) × ICC, where m = cluster size
 - **Analysis**: Account for clustering (GEE, mixed models, cluster-level analysis)
 
-**Example**: COMMIT trial (smoking cessation at workplace level). Randomized worksites, analyzed accounting for clustering.
+**Practice example.** Assign reading stands by library branch. Account for clustering when comparing participant responses within and across branches.
 
 ### N-of-1 Trials
 
@@ -387,15 +387,15 @@ Synthesize findings using [8. Knowledge Translation](#8-knowledge-translation) e
 
 ### Composite Outcomes
 
-**Definition**: Combines ≥2 outcomes into single endpoint (e.g., "death, MI, or stroke").
+**Definition.** A composite endpoint combines two or more outcomes, such as a pause to adjust the stand or a session cut short.
 
 **Advantages**:
 - Increases event rate → reduces required sample size
 - Captures multiple aspects of benefit/harm
 
 **Disadvantages**:
-- Obscures which component drives effect (mortality reduction? or non-fatal MI?)
-- Components may not be equally important to patients (MI ≠ revascularization)
+- A common minor adjustment might account for the entire observed difference.
+- Participants may value finishing a session more than avoiding an adjustment.
 - If components affected differently, composite can mislead
 
 **Guidelines**:
@@ -404,7 +404,7 @@ Synthesize findings using [8. Knowledge Translation](#8-knowledge-translation) e
 - Weight components by importance if possible
 - Avoid composites with many low-importance components
 
-**Example**: MACE (major adverse cardiac events) = death + MI + stroke (appropriate). But "death, MI, stroke, or revascularization" dilutes with less important outcome.
+**Practice example.** Report adjustments and shortened sessions separately before interpreting a combined result. Check whether the two components move in opposite directions.
 
 ### Surrogate Outcomes
 
@@ -417,13 +417,13 @@ Synthesize findings using [8. Knowledge Translation](#8-knowledge-translation) e
 4. Effect on surrogate fully captures effect on clinical outcome
 
 **Problems**:
-- Many surrogates fail criteria #4 (e.g., antiarrhythmics reduce PVCs but increase mortality)
+- A change in stand angle may leave the reader’s comfort unchanged.
 - Intervention can affect surrogate without affecting clinical outcome
 
 **Examples**:
-- **Good surrogate**: Blood pressure for stroke (validated, consistent)
-- **Poor surrogate**: Bone density for fracture (drugs increase density but not all reduce fracture)
-- **Unvalidated**: HbA1c for microvascular complications (association exists, but lowering HbA1c doesn't always reduce complications)
+- **Supported proxy.** Look for validation across interventions and populations relevant to this question.
+- **Weak proxy.** Stand angle changes while time spent reading comfortably does not.
+- **Unvalidated proxy.** The stand’s height predicts comfort in a survey. Whether changing it improves comfort remains open.
 
 **Recommendation**: Prioritize patient-important outcomes. Accept surrogates only if validated relationship exists and patient-important outcome infeasible.
 

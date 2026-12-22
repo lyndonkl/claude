@@ -60,7 +60,7 @@
 ### Availability Heuristic
 **Definition:** Judging probability by how easily examples come to mind.
 
-**Affects forecasting:** Overestimate vivid risks (terrorism), underestimate mundane (heart disease), media coverage distorts frequency perception.
+**Forecasting effect.** People remember the keynote projector delay and overlook routine schedule overruns.
 
 **Detect:** What recent news am I thinking of? Is this vivid/emotional/recent?
 
@@ -188,7 +188,7 @@
 ### Framing Effect
 **Definition:** Same information, different presentation, different decision.
 
-**Affects forecasting:** "90% survival" vs "10% death" changes estimate, format matters.
+**Forecasting effect.** A forecast can sound different when framed as 90% on time or 10% late. Compare the same denominator.
 
 **Detect:** How is question framed? Do I get same answer both ways?
 

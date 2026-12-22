@@ -88,7 +88,7 @@
     },
     {
       "name": "Apparatus Proportion and Usability",
-      "description": "Whether the ledger produces something a downstream narrative agent can actually use, without drowning the eventual prose in hedges or burying counter-evidence in volume",
+      "description": "Whether the ledger produces something a downstream narrative agent can actually use, with necessary qualifications and visible counter-evidence",
       "weight": 1.0,
       "scores": {
         "1": "Output is unusable: either a bare list with no provenance layer, or so hedge-saturated that no claim is legible",

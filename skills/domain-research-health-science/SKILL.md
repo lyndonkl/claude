@@ -55,35 +55,35 @@ Produce evidence profile or summary of findings table linking outcomes to certai
 - **Study design**: RCT preferred (highest quality for causation); systematic review of RCTs for synthesis
 - **Key outcomes**: Mortality, morbidity, quality of life, adverse events
 - **Bias assessment**: Cochrane RoB 2 (randomization, blinding, attrition, selective reporting)
-- **Example**: SGLT2 inhibitors for heart failure → reduced mortality (GRADE: high certainty)
+- **Practice question.** Compare adjustable and fixed stands on reading comfort. Assess certainty separately for each outcome.
 
 **Pattern 2: Diagnostic Test Accuracy**
 - **PICOT**: Patients with suspected condition → new test vs reference standard → sensitivity/specificity → cross-sectional
 - **Study design**: Cross-sectional study with consecutive enrollment; avoid case-control (inflates accuracy)
 - **Key outcomes**: Sensitivity, specificity, positive/negative predictive values, likelihood ratios
 - **Bias assessment**: QUADAS-2 (patient selection, index test, reference standard, flow and timing)
-- **Example**: High-sensitivity troponin for MI → sensitivity 95%, specificity 92% (GRADE: moderate certainty)
+- **Practice question.** Compare a short reading screen with a reference assessment. Estimate sensitivity and specificity with intervals.
 
 **Pattern 3: Prognosis/Risk Prediction**
-- **PICOT**: Population with condition/exposure → risk factors → outcomes (death, disease progression) → long-term follow-up
+- **PICOT**: Population with condition/exposure → risk factors → outcomes (symptom course, changes in function) → long-term follow-up
 - **Study design**: Prospective cohort (follow from exposure to outcome); avoid retrospective (recall bias)
 - **Key outcomes**: Incidence, hazard ratios, absolute risk, risk prediction model performance (C-statistic, calibration)
 - **Bias assessment**: ROBINS-I or PROBAST (for prediction models)
-- **Example**: Framingham Risk Score for CVD → C-statistic 0.76 (moderate discrimination)
+- **Practice question.** Does the initial reading assessment predict follow-up reading speed? Check calibration as well as discrimination.
 
 **Pattern 4: Harm/Safety Assessment**
 - **PICOT**: Population exposed to intervention → adverse events → timeframe for rare/delayed harms
 - **Study design**: RCT for common harms; observational (cohort, case-control) for rare harms (larger sample, longer follow-up)
 - **Key outcomes**: Serious adverse events, discontinuations, organ-specific toxicity, long-term safety
 - **Bias assessment**: Different for rare vs common harms; consider confounding by indication in observational studies
-- **Example**: NSAID cardiovascular risk → observational studies show increased MI risk (GRADE: low certainty due to confounding)
+- **Practice question.** Compare reported discomfort across stand designs. Account for people choosing a design based on prior comfort.
 
 **Pattern 5: Systematic Review/Meta-Analysis**
 - **PICOT**: Defined in protocol; guides search strategy, inclusion criteria, outcome extraction
 - **Study design**: Comprehensive search, explicit eligibility criteria, duplicate screening/extraction, bias assessment, quantitative synthesis (if appropriate)
 - **Key outcomes**: Pooled effect estimates (RR, OR, MD, SMD), heterogeneity (I²), certainty rating (GRADE)
 - **Bias assessment**: Individual study RoB + review-level assessment (AMSTAR 2 for review quality)
-- **Example**: Statins for primary prevention → RR 0.75 for MI (95% CI 0.70-0.80, I²=12%, GRADE: high certainty)
+- **Practice question.** Combine trials of reading aids only after checking similarity of outcomes, populations and follow-up.
 
 ## Guardrails
 
@@ -110,7 +110,7 @@ Produce evidence profile or summary of findings table linking outcomes to certai
 - ❌ **Treating all RCTs as high quality**: RCTs can have serious bias (inadequate randomization, unblinded, high attrition). Always assess bias.
 - ❌ **Ignoring heterogeneity in meta-analysis**: High I² (>50%) suggests important differences across studies. Explore sources (population, intervention, outcome definition) before pooling.
 - ❌ **Confusing association with causation**: Observational studies show association, not causation. Residual confounding is always possible.
-- ❌ **Using composite outcomes uncritically**: Composite endpoints (e.g., "death or MI or hospitalization") obscure which component drives effect. Report components separately.
+- ❌ **Using composite outcomes uncritically** can hide which component drives an effect. Report interruptions and adjustments separately before combining them.
 - ❌ **Accepting industry-funded evidence uncritically**: Pharmaceutical/device company-sponsored trials may have bias (outcome selection, selective reporting). Assess for conflicts of interest.
 - ❌ **Over-interpreting subgroup analyses**: Most subgroup effects are chance findings. Only credible if pre-specified, statistically tested for interaction, and biologically plausible.
 

@@ -197,17 +197,11 @@ Predicted = Halfway between observed and mean
 ### What It Is
 Choosing reference class based on what's memorable, not what's statistically valid.
 
-### Example: Terrorism Risk
+### Example of availability bias
 
-**After 9/11:**
-- Availability: Terrorism is extremely salient
-- Many people chose reference class: "Major terrorist attacks on US"
-- Base rate felt high (because it was memorable)
+A memorable keynote started late because a projector needed an adapter. To forecast the next event, staff looked only at conferences with projector problems.
 
-**Reality:**
-- Correct reference class: "Risk of death from various causes"
-- Terrorism: ~0.0001% annual risk
-- Car accidents: ~0.01% annual risk (100× higher)
+In a practice log of 100 comparable talks, two started late for that reason and twelve started late because the previous talk ran over. Count every comparable talk in the denominator. Decide whether you are estimating a specific cause or any delay.
 
 ### The Fix
 1. **Don't use "what comes to mind" as reference class**
@@ -278,14 +272,9 @@ Using old data when conditions have changed.
 ### What It Is
 Including features in reference class that correlate but don't cause outcomes.
 
-### Example: Ice Cream and Drowning
+### An omitted cause
 
-**Observation:** Ice cream sales correlate with drowning deaths
-**Naive reference class:** "Days with high ice cream sales"
-**Base rate:** Higher drowning rate
-
-**Problem:** Ice cream doesn't cause drowning
-**Confound:** Summer weather causes both
+Ice cream sales rise on days when more people rent sun umbrellas. Selecting days with high ice cream sales might predict rental demand in this sample. A hot, sunny day can explain both choices. Changing the price of ice cream may do little for umbrella rentals.
 
 ### In Forecasting
 

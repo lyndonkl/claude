@@ -133,13 +133,14 @@ Hyperedges: Connect 2+ nodes simultaneously, with typed roles
 
 Example:
 ```
-Hyperedge: ClinicalTrial_001
+Hyperedge: Workshop_001
   Roles:
-    drug:      Remdesivir
-    condition: COVID-19
-    outcome:   Reduced Mortality
-    sponsor:   NIH
-    phase:     3
+    instructor: Jo
+    topic:      Bookbinding
+    outcome:    Six booklets
+    host:       East Library
+    date:       2025-05-17
+
 ```
 
 **Strengths**

@@ -52,7 +52,7 @@ Use first-person ("we," "this analyst's reading," "in our reading") sparingly. O
 
 Use one of these three patterns. None of them define the company.
 
-1. **Counterintuitive frame.** Name a tension or paradox, then pivot to the subject. Thompson's "Tim Cook's Impeccable Timing" opens by observing that CEO eulogies typically occur at retirement rather than death.
+1. **Counterintuitive frame.** Name a tension, then pivot to the subject. In a practice case a store removes one display table and customers can finally see all the books. What did the extra surface cost in visibility?
 2. **Historical or philosophical comparison.** Set up a broad observation, then place the subject inside it. Damodaran's "An Ode to Restraint" opens by contrasting empire builders with quiet contributors throughout history.
 3. **Specific data point with a take on it.** A single number or fact pointed enough that the reader wants the analysis behind it.
 

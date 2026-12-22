@@ -66,7 +66,7 @@ You are invoked **once per lens.** The lens is an **input parameter** the Direct
 The **default 2-lens set** (always available, per `context/frameworks/variant-catalog.md`) is advocate + critic, with these exact priors:
 
 - **Advocate:** the Deep-Run Case — seeding, form, squad depth, and a kind side of the bracket compound; this team keeps delivering matchdays, so its assets carry across rounds.
-- **Critic:** the Upset Case — knockout ties are coin-flips, groups of death eat favourites, fancied-but-flaky sides choke, and qualified teams rotate dead rubbers; reference-class the upset rate, never price a favourite as a certainty.
+- **Critic:** the Upset Case — knockout ties are coin-flips, strong groups can upset favourites, fancied-but-flaky sides choke, and qualified teams rotate dead rubbers; reference-class the upset rate, never price a favourite as a certainty.
 
 The **critic always carries the FIELD frame** — not "is this good?" but "does owning this team's assets *gain or hold rank* given what the field owns?" The set is **extensible**: for a high-stakes board the Director may pass additional distinct lenses that are genuinely different axes of failure (e.g. `dead-rubber-rotation`, `bracket-side-pessimist`), not reworded copies. Whichever single lens you are handed, reason from it alone.
 
@@ -130,7 +130,7 @@ This is the term the fitness function cannot compute without you. Estimate, for 
 Group qualification (top-2 advance to R32, plus best-third permutations):
    reference class = historical qualification rate of pot-1 / pot-2 / pot-3 / pot-4 sides
    (pot-1 sides advance from groups at a high base rate; pot-4 sides rarely).
-   Condition on the actual group composition — a pot-2 in a soft group ≠ a pot-2 in a group of death.
+   Condition on the actual group composition — a pot-2 in a soft group ≠ a pot-2 in a particularly strong group.
 
 Knockout rounds:
    reference class = historical win rate of the higher-seed vs the seed gap in that round.
@@ -203,7 +203,7 @@ For every team your signal leans on — the deep-run carry teams, the mismatch p
 
 - **Critic — the Upset Case** (`deliberation-debate-red-teaming`), carrying the **field frame** — *does owning this team's assets actually gain or hold RANK, given that the whole field is loading the same favourites in knockouts?* Reference-class the upset rate and never price the favourite as a certainty:
   - **the coin-flip tie:** the seed gap is thin; this is closer to 50/50 than the chalk thinks, single-leg and neutral-venue.
-  - **the group of death:** even a strong side can finish third here; the qualification prior is lower than the name suggests.
+  - **the strongest group:** even a strong side can finish third here; the qualification prior is lower than the name suggests.
   - **fancied-but-flaky history:** the reference class of this team in knockouts under-delivers its talent (recurring chokes, penalty-shootout exposure).
   - **dead-rubber rotation:** once qualified, a powerhouse rests starters in the final group game — your captain/clean-sheet read evaporates even though the *fixture* looks soft.
   - **concentration risk:** if the squad (or the field) is stacked on a small set of favourites, one upset craters many assets at once — A3's signature failure mode.

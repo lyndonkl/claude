@@ -158,8 +158,8 @@ Get attention through surprise. Keep attention through interest. Violate expecta
 - Violates expectation with specific, surprising claim
 - Creates curiosity: "How am I wasting $4,000?"
 
-**Expected:** "Regular exercise is healthy."
-**Unexpected:** "Exercise is more effective than medication for depression."
+**Expected:** "A taller shelf holds more books."
+**Unexpected:** "In our test, the shorter shelf put twice as many titles within reach."
 - Counter-intuitive claim
 - Demands attention
 - Creates curiosity about evidence

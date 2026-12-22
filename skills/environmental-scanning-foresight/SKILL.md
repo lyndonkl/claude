@@ -97,7 +97,7 @@ Define leading indicators to monitor, set thresholds that trigger strategy adjus
 
 4. **Focus scenario-building on critical uncertainties**: These have both high impact and high uncertainty. High impact + low uncertainty = predetermined elements (plan for them). High impact + high uncertainty = critical uncertainties (build scenarios around). Low impact = context (note but do not build scenarios around).
 
-5. **Map cross-impacts between trends**: Trends interact: reinforcing trends accelerate (renewable cost decline + climate policy + corporate commitments), offsetting trends create tension (privacy vs personalization), cascading trends trigger others (pandemic to remote work to office demand collapse). Treat trends as interconnected rather than isolated.
+5. **Map cross-impacts between trends**: Trends interact: reinforcing trends accelerate (renewable cost decline + climate policy + corporate commitments), offsetting trends create tension (privacy vs personalization), cascading trends trigger others (a new railway station leads to more foot traffic and higher demand for bicycle racks). Treat trends as interconnected rather than isolated.
 
 6. **Make signposts observable and leading**: Signposts trigger adaptation before the full trend materializes. Leading indicators precede outcomes (building permits before housing prices). Lagging indicators confirm but arrive too late (GDP growth rate). Thresholds should be specific (">20% market share" not "significant adoption") and monitorable (data exists, update frequency known).
 
@@ -111,8 +111,8 @@ Define leading indicators to monitor, set thresholds that trigger strategy adjus
 - ❌ **Extrapolating linearly**: Assuming current trends continue unchanged. Consider inflection points, reversals, discontinuities.
 - ❌ **Treating scenarios as predictions**: Scenarios are not forecasts. No probabilities assigned (or equal probability). They explore "what if" not "what will".
 - ❌ **Too many scenarios (>4)**: Overwhelming decision-makers, diluting focus. Aim for 3-4 distinct scenarios covering key uncertainties.
-- ❌ **Ignoring wild cards**: Low-probability, high-impact events (pandemic, breakthrough, collapse). Acknowledge them even if not primary scenarios.
-- ❌ **Anchoring to recent past**: Recency bias makes recent events (pandemic, financial crisis) loom large. Consider longer historical patterns.
+- ❌ **Ignoring wild cards**: Low-probability, high-impact events (new standard, breakthrough, rapid substitution). Acknowledge them even if not primary scenarios.
+- ❌ **Anchoring to recent past**: Recency bias makes recent events (product launch, price change) loom large. Consider longer historical patterns.
 
 ## Quick Reference
 

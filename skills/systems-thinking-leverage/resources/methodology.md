@@ -299,7 +299,7 @@ Links: 2 positive, 1 negative → **Balancing** (seeks target inventory level)
 **Example - Hiring:**
 ```
 Backlog accumulates (3 months) → Hire burst → Training delay (6 months) →
-Meanwhile backlog shrunk → Overstaffed → Layoffs → Cycle repeats
+Meanwhile backlog shrunk → Spare capacity → Reassignments → Cycle repeats
 ```
 
 **Fix**:
@@ -363,7 +363,7 @@ Meanwhile backlog shrunk → Overstaffed → Layoffs → Cycle repeats
 **For complex systems, sequence interventions:**
 
 **Phase 1: Stabilize (Balancing loops)**
-- Stop the bleeding (address immediate crises)
+- Stabilize the situation before investigating causes
 - Strengthen balancing loops that prevent collapse
 - Reduce destabilizing delays
 

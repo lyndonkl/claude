@@ -171,11 +171,11 @@ The canonical Wall Street heuristic -- "if they want to sell, why do you want to
 - `offer_type`: `generic` (or `trade` if highly specific)
 - `proposer_archetype`: depends on recruiter sophistication (top firm = `expert`; generic spam = `dormant`)
 - `offer_symmetry_score`: depends on compensation, title, scope alignment
-- `proposer_info_asymmetry`: do they know something about the role that you do not? Plan-B candidates? Team dysfunction? Pending layoffs?
+- `proposer_info_asymmetry`: do they know something about the role that you do not? Plan-B candidates? Team dysfunction? Changing scope?
 
 **The two sub-cases**:
 1. **Positive selection** (high prior): you are genuinely scarce/matched. The role is well-defined and the compensation reflects market-clearing for your specific skill set. Prior: 0.45-0.50.
-2. **Negative selection** (low prior): you are plan-B. The role has defects (difficult manager, impending layoffs, under-resourced, political minefield). Plan-A candidates have turned it down. Prior: 0.25-0.35.
+2. **Negative selection** (low prior): you are plan-B. The role has defects (unclear reporting lines, shifting scope, limited resources). Plan-A candidates have turned it down. Prior: 0.25-0.35.
 
 **Detection**: diligence the role through back-channels. Has anyone you trust left recently? Has the role been open for > 6 months? Is the recruiter unable to explain why the previous occupant left? Each positive finding is an override hint.
 
