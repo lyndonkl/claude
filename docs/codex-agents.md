@@ -30,13 +30,14 @@ coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
 For writing, copy or refresh `writing-assistant.toml` and enable the matching
-shared skills, including the updated `writing-checklist` and the new
-`narrative-characterization`. If you use the two narrative specialists,
+shared skills, including `writing-checklist`, `narrative-characterization` and
+`scene-construction-scam` with their resources. If you use the two narrative specialists,
 refresh `narrative-architect.toml` and `scenewright.toml` as well.
 The [writing guide](writing-assistant-workflow.md) covers the three starting
-methods, eleven on-demand methods and optional reviewers. Try its
-[character questions](writing-assistant-workflow.md#character-in-either-app)
-to check that the assistant can read the enabled method.
+methods, twelve on-demand methods and optional reviewers. Try its
+[scene and map examples](writing-assistant-workflow.md#local-story-maps)
+in a scratch folder. Updating a skills plugin leaves separately copied
+agent files unchanged.
 
 If you previously copied `storycraft-coach.toml`, check your personal and
 project agent folders for customizations and move that file outside discovery

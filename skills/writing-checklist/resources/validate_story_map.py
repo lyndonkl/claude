@@ -1,6 +1,7 @@
 """Read-only structural checks for one local story map. No draft or source reads."""
 
 import argparse
+from graphlib import CycleError, TopologicalSorter
 import json
 from pathlib import Path
 import re
@@ -153,14 +154,20 @@ def validate(root):
     require(not folder.is_symlink(), "linked scenes folder")
     stale = []
     statuses, linked = {}, set()
+    replacements = TopologicalSorter()
     for sid, title in scenes.items():
         require(isinstance(title, str) and title.strip(), f"missing scene title for {sid}")
         require(not (folder / sid).is_symlink(), f"linked scene folder {sid}")
         scene = read(folder / sid / "scene.json", piece)
         check_scene(scene, sid, book, scenes)
         statuses[sid] = scene["status"]
+        replacements.add(sid, *scene.get("superseded_by", []))
         if scene["draft_version"] != book["draft_version"]:
             stale.append(sid)
+    try:
+        replacements.prepare()
+    except CycleError as error:
+        raise ValueError(f"circular scene replacements {error.args[1]}") from error
     if folder.exists():
         for path in folder.iterdir():
             if not path.is_symlink() and not (path / "scene.json").is_symlink() and (path / "scene.json").is_file():

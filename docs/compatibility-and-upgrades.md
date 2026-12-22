@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `5.1.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `5.2.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `5.1.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `5.2.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,19 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 5.2.0 — Scenes and local story maps
+
+The 85 agents and 276 skills keep their names. The [writing assistant](writing-assistant-workflow.md#local-story-maps)
+can coach a scene and, on request, save planning notes under `struct/`.
+Existing projects need no migration. Without permission to save, coaching
+stays in chat. Private story files belong in the writer’s chosen workspace.
+
+Update the Claude plugin or refresh your manual copies with their resources.
+In Codex, refresh the enabled skills and the [TOML files](codex-agents.md#installation)
+for `writing-assistant` and any copies of `narrative-architect` and `scenewright`.
+Preserve local customizations and start a fresh session. The optional read-only
+map checker uses the Python 3.9+ standard library. Neither app needs new tools.
 
 ### Version 5.1.0 — Character in nonfiction
 
