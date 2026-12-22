@@ -22,11 +22,11 @@ In [Codex](codex-agents.md#installation), it reads the relevant instructions
 from enabled skills. The three dependency names in the TOML comments support
 repository checks. They do not install or enable methods.
 
-Keep these eleven methods available on demand alongside the three above.
+Keep these twelve methods available on demand alongside the three above.
 
 - **Story decisions.** `story-discovery`, `story-arc-review`, `narrative-viewpoint`,
-  `narrative-voice-and-style`, [`narrative-characterization`](../skills/narrative-characterization/SKILL.md)
-  and `ladder-of-abstraction`.
+  `narrative-voice-and-style`, [`narrative-characterization`](../skills/narrative-characterization/SKILL.md),
+  [`scene-construction-scam`](../skills/scene-construction-scam/SKILL.md) and `ladder-of-abstraction`.
 - **Planning and review.** `writing-structure-planner`, `writing-stickiness`,
   `writing-pre-publish-checklist`, `slop-detector` and `voice-check`.
 
@@ -54,8 +54,47 @@ claude --agent writing-assistant
 In Codex, ask the main chat to use `writing-assistant` and relay its question.
 For a delegated task in either app, include the material you want to share and
 the active mode. Pass back your answer and the same mode on the next turn.
-Ask for a [handover](../skills/writing-checklist/resources/continuity.md)
+Carry the map location and saving instructions through delegated turns if relevant.
+Without a map, ask for a [handover](../skills/writing-checklist/resources/continuity.md)
 before changing sessions. Bring it with the latest draft when you resume.
+
+## Local story maps
+
+For one scene, ask “Would a summary lose anything here?” A camera angle
+can help a reader picture the room. Which details can the observer actually
+see? The [scene examples](../skills/scene-construction-scam/resources/scene-examples.md)
+show how a rising waterline measures danger and why a mixed audience response
+matters. A brief question needs no files.
+
+For a longer project, try this invented note in a private scratch folder.
+
+> Use `writing-assistant`. Coaching only. Keep a local story map for this
+> piece in `struct/rollback/` and leave the writing to me. I rolled back the
+> release. Later the error count fell. Can I build a scene around the decision?
+
+Expect a [story record](../skills/writing-checklist/resources/examples/struct/rollback/story.json)
+with five available sections and a [candidate scene](../skills/writing-checklist/resources/examples/struct/rollback/scenes/s01/scene.json).
+The sequence leaves cause, motive and the ending open. The assistant can ask
+what you knew when you acted. A note without a particular moment needs only
+`story.json`. With an existing draft, ask the assistant to map the current
+version. Check the passage locations before adopting a different order.
+
+To resume, open the same project in either app. Share the latest draft or
+notes and identify the piece.
+
+> Coaching only. Resume `struct/rollback/` for review only. What do we know
+> about the decision? Leave all files unchanged.
+
+A fresh session can read the selected map within your permissions. Say
+“Keep this map updated” to enable saving for that piece in this conversation.
+“Stop saving” leaves prior files in place. Permission to save notes covers
+only the map. An update to a scene should preserve unrelated choices and
+leave the draft unchanged. Check the reported paths after a save. If access
+is unavailable or files conflict, the assistant can discuss the proposal in chat.
+
+Both apps need access to the same files. Choose a location outside shared
+or tracked folders for sensitive notes. See the [format and optional checks](../skills/writing-checklist/resources/story-map.md)
+for an example where one scene contains several turns.
 
 ## When a specialist helps
 

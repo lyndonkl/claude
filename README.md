@@ -336,7 +336,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 
 *Scenes and sentences*
 
-- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** checks whether a scene can be reconstructed from reporting and what its details let a reader infer.
+- **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** helps you choose and report a scene. Compare [worked examples](skills/scene-construction-scam/resources/scene-examples.md) of setting, texture and atmosphere. The production workflow checks what you can reconstruct from sources.
 - **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow one household through a flood](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** checks sentence choices while preserving uncertainty and attribution.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** identifies what needs explaining and where an image helps the reader understand a fact.
@@ -728,11 +728,13 @@ The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
 
-For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [16 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–5 of *Storycraft*. Only the relevant checks apply.
+For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [16 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–6 of *Storycraft*. Only the relevant checks apply.
 
 To switch to editing, be explicit. Try “End coaching only. Edit just the second paragraph here in chat.” For a final review, end coaching only and supply the current complete draft. The [writing guide](docs/writing-assistant-workflow.md) explains how to resume and when a separate reviewer helps.
 
 For voice and style, try “I approved the decision I’m writing about. When does the reader need to know that?” No draft or voice profile is needed. The [worked examples](skills/narrative-voice-and-style/resources/voice-examples.md) compare how authors handle involvement, tone and metaphor.
+
+For a scene, try “What would readers miss if I summarized this moment?” To continue across sessions, ask “Coaching only. Keep a [local story map](docs/writing-assistant-workflow.md#local-story-maps) for this piece. Leave the draft untouched.” Saving is optional. Either app can resume from the same project folder.
 
 For character, try “I keep calling my team lead generous. What should I look for in my notes?” The assistant can help you weigh an incident and what readers might infer from it.
 
