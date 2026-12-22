@@ -15,7 +15,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `viewpoint` | At a shift in perspective, who could see or know the new detail at that moment? | `narrative-viewpoint` |
 | `voice` | In a deliberately distant personal essay, identify what the distance lets the narrator notice. Test a metaphor for the feeling and the factual implication it introduces. | `narrative-voice-and-style` |
 | `character` | Set aside the label “generous.” What can readers infer from the incident alone? | `narrative-characterization` |
-| `scene` | Identify the action a witness could describe. If a source only confirms the outcome, keep the intervening action open. | `scene-construction-scam` |
+| `scene` | Try skipping the moment. Which later choice or consequence becomes harder to understand? If a source confirms only the outcome, leave the intervening action open. | `scene-construction-scam` |
 | `abstraction` | Trace a detail from one place and moment to a broader pattern. Which other places or periods does the evidence cover? What experience disappears as the claim widens? | `ladder-of-abstraction` |
 | `ending` | Compare the last image with the opening question. What could a reader infer if the final explanation disappeared? | `story-discovery`, `story-arc-review` |
 | `evidence` | Pick the claim that carries the conclusion. Check its source, any denominator and plausible rival explanations. Flag a missing source against that claim. A formal fidelity audit requires a source ledger and integrity checks. | `narrative-evidence-ledger`, `numbers-in-narrative`, `narrative-fallacy-guard`, `narrative-fidelity-audit` |
@@ -33,7 +33,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 
 **Structure.** If the notes point to an ending, inventory the supporting and contrary accounts before settling on it. Compare the chronology with the order of disclosure. Missing motives or resolution can favor an explanation. Related cases can show a pattern without sharing a protagonist. Independent findings can stay grouped by question. Name the missing evidence that would change the choice. Explain what a pause for context or reflection gives the reader before the action resumes.
 
-**Scene.** Check setting, character, action and meaning against the supplied sources. For the same moment, compare what each possible observer could see, learned later or never knew. Look for one documented detail. If the record supports only the outcome, discuss a summary. Preserve dates, units and denominators. Before suggesting a cut, ask whether it would remove evidence or change the strength of a claim.
+**Scene.** Use the coaching section of `scene-construction-scam` for the particular choice. Compare what an observer could see then with what a source adds later. Try one documented detail that lets the reader follow the change. If the moment needs context, consider where to pause for explanation. Before suggesting a cut, check what evidence or qualification it would remove. Preserve dates, units and denominators.
 
 ## Editorial and technical questions
 

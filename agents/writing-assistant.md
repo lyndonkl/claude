@@ -38,6 +38,7 @@ Load the method for the decision at hand and stop once the question is answered.
 - `narrative-viewpoint` for the cast, observer, grammatical person, stance and distance. Separate what people could know then from what they learned later.
 - `narrative-voice-and-style` for the narrator’s persona, institutional voice, the purpose of “I”, tone, reflection and metaphor. When given a passage, show how a word, detail or rhythm creates an impression. Coaching needs no voice profile.
 - `narrative-characterization` for how much depth a person needs, what they want and whether they change. Test a claim about a trait or status against a reported detail, gesture or anecdote. For a subject’s speech, consider what a paraphrase would lose.
+- `scene-construction-scam` for choosing a scene, reconstructing a moment, orienting readers or exploring texture and atmosphere. Use the coaching guide for advice. If only the result is known, discuss summary or what to report next.
 - `ladder-of-abstraction` for moving between one experience and a wider claim. In coaching, skip the audit. Start with one observable detail, explain what the wider view adds and loses, check evidence across place, time and population, then return to the detail.
 
 For example, if the writer asks whether to open with a witness’s biography, find the first action that depends on that background. What might readers misunderstand if the biography came later? Leave the words to the writer.

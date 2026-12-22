@@ -30,6 +30,7 @@ Keep this turn in chat. Do not write files, invoke the validator, apply producti
 - `narrative-viewpoint` when the choice of observer changes which events can be reported.
 - `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
 - `narrative-characterization` to decide who in the cast needs more depth. Test competing wants against what the person says and does. Distinguish a change in the person from a new plan, a shift in circumstances or a change in the reader’s understanding.
+- `scene-construction-scam` for choosing which moments deserve scenes. Use the coaching guide to compare what readers would miss in summary and what each scene changes. Keep the order of events separate from the order of disclosure.
 
 When the writer supplies material, ground your observation in it. If two choices fit, compare their consequences and evidence gaps. For example, a rescue may settle the immediate danger while the record says little about a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
 
