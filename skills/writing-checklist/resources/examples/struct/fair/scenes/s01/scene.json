@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "piece_id": "fair",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s01",
+  "status": "active",
+  "setting": "Library fair, before opening.",
+  "entry": "Jo places four booklets side by side.",
+  "exit": "Two booklets remain in the bag.",
+  "overrides": {},
+  "characters": {
+    "jo": "Arranges the booklets."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Jo places four booklets side by side.",
+      "source": "notes A"
+    },
+    {
+      "id": "d02",
+      "observation": "Two booklets remain in the bag.",
+      "source": "notes A"
+    }
+  ],
+  "sequence": ["d01", "d02"]
+}

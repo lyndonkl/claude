@@ -19,7 +19,7 @@ Deliver all four columns. FINDING, CLAIM and BEAT document how an observation su
 
 Keep the source observation, your interpretation and its consequence for the reader distinct. A source can establish the observation while leaving the interpretation uncertain.
 
-**Example from published reporting.** In [Stuart Tomlinson's account of a crash](https://press.uchicago.edu/books/hart/Tomlinson.html), locate the passage where McGowan asks the driver about sirens. The published report supports a finding that Tomlinson describes the question (class D for reconstructing the rescue, absent the interview). The question alone cannot establish what the driver heard. For that claim, look for her own recollection. Until then, record the missing evidence as a reporting question.
+**Example from published reporting.** In [David Stabler’s concert account](https://press.uchicago.edu/books/hart/Stabler.html), find the moment when musicians propose substitutions. The article supports a claim about how Stabler describes the proposals. By itself it is secondary evidence for reconstructing the exchange. It cannot identify who suggested each piece. Keep the missing speaker attribution as a reporting question.
 
 Before promoting a claim to a beat, identify the prior belief it changes. A supporting detail may help the reader understand the claim without changing that belief.
 

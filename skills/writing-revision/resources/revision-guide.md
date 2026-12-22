@@ -242,7 +242,7 @@ Consider the effect of the last word in context.
 
 Consider what a quotation, surprising fact or metaphor contributes where it appears. If the opening contains every vivid detail, check whether one would help readers understand a turn in the middle. Preserve the timing of events.
 
-Suppose a narrator describes a vacant seat after a funeral as a hole in the room. The image may convey grief after the reader already knows who is absent. Ask whose grief the account can support. A narrator’s impression cannot tell us what everyone else in the room felt.
+Suppose a narrator calls the first warm-up chord a sunrise. The comparison can convey how the room felt to the narrator. Ask which part of the chord carried that impression. The narrator cannot speak for every listener.
 
 #### 5. Ladder of Abstraction
 

@@ -1,34 +1,26 @@
 # Where the action stops and starts again
 
-These are editorial readings of published work. Use the writer’s own evidence for their piece. The questions are alternatives for different situations.
+The concert is a reading of published work. The other exercises are invented. Use the writer’s own evidence for their piece. The questions are alternatives for different situations.
 
-## The car catches fire
+## A shelf at the library fair
 
-In [Stuart Tomlinson’s report on a crash](https://press.uchicago.edu/books/hart/Tomlinson.html), compare two interruptions.
+This exercise uses an invented outline. Jo needs to display six booklets on a small table before the doors open.
 
-Near the opening, a speeding pickup nearly hits reserve officer Jason McGowan. We learn the restriction on reserve officers pursuing vehicles. The next possibility, catching up at a traffic light, now makes sense. Readers can distinguish what McGowan remembers considering from what he actually manages to do. The crash occurs before he can turn on his emergency lights.
-
-Later the reporter has more to explain, and far less time seems available.
-
-| Place on the page | What the report gives us | What the reader carries forward |
+| Place on the page | What readers learn | Question or effect |
 |---|---|---|
-| Action | Flames appear under the hood while the driver is trapped. | Can the officer do anything in time? |
-| Exposition | McGowan is also a fire captain. The report mentions a child he and another firefighter rescued. | A reader can now weigh his experience against the danger. |
-| Return | He takes an extinguisher from his patrol car and uses it. The flames subside and flare again. | What else might work now that the fire is back? |
+| Action | Jo fits all six booklets in two rows. Three titles disappear behind the front row. | Would lifting the back row help? |
+| Exposition | The library has folding stands for its weekly displays. | A familiar tool becomes a possible solution. |
+| Return | Lee unfolds a stand. Jo tries it. A strip across its front still hides the titles. | Can Jo make the stand work? |
 
-Try moving the fire-service history to the opening. Readers would receive a credential before knowing why it matters. Try retaining only the occupation at the fire. That saves time but loses evidence of an earlier rescue. Which part matters for this story? No elapsed time at the wreck can be inferred from the space devoted to the earlier incident.
+Try giving the stands’ history in the opening. Readers would have to remember that fact before they could use it. Try cutting the history altogether. If Lee visibly takes a stand from a nearby display, that action might tell readers enough. A weekly schedule matters only if it affects what Jo can use.
 
-Compare summarizing the attempt as a failure with following the fire as it dies down and returns. Only the second lets a reader briefly think the extinguisher might work.
+## Two ways to begin
 
-Later, the driver moves. That tiny action revises the officer’s understanding of her condition. His question about sirens cannot establish what she heard.
+An opening at the table lets a reader count booklets alongside Jo. An opening at the door with the first visitor leaves a different question. How did Jo decide which titles that visitor would see first? The second opening needs a clear return to setup time. A quiet act of looking can carry either opening.
 
-## Two ways to open and two ways to mark time
+## Two clocks
 
-The pickup in [Tomlinson](https://press.uchicago.edu/books/hart/Tomlinson.html) enters at speed. When the account cuts to Karen Webb at a drive-through, readers see the collision again from another position. A second view needs orientation or readers may count two crashes.
-
-[Mark Larabee’s flood story](https://press.uchicago.edu/books/hart/Larabee.html) opens quietly with Nancy Punches looking at the river. Its level relative to the road gives the reader something to watch. Sunday evening and Monday morning establish a jump. Later, water covering more slats of the blinds shows change without measuring minutes.
-
-Ask “What could a reader start watching in the first line?”
+A minute before opening, Jo turns the stand. A later account from Lee can replay that moment from the aisle. Mark the switch so a reader sees one turn from two positions. The page has moved forward while the clock has gone back. If the notes say only that the doors were still closed, keep the order and omit the minute.
 
 ## How a second interruption earns its space
 
@@ -44,10 +36,10 @@ Suppose a log records that an operator initiated a rollback, then lost the conne
 
 ## Who could see it?
 
-[Lauren Kessler describes reporting a two-floor scene](https://niemanstoryboard.org/2023/04/20/narrative-journalism-reporting-writing-scenes/). She watched the family downstairs. The doctor who was upstairs read his notes to her and answered questions. The shift in place changes the basis for what can be told. A description of the room from an earlier visit cannot establish what happened there later.
+In the fair exercise a reporter at the table could see Jo turn the stand. A visitor arriving later could describe which booklet they chose. Neither account gives the visitor’s view of the setup. A photograph of the finished table can establish the layout, while the sequence of attempts still needs reporting.
 
 Ask “Who was in a position to see that particular change?”
 
 ## Reading notes
 
-The [publisher](https://press.uchicago.edu/ucp/books/book/chicago/S/bo71028154.html) lists Action as chapter 7 of Jack Hart’s *Storycraft*. [Chapter notes](https://www.scribd.com/document/506436963/Storycraft-by-Jack-Hart-Summary) and [a secondary classroom summary](https://id.scribd.com/document/964334071/JURNALISTIK-SASTRAWI) discuss the action sandwich. The three Oregonian stories come from the publisher’s [companion collection](https://press.uchicago.edu/books/hart/). For related practice see [Laurie Hertzel on slowing a moment down](https://niemanstoryboard.org/2005/03/24/six-tips-for-crafting-scenes/) and [Kim Cross on orienting readers at transitions](https://niemanstoryboard.org/2024/07/24/nonfiction-journalism-books-structure-organizing-scenes/).
+The [publisher](https://press.uchicago.edu/ucp/books/book/chicago/S/bo71028154.html) lists Action as chapter 7 of Jack Hart’s *Storycraft*. These are teaching exercises. The symphony example draws on David Stabler’s reporting for *The Oregonian*. The other cases are invented.

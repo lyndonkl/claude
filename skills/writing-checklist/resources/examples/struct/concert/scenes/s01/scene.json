@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "piece_id": "concert",
+  "revision": 1,
+  "draft_version": "published-2004-10-06",
+  "scene_id": "s01",
+  "status": "active",
+  "setting": "Symphony office during the performance.",
+  "overrides": {},
+  "characters": {
+    "calmer": "Looks for a soloist."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Calmer goes to the office while the orchestra plays.",
+      "source": "article first half of the performance",
+      "access": "The report describes this movement. The reporter’s position is unspecified."
+    },
+    {
+      "id": "d02",
+      "observation": "He asks whether anyone can play in Portland on Monday.",
+      "source": "article calls east",
+      "access": "Stabler gives the sense of the request. No call transcript supplied.",
+      "limit": "Do not infer the exact words or the first reply."
+    }
+  ],
+  "sequence": ["d01", "d02"]
+}

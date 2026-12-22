@@ -17,8 +17,8 @@ class StoryMapTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "struct/flood"
-        shutil.copytree(EXAMPLES / "flood", self.root)
+        self.root = Path(temp.name) / "struct/fair"
+        shutil.copytree(EXAMPLES / "fair", self.root)
         self.story = self.root / "story.json"
         self.scene = self.root / "scenes/s02/scene.json"
 
@@ -30,7 +30,7 @@ class StoryMapTests(unittest.TestCase):
         return result.stdout
 
     def test_all_examples_and_a_piece_without_scenes(self):
-        for example in ("rollback", "flood", "rescue"):
+        for example in ("rollback", "fair", "concert"):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
@@ -40,8 +40,8 @@ class StoryMapTests(unittest.TestCase):
         self.run_check()
 
     def test_pause_follows_observed_order_even_with_a_different_plan(self):
-        root = self.root.parent / "rescue"
-        shutil.copytree(EXAMPLES / "rescue", root)
+        root = self.root.parent / "concert"
+        shutil.copytree(EXAMPLES / "concert", root)
         path = root / "story.json"
         book = json.loads(path.read_text())
         arc = book["structure"]
@@ -57,8 +57,8 @@ class StoryMapTests(unittest.TestCase):
         book["structure"]["telling"].extend([
             {"id": "start", "form": "summary", "point_ids": [], "job": "Raise a question."},
             {"id": "aside", "form": "explanation", "point_ids": [], "job": "Explain the delay.",
-             "pause": {"after": "start", "question": "Will help arrive?", "resume_at": "end"}},
-            {"id": "end", "form": "summary", "point_ids": [], "job": "Return to the rescue."},
+             "pause": {"after": "start", "question": "Who can play?", "resume_at": "end"}},
+            {"id": "end", "form": "summary", "point_ids": [], "job": "Return to the concert."},
         ])
         self.story.write_text(json.dumps(book))
         self.run_check()
@@ -67,8 +67,8 @@ class StoryMapTests(unittest.TestCase):
         self.run_check(valid=False)
 
     def test_pause_anchors_and_scene_details(self):
-        root = self.root.parent / "rescue"
-        shutil.copytree(EXAMPLES / "rescue", root)
+        root = self.root.parent / "concert"
+        shutil.copytree(EXAMPLES / "concert", root)
         path = root / "story.json"
         original = path.read_text()
         for passage, key, value in [
@@ -89,7 +89,7 @@ class StoryMapTests(unittest.TestCase):
         book = json.loads(self.story.read_text())
         book["draft_version"] = "new-draft"
         telling = book["structure"]["telling"]
-        telling.insert(0, dict(telling[2], id="flash", point_ids=["p03"], withhold="The retreat"))
+        telling.insert(0, dict(telling[2], id="flash", point_ids=["p03"], withhold="The outcome"))
         book["structure"]["planned_order"] = [item["id"] for item in reversed(telling)]
         self.story.write_text(json.dumps(book))
         before = {p: p.read_bytes() for p in self.root.rglob("*.json")}

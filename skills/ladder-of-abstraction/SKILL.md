@@ -9,7 +9,7 @@ Jack Hart [describes how a writer can move between experience and explanation](h
 
 Choose the scope deliberately. A wide photograph can show one very particular valley on one day. A close observation of one resident cannot establish what usually happens there. Evidence determines how far the claim can extend.
 
-**For a craft question or coaching request**, explain the relevant move in chat. If useful, compare one possible change of scope with staying close to the event. Identify what the reader gains, what disappears and what evidence is missing. Ask at most one question and wait. Use the [worked flood example](resources/space-and-time.md) if helpful. Leave the writing to the author. Do not start the audit or create files for this conversation.
+**For a craft question or coaching request**, explain the relevant move in chat. If useful, compare one possible change of scope with staying close to the event. Identify what the reader gains, what disappears and what evidence is missing. Ask at most one question and wait. Use the [library example](resources/space-and-time.md) if helpful. Leave the writing to the author. Do not start the audit or create files for this conversation.
 
 **For a full audit**, use the draft or beat outline, its source material, and the intended audience. Obtain missing inputs or identify the parts you cannot assess. An audit alone does not authorize editing the writer's files.
 

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "piece_id": "concert",
+  "revision": 1,
+  "draft_version": "published-2004-10-06",
+  "title": "Who can play on Monday?",
+  "basis": "Reading exercise on a passage in David Stabler’s published report. These notes describe the text. The underlying conversations have not been verified.",
+  "sources": {
+    "article": {
+      "title": "David Stabler, A Round-the-Clock Race to Save the Rach, The Oregonian, October 6, 2004",
+      "locator": "From the need for a substitute for Monday through Calmer’s calls east."
+    }
+  },
+  "story": {
+    "protagonist": "calmer",
+    "question": "Can the orchestra find a soloist on short notice?"
+  },
+  "defaults": {
+    "person": "Third person",
+    "viewpoint": "The symphony office"
+  },
+  "characters": {
+    "calmer": {
+      "name": "Charles Calmer",
+      "role": "Artistic administrator",
+      "source": "article program discussion"
+    }
+  },
+  "structure": {
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [
+      {
+        "id": "p01",
+        "phase": "rising_action",
+        "label": "A second program",
+        "before": "The first program has changed.",
+        "after": "Monday still needs a soloist.",
+        "source": "article after the program announcement"
+      }
+    ],
+    "climax_point": null,
+    "scenes": {
+      "s01": "The search for a pianist"
+    },
+    "telling": [
+      {
+        "id": "b01",
+        "form": "summary",
+        "point_ids": ["p01"],
+        "job": "Identify the remaining need for a pianist.",
+        "source": "article need for a substitute"
+      },
+      {
+        "id": "b02",
+        "form": "explanation",
+        "point_ids": [],
+        "job": "The usual booking window makes the short notice meaningful.",
+        "pause": {
+          "after": "b01",
+          "question": "Who could be available by Monday?",
+          "resume_at": "b03"
+        },
+        "source": "article booking calendars"
+      },
+      {
+        "id": "b03",
+        "form": "scene",
+        "scene_id": "s01",
+        "detail_ids": ["d01", "d02"],
+        "point_ids": [],
+        "job": "Show the search starting during the concert.",
+        "time_cue": "It is 11 p.m. for the people Calmer calls.",
+        "source": "article calls east"
+      }
+    ]
+  },
+  "decisions": [],
+  "checks": [
+    {
+      "subject": "pacing",
+      "state": "checked",
+      "scope": "b01 through b03",
+      "basis": "article booking calendars and calls",
+      "finding": "The short explanation makes the timing of the calls significant."
+    }
+  ]
+}

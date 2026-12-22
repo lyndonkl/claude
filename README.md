@@ -337,7 +337,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 *Scenes and sentences*
 
 - **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** helps you choose and report a scene. Compare [worked examples](skills/scene-construction-scam/resources/scene-examples.md) of setting, texture and atmosphere. See [how to pause for background and return to the action](skills/scene-construction-scam/resources/action-examples.md). The production workflow checks what you can reconstruct from sources.
-- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow one household through a flood](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
+- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow a library display across branches and weeks](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** checks sentence choices while preserving uncertainty and attribution.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** identifies what needs explaining and where an image helps the reader understand a fact.
 - **[term-interrogation](skills/term-interrogation/SKILL.md)** asks what key terms mean in the document and where their meaning changes.

@@ -127,7 +127,7 @@ These four tags describe the basis for attributing an inner state. Use them duri
 | **[A]** | The person stated the thought in a record or on the record later | A diary records a worry that night | A filing states the board’s strategy | Cite the statement directly. Mark later recollection as memory. Avoid added hedges. |
 | **[B]** | A contemporaneous record establishes an act | A dated resignation letter | A reverted setting or halted production line | Consider another possible reading first. State the documented act directly. A resignation alone cannot establish disillusionment. |
 | **[C]** | Behavioral inference or a third party’s stated belief | A deputy believed a decision had been made | Observed pattern of choices across many participants | Attribute the inference explicitly. Distinguish an aggregate pattern from individual intent. Use sparingly. |
-| **[D]** | No support for the attributed state | A supposed private realization with no source | A market given an intention | Reject even when the person has died or the scene depends on the claim. |
+| **[D]** | No support for the attributed state | A supposed private realization with no source | A market given an intention | Reject the claim even when no further interview is possible. |
 
 When the record has no [A] or [B] for a required realization beat, pick one of five substitutes:
 

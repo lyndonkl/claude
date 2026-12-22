@@ -37,14 +37,15 @@ Does adopting it cause you to DELETE material from the research corpus? **You mu
 
 This is the gate an agent will most reliably fake, so it is stated as a production requirement, not a judgment call. Write the three excluded claims out.
 
-Worked example. Corpus: a two-year investigation of a regional hospital's sepsis mortality.
+Consider a two-year study of a library network’s catalog.
 
-Candidate: *"Follow one protocol change through every layer that had to accept it, from the guideline committee down to the 3 a.m. triage nurse."*
+Try following one change to the shelving code through every group that had to accept it, from the standards committee to the person at the returns desk.
 
-Excluded by adopting it:
-1. The state reimbursement reform (real, documented, but touches no layer in the chain of acceptance).
-2. The comparative mortality data from the other four hospitals in the system (a different piece: comparison, not transmission).
-3. The electronic-records vendor contract dispute (adjacent in time, irrelevant to who accepted the protocol).
+That principle leaves out three documented subjects.
+
+1. The renovation budget, which did not affect the adoption decision.
+2. Processing times at the other branches, which answer a comparative question.
+3. Negotiations about opening hours, which coincided with the change but involved different decisions.
 
 Those three deletions are what makes the candidate a designing principle. If nothing had been deletable, it was a premise.
 
@@ -52,7 +53,7 @@ Those three deletions are what makes the candidate a designing principle. If not
 
 Can you derive from it, **without adding new information**: the story world in one line, the shape of movement, at least one symbol, and the criterion for which characters or entities belong? If it only touches plot, it is not organising the whole.
 
-Worked example on the same candidate: story world = the physical descent from committee room to ward corridor. Shape = branching (each layer a sub-world) with a linear spine. Symbol = the printed protocol card itself, changed at every layer. Inclusion criterion = only people who had to accept, reject, or modify the card.
+The route from committee room to returns desk gives the story its setting and direction. The printed shelving card changes at each stop. Include people who accepted, rejected or revised that card.
 
 ### TIEBREAK — ORIGINALITY
 

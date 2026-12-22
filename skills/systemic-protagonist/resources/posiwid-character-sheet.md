@@ -92,18 +92,20 @@ Worked example. A national vaccine registry converts local reporting effort into
 | Gap | The charter's "commerce" stops at the fence line; the measured objective function stops at the crane |
 | Residual | The 2019 chassis shortage was national and hit ports with the opposite yard policy equally. Not explained by this objective function |
 
-### Example B — A hospital sepsis protocol (health system)
+### Example B — Appointment reminders at a clinic
+
+These illustrative numbers describe the booking system.
 
 | Field | Entry |
 |-------|-------|
-| Outcomes | Time-to-antibiotic fell 31%; ICU transfers unchanged; alert volume rose 6x; nurse override rate reached 71% by month 14 |
-| Character sentence | Converts documented alert compliance into audit-passing records, and converts clinician attention into override clicks |
-| Constraints | EHR vendor alert framework (technical); reporting requirement (regulatory); night-shift staffing ratio (headcount) |
-| Loops | Balancing: alert fires → override → threshold unchanged → alert fires. Quantity: override rate. Delay: minutes |
-| Blind spots | Does not measure whether the override was correct |
-| Stated purpose | Quality committee minutes: "to ensure every patient meeting sepsis criteria receives antibiotics within one hour" |
-| Gap | The protocol optimised the documented hour, not the patient selection |
-| Residual | Two units achieved both faster antibiotics and lower ICU transfer. The objective function does not explain them. Both had a dedicated response nurse, which the protocol never specified |
+| Outcomes | Confirmation time fell 31%. Attendance held steady. Reminders per appointment doubled. |
+| Character sentence | Converts repeated reminders into faster replies while attendance stays flat. |
+| Constraints | Calendar integration, office hours and contact preferences |
+| Loops | A pending appointment triggers another reminder after one day. A reply stops the reminders. Count outstanding confirmations each day. |
+| Blind spots | The system does not count attempts to reschedule by phone. |
+| Stated purpose | The project brief sets a goal of improving attendance. |
+| Gap | Responses got faster. The stated outcome held steady. |
+| Residual | Two sites improved attendance as well. Both offered evening slots. Test that possibility separately. |
 
 ### Example C — A programming-language package registry (software)
 

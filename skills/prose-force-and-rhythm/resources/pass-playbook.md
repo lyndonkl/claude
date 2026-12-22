@@ -75,8 +75,8 @@ Once a market decides or a model believes, the prose asserts intent, and therefo
 
 - Bad: "The model generally outperformed the baseline, with approximately a 3-point gain in F1." to "The model outperformed the baseline with a 3-point gain in F1." Two violations: "generally" was scope (it did not win every run) and "approximately" was List B.
 - Good: "The model generally beat the baseline by about 3 F1 points."
-- Bad: "Deaths in the treatment arm fell by roughly a third in this cohort." to "Deaths fell a third." Scope and estimate both deleted; the sentence now claims a general result.
-- Good: "In this cohort, deaths in the treatment arm fell by roughly a third."
+- Bad: "Delays on the trial route fell by roughly a third in this sample." to "Delays fell a third." Scope and estimate both deleted; the sentence now claims a general result.
+- Good: "In this sample, delays on the trial route fell by roughly a third."
 
 ---
 
@@ -110,7 +110,7 @@ A run dominated by type (a) fixes is healthy. A run dominated by type (b) fixes 
 5. If more than a third of paragraphs open with the same construction, check for an unintended distraction. Preserve repetition that supports the writer’s rhythm.
 6. Flag any sentence with four or more stacked prepositional phrases.
 
-**Worked example:** "Deaths in the treatment arm fell by a third, according to the 2019 trial report." to "According to the 2019 trial report, deaths in the treatment arm fell by a third." Same words, attribution moved off the terminal slot, and the claim lands last.
+**Worked example:** "Delays on the trial route fell by a third, according to the 2019 trial report." to "According to the 2019 trial report, delays on the trial route fell by a third." Same words, attribution moved off the terminal slot, and the claim lands last.
 
 **Anti-pattern:** "The fab went dark. Fast. Nobody knew." Variance achieved through typographic drama. In an engineering, clinical, or financial register this reads as unserious and costs more credibility than the monotony it replaced. Variance must come from clause structure and information density.
 

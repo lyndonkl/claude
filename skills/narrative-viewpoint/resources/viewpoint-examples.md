@@ -4,27 +4,25 @@ These are planning exercises. Keep each discussion on the writer's current choic
 
 ## Same event, different observer
 
-In [Stuart Tomlinson's report of a crash](https://press.uchicago.edu/books/hart/Tomlinson.html), an officer, a trapped driver and approaching firefighters are in different positions to understand the same emergency. [Jack Hart discusses the officer's continuity and availability for interviews](https://dci.stanford.edu/wp-content/uploads/sites/2/2016/12/Storytelling_Jack-Hart-Story-1.pdf#page=4).
+In this invented fair exercise the display looks different from opposite sides of the same table.
 
-| Observer and direction | What this choice gives the reader | Limit |
+| Observer | What the position allows | Where access stops |
 |---|---|---|
-| Officer looking into the car | A movement from the driver changes his assessment while the fire continues. | Asking whether the driver hears sirens cannot establish what she hears. |
-| Driver looking out | Waiting for help could become the central experience. | Confirm consciousness, sight lines, sounds and the sequence she recalls before proposing that view. |
-| Firefighter approaching the intersection | Smoke is visible from the engine. The officer can brief him on arrival. | His approach cannot supply firsthand observations of the collision. |
+| Jo behind the table | All six booklets fit. | Which titles can a visitor read? |
+| Lee in the aisle | A strip covers the bottom line on three covers. | Why did Jo choose that layout? |
+| The first visitor | All six titles are visible after the stand turns. | What happened during setup? |
 
-The published account marks the change to the firefighter with a break. If the only missing fact were the firefighting equipment used, an attributed fact might suffice.
+If Lee can point out the strip to Jo, the writer might stay with Jo. A switch earns space when readers gain an experience unavailable from that position. Locate the new observer and mark whether time has advanced or the same moment is replaying.
 
-**One possible question** — Do you want the reader to follow the rescuer's changing assessment or the driver's experience of waiting?
+**Ask** “When should readers first see the problem from the aisle?”
 
 ## Same observer, different telling
 
-Consider an interview with someone who was on the road. These are choices about access and attribution.
+- **I** can describe a display the writer actually visited. Identify what came from other people.
+- **You** can invite readers into a clearly hypothetical exercise at the table. Avoid assigning actual memories or emotions to the reader.
+- **Third person** can follow Jo at eye level. Keep reporting on Lee’s intentions attributed and separate.
 
-- A writer who witnessed the event could use **I** for personal observations. An interviewer working later could use **I** for the interview. Keep the two experiences distinct.
-- **You** might address an identified person or invite a reader into a clearly labeled hypothetical. In a true account, name the basis for any experience attributed to a person. [Nieman Storyboard on second person](https://niemanstoryboard.org/2026/02/20/second-person-in-storytelling/) discusses confusion about the status of an account.
-- **Third person** lets the observer stay central. Document when a later account, a photograph or another witness adds something that person could not know then.
-
-[Kim Cross on reconstructing scenes](https://niemanstoryboard.org/2024/07/25/interviews-narrative-nonfiction-cinematic-scenes-details/) gives examples of checking a reporter's interpretation with the person who lived through the moment.
+Changing grammatical person alone cannot grant access to a thought.
 
 ## Same observer, a shift to reflection
 
@@ -37,13 +35,13 @@ Choose the question that fits the writer’s concern. The narrator can move from
 
 ## Same place, different distances
 
-In [Mark Larabee's flood report](https://press.uchicago.edu/books/hart/Larabee.html), compare three choices.
+Use one position in the aisle and change the framing.
 
-1. **Wide.** The road and the water around the home establish the limits on escape.
-2. **Closer.** Nancy's attempts to move her dogs let readers follow one decision at a time.
-3. **Close-up.** The diminishing number of exposed slats on a blind gives the reader a measure of danger. Ask what an added explanation of fear would contribute and whether Nancy reported that feeling.
+1. **Wide.** The space between tables explains why a second table would be awkward.
+2. **Closer.** Jo makes two rows and lifts the rear row onto a stand.
+3. **Close-up.** The paper strip hides the bottom line of the titles.
 
-All three concern the same episode. Moving from that home to a claim about homes throughout the basin changes the **scope of evidence**. It would require information about other households and how they were selected. A panoramic photograph alone would leave their individual choices unknown. See [Nieman's camera-angle examples](https://niemanstoryboard.org/2005/03/24/six-tips-for-crafting-scenes/).
+Moving from one table to a claim about every display in the library changes the level of abstraction. It takes evidence from more tables. Moving the camera closer needs evidence of what was visible there.
 
 ## How many people need a sustained perspective?
 

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "piece_id": "fair",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s03",
+  "status": "active",
+  "setting": "Library fair, before opening.",
+  "entry": "The clock shows one minute to opening.",
+  "exit": "All six titles are visible from the aisle.",
+  "overrides": {
+    "vantage": "From the aisle"
+  },
+  "characters": {
+    "jo": "Arranges the booklets."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "The clock shows one minute to opening.",
+      "source": "notes D"
+    },
+    {
+      "id": "d02",
+      "observation": "Jo turns the stand.",
+      "source": "notes D"
+    },
+    {
+      "id": "d03",
+      "observation": "All six titles are visible from the aisle.",
+      "source": "notes D"
+    }
+  ],
+  "sequence": ["d01", "d02", "d03"],
+  "override_reason": "Check which titles a visitor can see."
+}

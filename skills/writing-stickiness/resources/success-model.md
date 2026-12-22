@@ -271,26 +271,11 @@ Move from abstract to concrete:
 - Specific structure: three things
 - Visualizable: can picture the meeting
 
-### Real-World Example: Save the Children
+### Practice example from a library
 
-**Mass Statistics (Doesn't Work):**
-"Millions of children in Africa are starving."
-- Too big to grasp
-- Can't visualize millions
-- Abstract suffering
+A lending report records 2,000 loans. Jo sets a stack of six illustrated guides on the desk. The librarian turns the top one sideways to fit it in a bag.
 
-**Individual Story (Works):**
-"This is Rokia. She's seven years old. She lives in Mali. Her family is very poor. Rokia is desperately poor and faces a threat of severe hunger or even starvation. Her life will be changed for the better as a result of your financial gift."
-- One specific child
-- Specific name: Rokia
-- Specific age: seven
-- Specific place: Mali
-- Can visualize her
-- Can imagine helping her
-
-**Result:** Individual stories generate more donations than statistics about millions.
-
-**Mother Teresa:** "If I look at the mass, I will never act. If I look at the one, I will."
+The report gives scale. The single loan gives the reader a size, a shape and an action to picture. Use both if the writer has both sources. One memorable transaction cannot establish how other readers borrow.
 
 ### Application Questions
 
@@ -422,16 +407,9 @@ People act on emotions, then justify with logic. If they don't care, they won't 
 
 ### How to Make Them Care
 
-#### 1. Focus on Individuals, Not Masses
+#### 1. Follow one person
 
-**Mother Teresa's Principle:**
-"If I look at the mass, I will never act. If I look at the one, I will."
-
-**Example:**
-- Statistics: "2 million refugees displaced"
-- Individual: "Meet Ahmed. He's 9. He walked 200 miles to safety, carrying his little sister."
-
-Which makes you care more?
+Compare the fair’s total attendance with an account of one visitor following a sign upstairs and finding a sketching group. Readers can trace the visitor’s route and understand the value of that particular sign. Check whether others found the same route before claiming a general benefit.
 
 #### 2. Appeal to Identity
 
@@ -467,22 +445,9 @@ Show direct personal benefit.
 Not: "This policy affects many people."
 Better: "This policy violates basic fairness - people doing the same work should get the same pay."
 
-### Real-World Example: Blue Eye/Brown Eye Exercise
+### Practice example about participation
 
-**The Lesson:**
-Iowa teacher Jane Elliott wanted third-graders to understand prejudice after MLK's assassination.
-
-**What She Did:**
-- Divided class by eye color
-- Gave blue-eyed students privileges, treated brown-eyed poorly
-- Next day, reversed it
-- Students experienced discrimination firsthand
-
-**Why It Worked:**
-- **Emotional:** Students felt the pain of discrimination
-- **Personal:** It happened to them
-- **Memorable:** They never forgot the lesson
-- Not lecture (abstract) but experience (emotional)
+A facilitator asks people to assemble a paper model once with a diagram and once with a spoken description. Each person can point to the step where the second method helped or confused them. Let participants describe their own experience. Report differences instead of asserting that everyone felt the same way.
 
 ### WIIFY ("What's In It For You?")
 
@@ -535,7 +500,7 @@ When we read stories, we mentally simulate the experience. We put ourselves in t
 **Examples:**
 - David vs. Goliath
 - Startup competing with giants
-- Person overcoming illness or hardship
+- Person learning an unfamiliar craft
 
 **Example:**
 "Sarah joined the team knowing nothing about coding. For six months, she studied every night after work. She built small projects. She failed often. But she kept going. Today, Sarah is our lead developer. She deployed the feature that tripled our revenue."

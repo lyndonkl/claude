@@ -4,27 +4,23 @@ These exercises explore the subjects of chapter 4 of Jack Hart’s [*Storycraft*
 
 ## Who needs the measurement?
 
-[Washington State’s account of the December 2007 floods](https://wsdot.wa.gov/publications/fulltext/graynotebook/Mar08.pdf#page=64) gives the dates and mileposts of an I-5 closure. [Mark Larabee’s account of Nancy Punches](https://press.uchicago.edu/books/hart/Larabee.html) measures the rising water by the slats disappearing from view on a window blind.
+Imagine a library’s annual report counts the Saturday workshops and seats filled across six branches. A visitor remembers pulling over the last folding chair. The count helps a reader compare use across branches. The chair helps a reader picture how full one workshop felt. Each choice assumes a different relationship with the reader.
 
-Both accounts are precise. The agency helps a reader locate the disruption. A reader with Nancy can count how little space remains. The highway report cannot establish what happened on her road. The blind is a real object in the story. It can convey danger without a metaphor.
+An institutional voice can name the person who made the booking decision and explain the units. A first-person account can still sound institutional if the writer speaks for the whole service without identifying who decided.
 
-[Hart’s criticism of institutional language](https://www.raymondmwong.com/reading-room/2014/8/18/storycraft-the-complete-guide-to-writing-narrative-nonfiction) is useful when official phrasing hides a decision. The [Australian Government Style Manual](https://www.stylemanual.gov.au/writing-and-designing-content/clear-language-and-writing-style/voice-and-tone) also shows how an institution can vary its tone to meet readers’ needs.
-
-**Ask** “What would you like readers to be able to tell from this measurement?”
+**Ask** “Who can fairly speak for the other five branches?”
 
 ## Which part of the writer belongs here?
 
-[Vivian Gornick describes an essay about the disappearance of letters](https://brevity.wordpress.com/2019/08/27/the-other-gornick-2/). When a friend questions her own habits, she recalls occasions when she picked up the telephone. The person mourning a change is also taking part in it. That choice of persona gives her a new place to look for evidence.
+In [a recorded StoryCorps conversation](https://storycorps.org/stories/for-the-love-of-books-one-librarian-makes-all-the-difference/), Hasina Islam looks back on a project she did as a child. The child needed help finding information. The adult librarian can reflect on the welcome she received. The same person occupies two positions in time.
 
-[Michael Pollan explains why he chose to write as a meat eater](https://niemanstoryboard.org/2007/02/16/natural-narratives/). Early in [*Power Steer*](https://michaelpollan.com/articles-archive/power-steer/), he takes readers down a road toward a feedlot. He corrects his first impression of how abruptly it appears. Smell gives it away before sight does. The interruption lets us hear a reporter checking his own account. Then he reveals that he owns one of the animals. Removing that involvement would hide a financial interest.
+For a personal essay on library work, compare the narrator as a curious reader with the narrator as a guide explaining a catalog. Keep the parts of the writer’s experience that give this choice credibility.
 
-**Ask** “What might a reader misunderstand about your role if you stayed in the background?”
+**Ask** “Which part of your experience would the reader miss if you stayed outside this moment?”
 
 ## How does restraint sound?
 
-[John Hersey’s *Hiroshima*](https://www.newyorker.com/magazine/1946/08/31/hiroshima) opens with six people going about ordinary tasks at the instant of the explosion. A clerk is turning to speak to a colleague. The shared instant connects people whose lives the reader has just begun to imagine. [Mark Kramer hears compassion in these choices](https://niemanstoryboard.org/2021/03/30/the-power-and-purpose-of-a-writers-voice/).
-
-**Try** identifying whose experience the writer gives space to before looking for a first-person pronoun. An “I” in an interview quotation belongs to the speaker.
+Suppose a volunteer has recorded every request for a book over one afternoon. A series of precise requests can let readers hear the variety. A quiet, consistent voice can leave room for the speakers. Preserve the words and the range of responses before describing the afternoon as lively.
 
 ## Why does one passage feel borrowed?
 
@@ -36,7 +32,7 @@ If the writer offers two excerpts, compare one choice in both. Pollan interrupts
 
 [Hart’s preface](https://press.uchicago.edu/books/hart/Storycraft_Introduction.html) begins with a reporter bringing him an idea. In his account of that pitch, Hart poses questions about the people behind a brief news item. Later he looks back on changes in journalism and addresses the reader as a teacher. His position changes while he remains the teller.
 
-[Ted Conover describes acting as a guide](https://tedconover.com/qa-with-ted-conover/). His presence helps a reader enter an unfamiliar community. He can then give the people he meets more of the reader’s attention.
+In a practice account of a book fair, a visitor at the table can pause to explain how a display stand works. A later reflection can ask why it took so long to notice the strip across the titles. Keep those positions distinct.
 
 Locate the action on each side of a pause in the writer’s story. If the teller learned something years later, keep the source and timing clear.
 
@@ -46,7 +42,7 @@ Locate the action on each side of a pause in the writer’s story. If the teller
 
 [Alyson Soko quotes Hart on practicing comparisons and revisiting clichés during revision](https://brevity.wordpress.com/2024/06/05/the-art-of-writing-metaphor/). A writer can practice seeing likenesses without having to find an image for every passage.
 
-- Pollan’s “sprawling subdivisions of cattle” in [*Power Steer*](https://michaelpollan.com/articles-archive/power-steer/) brings a suburban layout to a Kansas feedlot. The image helps readers picture the grid and hear a little irony. The layout alone tells us little about the animals’ welfare.
-- In *You Could Make This Place Beautiful*, Maggie Smith pictures stages of a marriage as nesting dolls, as [Soko recounts](https://brevity.wordpress.com/2024/06/05/the-art-of-writing-metaphor/). Earlier versions remain inside later ones. A timeline would keep the sequence but lose that sense of coexistence. The image conveys Smith’s understanding of the marriage. Her partner’s experience would need separate evidence.
+- In the [StoryCorps conversation](https://storycorps.org/stories/for-the-love-of-books-one-librarian-makes-all-the-difference/), Abigail’s image of books stretching beyond counting conveys how the collection felt. It would tell us little about the actual size of the collection.
+- Suppose a writer compares a catalog to a map. The image helps readers think about finding a path. Ask where it breaks down. One book may be reached under several subject headings.
 
-**Ask** “Which part of the experience would be hardest for a reader to sense if the image disappeared?”
+**Ask** “Which part of the experience would be hardest to convey without the comparison?”
