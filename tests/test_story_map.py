@@ -30,7 +30,7 @@ class StoryMapTests(unittest.TestCase):
         return result.stdout
 
     def test_all_examples_and_a_piece_without_scenes(self):
-        for example in ("rollback", "fair", "concert"):
+        for example in ("rollback", "fair", "concert", "library"):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
@@ -38,6 +38,37 @@ class StoryMapTests(unittest.TestCase):
         self.story.write_text(json.dumps(book))
         shutil.rmtree(self.root / "scenes")
         self.run_check()
+
+    def test_accounts_preserve_the_basis_for_each_turn(self):
+        root = self.root.parent / "library"
+        shutil.copytree(EXAMPLES / "library", root)
+        path = root / "scenes/s01/scene.json"
+        original = path.read_text()
+        for index, changes in [
+            (1, {"basis": "recollection"}),
+            (0, {"basis": "self_report"}),
+            (1, {"basis": "disputed"}),
+            (1, {"person": "visitor"}),
+            (1, {"occasion": ""}),
+            (1, {"kind": "invented"}),
+            (3, {"basis": "verbatim", "treatment": "quote"}),
+            (3, {"treatment": "quote"}),
+            (3, {"basis": "inference"}),
+            (3, {"treatment": "dialogue"}),
+        ]:
+            with self.subTest(index=index, changes=changes):
+                scene = json.loads(original)
+                scene["details"][index]["account"].update(changes)
+                path.write_text(json.dumps(scene))
+                self.run_check(root, valid=False)
+        scene = json.loads(original)
+        scene["details"][1]["account"].update(basis="disputed", treatment="hold")
+        scene["details"][3]["account"].update(basis="self_report")
+        path.write_text(json.dumps(scene))
+        self.run_check(root)
+        del scene["details"][1]["access"]
+        path.write_text(json.dumps(scene))
+        self.run_check(root, valid=False)
 
     def test_pause_follows_observed_order_even_with_a_different_plan(self):
         root = self.root.parent / "concert"

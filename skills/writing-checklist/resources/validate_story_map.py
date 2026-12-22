@@ -81,6 +81,26 @@ def source(item, sources, allow_gap=True):
         require(item["source"].split()[0] in sources, f"unknown source {item['source']!r}")
 
 
+def check_account(detail, characters):
+    account = detail["account"]
+    fields(detail, "access")
+    fields(account, "person", "occasion", "kind", "basis", "treatment")
+    key = detail["id"]
+    require(valid_id(account["person"]) in characters, f"unknown local speaker or thinker in {key}")
+    kind, basis, treatment = account["kind"], account["basis"], account["treatment"]
+    require(kind in ("speech", "interview", "writing", "thought"), f"invalid account kind in {key}")
+    require(basis in ("verbatim", "self_report", "recollection", "disputed"), f"invalid account basis in {key}")
+    require(treatment in ("quote", "paraphrase", "hold"), f"invalid account treatment in {key}")
+    if basis == "self_report":
+        require(kind == "thought", f"self_report requires a thought in {key}")
+    if kind == "thought":
+        require(basis != "verbatim", f"identify recorded words as speech or writing in {key}")
+    if treatment == "quote":
+        require(basis == "verbatim", f"quotation needs a verbatim record in {key}")
+    if basis == "disputed":
+        require(treatment == "hold", f"hold disputed wording in {key}")
+
+
 def check_scene(scene, sid, book, scenes):
     require(scene.get("scene_id") == sid, f"scene ID mismatch in {sid}")
     require(scene.get("status") in ("candidate", "active", "parked", "superseded"),
@@ -99,6 +119,8 @@ def check_scene(scene, sid, book, scenes):
         if "access" in detail:
             fields(detail, "access")
         source(detail, book["sources"], allow_gap=False)
+        if "account" in detail:
+            check_account(detail, scene["characters"])
     if "sequence" in scene:
         for ref in rows(scene, "sequence"):
             require(valid_id(ref) in details, f"unknown detail {ref} in {sid}")

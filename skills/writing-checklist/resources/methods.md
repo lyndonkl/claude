@@ -37,6 +37,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 
 **Action.** For a lead, a verb, a time jump or a question about firsthand access, choose the relevant part of the action guide in `scene-construction-scam`. If background interrupts the action, try reading without it. Where does the reader first need a fact from it? Identify the smallest useful fact and what readers are waiting for when the action resumes. Discuss the choice without composing the passage.
 
+**Dialogue.** Use the dialogue guide in `scene-construction-scam` when a writer wants to use an exchange, recall a conversation or convey a thought. What would disappear in summary? Test one reply against its source. If the writer knows only the gist, discuss a paraphrase without giving them wording. For a private thought, identify the person’s own account and what they knew then.
+
 ## Editorial and technical questions
 
 For an ordinary essay, start with the argument. Which promise does the opening make? Find the paragraph where the argument turns. Does the ending keep that promise? If the writer also wants voice feedback, give it after the structural observations. Point to the passage and its effect. Keep intentional distance, repetition and warranted uncertainty.

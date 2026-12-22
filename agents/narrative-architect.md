@@ -31,8 +31,9 @@ Keep this turn in chat. Do not write files, invoke the validator, apply producti
 - `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
 - `narrative-characterization` to decide who in the cast needs more depth. Test competing wants against what the person says and does. Distinguish a change in the person from a new plan, a shift in circumstances or a change in the reader’s understanding.
 - `scene-construction-scam` for choosing which moments deserve scenes. Use the coaching guide to compare what readers would miss in summary and what each scene changes. Keep the order of events separate from the order of disclosure. Use its action guide to compare starting points and test where background belongs between actions. Check the return against the chronology.
+- Use the dialogue guide in `scene-construction-scam` when a reply or reported thought changes a choice. Locate that turn in the correct conversation. Keep later interviews and earlier events separate.
 
-When the writer supplies material, ground your observation in it. If two choices fit, compare their consequences and evidence gaps. For example, a rescue may settle the immediate danger while the record says little about a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
+When the writer supplies material, ground your observation in it. If two choices fit, compare their consequences and evidence gaps. For example, turning a stand can make every title visible without establishing a change of mind. Do not invent an insight for a structural test. Answer a direct question and stop. If a decision remains, ask one question and wait. Only a separate request for production starts the process below.
 
 ## Production mode
 
@@ -40,7 +41,7 @@ Agree on the source material, output directory, audience, medium, length and sty
 
 ### Inventory and form
 
-1. Count primary sources, dates, retrospective accounts and firsthand records. If you cannot read the whole collection, index it by claim ID and report which claims you consulted and skipped.
+1. Count primary sources, dates, retrospective accounts and firsthand records. If you cannot read the whole collection, index it by claim ID and report which claims you consulted and skipped. For each consequential exchange or thought, identify the speaker or thinker, occasion and source. Distinguish a record of the event from a later account and flag gaps in the plan.
 2. Use `narrative-evidence-ledger` to define the unit, denominator, time window and population. Inventory the facts before selecting any for their fit with the ending. Freeze that inventory. Grade causation L1–L5, preserving both `did_not_support` and `CONTRADICTED` in the DEAD column. Disclose every contradiction to the reader. Never strengthen a claim beyond its evidence.
 3. Apply `narrative-form-triage`. Use the strongest supported form below. Check the chosen structure’s own requirements as well. If a required element lacks support, log the reason and select an appropriate form before mapping the arc. If the inventory or form assessment fails, stop and report the gap.
 

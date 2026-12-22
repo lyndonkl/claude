@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "piece_id": "library",
+  "revision": 1,
+  "draft_version": "storycorps-first-conversation",
+  "scene_id": "s01",
+  "status": "active",
+  "overrides": {},
+  "characters": {
+    "rich": "Asks about reading.",
+    "abigail": "Gives a counterexample.",
+    "hasina": "Recalls her librarian."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Rich asks about the meaning of advanced.",
+      "source": "interview question to Abigail",
+      "access": "Published transcript of this exchange.",
+      "account": {
+        "person": "rich",
+        "kind": "interview",
+        "occasion": "First recorded conversation",
+        "basis": "verbatim",
+        "treatment": "paraphrase"
+      }
+    },
+    {
+      "id": "d02",
+      "observation": "Abigail challenges the assessment and cites three chapters.",
+      "source": "interview first reply after Rich starts to qualify his answer",
+      "access": "Published transcript of this exchange.",
+      "account": {
+        "person": "abigail",
+        "kind": "interview",
+        "occasion": "First recorded conversation",
+        "basis": "verbatim",
+        "treatment": "quote"
+      }
+    },
+    {
+      "id": "d03",
+      "observation": "Rich directs a question about Abigail’s interest to Hasina.",
+      "source": "interview question before Hasina laughs",
+      "access": "Published transcript of this exchange.",
+      "account": {
+        "person": "rich",
+        "kind": "interview",
+        "occasion": "First recorded conversation",
+        "basis": "verbatim",
+        "treatment": "paraphrase"
+      }
+    },
+    {
+      "id": "d04",
+      "observation": "Hasina recalls considering how to contribute and remembering her own librarian.",
+      "source": "interview college graduation recollection",
+      "access": "Hasina describes the earlier thought in the later interview.",
+      "account": {
+        "person": "hasina",
+        "kind": "thought",
+        "occasion": "College graduation period",
+        "basis": "recollection",
+        "treatment": "paraphrase"
+      }
+    }
+  ],
+  "sequence": [
+    "d01",
+    "d02",
+    "d03",
+    "d04"
+  ],
+  "orientation": "Order reflects the telling in the interview. The thought itself belongs to an earlier time."
+}

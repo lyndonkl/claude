@@ -25,8 +25,8 @@ Applies to any claim about a thought, feeling, intention, belief, expectation, o
 
 | Class | Basis | License in prose |
 |-------|-------|------------------|
-| **A** | The person stated this about that moment | Render as close third. No in-line hedge. Source in notes |
-| **B** | Contemporaneous document: email, memo, log, diary, filing, transcript | Render as close third. The document should be visible somewhere nearby in the text |
+| **A** | The person stated this about that moment | Attribute the account and preserve its timing and certainty. Record the source in notes |
+| **B** | Contemporaneous document: email, memo, log, diary, filing, transcript | Identify what the person actually expressed. Cite the document nearby. A log of behavior alone belongs in C |
 | **C** | Behavioral inference from an observed or recorded action | Render the action only, or mark the inference in the prose: "which suggests" |
 | **D** | No basis | **Refuse.** Delete, or convert to the action |
 

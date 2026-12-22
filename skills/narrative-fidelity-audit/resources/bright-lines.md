@@ -42,7 +42,7 @@ John D'Agata's public defence of this position — that accuracy and truth diver
 
 **Refuse** quotation marks around any string not verbatim in a recording, transcript, contemporaneous written record, or your own direct capture.
 
-Remembered conversation gets rendered without quotation marks and marked as remembered. Clark's convention uses dashes or paraphrase.
+Remembered conversation gets rendered without quotation marks and marked as remembered. A later recording establishes the words used in the later interview. Do not present them as a recording of the earlier exchange. A dash or italics cannot supply missing evidence.
 
 - BAD (post-mortem): `"We should have rolled back an hour ago," the on-call engineer said.`
 - GOOD: `The on-call engineer recalled arguing for a rollback well before the decision was made.`

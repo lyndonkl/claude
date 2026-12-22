@@ -7,6 +7,7 @@ One piece lives in `struct/<piece_id>/` under the writer’s chosen project. A s
 - **New idea.** “I rolled back the release. Later the error count fell.” The [invented note’s map](examples/struct/rollback/story.json) leaves cause and resolution open. The [candidate scene](examples/struct/rollback/scenes/s01/scene.json) has a reporting question and no invented details.
 - **Existing outline.** The invented [library fair](examples/struct/fair/story.json) follows [the table](examples/struct/fair/scenes/s01/scene.json), [the stand](examples/struct/fair/scenes/s02/scene.json) and [the last minute](examples/struct/fair/scenes/s03/scene.json). Passage `b02` carries a turn in summary. In `b03` one scene carries two turns.
 - **Action interrupted.** In the [concert example](examples/struct/concert/story.json), `b01` identifies a need, `b02` explains the booking calendar and `b03` returns to the [calls](examples/struct/concert/scenes/s01/scene.json). Try skipping `b02`.
+- **Words and thoughts.** In the [library interview](examples/struct/library/story.json), the [recorded reply and a recalled thought](examples/struct/library/scenes/s01/scene.json) have different limits even though both come from one transcript.
 
 ## Identity and evidence
 
@@ -47,6 +48,17 @@ Include `scene_id`, `status`, `overrides`, `characters` keyed by global ID with 
 An omitted override inherits the shared choice. A provisional default stays provisional. Explicit `null` leaves the choice open here. A local value wins. Give an `override_reason` for a shift. Check observer access, feelings and facts against local evidence. Mark observer changes at passage boundaries.
 
 Add `setting`, `orientation`, `entry` and `exit` where useful. Each detail needs `id`, `observation` and `source`. When firsthand access matters, use `access` on the detail for who perceived it and how the writer knows. Distinguish witnessing, recollection and reconstruction. A published account alone may leave this open. Note its proposed `use` and any `limit`, including group boundaries and exceptions. Use local detail IDs for a supported `sequence`. For `texture` and `atmosphere`, distinguish a `reading` from its `support` array of detail IDs or source locators.
+
+## Speech and internal monologue
+
+When an exchange or thought matters, use an optional `account` on the relevant scene detail. Keep one speaker and occasion per detail. Store a short observation and a precise `source` pointer. Leave private wording in the source. Even when `treatment` is `quote`, the observation is a summary. Retrieve and check the original before quoting. In `access` distinguish the event from the occasion when the person described it.
+
+- `person` names a character ID in this scene. `occasion` identifies when the speech, writing or thought occurred. Keep a later interview separate from an earlier event.
+- `kind` is `speech`, `interview`, `writing` or `thought`. `basis` is `verbatim` for an exact record of the words on that occasion, `self_report` for a contemporaneous description of one’s own thought, `recollection` for remembered content or `disputed` for unresolved accounts.
+- `treatment` is `quote`, `paraphrase` or `hold`. A quote needs verbatim support for that occasion. Record quoted diary text as writing. Keep a private thought attributed and indirect. A `self_report` describes a `thought` only. Hold disputed content pending review. Record competing versions separately with their sources.
+- Link a reply, movement or pause through `sequence` only if the order is supported. A recollection voiced during an interview belongs at the point it was told. Its `occasion` still identifies the earlier event. Use the passage’s `detail_ids` for what readers encounter here. Its `job` can note what the reply changes. Link an existing plot point if it changes the options. Routine talk needs no new turn in the arc.
+
+If all you have is behavior, map the act and leave a `reporting_gap` in the scene for the thought or reply. Do not fabricate an account. For material in summary alone, keep the distinction in the passage’s `job` and `source`. No new scene file is required. On return check the original wording, speaker, context and timing. The validator cannot confirm any of these.
 
 ## What to trust on return
 
