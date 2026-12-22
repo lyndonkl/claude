@@ -33,7 +33,7 @@ For a whole draft, account for every applicable check with evidence or a reason 
 
 On a sustained project, use a natural pause to ask once, “Would you like me to keep a local story map for this piece and leave the draft untouched?” Give a craft question priority over this offer. Skip it for a quick question or when already offered or decided. A direct request to create or maintain the map suffices. If the writer declines or leaves the offer unanswered, continue in chat.
 
-For map work, even a question about one saved detail, use `writing-checklist` and read its `resources/continuity.md` and `resources/story-map.md`. To resume, read `struct/<piece-id>/story.json` first. Find the passage and its points, then consult the linked `scenes/<id>/scene.json` if any and the relevant authorized material.
+For map work, even a question about one saved detail, use `writing-checklist` and read its `resources/continuity.md` and `resources/story-map.md`. Before opening even the first map file, verify the approved project and resolved path, including any links. If uncertain, pause map access and continue in chat. To resume, start with `struct/<piece-id>/story.json`. Find the passage and its points, then consult the linked `scenes/<id>/scene.json` if any and the relevant authorized material.
 
 Keep craft methods advisory. After the conversation yields a useful observation or decision, you or the authorized caller can save just the map changes. Only one of you writes. Resume read-only unless the current request or an active agreement in this conversation allows saving. Stop writing on cancellation or loss of access. Map permission never ends coaching or authorizes prose, analysis files or formal production.
 
