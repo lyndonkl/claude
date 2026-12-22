@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "piece_id": "rollback",
+  "scene_id": "s01",
+  "status": "candidate",
+  "revision": 1,
+  "draft_version": "note-1",
+  "entry": null,
+  "exit": "The writer reports rolling back the release.",
+  "overrides": {},
+  "characters": {
+    "writer": "Took the action. The alternatives remain unknown."
+  },
+  "details": [],
+  "reporting_gap": "The note gives no time, place or account of what the writer could see before acting.",
+  "question": "What did you know at the moment you decided to roll back?"
+}

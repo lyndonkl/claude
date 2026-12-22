@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "piece_id": "flood",
+  "scene_id": "s02",
+  "status": "active",
+  "revision": 1,
+  "draft_version": "published-2007-12-12",
+  "setting": "Monday into the night, inside the flooded house.",
+  "orientation": "Place the counter in relation to the blind, the bookcase and the ceiling.",
+  "entry": "How long will the counter keep Nancy above water?",
+  "exit": "The water has fallen enough for Nancy to stand.",
+  "overrides": {
+    "distance": "Move close to the slats, then to the gap overhead."
+  },
+  "override_reason": "Readers can measure how little room remains.",
+  "characters": {
+    "nancy": "Moves from the counter to the bookcase and lies flat for stability."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Rising water covers more slats of a blind.",
+      "source": "article ¶8–9",
+      "use": "Make the rise visible.",
+      "limit": "The account gives no fixed rate."
+    },
+    {
+      "id": "d02",
+      "observation": "A bookcase floats. Nancy climbs onto it and lies flat.",
+      "source": "article ¶9–10",
+      "use": "Show a new refuge within reach."
+    },
+    {
+      "id": "d03",
+      "observation": "The last slat disappears. Light fades. Nancy can touch the ceiling.",
+      "source": "article ¶11",
+      "use": "Bring the reader to the upper limit of the room."
+    },
+    {
+      "id": "d04",
+      "observation": "The water stops rising and recedes.",
+      "source": "article ¶11–12",
+      "use": "Answer the question about air."
+    },
+    {
+      "id": "d05",
+      "observation": "Once on her feet, Nancy holds the puppies against her for warmth.",
+      "source": "article ¶12"
+    }
+  ],
+  "sequence": ["d01", "d02", "d03", "d04", "d05"],
+  "texture": {
+    "reading": "Set the earlier soaking against the later warmth of the puppies. Keep the intervening hours visible.",
+    "support": ["article ¶7", "d05"]
+  },
+  "atmosphere": {
+    "reading": "The loss of light may make the room feel confining to a reader.",
+    "support": ["d01", "d03"],
+    "limit": "Nancy’s own feelings need separate evidence."
+  },
+  "question": "What problem remains when Nancy can stand again?"
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "piece_id": "flood",
+  "revision": 1,
+  "draft_version": "published-2007-12-12",
+  "title": "Nancy Punches and the flood",
+  "basis": "A proposed outline compresses the published article. Observations concern its text. The underlying reporting is unverified here.",
+  "sources": {
+    "article": {
+      "title": "Mark Larabee, Clinging to Life—and Whatever Floats",
+      "url": "https://press.uchicago.edu/books/hart/Larabee.html",
+      "locator": "Count the 16 body paragraphs from Nancy looking at the river. Skip photo captions."
+    }
+  },
+  "story": {
+    "question": "Will Nancy get out of the house alive?",
+    "protagonist": "nancy",
+    "desire": "Survive and save the dogs she can reach.",
+    "conflict": "Water cuts off the road. Debris pins the doors shut.",
+    "stakes": "Nancy and the dogs could drown.",
+    "resolution": "A girl brings a neighbor who breaks down the door.",
+    "consequences": "Nancy receives care. One of the four surviving puppies visits her.",
+    "reader_impact": "Consider what Nancy could do herself and where she needed help.",
+    "basis": "article ¶1–16"
+  },
+  "defaults": {
+    "person": "Third person",
+    "viewpoint": "Nancy",
+    "vantage": "Place the reader where Nancy can see the obstacle.",
+    "stance": "Attribute information learned elsewhere.",
+    "distance": "Stay close to Nancy’s choices.",
+    "voice": "A reporter tracing the rescue.",
+    "style": "Use familiar objects for scale."
+  },
+  "characters": {
+    "nancy": {
+      "name": "Nancy Punches",
+      "role": "Protagonist",
+      "baseline": "A breeder who repeatedly moves the puppies as the water rises.",
+      "source": "article ¶2–7"
+    },
+    "neighbor": {
+      "name": "Neighbor",
+      "role": "Helper",
+      "source": "article ¶14"
+    }
+  },
+  "structure": {
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [
+      {
+        "id": "p01",
+        "phase": "exposition",
+        "when": "Sunday evening",
+        "label": "The road",
+        "before": "Nancy checks the river.",
+        "after": "With water still below the road, she returns home.",
+        "source": "article ¶1–2"
+      },
+      {
+        "id": "p02",
+        "phase": "rising_action",
+        "when": "Monday morning",
+        "label": "The kennels",
+        "before": "Nancy can bring some dogs inside.",
+        "after": "The current cuts off access to the others.",
+        "source": "article ¶3–5"
+      },
+      {
+        "id": "p03",
+        "phase": "rising_action",
+        "when": "Monday",
+        "label": "A new refuge",
+        "before": "The counter offers less protection.",
+        "after": "Nancy reaches a floating bookcase.",
+        "source": "article ¶8–10"
+      },
+      {
+        "id": "p04",
+        "phase": "rising_action",
+        "when": "Monday into the night",
+        "label": "The water turns",
+        "before": "Little air space remains.",
+        "after": "The water drops until Nancy can stand.",
+        "source": "article ¶11–12"
+      },
+      {
+        "id": "p05",
+        "phase": "crisis",
+        "when": "Overnight",
+        "label": "Still trapped",
+        "before": "Nancy can move around.",
+        "after": "Debris blocks the doors. Help remains uncertain.",
+        "source": "article ¶12–13"
+      },
+      {
+        "id": "p06",
+        "phase": "resolution",
+        "when": "Tuesday morning",
+        "label": "Outside help",
+        "before": "Nancy calls to a girl.",
+        "after": "A neighbor breaks down the door.",
+        "source": "article ¶14"
+      },
+      {
+        "id": "p07",
+        "phase": "falling_action",
+        "when": "After the rescue",
+        "label": "A hospital visit",
+        "before": "Nancy and the puppies leave separately.",
+        "after": "A friend brings one puppy to see her.",
+        "source": "article ¶14–16"
+      }
+    ],
+    "climax_point": "p06",
+    "scenes": {
+      "s01": "The river and the road",
+      "s02": "The counter and the bookcase",
+      "s03": "The blocked door"
+    },
+    "telling": [
+      {
+        "id": "b01",
+        "source": "article ¶1–3",
+        "form": "scene",
+        "scene_id": "s01",
+        "point_ids": ["p01"],
+        "job": "Give readers a landmark for the height of the water."
+      },
+      {
+        "id": "b02",
+        "source": "article ¶3–7",
+        "form": "summary",
+        "point_ids": ["p02"],
+        "job": "Compress the morning attempts to bring the dogs inside."
+      },
+      {
+        "id": "b03",
+        "source": "article ¶8–12",
+        "form": "scene",
+        "scene_id": "s02",
+        "point_ids": ["p03", "p04"],
+        "job": "Follow the search for higher ground and the reversal.",
+        "exit": "Nancy can stand.",
+        "withhold": "Whether she can get out."
+      },
+      {
+        "id": "b04",
+        "source": "article ¶13–14",
+        "form": "scene",
+        "scene_id": "s03",
+        "point_ids": ["p05", "p06"],
+        "job": "Show why getting out still takes help."
+      },
+      {
+        "id": "b05",
+        "source": "article ¶15–16",
+        "form": "summary",
+        "point_ids": ["p07"],
+        "job": "Bridge the time from rescue to reunion."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "subject": "structure",
+      "state": "open",
+      "basis": "Escape is one possible question. The writer has yet to choose."
+    }
+  ],
+  "checks": [
+    {
+      "subject": "scene",
+      "scope": "s02",
+      "state": "checked",
+      "basis": "article ¶8–12",
+      "finding": "The blind lets readers track the waterline without a clock."
+    },
+    {
+      "subject": "final",
+      "state": "outside_scope",
+      "basis": "This exercise covers structure only."
+    }
+  ]
+}

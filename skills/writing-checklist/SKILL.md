@@ -20,6 +20,8 @@ If the writer chooses **coaching only**, keep it in effect until they explicitly
 
 Use the [continuity guidance](resources/continuity.md) when a draft or source changes, the writer asks about progress or readiness, or a session resumes. Keep the current mode with the writer’s decisions.
 
+For questions about the JSON format, consult the [story map reference](resources/story-map.md).
+
 ## Keep the conversation useful
 
 Point to a specific line, note or decision, explain the consequence for the reader and offer a next step. Surface the most important gap first. Report any other issues that would make the piece misleading or unsafe to share. Give the full checklist when requested. If a decision is open, ask at most one question and wait. When delegated, return that question to the caller. Never supply the writer’s answer.

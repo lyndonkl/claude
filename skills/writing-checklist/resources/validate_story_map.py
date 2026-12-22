@@ -1,0 +1,202 @@
+"""Read-only structural checks for one local story map. No draft or source reads."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+
+PHASES = ["exposition", "rising_action", "crisis", "resolution", "falling_action"]
+
+
+def require(ok, problem):
+    if not ok:
+        raise ValueError(problem)
+
+
+def valid_id(value):
+    require(isinstance(value, str) and re.fullmatch("[a-z0-9][a-z0-9_-]*", value),
+            f"invalid ID {value!r}")
+    return value
+
+
+def reject_constant(value):
+    raise ValueError(f"invalid JSON constant {value}")
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"duplicate key or ID {key!r}")
+        result[key] = value
+    return result
+
+
+def fields(doc, *names):
+    require(isinstance(doc, dict), "expected an object")
+    for name in names:
+        require(isinstance(doc.get(name), str) and doc[name].strip(), f"missing text for {name}")
+
+
+def table(doc, name):
+    value = doc.get(name)
+    require(isinstance(value, dict), f"expected object for {name}")
+    for key in value:
+        valid_id(key)
+    return value
+
+
+def rows(doc, name):
+    value = doc.get(name)
+    require(isinstance(value, list), f"expected list for {name}")
+    return value
+
+
+def indexed(doc, name):
+    items = rows(doc, name)
+    for item in items:
+        fields(item, "id")
+    return unique((valid_id(item["id"]), item) for item in items)
+
+
+def read(path, piece):
+    require(not path.is_symlink() and path.is_file(), f"expected a regular file at {path}")
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique,
+                     parse_constant=reject_constant)
+    fields(doc, "draft_version")
+    require(type(doc.get("schema_version")) is int and doc["schema_version"] == 1,
+            f"unknown schema version in {path}")
+    require(doc.get("piece_id") == piece, f"piece ID mismatch in {path}")
+    require(type(doc.get("revision")) is int and doc["revision"] > 0, f"bad revision in {path}")
+    return doc
+
+
+def source(item, sources, allow_gap=True):
+    if allow_gap and "source" not in item:
+        fields(item, "reporting_gap")
+    else:
+        fields(item, "source")
+        require(item["source"].split()[0] in sources, f"unknown source {item['source']!r}")
+
+
+def check_scene(scene, sid, book, scenes):
+    require(scene.get("scene_id") == sid, f"scene ID mismatch in {sid}")
+    require(scene.get("status") in ("candidate", "active", "parked", "superseded"),
+            f"invalid status for {sid}")
+    require(isinstance(scene.get("overrides"), dict), f"invalid overrides in {sid}")
+    for cid in table(scene, "characters"):
+        require(cid in book["characters"], f"unknown character {cid} in {sid}")
+    if scene["status"] == "superseded" or "superseded_by" in scene:
+        require(scene["status"] == "superseded", f"{sid} is not superseded")
+        require(rows(scene, "superseded_by"), f"missing replacement for {sid}")
+        for ref in scene["superseded_by"]:
+            require(valid_id(ref) in scenes and ref != sid, f"invalid replacement for {sid}")
+    details = indexed(scene, "details")
+    for detail in details.values():
+        fields(detail, "observation")
+        source(detail, book["sources"], allow_gap=False)
+    if "sequence" in scene:
+        for ref in rows(scene, "sequence"):
+            require(valid_id(ref) in details, f"unknown detail {ref} in {sid}")
+    for name in ("texture", "atmosphere"):
+        if name in scene:
+            reading = scene[name]
+            fields(reading, "reading")
+            support = rows(reading, "support")
+            require(support, f"{name} has no support in {sid}")
+            for ref in support:
+                require(isinstance(ref, str) and ref.strip() and
+                        (ref in details or ref.split()[0] in book["sources"]),
+                        f"unknown support for {name} in {sid}")
+
+
+def validate(root):
+    require(not root.is_symlink() and not root.parent.is_symlink(), "linked map directory")
+    piece = valid_id(root.name)
+    book = read(root / "story.json", piece)
+    fields(book, "title", "basis")
+    for item in table(book, "sources").values():
+        fields(item, "title", "locator")
+    for item in table(book, "characters").values():
+        fields(item, "name", "role")
+        source(item, book["sources"])
+    for key in ("story", "defaults", "structure"):
+        require(isinstance(book.get(key), dict), f"expected object for {key}")
+    lead = book["story"].get("protagonist")
+    if lead is not None:
+        require(valid_id(lead) in book["characters"], "unknown protagonist")
+    for name, states in (("decisions", ("open", "settled")),
+                         ("checks", ("checked", "needs_evidence", "unassessed", "outside_scope", "revisit"))):
+        for item in rows(book, name):
+            fields(item, "subject", "basis")
+            require(item.get("state") in states, f"invalid state in {name}")
+
+    arc = book["structure"]
+    require(arc.get("phases") == PHASES, "expected the five ordered phases")
+    points = indexed(arc, "points")
+    for pid, point in points.items():
+        fields(point, "label", "before", "after")
+        require("phase" in point and point["phase"] in [None, *PHASES], f"invalid phase in {pid}")
+        if "order" in point:
+            require(point["order"] in ("parallel", "disputed", "unknown"), f"invalid order for {pid}")
+            fields(point, "order_note")
+        source(point, book["sources"])
+    require("climax_point" in arc, "missing climax_point")
+    climax = arc["climax_point"]
+    if climax is not None:
+        require(points.get(valid_id(climax), {}).get("phase") == "resolution",
+                "climax must identify a resolution point")
+
+    scenes = table(arc, "scenes")
+    folder = root / "scenes"
+    require(not folder.is_symlink(), "linked scenes folder")
+    stale = []
+    statuses, linked = {}, set()
+    for sid, title in scenes.items():
+        require(isinstance(title, str) and title.strip(), f"missing scene title for {sid}")
+        require(not (folder / sid).is_symlink(), f"linked scene folder {sid}")
+        scene = read(folder / sid / "scene.json", piece)
+        check_scene(scene, sid, book, scenes)
+        statuses[sid] = scene["status"]
+        if scene["draft_version"] != book["draft_version"]:
+            stale.append(sid)
+    if folder.exists():
+        for path in folder.iterdir():
+            if not path.is_symlink() and not (path / "scene.json").is_symlink() and (path / "scene.json").is_file():
+                require(path.name in scenes, f"unindexed scene {path.name}")
+
+    passages = indexed(arc, "telling")
+    if "planned_order" in arc:
+        order = [valid_id(item) for item in rows(arc, "planned_order")]
+        require(sorted(order) == sorted(passages), "planned_order must list each passage once")
+    for bid, block in passages.items():
+        fields(block, "job")
+        if "source" in block:
+            source(block, book["sources"])
+        form = block.get("form")
+        require(form in ("scene", "summary", "explanation", "candidate"), f"invalid form in {bid}")
+        if form == "scene" or "scene_id" in block:
+            require(form in ("scene", "candidate") and valid_id(block.get("scene_id")) in scenes,
+                    f"invalid scene link in {bid}")
+            sid = block["scene_id"]
+            expected = "active" if form == "scene" else "candidate"
+            require(statuses[sid] == expected, f"{sid} must be {expected} for {bid}")
+            linked.add(sid)
+        for ref in rows(block, "point_ids"):
+            require(valid_id(ref) in points, f"unknown point {ref} in {bid}")
+    for sid, status in statuses.items():
+        require(status != "active" or sid in linked, f"active scene {sid} has no passage")
+    return stale
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("piece", type=Path, help="piece folder containing story.json")
+    try:
+        revisit = validate(parser.parse_args().piece.absolute())
+    except (ValueError, OSError, RecursionError) as error:
+        sys.exit(f"Story map error: {error}")
+    print("Story map structure checked. Content and sources still need review.")
+    if revisit:
+        print("Recheck draft versions for " + ", ".join(revisit))
