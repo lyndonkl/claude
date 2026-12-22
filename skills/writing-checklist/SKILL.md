@@ -1,6 +1,6 @@
 ---
 name: writing-checklist
-description: Tracks a writer’s decisions across a piece. Use for Storycraft coaching, gaps in a draft or readiness to share. Skip the full checklist for a question about a single word or passage.
+description: Tracks a writer’s decisions across a piece. Use for Storycraft coaching, local story maps, gaps in a draft or readiness to share. Skip the full checklist for a question about a single word or passage.
 ---
 
 # Writing checklist
@@ -16,11 +16,11 @@ Start with the writer’s request, material and decisions so far. Read the [writ
 
 Use the [method guide](resources/methods.md) for a closer look at a particular check, a requested assessment or a formal handoff. Consult only the relevant guidance and required prerequisites. Apply the same access and missing-input rules throughout. A method cannot expand permission to write, edit or delegate.
 
-If the writer chooses **coaching only**, keep it in effect until they explicitly end it. Use only their material and the relevant guidance. Leave the wording to the writer even if they ask for a sample. A request for prose or a readiness verdict alone does not end coaching. Defer formal reviews until the writer ends this mode. Keep the exchange in chat and skip external research, scoring and file changes.
+If the writer chooses **coaching only**, keep it in effect until they explicitly end it. Use only the material they share or authorize and the relevant guidance. Leave the wording to the writer even if they ask for a sample. A request for prose or a readiness verdict alone does not end coaching. Defer formal reviews until the writer ends this mode. Keep the exchange in chat and skip external research, scoring and formal handoffs. The only file changes allowed in this mode are explicitly authorized local story map updates.
 
 Use the [continuity guidance](resources/continuity.md) when a draft or source changes, the writer asks about progress or readiness, or a session resumes. Keep the current mode with the writer’s decisions.
 
-For questions about the JSON format, consult the [story map reference](resources/story-map.md).
+For sustained work, offer a local story map once at a natural pause. Skip the offer for a quick question, a prior decision or a turn with another question. For map work, including a single saved scene, follow the continuity guidance and the [story map reference](resources/story-map.md). Resume read-only unless saving is authorized for this piece. Map permission leaves coaching in effect and the draft untouched.
 
 ## Keep the conversation useful
 
