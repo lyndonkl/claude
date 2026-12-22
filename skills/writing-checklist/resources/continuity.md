@@ -67,6 +67,7 @@ Save useful observations, choices, open questions and affected checks as they ar
 | Change | What to revisit |
 |---|---|
 | The writer adopts a new opening | For an outline, reorder `structure.telling`. For an existing draft, keep the observed order and record `structure.planned_order` until the revised text confirms the change. Keep chronology and IDs stable. Recheck adjacent transitions and what readers learn on each visit to a scene. Keep later knowledge out of earlier viewpoints. |
+| Background moves or the time cue changes | Recheck the question across the pause, the order and the evidence for the acts on either side. Compare any `planned_order` with the actual text. Keep `pause` links in observed order for a draft. When revising an outline or remapping changed text, update affected links or remove a broken link and mark the affected `pacing` check as `revisit`. |
 | The central question changes | Reconsider phase assignments, climax, opening, pacing and ending. Preserve the observations. |
 | A default changes | Review inheriting scenes. Respect explicit local choices and open values. For a one-scene exception, keep the reason with the override. |
 | A source changes | Reopen dependent details, interpretations and checks. Keep conflicting accounts visible and unrelated choices intact. |

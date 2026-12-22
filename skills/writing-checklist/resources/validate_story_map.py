@@ -96,6 +96,8 @@ def check_scene(scene, sid, book, scenes):
     details = indexed(scene, "details")
     for detail in details.values():
         fields(detail, "observation")
+        if "access" in detail:
+            fields(detail, "access")
         source(detail, book["sources"], allow_gap=False)
     if "sequence" in scene:
         for ref in rows(scene, "sequence"):
@@ -110,6 +112,19 @@ def check_scene(scene, sid, book, scenes):
                 require(isinstance(ref, str) and ref.strip() and
                         (ref in details or ref.split()[0] in book["sources"]),
                         f"unknown support for {name} in {sid}")
+    return set(details)
+
+
+def check_pause(bid, block, passages, positions):
+    require(block["form"] == "explanation", f"pause outside explanation in {bid}")
+    pause = block["pause"]
+    fields(pause, "after", "question", "resume_at")
+    start, end = pause["after"], pause["resume_at"]
+    for ref in (start, end):
+        require(ref in passages and passages[ref].get("form") in ("scene", "summary"),
+                f"invalid action passage {ref} for pause in {bid}")
+    require(positions[start] < positions[bid] < positions[end],
+            f"pause in {bid} must fall between its actions in telling")
 
 
 def validate(root):
@@ -154,12 +169,13 @@ def validate(root):
     require(not folder.is_symlink(), "linked scenes folder")
     stale = []
     statuses, linked = {}, set()
+    scene_details = {}
     replacements = TopologicalSorter()
     for sid, title in scenes.items():
         require(isinstance(title, str) and title.strip(), f"missing scene title for {sid}")
         require(not (folder / sid).is_symlink(), f"linked scene folder {sid}")
         scene = read(folder / sid / "scene.json", piece)
-        check_scene(scene, sid, book, scenes)
+        scene_details[sid] = check_scene(scene, sid, book, scenes)
         statuses[sid] = scene["status"]
         replacements.add(sid, *scene.get("superseded_by", []))
         if scene["draft_version"] != book["draft_version"]:
@@ -174,6 +190,7 @@ def validate(root):
                 require(path.name in scenes, f"unindexed scene {path.name}")
 
     passages = indexed(arc, "telling")
+    positions = {bid: i for i, bid in enumerate(passages)}
     if "planned_order" in arc:
         order = [valid_id(item) for item in rows(arc, "planned_order")]
         require(sorted(order) == sorted(passages), "planned_order must list each passage once")
@@ -190,6 +207,16 @@ def validate(root):
             expected = "active" if form == "scene" else "candidate"
             require(statuses[sid] == expected, f"{sid} must be {expected} for {bid}")
             linked.add(sid)
+        if "time_cue" in block:
+            fields(block, "time_cue")
+        if "detail_ids" in block:
+            refs = rows(block, "detail_ids")
+            require("scene_id" in block and refs, f"expected a scene and detail IDs in {bid}")
+            for ref in refs:
+                require(valid_id(ref) in scene_details[block["scene_id"]],
+                        f"unknown scene detail {ref} in {bid}")
+        if "pause" in block:
+            check_pause(bid, block, passages, positions)
         for ref in rows(block, "point_ids"):
             require(valid_id(ref) in points, f"unknown point {ref} in {bid}")
     for sid, status in statuses.items():

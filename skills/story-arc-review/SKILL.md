@@ -54,6 +54,8 @@ For a draft, count words or minutes in each stretch. For a plan, state assumptio
 
 ## Decide what to reveal
 
+The opening phase establishes the situation. A passage of exposition can occur anywhere. If the story stalls, locate the last action, the question it raises and the next action. What would a reader miss if the explanation came later? Check whether the return still makes sense in time and place.
+
 Sort a disputed detail according to what the reader needs.
 
 - **Now** if delaying it would obscure the next action, hide material uncertainty or suggest a false cause.

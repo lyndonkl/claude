@@ -29,8 +29,8 @@ class StoryMapTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if valid else 1, result.stderr)
         return result.stdout
 
-    def test_both_examples_and_a_piece_without_scenes(self):
-        for example in ("rollback", "flood"):
+    def test_all_examples_and_a_piece_without_scenes(self):
+        for example in ("rollback", "flood", "rescue"):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
@@ -38,6 +38,52 @@ class StoryMapTests(unittest.TestCase):
         self.story.write_text(json.dumps(book))
         shutil.rmtree(self.root / "scenes")
         self.run_check()
+
+    def test_pause_follows_observed_order_even_with_a_different_plan(self):
+        root = self.root.parent / "rescue"
+        shutil.copytree(EXAMPLES / "rescue", root)
+        path = root / "story.json"
+        book = json.loads(path.read_text())
+        arc = book["structure"]
+        arc["planned_order"] = ["b02", "b01", "b03"]
+        path.write_text(json.dumps(book))
+        self.run_check(root)
+        arc["telling"].reverse()
+        path.write_text(json.dumps(book))
+        self.run_check(root, valid=False)
+
+    def test_pause_can_link_summaries_without_a_scene(self):
+        book = json.loads(self.story.read_text())
+        book["structure"]["telling"].extend([
+            {"id": "start", "form": "summary", "point_ids": [], "job": "Raise a question."},
+            {"id": "aside", "form": "explanation", "point_ids": [], "job": "Explain the delay.",
+             "pause": {"after": "start", "question": "Will help arrive?", "resume_at": "end"}},
+            {"id": "end", "form": "summary", "point_ids": [], "job": "Return to the rescue."},
+        ])
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+        book["structure"]["telling"][-1]["form"] = "explanation"
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+
+    def test_pause_anchors_and_scene_details(self):
+        root = self.root.parent / "rescue"
+        shutil.copytree(EXAMPLES / "rescue", root)
+        path = root / "story.json"
+        original = path.read_text()
+        for passage, key, value in [
+            (1, "pause", {"after": "b01", "question": "Why?", "resume_at": "missing"}),
+            (1, "pause", {"after": "b01", "question": " ", "resume_at": "b03"}),
+            (0, "pause", {"after": "b01", "question": "Why?", "resume_at": "b03"}),
+            (1, "detail_ids", ["d01"]),
+            (2, "detail_ids", ["unknown"]),
+            (0, "time_cue", 3),
+        ]:
+            with self.subTest(passage=passage, key=key, value=value):
+                book = json.loads(original)
+                book["structure"]["telling"][passage][key] = value
+                path.write_text(json.dumps(book))
+                self.run_check(root, valid=False)
 
     def test_reorder_revisit_and_stale_version_leave_originals_alone(self):
         book = json.loads(self.story.read_text())
