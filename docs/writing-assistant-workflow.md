@@ -93,6 +93,23 @@ use the main session to verify the location and handle the file changes.
 Only one session should write the map. If access is unavailable or records
 conflict, the assistant explains what remains unsaved and continues in chat.
 
+## Action and exposition in either app
+
+Try “Coaching only. I pause here to explain the officer’s background. Does it belong here?”
+
+The assistant should identify the question readers have at the pause and the next
+act they can follow. Try skipping the explanation. What changes? In the
+[car fire example](../skills/scene-construction-scam/resources/action-examples.md#the-car-catches-fire),
+the officer’s experience matters when the fire breaks out. His first attempt
+still leaves the driver in danger.
+
+On a return to a draft, try “I moved the background to the opening. What did I lose?”
+The assistant should check the revised text against the
+[map](../skills/writing-checklist/resources/story-map.md#when-action-pauses).
+The [example](../skills/writing-checklist/resources/examples/struct/rescue/story.json)
+shows how two passages can draw on one scene. If you are only considering the move,
+the map keeps the current order. The assistant leaves the wording to you.
+
 ## When a specialist helps
 
 The assistant uses the [shared methods](../skills/writing-checklist/resources/methods.md)

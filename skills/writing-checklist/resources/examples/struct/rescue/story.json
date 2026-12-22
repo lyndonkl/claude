@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "piece_id": "rescue",
+  "revision": 1,
+  "draft_version": "published-2004-10-13",
+  "title": "The fire at the wreck",
+  "basis": "Reading exercise on the passage from the first flames through the first extinguisher. The phase assignments are provisional. The report is the only source.",
+  "sources": {
+    "article": {
+      "title": "Stuart Tomlinson, After Devastating Car Wreck Right Before His Eyes, An Officer Reacts",
+      "url": "https://press.uchicago.edu/books/hart/Tomlinson.html",
+      "locator": "After McGowan leaves two men with the pickup driver, before the account of the damaged seat."
+    }
+  },
+  "story": {
+    "protagonist": "mcgowan",
+    "question": "Can McGowan put out the fire while the driver is still trapped?"
+  },
+  "defaults": {"person": "Third person", "viewpoint": "McGowan at the wreck"},
+  "characters": {
+    "mcgowan": {
+      "name": "Jason McGowan",
+      "role": "Reserve officer at the crash and a fire captain",
+      "source": "article opening and account of the earlier rescue"
+    }
+  },
+  "structure": {
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [
+      {
+        "id": "p01", "phase": "rising_action", "label": "Flames appear",
+        "before": "McGowan sees a motionless driver in a smoking car.",
+        "after": "Fire threatens the driver.",
+        "source": "article first flames"
+      },
+      {
+        "id": "p02", "phase": "rising_action", "label": "The fire returns",
+        "before": "The first extinguisher briefly reduces the flames.",
+        "after": "The fire is still burning and the extinguisher is empty.",
+        "source": "article first extinguisher"
+      }
+    ],
+    "climax_point": null,
+    "scenes": {"s01": "The first attempt to fight the fire"},
+    "telling": [
+      {
+        "id": "b01", "form": "scene", "scene_id": "s01", "detail_ids": ["d01"],
+        "point_ids": ["p01"], "job": "Show the new danger.",
+        "source": "article smoking car and first flames"
+      },
+      {
+        "id": "b02", "form": "explanation", "point_ids": [],
+        "job": "The officer’s fire service and earlier rescue give readers a reason to think he can help.",
+        "time_cue": "The award for an earlier rescue dates back three years.",
+        "pause": {"after": "b01", "question": "What can the officer do about the fire?", "resume_at": "b03"},
+        "source": "article fire captain and award"
+      },
+      {
+        "id": "b03", "form": "scene", "scene_id": "s01", "detail_ids": ["d02", "d03"],
+        "point_ids": ["p02"], "job": "Follow the attempt and its immediate result.",
+        "time_cue": "The patrol car and the burning Dodge bring us back to the crash.",
+        "source": "article first extinguisher through the flare-up"
+      }
+    ]
+  },
+  "decisions": [],
+  "checks": [
+    {
+      "subject": "pacing", "scope": "b01 through b03", "state": "checked",
+      "basis": "article first flames through first extinguisher",
+      "finding": "The aside changes how readers judge the officer’s chances. The next act tests them."
+    }
+  ]
+}

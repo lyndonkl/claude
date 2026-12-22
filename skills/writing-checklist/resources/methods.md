@@ -10,8 +10,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `form` | Compare what the notes can show with what the proposed form promises. A technical explainer can follow a question through a worked example without a protagonist. | `narrative-form-triage` |
 | `story` | Find the choice that changed someone’s options. What got in the way? Did anyone want a different outcome? If an institution acted, identify the decision maker and who felt the effects. | `story-discovery`, `narrative-opposition-web`, `systemic-protagonist` |
 | `structure` | Try moving one section. What would readers understand sooner, and what would they lose? | `writing-structure-planner`, `mcphee-structure-derivation` |
-| `opening` | Cover the background paragraph. Where does the reader first need a fact from it? | `story-arc-review` |
-| `pacing` | Compare the space given to the turning point with the space given to its setup. Which action changed the outcome? | `story-arc-review`, `narrative-arc-mapping` |
+| `opening` | Compare the current lead with the first consequential act. What would readers need to know to enter there? | `story-arc-review`, `scene-construction-scam` |
+| `pacing` | Compare the space given to the turning point with the space given to its setup. Which action changed the outcome? For a pause, try reading straight across it. | `story-arc-review`, `narrative-arc-mapping`, `scene-construction-scam` |
 | `viewpoint` | At a shift in perspective, who could see or know the new detail at that moment? | `narrative-viewpoint` |
 | `voice` | In a deliberately distant personal essay, identify what the distance lets the narrator notice. Test a metaphor for the feeling and the factual implication it introduces. | `narrative-voice-and-style` |
 | `character` | Set aside the label “generous.” What can readers infer from the incident alone? | `narrative-characterization` |
@@ -34,6 +34,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 **Structure.** If the notes point to an ending, inventory the supporting and contrary accounts before settling on it. Compare the chronology with the order of disclosure. Missing motives or resolution can favor an explanation. Related cases can show a pattern without sharing a protagonist. Independent findings can stay grouped by question. Name the missing evidence that would change the choice. Explain what a pause for context or reflection gives the reader before the action resumes.
 
 **Scene.** Use the coaching section of `scene-construction-scam` for the particular choice. Compare what an observer could see then with what a source adds later. Try one documented detail that lets the reader follow the change. If the moment needs context, consider where to pause for explanation. Before suggesting a cut, check what evidence or qualification it would remove. Preserve dates, units and denominators.
+
+**Action.** For a lead, a verb, a time jump or a question about firsthand access, choose the relevant part of the action guide in `scene-construction-scam`. If background interrupts the action, try reading without it. Where does the reader first need a fact from it? Identify the smallest useful fact and what readers are waiting for when the action resumes. Discuss the choice without composing the passage.
 
 ## Editorial and technical questions
 

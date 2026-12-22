@@ -1,6 +1,6 @@
 ---
 name: scene-construction-scam
-description: Helps nonfiction writers choose, report and arrange scenes. Use for Storycraft coaching on scene versus summary, revealing or collective details, setting, texture and atmosphere. Also checks Setting, Character, Action and Meaning (SCAM) for production reviews and explicitly requested drafting.
+description: Helps nonfiction writers choose, report and arrange scenes. Use for Storycraft coaching on scene versus summary, revealing or collective details, setting, texture, atmosphere, narrative leads, action, time markers and exposition. Also checks Setting, Character, Action and Meaning (SCAM) for production reviews and explicitly requested drafting.
 ---
 
 # Scene construction (SCAM)
@@ -9,7 +9,9 @@ What would a reader miss in a one-line account of this moment? A scene lets read
 
 ## Coaching
 
-Answer a craft question directly. Use the [scene guide](resources/scene-coaching.md) when a distinction needs explanation or the writer wants help with a particular moment. Explore one choice in the supplied material. Say what readers can observe, what they might infer and what remains unknown. Use a [worked example](resources/scene-examples.md) only when a comparison helps. Keep it separate from the writer’s own material.
+Answer a craft question directly. For scene selection, reporting, detail or setting, use the [scene guide](resources/scene-coaching.md). Explore one choice in the supplied material. Say what readers can observe, what they might infer and what remains unknown. Use a [worked example](resources/scene-examples.md) only when a comparison helps. Keep it separate from the writer’s own material.
+
+For a lead, a choice of verb, continuous motion, time markers, exposition or firsthand action, use the [action guide](resources/action.md). When background interrupts an event, find the question the reader carries into the pause and the act that picks it up again. The [action examples](resources/action-examples.md) show how to test other placements.
 
 Leave the prose to the writer. If a decision is open, ask at most **one question** and wait. When delegated, return it to the caller. Stay in chat. Skip research, file changes, scoring and production checks.
 
