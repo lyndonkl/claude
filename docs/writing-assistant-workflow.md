@@ -66,6 +66,12 @@ see? The [scene examples](../skills/scene-construction-scam/resources/scene-exam
 show how a rising waterline measures danger and why a mixed audience response
 matters. A brief question needs no files.
 
+For local files in Claude Code, start in the main session when the standalone
+assistant cannot resolve links or create folders. Ask the main session to
+verify the project path before opening a map, pass the authorized material
+to `writing-assistant` and apply its agreed map changes itself. Use one
+writer. If neither session can check the location, keep the proposal in chat.
+
 For a longer project, try this invented note in a private scratch folder.
 
 > Use `writing-assistant`. Coaching only. Keep a local story map for this

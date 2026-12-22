@@ -136,7 +136,7 @@ Update the Claude plugin or refresh your manual copies with their resources.
 In Codex, refresh the enabled skills and the [TOML files](codex-agents.md#installation)
 for `writing-assistant` and any copies of `narrative-architect` and `scenewright`.
 Preserve local customizations and start a fresh session. The optional read-only
-map checker uses the Python standard library. Neither app needs new tools.
+map checker uses the Python 3.9+ standard library. Neither app needs new tools.
 
 ### Version 5.1.0 — Character in nonfiction
 

@@ -76,6 +76,21 @@ class StoryMapTests(unittest.TestCase):
                 self.run_check(valid=False)
                 path.write_text(original)
 
+    def test_replacements_can_chain_but_cannot_cycle(self):
+        book = json.loads(self.story.read_text())
+        for sid, replacement in [("old", "split"), ("split", "s02")]:
+            book["structure"]["scenes"][sid] = "Earlier version"
+            path = self.root / "scenes" / sid / "scene.json"
+            path.parent.mkdir()
+            record = json.loads(self.scene.read_text())
+            record.update(scene_id=sid, status="superseded", superseded_by=[replacement])
+            path.write_text(json.dumps(record))
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+        record["superseded_by"] = ["old"]
+        path.write_text(json.dumps(record))
+        self.run_check(valid=False)
+
     def test_damaged_or_interrupted_saves(self):
         original = self.scene.read_text()
         for body in ("{", '{"extra":1,"extra":2,' + original[1:], '{"extra":NaN,' + original[1:]):
