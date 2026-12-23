@@ -7,7 +7,7 @@ Before changing a verb or cutting a qualifier, identify what the source establis
 | Level | Name | Markers | Example |
 |---|---|---|---|
 | S5 | Asserted fact | dated, sourced, no modal | "Fab 14 shut on 4 March 2021." |
-| S4 | Quantified finding, conditions stated | a number plus a scope | "In this cohort, 30-day mortality fell 8 points." |
+| S4 | Quantified finding, conditions stated | a number plus a scope | "In this cohort, the share of late returns fell 8 points." |
 | S3 | Association or co-occurrence | associated with, coincided with, followed, correlates with | "The tariff coincided with a 15% fall in imports." |
 | S2 | Inference or suggestion | suggests, is consistent with, indicates, appears | "The ablation suggests the tokenizer caused the regression." |
 | S1 | Possibility or dispute | may, might, could, some argue, alleged, preliminary | "Reserves may be understated." |

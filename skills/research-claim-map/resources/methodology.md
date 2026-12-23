@@ -152,7 +152,7 @@
 **Availability bias**:
 - **Symptom**: Overweighting vivid anecdotes vs dry statistics
 - **Mitigation**: Prioritize data over stories, ask "how representative?"
-- **Example**: Fearing plane crashes (vivid news) over car crashes (statistically riskier)
+- **Example.** A memorable display error can seem more common than routine room changes. Check the log.
 
 **Authority bias**:
 - **Symptom**: Accepting claims because source is prestigious (Nobel Prize, Harvard, etc.)

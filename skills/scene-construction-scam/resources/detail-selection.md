@@ -18,7 +18,7 @@ A detail can be vivid and well supported. Check provenance independently of styl
 
 ## Worked comparisons
 
-In [Stuart Tomlinson's crash report](https://press.uchicago.edu/books/hart/Tomlinson.html), the officer sees the driver move after she appeared motionless. That specific change explains why the officer reassesses her condition. His question about sirens cannot establish that she heard them. If the writer wants the driver's perspective, look for her own account.
+In David Stabler’s [concert account](https://press.uchicago.edu/books/hart/Stabler.html), some listeners applaud the change of program and others groan. Together those reactions establish a split. An estimate of how many welcomed the change would need a different source.
 
 These additional cases use hypothetical records.
 

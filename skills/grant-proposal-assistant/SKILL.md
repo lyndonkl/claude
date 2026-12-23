@@ -136,7 +136,7 @@ CLOSING PARAGRAPH (2-3 sentences)
 5. **If Successful**: What changes? Be specific.
 
 **Red flags:**
-- ❌ Generic statements ("cancer is bad")
+- ❌ Generic statements ("clear writing is good")
 - ❌ No clear gap statement
 - ❌ Impact statements too vague ("will advance the field")
 - ✅ Specific gap, specific impact, quantifiable where possible

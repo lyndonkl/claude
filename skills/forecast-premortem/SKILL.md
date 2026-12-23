@@ -1,6 +1,6 @@
 ---
 name: forecast-premortem
-description: Stress-tests predictions by assuming failure and working backward to identify blind spots, tail risks, and overconfidence. Applies Gary Klein's premortem technique to probabilistic forecasting. Use when confidence is high (>80% or <20%), need to identify tail risks and unknown unknowns, want to examine unsupported certainty, or when user mentions premortem, backcasting, what could go wrong, stress test, or black swans.
+description: Stress-tests predictions by assuming failure and working backward to identify blind spots, tail risks, and overconfidence. Applies Gary Klein's premortem technique to probabilistic forecasting. Use when a probability is above 80% or below 20%, need to identify tail risks and unknown unknowns, want to examine unsupported certainty, or when user mentions premortem, backcasting, what could go wrong, stress test, or black swans.
 ---
 
 # Forecast Pre-Mortem
@@ -74,7 +74,7 @@ For this explicitly hypothetical exercise, assume **the event did NOT happen by 
 - **Internal friction:** Team burned out, co-founders fought, execution failed
 - **External shocks:** Regulation changed, competitor launched, market shifted
 - **Structural flaws:** Unit economics didn't work, market too small, tech didn't scale
-- **Black swans:** Pandemic, war, financial crisis, unexpected disruption
+- **Black swans.** A surprise change that makes the project’s central assumption obsolete.
 
 See [Failure Mode Taxonomy](resources/failure-mode-taxonomy.md) for comprehensive categories.
 
@@ -236,7 +236,7 @@ Tail Risk Identification Progress:
 
 **Criteria:** Low probability (<5%), High impact (would completely change outcome), Outside normal planning, Often exogenous shocks
 
-**Examples:** Pandemic, war, financial crisis, regulatory ban, key person death, natural disaster, technological disruption
+**Examples.** A new file format becomes standard overnight or a supplier unexpectedly retires the only compatible connector.
 
 ### Step 2: Systematic enumeration
 
@@ -247,7 +247,7 @@ Tail Risk Identification Progress:
 - **Social:** Cultural shifts, demographic changes, social movements
 - **Technological:** Breakthrough inventions, disruptions, cyber attacks
 - **Legal:** New regulations, lawsuits, IP challenges, compliance changes
-- **Environmental:** Climate events, pandemics, natural disasters
+- **Environmental.** A season shifts outside the planning window.
 
 For each category, ask: "What low-probability event would kill this prediction?"
 
@@ -260,7 +260,7 @@ See [Failure Mode Taxonomy](resources/failure-mode-taxonomy.md) for detailed cat
 ```
 High Impact
 │
-│  [Pandemic]        [Key Founder Dies]
+│  [New format]      [Connector retired]
 │
 │
 │  [Recession]       [Competitor Emerges]

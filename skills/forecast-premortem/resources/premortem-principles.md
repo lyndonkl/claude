@@ -93,8 +93,8 @@ By forcing yourself into "hindsight mode" BEFORE the outcome, you:
 We judge the quality of a decision based on its outcome, not the process.
 
 **Example:**
-- Drunk driver gets home safely → "It was fine"
-- Sober driver has accident → "Bad decision to drive"
+- A demo works without rehearsal. The team concludes rehearsal has no value.
+- A rehearsed demo runs late. The team concludes rehearsal was a mistake.
 
 **Reality:**
 Quality of decision ≠ Quality of outcome (because of randomness)

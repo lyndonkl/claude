@@ -99,7 +99,7 @@ In the bibliography at the report's end:
 
 ## 6. Synthesis statements
 
-### Bad: hedged-to-death
+### Bad: too many qualifications
 
 > It could be argued, perhaps, that maybe Figma's MCP server is more important than Figma Make, although both have value and the situation is complex.
 

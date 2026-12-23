@@ -1,6 +1,6 @@
 # Tagging and repairing a passage
 
-Use these examples for steps 2–4. The cases here are exercises with illustrative records. For a published example with source links, see [the flood analysis](space-and-time.md).
+Use these examples for steps 2–4. The cases use illustrative records. For a full climb and return, see [the library example](space-and-time.md).
 
 ## Decide what the paragraph asks readers to understand
 

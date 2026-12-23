@@ -96,9 +96,10 @@ This hybrid approach reduces false-positive relations caused by entities that co
 Provide 3-5 annotated examples of each target relation type in the extraction prompt. Few-shot examples dramatically improve extraction consistency, especially for domain-specific relation types that the LLM may not have encountered frequently in pre-training.
 
 ```
-Examples of TREATS relation:
-- "Aspirin is commonly used to treat headaches" -> (Aspirin)-[TREATS]->(Headache)
-- "SSRIs are first-line therapy for depression" -> (SSRI)-[TREATS]->(Depression)
+Examples of ILLUSTRATES relation using fictional titles:
+- "Jo illustrated The Blue Shelf" -> (Jo)-[ILLUSTRATES]->(The Blue Shelf)
+- "Window Boxes has illustrations by Lee" -> (Lee)-[ILLUSTRATES]->(Window Boxes)
+- "Kai drew the pictures for Small Gardens" -> (Kai)-[ILLUSTRATES]->(Small Gardens)
 
 Now extract relations from the following text:
 ```
@@ -112,18 +113,18 @@ Many real-world facts involve more than two participants. A clinical trial invol
 Model complex events as nodes with typed role edges to each participant:
 
 ```
-Event Node: ClinicalTrial_NCT04280705
-  -[HAS_INTERVENTION]-> Drug: Remdesivir
-  -[HAS_CONDITION]->    Disease: COVID-19
-  -[HAS_OUTCOME]->      Outcome: {measure: "mortality", result: "reduced"}
-  -[CONDUCTED_BY]->     Org: NIH
-  -[HAS_PHASE]->        Phase: 3
-  -[HAS_DATE_RANGE]->   Period: {start: 2020-03, end: 2020-10}
+Event Node: Workshop_001
+  -[HAS_INSTRUCTOR]-> Person: Jo
+  -[HAS_TOPIC]->      Topic: Bookbinding
+  -[HAS_OUTCOME]->    Outcome: {measure: "booklets", result: 6}
+  -[HOSTED_BY]->      Org: East Library
+  -[HAS_DATE]->       Date: 2025-05-17
+
 ```
 
 **Benefits of Reification**:
 - Preserves the full structure of multi-participant events.
-- Enables querying by any participant role ("all trials where NIH tested a drug for COVID-19").
+- Enables querying by any participant role ("all bookbinding workshops hosted by East Library").
 - Supports attaching metadata (dates, outcomes, confidence) to the event itself.
 - Avoids combinatorial explosion of binary edge pairs.
 
@@ -169,7 +170,7 @@ Raw extraction produces multiple surface forms for the same real-world entity. N
 
 Group equivalent mentions into a single canonical entity:
 - "IBM", "International Business Machines", "IBM Corp." -> canonical: "IBM"
-- "heart attack", "myocardial infarction", "MI" -> canonical: "Myocardial Infarction"
+- "bike rack", "bicycle stand" and "cycle rack" can share a canonical label after checking context.
 
 Methods:
 1. **String similarity**: Jaccard, edit distance, or character n-gram overlap.

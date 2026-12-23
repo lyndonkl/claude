@@ -38,8 +38,8 @@
 
 |  | **Preventable** | **Unpreventable** |
 |---|---|---|
-| **Internal** | Execution failure, bad hiring | Key person illness, burnout |
-| **External** | Competitor launch (foreseeable) | Pandemic, war, black swan |
+| **Internal** | Execution failure, bad hiring | Unexpected loss of access to a required workspace |
+| **External** | Competitor launch (foreseeable) | An unexpected industry standard |
 
 **Premortem focus:** Mostly on **preventable failures** (both internal and external)
 
@@ -205,7 +205,7 @@
 - Stock market crash
 
 **Geopolitical:**
-- War
+- Changes to trading relationships
 - Trade restrictions
 - Sanctions
 - Political instability
@@ -249,17 +249,7 @@
 
 ### 7. Environmental/Health Failures
 
-**Natural disasters:**
-- Earthquake, hurricane, flood
-- Wildfire
-- Drought
-- Extreme weather
-
-**Health:**
-- Pandemic
-- Endemic disease outbreak
-- Health regulation
-- Contamination/recall
+Consider changes in growing seasons, venue availability, air quality standards and product labeling rules. Use the actual project’s evidence when judging their effects.
 
 ---
 
@@ -271,12 +261,10 @@
 - Outside normal expectations
 
 ### Examples
-- 9/11 terrorist attacks
-- COVID-19 pandemic
-- 2008 financial crisis
-- Fukushima disaster
-- Technological singularity
-- Asteroid impact
+- A platform unexpectedly makes a paid feature free for every user.
+- A new compatibility standard makes the existing product unnecessary.
+
+These are prompts to explore surprises. A risk already identified in the plan belongs in the ordinary risk register.
 
 ### How to Handle
 **Can't prevent, can:**
@@ -333,7 +321,7 @@ Use this checklist to ensure comprehensive coverage:
 
 ### Environmental
 - [ ] Climate change
-- [ ] Natural disasters
+- [ ] Environmental disruption
 - [ ] Pandemics
 - [ ] Resource scarcity
 - [ ] Pollution/contamination
@@ -399,7 +387,7 @@ If market shifts to [substitute], probability drops to [X]%
 ```
 If recession occurs, probability drops to [X]%
 If interest rates exceed [X]%, probability drops to [X]%
-If war breaks out in [region], probability drops to [X]%
+If a new standard takes effect in [region], probability drops to [X]%
 ```
 
 ---
@@ -470,7 +458,7 @@ For each major failure mode, identify **leading indicators:**
 - Code commit frequency drops
 - Participation in meetings declines
 - Starts saying "no" more often
-- Takes more sick days
+- Misses more planning meetings
 - LinkedIn profile updated
 - Asks about vesting schedule
 

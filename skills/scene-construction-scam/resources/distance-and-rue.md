@@ -2,14 +2,12 @@
 
 ## Try the same moment at two distances
 
-In [Mark Larabee's report on Nancy Punches](https://press.uchicago.edu/books/hart/Larabee.html), the water cuts off the road and later rises inside the house. Consider what the reader needs to understand at each point.
+Try an invented library display.
 
-- **Wide view.** The geography explains why leaving would be difficult. The road and the house still belong to one particular flood.
-- **Close view.** As the water rises, fewer slats of a window blind remain visible. That change lets the reader follow the shrinking space. Attributing a specific fear to Nancy needs a separate source.
-- **Summary.** Account for the interval while the water recedes, retaining the difference between a lower water level and the ability to leave.
-- **Wider claim.** A statement about how often residents get trapped requires evidence across households and events. Changing the camera angle cannot supply it.
-
-These are observations about how the published account works. In a new piece, verify the original observations before relying on them. [Nieman's camera-angle examples](https://niemanstoryboard.org/2005/03/24/six-tips-for-crafting-scenes/) show how selecting an angle can guide the reader's attention.
+- **Wide view.** Four booklets fill the table and two remain in Jo’s bag. The width matters to the next decision.
+- **Close view.** From the aisle a paper strip on the stand covers three titles. Readers can see why Jo turns it around. Jo’s feelings need separate evidence.
+- **Summary.** Compress the trials with different layouts unless a particular attempt changes the choices left.
+- **Wider claim.** Evidence from other tables is necessary before generalizing about displays across the fair. A different camera angle alone cannot support that claim.
 
 ## RUE · Resist the Urge to Explain
 

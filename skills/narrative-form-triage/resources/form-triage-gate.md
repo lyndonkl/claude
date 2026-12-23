@@ -51,7 +51,7 @@ If no row qualifies, record NO POINT OF INSIGHT and rerun the ordered form rules
 **Q6. Did the complication reach a resolution?**
 Describe the new stable state. If the situation is ongoing, make that clear. If the outcome is unknown, record what would establish it.
 
-**A physical resolution without evidence of insight.** In [Stuart Tomlinson's crash report](https://press.uchicago.edu/books/hart/Tomlinson.html), firefighters free the trapped driver. For the narrow question of whether she escaped, the rescue supports Q6. Long-term recovery is a separate question. The rescue alone leaves Q5 at NO. [Hart discusses physical and psychological resolutions in chapter 1](https://dci.stanford.edu/wp-content/uploads/sites/2/2016/12/Storytelling_Jack-Hart-Story-1.pdf#page=5). Only the formal assessment here requires a documented insight to assign STORY NARRATIVE.
+**A practical resolution without evidence of insight.** Suppose an exhibitor turns a stand around and all six titles become visible. This satisfies Q6 for a question about visibility. It supplies no evidence of a new belief. Keep Q5 at NO unless the sources establish one.
 
 ## Three worked triage runs
 

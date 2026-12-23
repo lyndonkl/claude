@@ -25,7 +25,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 
 ## Two coaching decisions
 
-**Who to follow.** A rescue can follow the person waiting or the responder. The person waiting can tell us when help first became perceptible. The responder can describe decisions about how to help. Ask “Which experience do you want the reader to follow?” Wait for an answer before discussing what supports that choice.
+**Who to follow.** The librarian knows where the spare stand is stored. The exhibitor can see which titles it obscures. Ask “Whose problem should readers follow?” Wait before discussing the evidence for that choice.
 
 **When to disclose involvement.** A writer approved a decision they are reporting on and wonders whether to use “I.” Readers need to know the writer’s role even in a third-person account. Ask “Where might a reader first mistake you for an outside observer?”
 
@@ -36,6 +36,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 **Scene.** Use the coaching section of `scene-construction-scam` for the particular choice. Compare what an observer could see then with what a source adds later. Try one documented detail that lets the reader follow the change. If the moment needs context, consider where to pause for explanation. Before suggesting a cut, check what evidence or qualification it would remove. Preserve dates, units and denominators.
 
 **Action.** For a lead, a verb, a time jump or a question about firsthand access, choose the relevant part of the action guide in `scene-construction-scam`. If background interrupts the action, try reading without it. Where does the reader first need a fact from it? Identify the smallest useful fact and what readers are waiting for when the action resumes. Discuss the choice without composing the passage.
+
+**Dialogue.** Use the dialogue guide in `scene-construction-scam` when a writer wants to use an exchange, recall a conversation or convey a thought. What would disappear in summary? Test one reply against its source. If the writer knows only the gist, discuss a paraphrase without giving them wording. For a private thought, identify the person’s own account and what they knew then.
 
 ## Editorial and technical questions
 
@@ -49,7 +51,7 @@ For a Substack piece, choose only the requested checks below. Keep house convent
 
 ## When the request goes further
 
-- **Planning.** Offer an outline when asked. Deriving a full structure from unsorted research requires a supported form decision first. An ordinary sketch can trace a flood or illness without inventing an antagonist. Reserve `narrative-arc-mapping` for a `narrative-form-triage` verdict of STORY NARRATIVE with documented opposition.
+- **Planning.** Offer an outline when asked. Deriving a full structure from unsorted research requires a supported form decision first. An ordinary sketch can trace a change in venue without inventing an antagonist. Reserve `narrative-arc-mapping` for a `narrative-form-triage` verdict of STORY NARRATIVE with documented opposition.
 - **Editing.** “Edit this paragraph” authorizes changes to that paragraph alone. Return them in chat unless a file edit is requested and permitted. Preserve factual limits, intentional repetitions and the writer’s voice. Reserve memorability scores for a requested assessment.
 - **Comparisons.** If an analogy teaches a mechanism, identify which parts correspond. Use `analogy-weight-check` for its role in a Substack draft or `stress-test-analogy` to test a documented mapping from `map-analogy-to-concept`. For a requested voice comparison, use the writer’s profile and any applicable section guidance. A formal hedge check needs actual `hedge-detector` results. Preserve uncertainty the evidence warrants.
 - **Formal production.** For a formal handoff or a request to draft or revise from one, stop and explain the next step to the caller. This requirement applies even to a single passage from that plan. Ordinary edits to the writer’s own draft remain separate. Under `narrative-handoff-contract`, only `narrative-architect` owns the architecture and drafting manifest. Both the architect and `scenewright` must run the validator and inspect the sources separately. Missing or failed validation blocks production. The scenewright drafts only authorized passages and returns conflicts to the architect.

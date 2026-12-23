@@ -281,7 +281,7 @@
       "fix": "Move most important insight to headline and first sentence. Use inverted pyramid (most important first)."
     },
     {
-      "failure_mode": "Death by Bullets",
+      "failure_mode": "Too Many Bullets",
       "symptoms": "Deck with 50 bullet points, no narrative thread connecting them.",
       "consequences": "Audience can't follow logic, points don't build, no memorable takeaway.",
       "fix": "Use bullets to support narrative, not replace it. Each slide should have one key point."

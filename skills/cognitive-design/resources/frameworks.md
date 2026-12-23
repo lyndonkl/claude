@@ -435,7 +435,7 @@ Three complementary frameworks, each suited for different contexts:
 
 **Fix:** Add titles, annotations, context; test with target users
 
-**Example:** Ice cream sales vs drowning deaths. ❌ No annotation (viewers assume causation) → ✓ "Both increase in summer (common cause), not causally related"
+**Example.** Ice cream sales and sun umbrella rentals move together. Annotate hot weekends so readers can consider a shared cause before inferring that one activity drives the other.
 
 ---
 

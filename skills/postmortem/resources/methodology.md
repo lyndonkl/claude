@@ -19,11 +19,9 @@
 - Example: Deployment requires 2 approvals → reduces error likelihood
 - Example: Canary deployments → limits error blast radius
 
-**Second Victim Phenomenon**
-- First victim: Customers affected by incident
-- Second victim: Engineer who made triggering action (guilt, anxiety, fear)
-- Blameful culture: Second victim punished → hides future issues, leaves company
-- Blameless culture: Learn together → transparency, improvement
+**Support people on both sides of an incident**
+
+Identify which customers were affected and how. Include the engineer who made the change in the review. Ask what signals and options were available at the time. An open account helps the team improve the system.
 
 **Just Culture vs Blameless**
 - **Blameless**: Focus on system improvements, not individual accountability

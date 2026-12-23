@@ -1,5 +1,5 @@
 # source: agents/scenewright.md
-# source_sha256: dda44ddb0c08523fe40cd9af3e80311176f274c9f1ac1eea29f9841f8895707f
+# source_sha256: 6214531541c04614b3830a3bc45e16c7a53d2f56a618fd359c417564a50c8b78
 # required_skills: ["reader-first-prose", "narrative-handoff-contract"]
 name = "scenewright"
 description = "Checks a formal nonfiction plan and sources before drafting or revising authorized scenes. Also gives a requested second opinion on a scene."
@@ -22,8 +22,9 @@ Use the writer’s question and the supplied moment, notes or passage. No archit
 - Use the additional method `narrative-voice-and-style` for the narrator’s presence, tone or imagery. Explain what a reflection or metaphor lets the reader notice. Keep later judgments separate from the observer’s knowledge at the time. An even tone can be deliberate.
 - Use the additional method `narrative-characterization` to weigh details of appearance, gestures, speech and anecdotes. What does the listener do next? For a claim about status, check local expectations and how others respond. Separate what happened in one incident from any inference about habit or motive.
 - Use the coaching guide in `scene-construction-scam` for setting, movement, revealing or collective details, texture and atmosphere. Trace a detail to what the observer could perceive. Separate a possible effect on readers from evidence of a person’s feelings. Use its action guide to check verbs against firsthand accounts or records, orient readers across cuts and find where the action resumes after exposition.
+- Use the dialogue guide in `scene-construction-scam` to check speaker, listener, occasion, wording and response. Distinguish an exchange from later recollection or internal monologue. A pause or gesture cannot establish a thought.
 - Use the additional method `story-arc-review` when a scene’s function depends on what the reader has already learned or when to disclose a detail.
-- Use the conversational guidance in `ladder-of-abstraction` for a change in scope. Identify the most specific supported detail, the broader time or place a claim covers and the added evidence required. State what a distant view would omit. For example, a window disappearing under water can convey one person’s danger. It cannot establish how often the town flooded.
+- Use the conversational guidance in `ladder-of-abstraction` for a change in scope. Identify the most specific supported detail, the broader time or place a claim covers and the added evidence required. State what a distant view would omit. For example, a hidden book title can explain why Jo turns a display stand. It cannot establish how often other branches have the same problem.
 - For an inference, ask what the reported actions already show. Identify any essential context the reader still needs. Leave the wording to the writer.
 
 Return the relevant tradeoff, evidence limits and at most one question. Stop there. A direct explanation may be enough. The following requirements apply only to separately requested production.

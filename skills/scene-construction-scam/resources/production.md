@@ -32,7 +32,7 @@ Record the disposition of every failed candidate. Use a supported summary, reque
 
 Choose a single occasion, one observer and the action to follow. A scene needs an identifiable place, time marker and observable action. This minimum for the reader leaves the full three-event reporting requirement in effect. Plan two to four concrete elements. Include a detail only when it affects what readers can understand. Establish what the observer could see or hear from that location. Flag any planned change of viewpoint at a section break.
 
-Enter during the action. Skip a recap after a section break. Use sensory details only where a source recorded them. In-scene dialogue in quotation marks must be verbatim from a recording, transcript or contemporaneous written record. Paraphrase remembered speech and identify it as recollection. Attribute a later interview separately.
+Enter during the action. Skip a recap after a section break. Use sensory details only where a source recorded them. In-scene dialogue in quotation marks must be verbatim from a recording, transcript or contemporaneous written record. Paraphrase remembered speech and identify it as recollection. Attribute a later interview separately. For speech or internal monologue, apply the [dialogue guide](dialogue.md) to each turn. Compare the original and the proposed use in their surrounding context. A record of a later interview can establish its own words only.
 
 ## 4. Select details before drafting
 

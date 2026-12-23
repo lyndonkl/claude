@@ -80,7 +80,7 @@ Produce evidence summary using [Clinical Interpretation Template](#clinical-inte
 
 "In [population], does [intervention] compared to [comparator] affect [outcome] over [timeframe]?"
 
-**Example**: "In adults >65 years with heart failure and reduced ejection fraction (HFrEF), does dapagliflozin 10mg daily compared to standard care (ACE inhibitor + beta-blocker) reduce all-cause mortality over 12 months?"
+**Illustrative question.** For adults choosing a reading aid, how does an adjustable stand compare with a fixed stand on reading comfort after twelve months? The sample tables use invented study data. Replace them with the results and thresholds for the actual question.
 
 ---
 
@@ -95,13 +95,13 @@ Rate each outcome as:
 
 | Outcome | Rating (1-9) | Patient-important? | Surrogate? | MCID | Measurement | Timepoint |
 |---------|--------------|---------------------|------------|------|-------------|-----------|
-| All-cause mortality | 9 (Critical) | Yes | No | N/A | Death registry | 12 months |
-| CV mortality | 8 (Critical) | Yes | No | N/A | Adjudicated cause | 12 months |
-| Hospitalization (HF) | 7 (Critical) | Yes | No | 1-2 events/year | Hospital admission | 12 months |
-| Quality of life (QoL) | 7 (Critical) | Yes | No | 5 points (KCCQ) | KCCQ questionnaire | 6, 12 months |
-| 6-minute walk distance | 5 (Important) | Yes | No | 30 meters | 6MWT | 6, 12 months |
-| NT-proBNP reduction | 4 (Important) | No | Yes (partial) | 30% reduction | Blood test | 3, 6, 12 months |
-| Ejection fraction | 3 (Not important) | No | Yes (weak) | 5% absolute | Echocardiogram | 6, 12 months |
+| Reading interrupted by discomfort | 9 (Critical) | Yes | No | Set with readers | Participant diary | 12 months |
+| Need to adjust the stand mid-task | 8 (Critical) | Yes | No | Set with readers | Session log | 12 months |
+| Time spent reading comfortably | 7 (Critical) | Yes | No | Set with readers | Participant diary | 12 months |
+| Quality of life (QoL) | 7 (Critical) | Yes | No | 5 points in this exercise | Participant questionnaire | 6, 12 months |
+| Ease of storage | 5 (Important) | Yes | No | Unspecified | Survey | 6, 12 months |
+| Angle of the reading surface | 4 (Important) | No | Yes (unverified) | Unknown | Angle gauge | 3, 6, 12 months |
+| Width of the base | 3 (Not important) | No | No | N/A | Ruler | Baseline |
 
 **Notes**:
 - Prioritize patient-important outcomes (mortality, symptoms, function, QoL) over surrogates (biomarkers)
@@ -148,12 +148,12 @@ Rate each outcome as:
 
 | Outcome | Intervention group | Control group | Effect estimate | 95% CI | p-value | Clinical interpretation |
 |---------|-------------------|---------------|-----------------|--------|---------|-------------------------|
-| Mortality | [n/N, %] | [n/N, %] | RR 0.75 | 0.68-0.83 | <0.001 | 25% relative risk reduction |
+| Reading interrupted by discomfort | 15% | 20% | RR 0.75 | [interval] | [p] | 25% relative risk reduction |
 | QoL change | [Mean ± SD] | [Mean ± SD] | MD 5.2 points | 3.1-7.3 | <0.001 | Exceeds MCID (5 points) |
 
 **Absolute effects**:
-- **Risk difference**: [e.g., 5% absolute reduction in mortality]
-- **Number needed to treat (NNT)**: [e.g., NNT = 20 to prevent 1 death]
+- **Risk difference** in the exercise is 15% − 20% = −5 percentage points.
+- **Number needed to treat (NNT)** in the exercise is 1 / 0.05 = 20 for one additional reader without an interruption over twelve months.
 
 ---
 
@@ -167,10 +167,10 @@ Rate each outcome as:
 
 | Outcomes | Studies (Design) | Sample Size | Effect Estimate (95% CI) | Absolute Effect | Certainty | Importance |
 |----------|------------------|-------------|--------------------------|-----------------|-----------|------------|
-| Mortality (12mo) | 5 RCTs | N=15,234 | RR 0.75 (0.70-0.80) | 50 fewer per 1000 (from 60 to 40) | ⊕⊕⊕⊕ High | Critical |
-| HF hospitalization | 5 RCTs | N=15,234 | RR 0.70 (0.65-0.76) | 90 fewer per 1000 (from 300 to 210) | ⊕⊕⊕○ Moderate¹ | Critical |
-| QoL (KCCQ change) | 3 RCTs | N=8,500 | MD 5.2 (3.1-7.3) | 5.2 points higher (MCID=5) | ⊕⊕⊕○ Moderate² | Critical |
-| Serious adverse events | 5 RCTs | N=15,234 | RR 0.95 (0.88-1.03) | 15 fewer per 1000 (from 300 to 285) | ⊕⊕⊕○ Moderate³ | Critical |
+| Reading interrupted (12mo) | 5 RCTs | N=15,234 | RR 0.75 (0.70–0.80) | 50 fewer per 1000 (from 200 to 150) | ⊕⊕⊕⊕ High | Critical |
+| Stand adjustment | 5 RCTs | N=15,234 | RR 0.70 (0.65-0.76) | 90 fewer per 1000 (from 300 to 210) | ⊕⊕⊕○ Moderate¹ | Critical |
+| QoL change | 3 RCTs | N=8,500 | MD 5.2 (3.1-7.3) | 5.2 points higher (MCID=5) | ⊕⊕⊕○ Moderate² | Critical |
+| Reported discomfort with the stand | 5 RCTs | N=15,234 | RR 0.95 (0.88-1.03) | 15 fewer per 1000 (from 300 to 285) | ⊕⊕⊕○ Moderate³ | Critical |
 
 **Footnotes**:
 1. Downgraded for inconsistency (I²=55%, moderate heterogeneity across studies)
@@ -181,8 +181,8 @@ Rate each outcome as:
 
 | Outcome | Study Design | Risk of Bias | Inconsistency | Indirectness | Imprecision | Publication Bias | Upgrade Factors | Final Certainty |
 |---------|--------------|--------------|---------------|--------------|-------------|------------------|-----------------|-----------------|
-| Mortality | RCT (High) | No serious (-0) | No serious (-0) | No serious (-0) | No serious (-0) | Undetected (-0) | None | ⊕⊕⊕⊕ High |
-| HF hosp | RCT (High) | No serious (-0) | Serious (-1) | No serious (-0) | No serious (-0) | Undetected (-0) | None | ⊕⊕⊕○ Moderate |
+| Reading interrupted | RCT (High) | No serious (-0) | No serious (-0) | No serious (-0) | No serious (-0) | Undetected (-0) | None | ⊕⊕⊕⊕ High |
+| Stand adjustment | RCT (High) | No serious (-0) | Serious (-1) | No serious (-0) | No serious (-0) | Undetected (-0) | None | ⊕⊕⊕○ Moderate |
 | QoL | RCT (High) | No serious (-0) | No serious (-0) | Serious (-1) | No serious (-0) | Undetected (-0) | None | ⊕⊕⊕○ Moderate |
 
 **Certainty definitions**:
@@ -199,11 +199,11 @@ Rate each outcome as:
 
 **Benefits**:
 - [List benefits with certainty ratings]
-- Example: Mortality reduction (RR 0.75, GRADE: High) - clear benefit
+- Example: Fewer reading interruptions (RR 0.75, GRADE: High) - clear benefit
 
 **Harms**:
 - [List harms with certainty ratings]
-- Example: Serious adverse events (RR 0.95, GRADE: Moderate) - no significant increase
+- Example: Reported discomfort with the stand (RR 0.95, GRADE: Moderate) - interval includes no change
 
 **Balance of benefits vs harms**: [Favorable / Unfavorable / Uncertain]
 
@@ -343,7 +343,7 @@ Rate each outcome as:
 **PICOT**: Population exposed to intervention → Adverse outcomes → Timeframe for rare/delayed harms
 **Best study design**: RCT for common harms; observational for rare harms
 **Bias tool**: Cochrane RoB 2 (RCT), ROBINS-I (observational)
-**Key outcomes**: Serious adverse events, discontinuations, organ-specific toxicity
+**Key outcomes**: Reported discomfort with the stand, discontinuations, organ-specific toxicity
 **Statistical measure**: Risk ratio, absolute risk increase, number needed to harm (NNH)
 
 ---
@@ -389,6 +389,6 @@ Rate each outcome as:
 
 **Adequate power**: ≥80% power to detect MCID
 **Typical requirements**:
-- Mortality reduction (5% → 4%): ~10,000 per arm
+- Reducing interruptions from 5% to 4% requires more observations than detecting a larger difference at the same baseline risk, power and significance level.
 - QoL improvement (MCID): ~200-500 per arm
 - Diagnostic accuracy (sensitivity 85% → 90%): ~300-500 patients

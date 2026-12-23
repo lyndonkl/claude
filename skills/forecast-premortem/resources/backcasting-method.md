@@ -86,7 +86,7 @@ Team overworked → Key engineer quit → Lost 3 months → Missed deadline → 
 | Type | Description | Example |
 |------|-------------|---------|
 | **Necessary** | Without this, failure wouldn't happen | Regulatory ban |
-| **Sufficient** | This alone causes failure | Founder death |
+| **Sufficient** | This alone causes failure | Sole venue unavailable on the required date |
 | **Contributing** | Makes failure more likely | Market downturn |
 | **Catalytic** | Speeds up inevitable failure | Competitor launch |
 
@@ -211,7 +211,7 @@ Instead of one story, create multiple:
 - Forced shutdown
 
 **Path 4: Black Swan**
-- Pandemic
+- New standard adopted unexpectedly
 - Supply chain collapse
 - Force majeure
 

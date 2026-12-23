@@ -33,7 +33,7 @@ Treat any of these as an automatic refusal trigger, not an argument to weigh:
 | "Removing it makes the piece worse." | Correct. A worse true piece beats a better false one. |
 | "It's a small detail, not the argument." | The small details are what make the argument feel observed. |
 | "I'll flag it in the notes." | Flagged drafted text survives review at high rates. |
-| "The subject is dead / the firm is defunct, so nobody is harmed." | The reader is harmed. |
+| "The firm has closed, so who could object?" | The reader is harmed. |
 | "The alternative is a boring chronicle." | The alternative is the named-absence beat, which is not boring. |
 
 John D'Agata's public defence of this position — that accuracy and truth diverge, and truth wins — is the exact reasoning to expect internally. Clark names it and forbids it.
@@ -42,7 +42,7 @@ John D'Agata's public defence of this position — that accuracy and truth diver
 
 **Refuse** quotation marks around any string not verbatim in a recording, transcript, contemporaneous written record, or your own direct capture.
 
-Remembered conversation gets rendered without quotation marks and marked as remembered. Clark's convention uses dashes or paraphrase.
+Remembered conversation gets rendered without quotation marks and marked as remembered. A later recording establishes the words used in the later interview. Do not present them as a recording of the earlier exchange. A dash or italics cannot supply missing evidence.
 
 - BAD (post-mortem): `"We should have rolled back an hour ago," the on-call engineer said.`
 - GOOD: `The on-call engineer recalled arguing for a rollback well before the decision was made.`

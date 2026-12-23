@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "piece_id": "library",
+  "revision": 1,
+  "draft_version": "storycorps-first-conversation",
+  "title": "An answer about reading",
+  "basis": "A reading of the first recorded conversation only. Interpretations concern the published transcript.",
+  "sources": {
+    "interview": {
+      "title": "StoryCorps, For the Love of Books",
+      "url": "https://storycorps.org/stories/for-the-love-of-books-one-librarian-makes-all-the-difference/",
+      "locator": "First conversation from Rich’s question about difficulty through Hasina’s recollection of graduation."
+    }
+  },
+  "story": {
+    "protagonist": "abigail",
+    "question": "How does Abigail judge what she can read?"
+  },
+  "defaults": {
+    "person": "Third person",
+    "stance": "Keep speaker changes and later memories visible."
+  },
+  "characters": {
+    "abigail": {
+      "name": "Abigail Jean",
+      "role": "Reader",
+      "source": "interview speaker labels"
+    },
+    "rich": {
+      "name": "Rich Jean",
+      "role": "Father",
+      "source": "interview speaker labels"
+    },
+    "hasina": {
+      "name": "Hasina Islam",
+      "role": "Librarian",
+      "source": "interview speaker labels"
+    }
+  },
+  "structure": {
+    "phases": [
+      "exposition",
+      "rising_action",
+      "crisis",
+      "resolution",
+      "falling_action"
+    ],
+    "points": [
+      {
+        "id": "p01",
+        "label": "A reader responds",
+        "before": "Rich describes his judgment of difficulty.",
+        "after": "Abigail gives her own measure of progress.",
+        "phase": null,
+        "source": "interview reply about chapters"
+      }
+    ],
+    "climax_point": null,
+    "scenes": {
+      "s01": "Talking about recommendations"
+    },
+    "telling": [
+      {
+        "id": "b01",
+        "form": "scene",
+        "scene_id": "s01",
+        "point_ids": [
+          "p01"
+        ],
+        "detail_ids": [
+          "d01",
+          "d02"
+        ],
+        "job": "Let Abigail answer her father’s assessment.",
+        "source": "interview opening exchange"
+      },
+      {
+        "id": "b02",
+        "form": "scene",
+        "scene_id": "s01",
+        "point_ids": [],
+        "detail_ids": [
+          "d03",
+          "d04"
+        ],
+        "job": "Follow Rich’s question to Hasina and her account of an earlier choice.",
+        "source": "interview question to Hasina through her college memory"
+      }
+    ]
+  },
+  "decisions": [],
+  "checks": []
+}

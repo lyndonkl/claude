@@ -105,9 +105,8 @@ of capital. By 2013 Disney was earning excess returns and had earned the flexibi
 hold cash. Re-run the assessment annually.
 
 **BP 1992** shows what a forced cut looks like. BP paid 262% of FCFE while earning 1.67%
-below its required return. It cut the dividend by 55%, took a $1.52bn pretax restructuring
-charge, and laid off 11,500 people, five weeks after its chairman resigned under board
-pressure. The ADRs fell 7.36% on the day. The diagnosis matched the framework: costly
+below its required return. It cut the dividend by 55% and took a $1.52bn pretax restructuring
+charge. The ADRs fell 7.36% on the day. The diagnosis matched the framework: costly
 acquisitions and capital spending that replaced 120–130% of annual production.
 
 **The Limited 1983–92** shows how a low payout ratio hides a deficit. Its dividend payout

@@ -86,7 +86,7 @@ The **Outside View** is a forecasting method that relies on statistical baseline
 
 **Examples:**
 - First moon landing (no reference class)
-- Pandemic with novel pathogen (limited reference class)
+- First rollout of a new format (limited reference class)
 - Cryptocurrency regulation (regime change)
 - Your friend's personality (N = 1)
 

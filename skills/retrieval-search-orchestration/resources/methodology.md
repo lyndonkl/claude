@@ -225,7 +225,7 @@ Before executing retrieval, rewrite the query to improve match quality:
 
 **Term Expansion Using Graph Context**:
 - Expand query terms with synonyms and related concepts from the graph ontology.
-- Example: "heart attack" expands to include "myocardial infarction", "MI", "cardiac event".
+- Example expansion for “bike rack” includes “bicycle stand” and “cycle parking”.
 - Use the graph's hierarchical structure: if the query mentions a parent category, optionally include child entities.
 - Control expansion aggressiveness to avoid topic drift. One level of synonym expansion is typically safe; two levels risks introducing noise.
 

@@ -11,21 +11,21 @@ For a story, keep the working record in its local map when permitted. Otherwise 
 
 ## A change of ending
 
-Consider a writer outlining [Mark Larabee’s report on Nancy Punches](https://press.uchicago.edu/books/hart/Larabee.html). Their first outline ends when the floodwater falls. Now they want readers to discover whether Nancy gets out safely. Debris still blocks the doors. The rescue has become part of the answer.
+Consider the [fair outline](examples/struct/fair/story.json). At first the writer wants to know whether six booklets will fit. Two rows solve that problem. Then the writer decides every title should be visible. The placement of the stand now matters.
 
-In conversation, point out that consequence. If a choice remains, ask one question and wait. For example, “Whose experience do you want us to follow through the rescue?” The writer decides how to tell it.
+In conversation, point out that consequence. If a choice remains, ask one question and wait. For example, “Whose experience do you want us to follow during setup?” The writer decides how to tell it.
 
 If asked for progress, a partial view of the revised outline might look like this.
 
 | Item | State | Basis |
 |---|---|---|
-| `structure` | Settled | The writer chose getting out safely as the central question. |
-| `opening`, `pacing` | Revisit | The earlier plan treated the retreat of the water as the climax. Check the opening promise and how much space the rescue needs. |
-| `ending` | Checked | The last item still ends with falling water. It leaves the exit unresolved. |
-| `viewpoint` | Open | The writer has yet to choose the observer for the rescue. |
+| `structure` | Settled | The writer chose seeing every title as the central question. |
+| `opening`, `pacing` | Revisit | The earlier plan treated fitting two rows as the climax. Check the opening promise and how much space the final adjustment needs. |
+| `ending` | Checked | The last item still ends with two rows. Three titles remain hidden. |
+| `viewpoint` | Open | The writer has yet to choose the observer for the final adjustment. |
 | `final` | Outside scope | The writer is working on an outline. |
 
-If the writer later adds the rescue, recheck the actual ending before clearing that gap. Do not ask them to choose the central question again.
+If the writer later adds the final adjustment, recheck the actual ending before clearing that gap. Do not ask them to choose the central question again.
 
 ## A corrected attribution
 
@@ -70,6 +70,7 @@ Save useful observations, choices, open questions and affected checks as they ar
 | Background moves or the time cue changes | Recheck the question across the pause, the order and the evidence for the acts on either side. Compare any `planned_order` with the actual text. Keep `pause` links in observed order for a draft. When revising an outline or remapping changed text, update affected links or remove a broken link and mark the affected `pacing` check as `revisit`. |
 | The central question changes | Reconsider phase assignments, climax, opening, pacing and ending. Preserve the observations. |
 | A default changes | Review inheriting scenes. Respect explicit local choices and open values. For a one-scene exception, keep the reason with the override. |
+| A recording or recollection arrives | Check who said or thought what on which occasion. Reopen affected `scene` and `evidence` findings. Check the linked passage, listener’s response and any dependent character or plot reading. A later recording does not upgrade earlier remembered words to a quote. |
 | A source changes | Reopen dependent details, interpretations and checks. Keep conflicting accounts visible and unrelated choices intact. |
 | Scenes split or merge | Assign new IDs, relink passages and mark old records superseded with replacement links. Park unused scenes. Keep their files. |
 

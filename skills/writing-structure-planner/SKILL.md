@@ -34,6 +34,6 @@ The 8 structure types available (see [resources/structure-types.md](resources/st
 
 ## Example
 
-Using [the rescue covered by Stuart Tomlinson](https://press.uchicago.edu/books/hart/Tomlinson.html), compare a chronological plan that follows the officer’s changing task, a circular plan that returns to the moment of danger after showing how he arrived, and a parallel plan that follows the officer and the approaching firefighters. The third plan needs enough reporting on both positions. Ask what the switch would let readers learn that the first observer could not have known.
+In an invented library fair, compare a chronological plan following an exhibitor’s attempts to display six booklets, a circular plan returning to the first visitor’s choice, and a parallel plan following a librarian looking for a stand. Use the parallel plan only if both positions are reported. What would the switch reveal that the exhibitor could not see?
 
 Choose the order that best serves the reader and respects the evidence. Use `writing-revision` for requested edits to existing prose, `writing-stickiness` for reviewing what readers might remember and `writing-pre-publish-checklist` for a final check.

@@ -81,12 +81,14 @@ Include `resources/evaluators/rubric_{skill_name}.json` for this construction wo
 2. Workflow completeness (all major steps captured)
 3. Pattern coverage (common cases addressed)
 4. Guardrail clarity (must-nots are concrete)
-5. Example quality (examples are concrete, not abstract)
+5. Example quality (concrete situations that teach the decision)
 6. Resource organization (files focused, one-level-deep links)
 7. Token efficiency (no over-explanation; assumes Claude is smart)
 8. Consistency (terminology stable; format matches across sections)
 9. Triggers explicit (key phrases listed in description)
 10. Verification evidence (actual checks and scenario results, with unrun cases marked unverified)
+
+For this library, choose everyday situations for examples. Check the agent prompts, references, fixtures, sample data and evaluator text too. If a source uses a distressing incident, teach the same distinction with a low-stakes example. Label invented records and keep necessary safety guidance accurate.
 
 Use the declared rubric threshold (3.5 by default) for self-assessment. A score does not prove runtime readiness. Report metadata checks and actual scenario results separately; planning a test does not mean it ran. Do not add unnecessary files or headings merely to improve a score.
 

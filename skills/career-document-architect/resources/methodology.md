@@ -99,7 +99,7 @@ Your through-line is the unifying theme connecting all your work.
 "I am working to [solve problem/answer question] by [approach], because [why it matters], which will [impact]."
 
 **Example:**
-"I am working to understand how cells make fate decisions by developing new imaging technologies that capture cellular dynamics in real time, because understanding this process is key to regenerative medicine and cancer biology, which will enable new therapeutic strategies."
+"I study how readers follow text across a page. By comparing line spacing in wide columns, I hope to help designers make manuals easier to read."
 
 ### Testing Your Narrative
 

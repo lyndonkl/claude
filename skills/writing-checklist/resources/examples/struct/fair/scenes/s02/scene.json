@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "piece_id": "fair",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s02",
+  "status": "active",
+  "setting": "Library fair, before opening.",
+  "entry": "Lee unfolds the stand.",
+  "exit": "A strip covers the titles along the bottom edges.",
+  "overrides": {},
+  "characters": {
+    "jo": "Arranges the booklets.",
+    "lee": "Brings the display stand."
+  },
+  "details": [
+    {
+      "id": "d01",
+      "observation": "Lee unfolds the stand.",
+      "source": "notes C"
+    },
+    {
+      "id": "d02",
+      "observation": "Jo sets three booklets on it.",
+      "source": "notes C"
+    },
+    {
+      "id": "d03",
+      "observation": "A strip covers the titles along the bottom edges.",
+      "source": "notes C"
+    }
+  ],
+  "sequence": ["d01", "d02", "d03"],
+  "atmosphere": {
+    "reading": "A reader may anticipate a solution when the stand opens.",
+    "support": ["d01"],
+    "limit": "Jo’s reaction remains unknown."
+  },
+  "texture": {
+    "reading": "The paper strip covers just the type.",
+    "support": ["d03"]
+  }
+}

@@ -143,22 +143,20 @@ Systematic techniques for identifying and mitigating safety risks.
 9. **Design mitigations**: Eliminate failure mode, reduce likelihood, improve detection, add safeguards
 10. **Re-compute RPN**: Has mitigation adequately reduced risk?
 
-**Example - Medical AI diagnosis**:
-- **Failure mode**: AI misclassifies cancer as benign
-- **Effect**: Patient not treated, cancer progresses, death
-- **Severity**: 10 (death)
-- **Likelihood**: 3 (5% false negative rate)
-- **Detectability**: 8 (hard to catch without second opinion)
-- **RPN**: 10×3×8 = 240 (high, requires mitigation)
-- **Mitigation**: Human review of all negative diagnoses, require 2nd AI model for confirmation, patient follow-up at 3 months
-- **New RPN**: 10×1×3 = 30 (acceptable)
+**Practice example for a room reservation system**
+
+- **Failure mode.** A room calendar accepts an overlapping reservation.
+- **Effect.** Two groups arrive for the same room.
+- **Ratings.** On the team’s illustrative scale, severity 5, likelihood 3 and detection difficulty 8 give an RPN of 120.
+- **Mitigation.** Enforce a single reservation per slot and check for conflicts before sending confirmations.
+- **Reassessment.** If testing supports likelihood 1 and detection difficulty 3, the new RPN is 5 × 1 × 3 = 15. Check the team’s threshold and any remaining consequences before accepting that risk.
 
 ### Fault Tree Analysis (FTA)
 
 **Purpose**: Identify root causes that lead to hazard (top-down causal reasoning)
 
 **Process**:
-1. **Define top event** (hazard): e.g., "Patient receives wrong medication"
+1. **Define top event** (hazard): e.g., "Two groups receive the same room"
 2. **Work backward**: What immediate causes could lead to top event?
    - Use logic gates: AND (all required), OR (any sufficient)
 3. **Decompose recursively**: For each cause, what are its causes?
@@ -167,18 +165,15 @@ Systematic techniques for identifying and mitigating safety risks.
 6. **Find minimal cut sets**: Smallest combinations of basic events that cause top event
 7. **Prioritize mitigations**: Address minimal cut sets (small changes with big safety impact)
 
-**Example - Wrong medication**:
-- Top event: Patient receives wrong medication (OR gate)
-  - Path 1: Prescription error (AND gate)
-    - Doctor prescribes wrong drug (human error)
-    - Pharmacist doesn't catch (human error)
-  - Path 2: Dispensing error (AND gate)
-    - Correct prescription but wrong drug selected (human error)
-    - Barcode scanner fails (equipment failure)
-  - Path 3: Administration error
-    - Nurse administers wrong drug (human error)
-- Minimal cut sets: {Doctor error AND Pharmacist error}, {Dispensing error AND Scanner failure}, {Nurse error}
-- Mitigation: Double-check systems (reduce AND probability), barcode scanning (detect errors), nurse training (reduce error rate)
+**Practice example for overlapping reservations**
+
+The top event occurs if any of these paths succeeds.
+
+- The room has two IDs **and** the availability check treats them as separate rooms.
+- Two requests arrive together **and** the booking service fails to serialize them.
+- A manual override bypasses the check.
+
+Each pair and the single override form minimal cut sets for this simplified tree. Test identifier normalization, concurrent booking and override controls separately.
 
 ### Hazard and Operability Study (HAZOP)
 
@@ -192,16 +187,11 @@ Systematic techniques for identifying and mitigating safety risks.
 5. **Analyze consequences**: What harm results?
 6. **Propose safeguards**: Detection, prevention, mitigation
 
-**Example - Content moderation system**:
-- Node: Content moderation AI
-- Deviation: "MORE false positives" (over-moderation)
-  - Causes: Model too aggressive, training data skewed, threshold too low
-  - Consequences: Silencing legitimate speech, especially marginalized voices
-  - Safeguards: Appeals process, human review sample, error rate dashboard by demographic
-- Deviation: "NO moderation" (under-moderation)
-  - Causes: Model failure, overwhelming volume, adversarial evasion
-  - Consequences: Harmful content remains, harassment, misinformation spreads
-  - Safeguards: Redundant systems, rate limiting, user reporting, human backup
+**Practice example for a library catalog**
+
+- **Node.** The system groups similar titles.
+- **MORE merging.** A loose threshold hides different editions under one entry. Compare edition identifiers and let readers expand the group.
+- **NO merging.** Inconsistent spellings leave duplicate entries. Test common spelling variants and provide a correction path.
 
 ### Worst-Case Scenario Analysis
 

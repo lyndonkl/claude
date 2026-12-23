@@ -74,7 +74,7 @@ Communication Template Progress:
 
 **Structure:** (1) Problem - clearly defined issue with quantified stakes, (2) Solution - your recommendation with rationale, (3) Benefit - tangible outcomes with numbers, (4) Next Steps - concrete ask with timeline
 
-**Example:** "We should switch to monthly subscription pricing because it solves our unpredictable revenue problem. Current annual contracts create feast-or-famine cashflow (Q1 $800K, Q2 $200K). Monthly subscriptions smooth revenue, reduce sales cycle from 6 weeks to 1 week, and give us faster product feedback. Expected impact: +40% revenue predictability, -50% sales cycle time. Next step: 90-day pilot with new customers."
+**Example:** "We should switch to monthly subscription pricing because it solves our unpredictable revenue problem. Current annual contracts create uneven cash flow (Q1 $800K, Q2 $200K). Monthly subscriptions smooth revenue, reduce sales cycle from 6 weeks to 1 week, and give us faster product feedback. Expected impact: +40% revenue predictability, -50% sales cycle time. Next step: 90-day pilot with new customers."
 
 ### 2. Hero's Journey (Transformation)
 **Best for:** Major changes, pivots, overcoming challenges
@@ -249,7 +249,7 @@ Before delivering, verify:
 
 **Burying the lede:** ❌ "Let me give background... [500 words later] ...so here's what we should do" | ✅ "We should do X. Here's why: [background as support]"
 
-**Death by bullets:** ❌ Slide deck with 50 bullets, no narrative thread | ✅ Narrative with bullets supporting each point
+**Too many bullets:** ❌ Slide deck with 50 bullets, no narrative thread | ✅ Narrative with bullets supporting each point
 
 **Jargon mismatch:** ❌ Using terms executives don't know (or dumbing down for experts) | ✅ Matching sophistication to audience, defining terms when needed
 

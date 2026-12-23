@@ -4,15 +4,15 @@ Use these examples to identify a decision. In coaching, let the writer supply th
 
 ## Introduction before use
 
-In [Stuart Tomlinson’s account of a rescue](https://press.uchicago.edu/books/hart/Tomlinson.html), the officer’s other occupation becomes relevant as the vehicle catches fire. Introducing him as a police officer is enough to explain his initial concern about a speeding truck. His firefighting experience helps the reader understand what he does at the wreck.
+In [David Stabler’s concert account](https://press.uchicago.edu/books/hart/Stabler.html), the reader learns that soloists commonly plan years ahead just when the symphony needs one for Monday. Earlier that fact would have been background. Now it changes how readers understand a call made late in the evening.
 
-Ask where the reader first needs that second fact. Giving the entire biography up front can delay the action without improving comprehension.
+Ask where a reader first needs the second fact. Try delaying it until the phone call and check what becomes harder to understand.
 
 ## Observation and inference
 
-[Tom Hallman Jr. describes two students walking to a school event](https://press.uchicago.edu/books/hart/Hallman1.html). A change in their relative pace is observable. The writer can leave readers room to interpret the moment. Claiming to know why a student changed pace would require evidence of that person’s thinking.
+A visitor at a library fair turns a booklet over twice. That act may make a reader curious about the back cover. A claim that the visitor disliked the design needs the visitor’s account.
 
-Ask what a reader could infer from the physical detail and what they might reasonably interpret differently.
+Ask what can be inferred from the physical detail alone. Attribute any later explanation to the person who supplied it.
 
 ## One image, two uses
 

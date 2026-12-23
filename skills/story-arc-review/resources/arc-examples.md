@@ -1,43 +1,32 @@
-# Two ways to read a turn
+# Two readings of one outline
 
-Use only the relevant example. The counts, interpretations and coaching questions below are editorial exercises. They illustrate options for discussion and set no targets for a writer.
+This invented exercise uses the [fair map](../../writing-checklist/resources/examples/struct/fair/story.json). Start with the reader’s question. The same events can do different work.
 
-## The central question changes the length of the ending
-
-In [Mark Larabee’s *Clinging to Life—and Whatever Floats*](https://press.uchicago.edu/books/hart/Larabee.html), a flood traps Nancy Punches at home with her dogs. Follow how the options change.
-
-| Moment | Change | Implication for the arc |
+| Event | What changes | Possible role |
 |---|---|---|
-| Evening to morning | Water cuts off the road. | The problem shifts from assessing the threat to coping inside. |
-| A container floats | The puppies have temporary protection. | Hope can rise even as danger increases. |
-| A bookcase comes loose | Nancy gains a way to stay afloat. | A resource becomes available. The next risk is running out of air space. |
-| Nancy nears the ceiling | The water could still rise. | The crisis is visible through the shrinking distance. The writer can let readers judge the danger. |
-| Water recedes | The immediate threat eases. | The flood’s reversal is external. Nancy’s earlier choices helped her survive to this point. |
-| The exit is blocked | Reaching safety still requires help. | Whether this is a secondary problem depends on the opening question. |
+| Four booklets fill the table | Two remain in Jo’s bag. | Exposition establishes the limit. |
+| Jo tries two rows | All six fit. Three titles disappear. | A resolution for a story about space or a new problem for a story about visibility. |
+| Lee supplies a folding stand | A second level becomes possible. | Rising action. |
+| A strip on the stand still covers the titles | Raising the row has not solved the problem. | The last complication before opening. |
+| One minute remains | Jo can remove three booklets or try one more layout. | Crisis. |
+| Jo turns the stand | All six titles are visible. | The decisive act and resolution. |
+| A visitor selects a booklet from the back | We see the display in use. | Falling action. |
 
-**How to measure the difference.** Count whitespace-separated words in the publisher’s article body, excluding the header, date, photo markers and two captions. The first 178 words end with the previous night. The rise begins the next morning and includes the crisis through word 887. The remaining 406 words can be divided in two ways.
+## Compare the space on the page
 
-| What the reader wants to know | Exposition | Rise through crisis | Climactic answer | Falling action |
+Suppose a draft spends 70 words on the table, 100 on two rows, 160 on finding and trying the stand, 40 on the final choice, 50 on the turn and 30 on the visitor. These are practice counts. Count the actual draft before advising a writer.
+
+| Reader’s question | Exposition | Rise through crisis | Resolution | Falling action |
 |---|---:|---:|---:|---:|
-| Will the water stop rising in time? | 178 | 709 | 31 | 375 |
-| Will Nancy get out safely? | 178 | 709 | 261 | 145 |
+| Will everything fit? | 70 | 60 | 40 | 280 |
+| Will visitors see all six titles? | 70 | 300 | 50 | 30 |
 
-Both readings cover 1,293 words. The rise occupies about 55% in this reading. In the first, the water’s retreat resolves the main uncertainty by word 918. In the second, the answer includes the rescue through word 1,148. Moving that boundary changes the function of 230 words without changing the text. Ending at the water’s retreat would leave the second question unanswered.
+Both rows total 450 words. In the first reading, the last 40 words of the two-row attempt resolve the question. More than half the piece follows that answer. Before advising a cut, check whether visibility was the question all along. Count the crisis once.
 
-**One question for the writer.** Which outcome would your reader still be waiting for when the water starts to fall?
+**Ask** “Which outcome would a reader be waiting for at the door?”
 
-## Background can change what a reader understands
+## Disclosure and event
 
-In [Stuart Tomlinson’s report of a crash](https://press.uchicago.edu/books/hart/Tomlinson.html), an officer observes a speeding pickup. The crash redirects his attention to an emergency. When the damaged vehicle starts to burn, the reader learns that he also works as a firefighter.
+The library has owned the stand for years. Telling readers this earlier changes their expectations. Lee bringing the stand changes Jo’s options. A background fact and an event can affect the story in different places.
 
-- The **crash** changes the officer’s immediate task.
-- The **disclosure** changes the reader’s understanding of what he can do. His training predates the crash.
-- Moving the background to the opening would emphasize preparedness. Keeping it near the fire answers a question the reader now has about his ability to respond.
-
-**One question for the writer.** At what moment does the reader first need to know about the officer’s training?
-
-## Sources for the distinctions
-
-- [Jack Hart on a short news story](https://niemanstoryboard.org/1997/01/01/the-art-of-the-short-story/) describes four stretches of action. [Mark H. Massé’s review of *Storycraft*, p. 117](https://s35767.pcdn.co/wp-content/uploads/2012/01/089-124_BookReviews-2.pdf#page=29) counts the crisis separately. Treating it as a marker for budgeting is one practical convention.
-- [Hart’s chapter on story, pp. 10–15](https://dci.stanford.edu/wp-content/uploads/sites/2/2016/12/Storytelling_Jack-Hart-Story-1.pdf#page=3) discusses Tomlinson’s reporting, plot points and different kinds of resolution.
-- [Kim Cross on sequencing](https://niemanstoryboard.org/2024/07/24/nonfiction-journalism-books-structure-organizing-scenes/) distinguishes a change in circumstances from a change in what a person understands. Use a dated timeline to check both.
+For another example, see [the call for a pianist](../../scene-construction-scam/resources/action-examples.md#how-a-second-interruption-earns-its-space).

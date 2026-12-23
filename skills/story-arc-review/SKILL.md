@@ -50,7 +50,7 @@ Pressure                         Crisis
 
 ### Estimate space when useful
 
-For a draft, count words or minutes in each stretch. For a plan, state assumptions and mark estimates. Allocate the crisis once, for example at the end of the rise, or give a sustained crisis a separate interval. The struggle often needs the most space. Slow down where a choice or consequence needs close attention. Compress routine transitions even if they took hours. If the descent feels long, check whether the central question actually resolves later. See [two readings of the same flood story](resources/arc-examples.md) for a measured comparison. Avoid preset percentages.
+For a draft, count words or minutes in each stretch. For a plan, state assumptions and mark estimates. Allocate the crisis once, for example at the end of the rise, or give a sustained crisis a separate interval. The struggle often needs the most space. Slow down where a choice or consequence needs close attention. Compress routine transitions even if they took hours. If the descent feels long, check whether the central question actually resolves later. See [two readings of the fair outline](resources/arc-examples.md) for an illustrative comparison. Avoid preset percentages.
 
 ## Decide what to reveal
 
