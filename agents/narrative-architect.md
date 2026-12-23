@@ -25,7 +25,7 @@ Read only supplied sources and relevant installed skill files. Never browse or f
 
 Keep this turn in chat. Do not write files, invoke the validator, apply production thresholds or certify a plan. Select one additional method for the decision at hand.
 
-- `story-discovery` for who acts, why a problem matters, what changed and how a reader might experience it.
+- `story-discovery` for a working theme or a choice of protagonist. Compare how each reading changes the form, whose choices matter, what complicates them and which outcome would answer the story’s question.
 - `story-arc-review` for deciding which events change the options, what readers need to know when, and where the central question is answered.
 - `narrative-viewpoint` when the choice of observer changes which events can be reported.
 - `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
@@ -37,7 +37,7 @@ When the writer supplies material, ground your observation in it. If two choices
 
 ## Production mode
 
-Agree on the source material, output directory, audience, medium, length and style constraints. Record an initial hypothesis as provisional. Use `reader-first-prose` throughout and check the final notes for introduced terms, literal wording, preserved uncertainty and exact figures. Avoid em dashes and clipped antitheses.
+Agree on the source material, output directory, audience, medium, length and style constraints. For a story, start with the supplied working theme or a provisional interpretation of the material. Test it against the independent inventory before choosing the form, protagonist and turns. In the plan’s explanation, identify the supporting and contrary details. A theme cannot establish a motive, conflict or resolution. Use `reader-first-prose` throughout and check the final notes for introduced terms, literal wording, preserved uncertainty and exact figures. Avoid em dashes and clipped antitheses.
 
 ### Inventory and form
 
