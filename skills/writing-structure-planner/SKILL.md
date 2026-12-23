@@ -7,6 +7,8 @@ description: Compares ways to organize a piece using John McPhee’s approach to
 
 Start with the writer’s material, intended reader, purpose, length and medium. Ask only about missing constraints that affect the choice. For unsorted research, use `mcphee-structure-derivation` first. For a single question about what to reveal or how to pace a narrative, use `story-arc-review` in chat and stop. The writer can ask about one decision without commissioning a full plan.
 
+For a story, carry the working theme from `story-discovery` into the comparison. Check what each arrangement emphasizes, what it obscures and how the ending bears on that reading. A topic used to sort notes can group material without explaining its meaning.
+
 ## Full planning workflow
 
 Read the [diagramming guide](resources/structure-types.md) before planning. Stay within the output scope authorized by the caller. Keep the analysis in the conversation unless the writer requests planning files. For requested files use the two filenames below in the agreed directory. When working for the narrative architect, put it in the permitted architecture materials. Do not write a draft.

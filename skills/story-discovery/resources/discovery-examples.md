@@ -4,14 +4,14 @@ These exercises use an invented library fair and a recorded conversation. Ask on
 
 ## Who carries the story?
 
-Six booklets need to fit on a table that holds four in a row. Jo sets up the display. Lee finds a folding stand.
+Start from the working theme *Design shapes access*. Six booklets need to fit on a table that holds four in a row. Jo sets up the display. Lee finds a folding stand.
 
 | Possible protagonist | What the reader could follow | What needs reporting |
 |---|---|---|
 | Jo | A series of layouts, each with a different drawback | Which result would count as success? |
 | Lee | Finding a stand that suits the space | What alternatives did Lee actually consider? |
 
-**First turn.** Whose next decision are you most interested in?
+**Next question.** Whose next decision changes what visitors can see?
 
 If the writer chooses Jo, explore why fitting six in two rows still leaves a problem. If they choose Lee, look for evidence of the search. If the notes show only a stand arriving, the writer can stay with Jo without guessing what Lee did elsewhere.
 

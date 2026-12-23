@@ -13,6 +13,12 @@
     }
   },
   "story": {
+    "theme": {
+      "statement": "Readers challenge expectations.",
+      "basis": "In the opening exchange Abigail counters Rich’s estimate with a count of chapters.",
+      "limit": "Her reply leaves his eventual judgment open.",
+      "point_ids": ["p01"]
+    },
     "protagonist": "abigail",
     "question": "How does Abigail judge what she can read?"
   },

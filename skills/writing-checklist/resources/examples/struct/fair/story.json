@@ -12,12 +12,19 @@
     }
   },
   "story": {
+    "theme": {
+      "statement": "Design shapes access.",
+      "basis": "All six booklets fit but only three titles show in notes B. Turning the stand makes all six visible in notes D.",
+      "limit": "Entry E gives no reason for the visitor’s choice.",
+      "form": "Try a short narrative following Jo’s successive layouts.",
+      "point_ids": ["p02", "p04", "p06", "p07"]
+    },
     "question": "Can Jo display all six titles before opening?",
     "protagonist": "jo",
     "desire": "Let visitors see every title at once.",
-    "conflict": "Only four fit side by side.",
-    "resolution": "A raised back row keeps every title visible.",
-    "consequences": "Visitors can browse all six.",
+    "conflict": "Only four fit side by side. In two rows the front booklets hide the titles behind them.",
+    "resolution": "Jo turns the stand so the strip faces the wall. Every title is visible.",
+    "consequences": "The first visitor picks a booklet from the back row.",
     "reader_impact": "Notice a small design decision."
   },
   "defaults": {
@@ -30,7 +37,8 @@
     "jo": {
       "name": "Jo",
       "role": "Exhibitor",
-      "source": "notes A"
+      "source": "notes A",
+      "baseline": "Jo keeps adjusting this display in notes B through D. Other occasions are unknown."
     },
     "lee": {
       "name": "Lee",
@@ -118,14 +126,14 @@
         "source": "notes B",
         "form": "summary",
         "point_ids": ["p02"],
-        "job": "Summarize the attempt to fit two rows."
+        "job": "Show how fitting all six leaves three titles hidden."
       },
       {
         "id": "b03",
         "source": "notes C",
         "form": "scene",
         "point_ids": ["p03", "p04"],
-        "job": "Lee supplies a stand. Show what it still hides.",
+        "job": "Test whether Lee’s stand makes the back row readable. Keep the paper strip in view.",
         "scene_id": "s02",
         "exit": "The titles remain hidden.",
         "withhold": "Which way to place the stand."
@@ -148,6 +156,11 @@
     ]
   },
   "decisions": [
+    {
+      "subject": "theme",
+      "state": "open",
+      "basis": "An interpretation of the layout trials. The writer has yet to choose it."
+    },
     {
       "subject": "structure",
       "state": "open",

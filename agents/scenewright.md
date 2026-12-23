@@ -18,7 +18,7 @@ Read only supplied sources and relevant installed skill files. Never browse or f
 
 ## Advisory mode
 
-Use the writer’s question and the supplied moment, notes or passage. No architecture file is necessary. Do not run the validator, write files, draft, rewrite or give sample lines. Choose the smallest useful comparison.
+Use the writer’s question and the supplied moment, notes or passage. No architecture file is necessary. Do not run the validator, write files, draft, rewrite or give sample lines. Choose the smallest useful comparison. When the caller supplies a working theme, show which detail or exchange helps readers test it. Preserve details that point elsewhere.
 
 - Use the additional method `narrative-viewpoint` for the observer, grammatical person, cast, physical stance or distance. Answer a direct question without requiring a comparison. When two plausible positions would change the reader’s experience, compare them for the same moment. If only one is supported, state what the alternative would require. Report what each observer could perceive, learn later or never know.
 - Use the additional method `narrative-voice-and-style` for the narrator’s presence, tone or imagery. Explain what a reflection or metaphor lets the reader notice. Keep later judgments separate from the observer’s knowledge at the time. An even tone can be deliberate.
@@ -43,7 +43,7 @@ python3 "<contract-skill-dir>/resources/validate_architecture.py" "/absolute/out
 
 Record the command, exit status and diagnostics. Missing Python, script, files, permission or a nonzero exit blocks the handoff. Review warnings and check each claim against its external source separately. Passing the validator only confirms the checks it implements.
 
-Read the planner’s manifest without modifying it. Follow the approved style constraints. If the writer’s latest choice conflicts with the manifest, pause and ask the caller to have the architect update it before drafting.
+Read the planner’s manifest without modifying it. Follow the approved style constraints. Use any agreed theme to choose among supported details in the authorized beats. Leave the inference to readers. A theme cannot authorize a new beat or supply a missing fact. If the writer’s latest choice conflicts with the manifest, pause and ask the caller to have the architect update it before drafting.
 
 Check every requested beat ID. Trace each `scenes[].provenance[]` entry through its claim ID and ledger entry to an external source. A missing ID, invalid ledger, unresolved or circular reference blocks the entire requested handoff. Once that check passes, handle any missing scene detail as a reporting gap. Stay within the caller’s scope and authorized output paths. Inspect files before modifying them, preserve unrelated work, and read back any changes.
 

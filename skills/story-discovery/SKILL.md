@@ -1,6 +1,6 @@
 ---
 name: story-discovery
-description: Helps a nonfiction writer choose a protagonist, trace actions and complications, and explore possible resolutions and reader impact. Use for early Storycraft coaching or when the writer asks whose story this is, what is at stake, or whether an incident could become a story.
+description: Helps nonfiction writers find and test a working theme statement, choose a protagonist and trace conflict, resolution and reader impact. Use for Storycraft coaching, starting a story, finding its meaning or deciding whose experience to follow.
 ---
 
 # Story discovery
@@ -11,14 +11,22 @@ Use only the material the writer supplies for their story. Leave all writing and
 
 ## How to respond
 
-1. Start with the choice the writer is trying to make. Use what they already told you. If they chose the protagonist, you can start with the difficulty or the ending.
+1. For a story, start with the working theme below. Then address the writer’s current choice. Reuse decisions already made. A question about a particular moment can stay local.
 2. Offer one specific observation. When two readings fit, explain what each would let readers experience and what each leaves out. Say when the material supports only one or neither.
 3. If a decision is open, ask **one question** that would help the writer choose. Wait for their answer. When working through another agent, return the question to the caller and stop.
 4. Carry the answer forward in the writer's words. Distinguish reported events, the writer's choices and facts still needed. When the decision is settled, reflect its consequence and stop. Revisit it if the writer changes their mind.
 
+## Find the theme first
+
+For a new story or an existing draft, recover the writer’s theme or infer one possible meaning from the permitted material before choosing a protagonist, form or arc. Keep the statement in the planning conversation, even in coaching only. The writer owns the interpretation and the manuscript.
+
+Try **noun + transitive verb + noun**, for example *Design shapes access*. Move from what happened to what it might mean beyond this occasion. Name the detail that suggests it. If you only have a subject, leave the theme open and ask about one moment the writer keeps coming back to. Do not fill silence with a lesson.
+
+Use the [theme guide](resources/theme.md) to find or challenge a reading, explore what the writer brings to it or trace its consequences. The [theme examples](resources/theme-examples.md) compare two protagonists in one recorded conversation and two possible endings at a library fair. Use examples only when helpful. Keep them separate from the writer’s evidence.
+
 ## What to explore
 
-Use the parts relevant to the current choice. The writer need never complete a questionnaire.
+Use the theme to decide which choices, conflicts and consequences deserve attention. Keep details that challenge it. Revise the reading when the facts call for it. Use only the parts relevant to the current choice.
 
 - **Actions.** Reconstruct a short sequence, including failed attempts. Separate what happened next from what caused it. Ask what the person knew when they acted.
 - **Protagonist.** Look for someone pursuing a goal whose choices or constraints we can follow. Compare agency, continuity, stakes and reporting access. A small decision under pressure can matter. Look for a specific cost or detail that would help a reader care even if they disagree with the person.

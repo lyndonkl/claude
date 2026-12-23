@@ -7,6 +7,8 @@ description: Tracks a writer’s decisions across a piece. Use for Storycraft co
 
 Start with the writer’s request, material and decisions so far. Read the [writing checks](resources/checklist.md) for a new piece, work in progress, a substantial revision or a whole-draft review. The writer does not need to know the chapter names or answer every prompt.
 
+For a story, check **theme** first. Use `story-discovery` to find or revisit the working statement before planning the form, people and arc. Carry it into the checks that follow. An interpretation the writer has yet to choose stays open. Skip this step for unrelated work and isolated wording questions.
+
 ## Match the scope
 
 - **A craft question or a passage.** Answer directly. Keep feedback to the requested passage. A question about one word can end with an explanation of its effect.

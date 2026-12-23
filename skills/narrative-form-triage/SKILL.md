@@ -15,7 +15,7 @@ description: Assesses which structure a sourced nonfiction project can support. 
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-Use this assessment when the writer requests a formal plan and has sources. For an early conversation about whose story to tell, use `story-discovery` separately. A tentative idea about a protagonist or ending is a hypothesis. Check it against the sources before choosing a form.
+Use this assessment when the writer requests a formal plan and has sources. For early coaching, use `story-discovery` separately. Carry a working theme into the assessment as a question to test. Keep it separate from the evidence and any formal choice of form.
 
 Start with the chronology from `narrative-evidence-ledger` or assemble the source table below. After selecting a form, use `mcphee-structure-derivation` to arrange its parts. For a STORY NARRATIVE, check proposed opponents with `narrative-opposition-web` and map the arc with `narrative-arc-mapping`. Use `writing-structure-planner` to diagram the result and `communication-storytelling` to adapt it for the audience.
 
@@ -45,7 +45,7 @@ Narrative Form Triage:
 
 Step 1.1: Prepare a table with DATE, EVENT, ACTOR OR NODE, SOURCE, SOURCE TYPE (primary or secondary, contemporaneous or retrospective) and EVENT TYPE (pivotal, defining or neither). A pivotal event changes an observable state at a specific time. A defining event challenges a participant's prior understanding.
 
-Step 1.2: Complete the table before proposing a theme or thesis. Include events that challenge the writer's initial reading.
+Step 1.2: Include events that challenge the initial reading. Complete the table before adopting a theme or thesis for the formal plan. Compare the working statement with the full record and flag any revision for the writer.
 
 Step 1.3: Flag events supported only by retrospective secondary accounts. Distinguish what participants could know then from what became clear after the outcome.
 
