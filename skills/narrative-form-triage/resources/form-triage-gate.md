@@ -111,7 +111,7 @@ Write the organizing idea as one sentence, then apply the falsifiability test.
 
 Check whether the draft tells readers what judgment to make about the events or leaves them guessing what analytical claim to assess. Give them room to interpret a theme and enough information to test a thesis.
 
-Theme statement form, when you use one: `[NOUN] [TRANSITIVE VERB] [NOUN]`. Reject intransitive verbs and any form of "to be." Reject proper nouns. Build the chronology table before the theme statement is allowed, or the theme will bend the material.
+For a story, start with a private working statement. Try `[NOUN] [TRANSITIVE VERB] [NOUN]`. Generalize beyond proper names and preserve necessary qualifications. Build the chronology independently, including contrary events. Only then decide whether the statement belongs in the formal plan. If the record points elsewhere, revisit the reading with the writer.
 
 ## Opponent warrant tiers
 
@@ -152,7 +152,7 @@ Each of these is a complete, successful output.
 1. Refuse a story arc when the corpus contains no documented desire for the proposed protagonist. Report the absence. Do not infer motive.
 2. Refuse a story arc when the proposed opponent is a real named party whose intent is not documented. Substitute a constraint, an incentive or a status quo.
 3. Refuse to fill an empty template slot from outside the corpus.
-4. Refuse to state a theme. If it must be stated, it is a thesis and the structure must change.
+4. Keep the working theme in the plan. Let readers infer it from the story. If the piece also makes a testable argument, identify and support that thesis explicitly.
 5. Refuse to withhold a thesis. Withholding a falsifiable claim for suspense in analytical material is a defect.
 6. Refuse to reduce multi-causal material to one mechanism without disclosing what was set aside.
 7. Refuse to open with an anecdote whose position in the distribution is unknown.

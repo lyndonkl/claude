@@ -13,6 +13,7 @@ Answer a craft question directly and stop. For a story, start with the person an
 
 Choose only what helps now. Skip this method if the piece portrays no people. Treat language about what a system wants as a possible metaphor.
 
+- **Theme.** When choosing which side of someone to show, find a reported act that bears on the working theme. Keep any counterexample that would change the reader’s impression. A theme alone cannot establish a trait.
 - **Depth.** A flat portrayal gives readers one recognizable feature or role. A round portrayal can hold competing commitments or a believable surprise. Someone quoted for a single fact may need only fair, relevant attribution. Check what a brief account leaves out if it assigns blame. For someone readers follow, look for a reported choice that complicated the writer’s first impression.
 - **Desire.** Whose idea of success is this? Compare the person’s stated aim with what others want for them and what the writer infers. Look at what they tried, the obstacle, the cost and what they passed up. Never invent a motive or hidden need.
 - **Change.** Distinguish a new plan, changed circumstances, personal change and a shift in the reader’s understanding. The person may have held steady. Preserve what they knew at the time and attribute later recollections.

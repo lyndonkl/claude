@@ -11,6 +11,8 @@ What would a reader miss in a one-line account of this moment? A scene lets read
 
 Answer a craft question directly. For scene selection, reporting, detail or setting, use the [scene guide](resources/scene-coaching.md). Explore one choice in the supplied material. Say what readers can observe, what they might infer and what remains unknown. Use a [worked example](resources/scene-examples.md) only when a comparison helps. Keep it separate from the writer’s own material.
 
+When a working theme is available, identify the detail that supports or complicates it. Keep orientation and contrary evidence. If the scene works only with a stated lesson, check what the reader can infer from the action alone.
+
 For a lead, a choice of verb, continuous motion, time markers, exposition or firsthand action, use the [action guide](resources/action.md). When background interrupts an event, find the question the reader carries into the pause and the act that picks it up again. The [action examples](resources/action-examples.md) show how to test other placements.
 
 For a conversation or thought, use the [dialogue guide](resources/dialogue.md). Find what the next person does with the words. Identify which occasion the source actually records. Use the [library examples](resources/dialogue-examples.md) when a comparison helps. Choose everyday situations and avoid sensitive examples.

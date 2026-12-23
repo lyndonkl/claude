@@ -11,7 +11,7 @@ Help the writer make one structural decision in conversation. Start with the que
 
 - For a craft question, explain the distinction directly. Use a [worked example](resources/arc-examples.md) if it helps. An answer can be complete without a follow-up question.
 - For a specific choice, compare the plausible options and what each lets the reader experience. Recommend one when the evidence supports it. Leave the choice to the writer.
-- For a whole arc, identify the question the reader wants answered. If readers already know the outcome, try a question about how it happened or what it cost. If the question is unclear, ask which uncertainty matters most and wait.
+- For a whole arc, use the working theme to identify the question the reader wants answered. Test how each turn deepens or challenges that reading. If readers already know the outcome, try a question about how it happened or what it cost. If the question is unclear, ask which uncertainty matters most and wait.
 - Work from the material supplied. Distinguish documented events, possible interpretations and missing facts. Never invent thoughts, causes, stakes, turns or closure.
 
 Use only the sections needed. Return a short observation, an optional sketch or comparison, and **at most one question** about the next decision. In a delegated review, return the question to the caller. Stop for the writer’s answer. Never answer on their behalf, draft or rewrite story prose, create files, delegate or start a production workflow.
