@@ -2,7 +2,7 @@
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
 a passage or the current draft. The assistant applies whichever of the
-[16 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+[17 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
 Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
 the basis for each finding.
 
@@ -92,6 +92,31 @@ notes. When standalone Claude Code cannot check paths or create directories,
 use the main session to verify the location and handle the file changes.
 Only one session should write the map. If access is unavailable or records
 conflict, the assistant explains what remains unsaved and continues in chat.
+
+## Theme in either app
+
+Try “Coaching only. At the fair, Jo fit all six booklets on the table, but
+visitors could read only three titles. Where do I start?”
+
+Expect a short working theme and a reason for it before the assistant
+suggests a protagonist or an outline. In the [fair exercise](../skills/story-discovery/resources/theme-examples.md),
+*Design shapes access* shifts the question from how many booklets fit to
+what visitors can see. The assistant might ask what you noticed from the
+aisle. You choose the interpretation and write the piece.
+
+- Bring just a topic, such as a seed swap, and expect one question about a
+  moment you remember. The theme can wait for that detail.
+- Bring a draft and the assistant checks the theme against what's on the
+  page. If you have one in mind already, share it. The assistant can show
+  where the two readings differ.
+- Return to the same project in either app and ask about the stand. The
+  assistant checks the [working theme](../skills/writing-checklist/resources/story-map.md#working-theme)
+  and the [scene evidence](../skills/writing-checklist/resources/examples/struct/fair/scenes/s02/scene.json).
+  If a photo suggests the titles were already visible, expect a check of
+  the photo’s timing and a fresh look at the conflict and ending.
+
+The statement is a planning note. It can change as you learn more. The
+same coaching works in chat with “no map” and leaves the writing to you.
 
 ## Action and exposition in either app
 
