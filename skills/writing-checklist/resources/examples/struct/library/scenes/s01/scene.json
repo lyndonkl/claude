@@ -71,5 +71,9 @@
     "d03",
     "d04"
   ],
+  "theme_link": {
+    "reading": "The listener can compare the father’s standard with the reader’s measure of progress.",
+    "support": ["d01", "d02"]
+  },
   "orientation": "Order reflects the telling in the interview. The thought itself belongs to an earlier time."
 }

@@ -81,6 +81,19 @@ def source(item, sources, allow_gap=True):
         require(item["source"].split()[0] in sources, f"unknown source {item['source']!r}")
 
 
+def check_theme(theme, points):
+    fields(theme, "statement", "basis")
+    for key in ("limit", "form"):
+        if key in theme:
+            fields(theme, key)
+    if "point_ids" in theme:
+        seen = set()
+        for ref in rows(theme, "point_ids"):
+            require(valid_id(ref) in points, f"unknown theme point {ref}")
+            require(ref not in seen, f"repeated theme point {ref}")
+            seen.add(ref)
+
+
 def check_account(detail, characters):
     account = detail["account"]
     fields(detail, "access")
@@ -124,7 +137,9 @@ def check_scene(scene, sid, book, scenes):
     if "sequence" in scene:
         for ref in rows(scene, "sequence"):
             require(valid_id(ref) in details, f"unknown detail {ref} in {sid}")
-    for name in ("texture", "atmosphere"):
+    if "theme_link" in scene:
+        require(book["story"].get("theme") is not None, f"theme_link without a story theme in {sid}")
+    for name in ("texture", "atmosphere", "theme_link"):
         if name in scene:
             reading = scene[name]
             fields(reading, "reading")
@@ -173,6 +188,9 @@ def validate(root):
     arc = book["structure"]
     require(arc.get("phases") == PHASES, "expected the five ordered phases")
     points = indexed(arc, "points")
+    theme = book["story"].get("theme")
+    if theme is not None:
+        check_theme(theme, points)
     for pid, point in points.items():
         fields(point, "label", "before", "after")
         require("phase" in point and point["phase"] in [None, *PHASES], f"invalid phase in {pid}")

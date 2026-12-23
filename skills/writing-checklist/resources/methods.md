@@ -6,6 +6,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 
 | Check | Try this in conversation | Relevant methods |
 |---|---|---|
+| `theme` | What made one moment worth retelling? Try a working statement and see whose choices put it to the test. | `story-discovery` |
 | `purpose` | Imagine a newcomer reading the first paragraph. Which term or assumption would they need help with first? | `reader-first-prose` |
 | `form` | Compare what the notes can show with what the proposed form promises. A technical explainer can follow a question through a worked example without a protagonist. | `narrative-form-triage` |
 | `story` | Find the choice that changed someone’s options. What got in the way? Did anyone want a different outcome? If an institution acted, identify the decision maker and who felt the effects. | `story-discovery`, `narrative-opposition-web`, `systemic-protagonist` |
@@ -30,6 +31,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 **When to disclose involvement.** A writer approved a decision they are reporting on and wonders whether to use “I.” Readers need to know the writer’s role even in a third-person account. Ask “Where might a reader first mistake you for an outside observer?”
 
 ## Structure and scene questions
+
+**Theme.** Use the theme guide in `story-discovery` when planning a story or when new reporting changes its meaning. Ask what the writer sees in the material before suggesting a shift in focus. If the writer supplies a statement, test its consequences directly. A private theme can guide a story in any grammatical person. For a factual argument, identify the thesis the reader can assess.
 
 **Structure.** If the notes point to an ending, inventory the supporting and contrary accounts before settling on it. Compare the chronology with the order of disclosure. Missing motives or resolution can favor an explanation. Related cases can show a pattern without sharing a protagonist. Independent findings can stay grouped by question. Name the missing evidence that would change the choice. Explain what a pause for context or reflection gives the reader before the action resumes.
 

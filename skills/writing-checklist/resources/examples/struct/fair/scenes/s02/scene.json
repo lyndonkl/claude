@@ -31,6 +31,10 @@
     }
   ],
   "sequence": ["d01", "d02", "d03"],
+  "theme_link": {
+    "reading": "Raising the back row still leaves visitors unable to read its titles.",
+    "support": ["d02", "d03"]
+  },
   "atmosphere": {
     "reading": "A reader may anticipate a solution when the stand opens.",
     "support": ["d01"],

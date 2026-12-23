@@ -34,9 +34,32 @@ class StoryMapTests(unittest.TestCase):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        book["story"] = {}
+        book["decisions"] = []
         book["checks"] = []
         self.story.write_text(json.dumps(book))
         shutil.rmtree(self.root / "scenes")
+        self.run_check()
+
+    def test_theme_can_precede_form_protagonist_and_points(self):
+        book = json.loads(self.story.read_text())
+        book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        book.update(story={}, characters={}, defaults={}, checks=[], decisions=[])
+        shutil.rmtree(self.root / "scenes")
+        for theme in (None, {"statement": "Design shapes access.", "basis": "Three titles are hidden."}):
+            with self.subTest(theme=theme):
+                book["story"]["theme"] = theme
+                self.story.write_text(json.dumps(book))
+                self.run_check()
+
+    def test_scene_interpretation_needs_a_theme_and_local_support(self):
+        book = json.loads(self.story.read_text())
+        del book["story"]["theme"]
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+        scene = json.loads(self.scene.read_text())
+        del scene["theme_link"]
+        self.scene.write_text(json.dumps(scene))
         self.run_check()
 
     def test_accounts_preserve_the_basis_for_each_turn(self):
@@ -130,6 +153,17 @@ class StoryMapTests(unittest.TestCase):
     def test_bad_revisions_ids_sources_and_links(self):
         for path, keys, value in [
             (self.story, ["revision"], True),
+            (self.story, ["story", "theme"], "A topic"),
+            (self.story, ["story", "theme", "statement"], " "),
+            (self.story, ["story", "theme", "basis"], None),
+            (self.story, ["story", "theme", "form"], []),
+            (self.story, ["story", "theme", "limit"], False),
+            (self.story, ["story", "theme", "point_ids"], "p01"),
+            (self.story, ["story", "theme", "point_ids"], ["p01", "p01"]),
+            (self.story, ["story", "theme", "point_ids"], ["missing"]),
+            (self.scene, ["theme_link", "reading"], ""),
+            (self.scene, ["theme_link", "support"], []),
+            (self.scene, ["theme_link", "support"], ["missing"]),
             (self.story, ["schema_version"], 2),
             (self.story, ["structure", "points", 1, "id"], "p01"),
             (self.story, ["structure", "points", 0, "phase"], "invented"),

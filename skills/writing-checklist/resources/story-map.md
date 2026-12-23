@@ -18,9 +18,21 @@ In `story.json`, give a `title` and `basis` describing the material, coverage an
 | Object | Contents |
 |---|---|
 | `sources` | Each source ID maps to a `title` and `locator`. Cite it in `source` with any narrower locator, as in `article ¶11`. Preserve who could know, precision and conflicting accounts. Prefer pointers over names, transcripts and draft copies. |
-| `story` | Central `question`, `protagonist` by character ID, `desire`, `conflict`, `stakes`, `help` or `chance`, `resolution`, `consequences`, intended `reader_impact` and `basis` as known. Omit unknowns or use `null`. |
+| `story` | Working `theme` when available, central `question`, `protagonist` by character ID, `desire`, `conflict`, `stakes`, `help` or `chance`, `resolution`, `consequences`, intended `reader_impact` and `basis` as known. Omit unknowns or use `null`. |
 | `characters` | Each character ID maps to a `name` (an alias is fine), `role` and `source` or `reporting_gap`. Support any recurring traits or desires in the `baseline`. |
 | `defaults` | Shared `person`, `viewpoint` (observer), `vantage`, `distance`, `stance`, `voice`, `persona`, `tone` and `style` as established. |
+
+## Working theme
+
+Record the first working interpretation in `story.theme` in `story.json`. It can precede the protagonist and every plot point. Omit it or use `null` if the meaning is still open. Existing v1 maps need no conversion. Continue in chat under the same saving limits.
+
+- Give a short `statement` and a `basis` identifying the observation or writer’s choice behind it. Include the writer’s perspective only if volunteered and relevant. A suggested reading stays provisional. Use `decisions` with `subject` set to `theme` to record `open` or the writer’s `settled` choice and its basis. Use `checks` to track what the current draft supports, even if it differs.
+- Optionally record a `limit` that challenges or narrows the interpretation, a possible `form` with its reason and distinct `point_ids` for turns that test the reading. A suggested form leaves the formal assessment open. A new story may have no links yet.
+- Follow a point through `telling[].point_ids` to the passage’s `job`. If a particular moment matters, add a `theme_link` to its scene with a `reading` and a nonempty `support` array of local detail IDs or source locators. Keep the statement in one place. A scene can complicate the idea or simply orient the reader. Never add a turn just to illustrate the theme.
+
+In the [fair map](examples/struct/fair/story.json), *Design shapes access* explains why fitting all six booklets in `p02` leaves a problem. In passage `b03`, [the stand](examples/struct/fair/scenes/s02/scene.json) raises the back row but the strip still covers the titles (`d03`). The turn at `p06` answers a different question from the one about space. The visitor’s choice at `p07` leaves motive open.
+
+On a change, [revisit dependent choices](continuity.md#follow-changes) and verify links against the current version. Preserve contested readings in decisions. If retiring a statement, move affected interpretations to prior findings marked `revisit` and clear obsolete links. The validator checks shape and references. Only the writer can choose a theme, and evidence still governs what happened.
 
 ## What happened and when readers learn it
 
