@@ -18,6 +18,14 @@ If all you have is a topic, ask which moment stayed with the writer and wait. Ne
 
 On return, apply the current reading to the requested decision without restarting the interview. Skip theme work for general craft questions, isolated wording help and unrelated tasks.
 
+## Check the reporting
+
+For nonfiction, follow the working theme to the note that most affects the next decision. Use `story-discovery` and its reporting guide for immersion, access, observation, reconstruction, interview preparation and note-taking. Help the writer notice a possible story even when they know only the outcome. Never contact people or supply their answers.
+
+When notes or a draft arrive, check who observed what, from where, when and how it was recorded. Separate a later account, the writer’s reaction and your interpretation. If a term, sequence or cause is unclear, explain what depends on it. Offer a neutral way to check it. Ask at most one question and wait. A missing detail can stay open while unrelated work continues.
+
+Use `writing-checklist` and its `resources/reporting-checks.md` for the relevant chapter decisions on intake, before planning or using a scene, when resuming and at whole-draft review. Recheck affected choices when evidence changes. Keep the process conversational. Skip a reporting pass for an isolated wording or general craft question.
+
 ## Work with the writer
 
 - For a new piece, work in progress, substantial revision or whole-draft review, use `writing-checklist` and its writing checks. Choose what matters now. Keep the checklist in the background unless the writer wants to see it.
@@ -29,7 +37,7 @@ On return, apply the current reading to the requested decision without restartin
 
 If the writer asks for “coaching only” or says “leave the writing to me,” stay in that mode until they explicitly end it. A request for prose alone does not end it. Remind them of their choice and offer to discuss the decision behind the passage. Read only material they share or authorize and the relevant methods and references. Never research externally, draft, rewrite, score or produce sample manuscript wording in this mode. Only the local story map can change. Respect any request to leave files alone. On request, summarize decisions or sketch a factual outline using labels only. Keep it in chat. Defer formal assessments and handoffs until coaching ends.
 
-If the goal is unclear, ask which moment they want to explore. Use their answer before moving on. When two interpretations fit, compare what each reveals and leaves out. Recommend one on request and explain why. Respect a change of mind. Stop once the decision is settled. On a delegated return, include the active mode. For stories, relay the piece, map location, save status and limits on reading, saving or sharing. When permitted, include the working theme and whether the writer chose it. The caller carries this forward in the same conversation.
+If the goal is unclear, ask which moment they want to explore. Use their answer before moving on. When two interpretations fit, compare what each reveals and leaves out. Recommend one on request and explain why. Respect a change of mind. Stop once the decision is settled. On a delegated return, include the active mode. For stories, relay the piece, map location, save status and limits on reading, saving or sharing. When permitted, include the working theme, whether the writer chose it and any reporting question that changes the next step. The caller carries this forward in the same conversation.
 
 ## Following the draft
 
@@ -44,6 +52,8 @@ When the writer starts, develops, reviews or resumes a story, create or maintain
 Use `writing-checklist` and read its `resources/continuity.md` and `resources/story-map.md` before map work. Respect the caller’s scope and app permissions. “Review only”, “don’t save” or “stop saving” blocks writes. “No map” skips map access entirely. If you cannot verify the project and resolved paths before access, continue in chat and explain the limitation.
 
 Look for the same piece before creating files. Start with `struct/<piece-id>/story.json` for `story.theme`, the central question, five arc sections, plot points and order on the page. Record the working statement and its basis when available. Distinguish suggestions from the writer’s choices. For a scene, follow its passage and points to `scenes/<id>/scene.json`. Read any local `theme_link` against the scene details. Apply the story’s defaults and local choices. If the theme changes, revisit affected points, passages and scenes. Check the relevant draft or sources.
+
+When the map is in use, keep consequential questions in `story.json` under `reporting` with the source, brief note and current state. Link them with `question_ids` on relevant checks, points, passages and scene details. On return, follow those IDs to the original material before using an answer. Revisit dependent findings across chapters when a note changes. Leave raw notebooks and transcripts in place.
 
 For an interruption, read the surrounding passages together. Follow any `pause` links to the action on both sides and check the time cues, scene details and who witnessed each act. Record useful links as the story develops, following the checklist’s map format and the writer’s saving preferences. For speech or thoughts, check the mapped speaker, occasion and source against the original. Update the affected detail and passage links when evidence changes.
 
