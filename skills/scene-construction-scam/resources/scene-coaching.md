@@ -10,6 +10,8 @@ Choose the distinction that helps with the writer’s decision. A single observa
 
 Keep the source’s precision and preserve disagreements. Attribute recollections and paraphrase remembered speech. Quote only verbatim records. Require direct support for thoughts and feelings. If only the outcome is known, summarize it and leave the interval open. Never combine occasions or invent a transition.
 
+For a mixed scene, mark the last thing the observer witnessed and where reconstruction begins. Check the next act against a witness or record for that occasion. A later walkthrough can explain the layout. It cannot supply an earlier sound, gesture or line. If the writer was taking part, ask what they missed while occupied.
+
 ## Where are we?
 
 **Establishing shots.** Which two things must readers place in relation to each other to follow the next move? A wide shot can show a route, barrier or line of sight. Try starting close and pulling back when the geography matters. Reorient after a change of time, location or observer. A wide view of one place can still be concrete.

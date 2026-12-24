@@ -1,6 +1,6 @@
 ---
 name: story-discovery
-description: Helps nonfiction writers find and test a working theme statement, choose a protagonist and trace conflict, resolution and reader impact. Use for Storycraft coaching, starting a story, finding its meaning or deciding whose experience to follow.
+description: Helps nonfiction writers find a theme, choose a protagonist and trace conflict and resolution. Use for Storycraft coaching, spotting a story, planning observational or reconstructive reporting, preparing interviews and questioning field notes.
 ---
 
 # Story discovery
@@ -23,6 +23,12 @@ For a new story or an existing draft, recover the writer’s theme or infer one 
 Try **noun + transitive verb + noun**, for example *Design shapes access*. Move from what happened to what it might mean beyond this occasion. Name the detail that suggests it. If you only have a subject, leave the theme open and ask about one moment the writer keeps coming back to. Do not fill silence with a lesson.
 
 Use the [theme guide](resources/theme.md) to find or challenge a reading, explore what the writer brings to it or trace its consequences. The [theme examples](resources/theme-examples.md) compare two protagonists in one recorded conversation and two possible endings at a library fair. Use examples only when helpful. Keep them separate from the writer’s evidence.
+
+## Report the story
+
+When the writer brings notes, asks how to get access or needs an interview plan, use the [reporting guide](resources/reporting.md). Follow the working theme to the question most likely to change the story. Separate what someone observed from what they recalled, inferred or learned later. Name one way to check it. When a topic has no obvious story, try working back from a result.
+
+Use the [notebook examples](resources/reporting-examples.md) for a comparison or a practice question. Keep proposed interview questions separate from any dialogue in the story. Help the writer prepare. Never approach people, record them or supply their answers.
 
 ## What to explore
 
