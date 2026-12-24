@@ -8,7 +8,31 @@
   "sources": {
     "notes": {
       "title": "Practice notebook",
-      "locator": "Fictional entries A to E in the fair exercise. Each entry is summarized in its passage."
+      "locator": "Fictional entries A to E in the fair exercise. Each entry is summarized in its passage.",
+      "access": "The writer watches from the aisle during trials C and D. Jo’s view remains unknown."
+    },
+    "program": {
+      "title": "Fair program",
+      "locator": "Invented listing of the scheduled opening at 10 a.m."
+    }
+  },
+  "reporting": {
+    "q01": {
+      "source": "notes C",
+      "kind": "observation",
+      "note": "From the aisle the writer sees the strip covering three titles.",
+      "question": "What could Jo see when the stand went up?",
+      "state": "open",
+      "next": "Ask where Jo stood and what was visible from there."
+    },
+    "q02": {
+      "source": "notes D",
+      "kind": "observation",
+      "note": "The clock reads 9:59 a.m.",
+      "question": "How close was that to the scheduled opening?",
+      "state": "answered",
+      "finding": "The clock shows one minute before the advertised start. The actual opening time remains unknown.",
+      "evidence": ["notes D clock", "program opening time"]
     }
   },
   "story": {
@@ -78,16 +102,18 @@
         "phase": "rising_action",
         "label": "A first trial",
         "before": "The back row is higher.",
-        "after": "A strip of paper still covers the titles.",
-        "source": "notes C"
+        "after": "A strip of paper still covers the titles from the aisle.",
+        "source": "notes C",
+        "question_ids": ["q01"]
       },
       {
         "id": "p05",
         "phase": "crisis",
         "label": "A last choice",
         "before": "Jo can put three booklets away.",
-        "after": "With a minute left Jo tries turning the stand around.",
-        "source": "notes D"
+        "after": "A minute before the scheduled start Jo tries turning the stand around.",
+        "source": "notes D",
+        "question_ids": ["q02"]
       },
       {
         "id": "p06",
@@ -144,6 +170,8 @@
         "form": "scene",
         "point_ids": ["p05", "p06"],
         "job": "Jo turns the stand and reveals all six titles.",
+        "time_cue": "9:59 on the clock, a minute before the advertised opening.",
+        "question_ids": ["q02"],
         "scene_id": "s03"
       },
       {
@@ -168,6 +196,21 @@
     }
   ],
   "checks": [
+    {
+      "subject": "viewpoint",
+      "scope": "s02",
+      "state": "needs_evidence",
+      "basis": "notes C supports only the view from the aisle.",
+      "question_ids": ["q01"]
+    },
+    {
+      "subject": "pacing",
+      "scope": "b04",
+      "state": "checked",
+      "basis": "notes D and the program",
+      "finding": "The time cue describes the advertised start.",
+      "question_ids": ["q02"]
+    },
     {
       "subject": "scene",
       "scope": "s02",

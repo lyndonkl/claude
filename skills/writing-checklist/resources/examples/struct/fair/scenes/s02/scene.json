@@ -8,7 +8,11 @@
   "setting": "Library fair, before opening.",
   "entry": "Lee unfolds the stand.",
   "exit": "A strip covers the titles along the bottom edges.",
-  "overrides": {},
+  "overrides": {
+    "viewpoint": "Writer observing from the aisle",
+    "vantage": "In front of the stand"
+  },
+  "override_reason": "Only the writer’s view of the strip is documented.",
   "characters": {
     "jo": "Arranges the booklets.",
     "lee": "Brings the display stand."
@@ -27,6 +31,8 @@
     {
       "id": "d03",
       "observation": "A strip covers the titles along the bottom edges.",
+      "access": "The writer sees the strip from the aisle.",
+      "question_ids": ["q01"],
       "source": "notes C"
     }
   ],

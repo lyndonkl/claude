@@ -12,6 +12,17 @@
       "locator": "First conversation from Rich’s question about difficulty through Hasina’s recollection of graduation."
     }
   },
+  "reporting": {
+    "q01": {
+      "source": "interview reply about chapters",
+      "kind": "interview",
+      "note": "Abigail answers Rich by describing her progress through the book.",
+      "question": "On which occasion can the reply be quoted?",
+      "state": "answered",
+      "finding": "The transcript records her words during the interview. It gives no verbatim exchange from the day of the recommendation.",
+      "evidence": ["interview opening exchange"]
+    }
+  },
   "story": {
     "theme": {
       "statement": "Readers challenge expectations.",
@@ -58,7 +69,8 @@
         "before": "Rich describes his judgment of difficulty.",
         "after": "Abigail gives her own measure of progress.",
         "phase": null,
-        "source": "interview reply about chapters"
+        "source": "interview reply about chapters",
+        "question_ids": ["q01"]
       }
     ],
     "climax_point": null,
@@ -77,7 +89,8 @@
           "d01",
           "d02"
         ],
-        "job": "Let Abigail answer her father’s assessment.",
+        "job": "Let Abigail answer her father’s assessment in the interview.",
+        "question_ids": ["q01"],
         "source": "interview opening exchange"
       },
       {
@@ -95,5 +108,14 @@
     ]
   },
   "decisions": [],
-  "checks": []
+  "checks": [
+    {
+      "subject": "theme",
+      "state": "checked",
+      "scope": "b01",
+      "basis": "interview opening exchange",
+      "finding": "The reply challenges an expectation here. Rich’s eventual judgment remains open.",
+      "question_ids": ["q01"]
+    }
+  ]
 }

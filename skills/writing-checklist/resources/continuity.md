@@ -60,7 +60,7 @@ On request, return a brief handover in chat with the piece, version, active mode
 
 **Existing draft without a map.** Identify the version and read the whole permitted draft before creating the map. For an excerpt, record its range and leave whole-piece findings open. Locate people, changes, time shifts and natural passage boundaries. Map the actual order on the page with a draft locator on each passage. Record a provisional chronology separately. Keep uncertain order visible. Link observations to passages, create grounded candidates and keep suggested rearrangements separate. Briefly report what you found and the most consequential ambiguity so the writer can correct it.
 
-**Resume in either app.** When a map exists, open its `story.json` first. Continue maintaining it by default, even in a new conversation. Check the format, identity, version, decisions and scope. Stop using invalid or incompatible records and explain the problem. Find the current passage and its linked points. Read the relevant scene if any, the cited text and permitted sources. For a whole-piece review, include the active scenes. Compare each relevant `draft_version` with the current material. Reconcile mismatches before relying on prior work. Recheck the actual passage even if the version label matches. Say what is settled and what remains open. If the folder is unavailable, explain the limit and continue in chat from what was shared.
+**Resume in either app.** When a map exists, open its `story.json` first. Continue maintaining it by default, even in a new conversation. Check the format, identity, version, decisions and scope. Stop using invalid or incompatible records and explain the problem. Find the current passage and its linked points. Read the relevant scene if any, the cited text and permitted sources. For a whole-piece review, include the active scenes. Compare each relevant `draft_version` with the current material. Reconcile mismatches before relying on prior work. Recheck the actual passage even if the version label matches. Say what is settled and what remains open. If the folder is unavailable, explain the limit and continue in chat from what was shared. For reporting questions, follow the relevant IDs to their original notes and check what access and evidence still support.
 
 ### Follow changes
 
@@ -74,7 +74,7 @@ Save useful observations, choices, open questions and affected checks as they ar
 | The central question changes | Reconsider phase assignments, climax, opening, pacing and ending. Preserve the observations. |
 | A default changes | Review inheriting scenes. Respect explicit local choices and open values. For a one-scene exception, keep the reason with the override. |
 | A recording or recollection arrives | Check who said or thought what on which occasion. Reopen affected `scene` and `evidence` findings. Check the linked passage, listener’s response and any dependent character or plot reading. A later recording does not upgrade earlier remembered words to a quote. |
-| A source changes | Reopen dependent details, interpretations and checks. Keep conflicting accounts visible and unrelated choices intact. |
+| A source changes | Follow the [reporting checks](reporting-checks.md) through the affected global and scene records. Reopen dependent findings even if the draft is unchanged. Preserve original observations and conflicting accounts. |
 | Scenes split or merge | Assign new IDs, relink passages and mark old records superseded with replacement links. Park unused scenes. Keep their files. |
 
 ### Save and verify
