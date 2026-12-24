@@ -28,6 +28,7 @@
     {
       "id": "d02",
       "observation": "Abigail challenges the assessment and cites three chapters.",
+      "question_ids": ["q01"],
       "source": "interview first reply after Rich starts to qualify his answer",
       "access": "Published transcript of this exchange.",
       "account": {

@@ -81,6 +81,43 @@ def source(item, sources, allow_gap=True):
         require(item["source"].split()[0] in sources, f"unknown source {item['source']!r}")
 
 
+def check_reporting(book):
+    if "reporting" not in book:
+        return
+    for qid, question in table(book, "reporting").items():
+        fields(question, "kind", "note", "question", "state")
+        source(question, book["sources"], allow_gap=False)
+        require(question["kind"] in ("observation", "record", "interview", "recollection",
+                                      "inference", "reaction"), f"invalid note kind in {qid}")
+        state = question["state"]
+        require(state in ("open", "answered", "disputed", "unavailable"),
+                f"invalid reporting state in {qid}")
+        if state in ("open", "disputed") or "next" in question:
+            fields(question, "next")
+        if state != "open":
+            fields(question, "finding")
+        else:
+            require("finding" not in question, f"open question {qid} has a finding")
+        if state in ("answered", "disputed") or "evidence" in question:
+            locators = set()
+            for ref in rows(question, "evidence"):
+                source({"source": ref}, book["sources"])
+                locator = " ".join(ref.split())
+                require(locator not in locators, f"duplicate evidence in {qid}")
+                locators.add(locator)
+            minimum = 2 if state == "disputed" else 1
+            require(len(locators) >= minimum, f"missing evidence in {qid}")
+
+
+def check_questions(item, book):
+    if "question_ids" not in item:
+        return
+    seen = set()
+    for ref in rows(item, "question_ids"):
+        require(valid_id(ref) in book.get("reporting", {}), f"unknown reporting question {ref}")
+        require(ref not in seen, f"repeated reporting question {ref}")
+        seen.add(ref)
+
 def check_theme(theme, points):
     fields(theme, "statement", "basis")
     for key in ("limit", "form"):
@@ -115,6 +152,7 @@ def check_account(detail, characters):
 
 
 def check_scene(scene, sid, book, scenes):
+    check_questions(scene, book)
     require(scene.get("scene_id") == sid, f"scene ID mismatch in {sid}")
     require(scene.get("status") in ("candidate", "active", "parked", "superseded"),
             f"invalid status for {sid}")
@@ -129,6 +167,7 @@ def check_scene(scene, sid, book, scenes):
     details = indexed(scene, "details")
     for detail in details.values():
         fields(detail, "observation")
+        check_questions(detail, book)
         if "access" in detail:
             fields(detail, "access")
         source(detail, book["sources"], allow_gap=False)
@@ -171,8 +210,12 @@ def validate(root):
     fields(book, "title", "basis")
     for item in table(book, "sources").values():
         fields(item, "title", "locator")
+        if "access" in item:
+            fields(item, "access")
+    check_reporting(book)
     for item in table(book, "characters").values():
         fields(item, "name", "role")
+        check_questions(item, book)
         source(item, book["sources"])
     for key in ("story", "defaults", "structure"):
         require(isinstance(book.get(key), dict), f"expected object for {key}")
@@ -183,6 +226,7 @@ def validate(root):
                          ("checks", ("checked", "needs_evidence", "unassessed", "outside_scope", "revisit"))):
         for item in rows(book, name):
             fields(item, "subject", "basis")
+            check_questions(item, book)
             require(item.get("state") in states, f"invalid state in {name}")
 
     arc = book["structure"]
@@ -193,6 +237,7 @@ def validate(root):
         check_theme(theme, points)
     for pid, point in points.items():
         fields(point, "label", "before", "after")
+        check_questions(point, book)
         require("phase" in point and point["phase"] in [None, *PHASES], f"invalid phase in {pid}")
         if "order" in point:
             require(point["order"] in ("parallel", "disputed", "unknown"), f"invalid order for {pid}")
@@ -236,6 +281,7 @@ def validate(root):
         require(sorted(order) == sorted(passages), "planned_order must list each passage once")
     for bid, block in passages.items():
         fields(block, "job")
+        check_questions(block, book)
         if "source" in block:
             source(block, book["sources"])
         form = block.get("form")

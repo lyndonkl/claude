@@ -62,6 +62,51 @@ class StoryMapTests(unittest.TestCase):
         self.scene.write_text(json.dumps(scene))
         self.run_check()
 
+    def test_reporting_question_can_precede_a_scene_and_later_be_disputed(self):
+        book = json.loads(self.story.read_text())
+        book.update(story={}, characters={}, defaults={}, checks=[], decisions=[])
+        book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        shutil.rmtree(self.root / "scenes")
+        question = book["reporting"]["q02"]
+        question.update(state="open", next="Check the advertised opening time.")
+        del question["finding"], question["evidence"]
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+        book["sources"]["sign"] = {"title": "Door sign", "locator": "Photo of posted hours"}
+        question.update(state="disputed", evidence=["program", "sign"],
+                        finding="The two posted opening times differ.", next="Check the dates.")
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+        for evidence in (["program"], ["sign", "sign"], ["sign", "missing"]):
+            with self.subTest(evidence=evidence):
+                question["evidence"] = evidence
+                self.story.write_text(json.dumps(book))
+                self.run_check(valid=False)
+
+    def test_reporting_is_optional_but_referenced_questions_must_exist(self):
+        book = json.loads(self.story.read_text())
+        del book["reporting"]
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+        self.run_check(EXAMPLES / "rollback")
+        # A question may be linked to a candidate even before it has details.
+        root = self.root.parent / "rollback"
+        shutil.copytree(EXAMPLES / "rollback", root)
+        scene = root / "scenes/s01/scene.json"
+        candidate = json.loads(scene.read_text())
+        candidate["question_ids"] = ["q01"]
+        scene.write_text(json.dumps(candidate))
+        self.run_check(root, valid=False)
+        path = root / "story.json"
+        data = json.loads(path.read_text())
+        data["reporting"] = {"q01": {
+            "source": "note sentence 1", "kind": "recollection", "note": "A release changed.",
+            "question": "What prompted the rollback?", "state": "open",
+            "next": "Compare the recollection with the release log.",
+        }}
+        path.write_text(json.dumps(data))
+        self.run_check(root)
+
     def test_accounts_preserve_the_basis_for_each_turn(self):
         root = self.root.parent / "library"
         shutil.copytree(EXAMPLES / "library", root)
@@ -152,6 +197,28 @@ class StoryMapTests(unittest.TestCase):
 
     def test_bad_revisions_ids_sources_and_links(self):
         for path, keys, value in [
+            (self.story, ["reporting"], []),
+            (self.story, ["sources", "notes", "access"], " "),
+            (self.story, ["reporting", "q01", "kind"], "guess"),
+            (self.story, ["reporting", "q01", "source"], "unlisted A"),
+            (self.story, ["reporting", "q01", "note"], None),
+            (self.story, ["reporting", "q01", "question"], ""),
+            (self.story, ["reporting", "q01", "next"], " "),
+            (self.story, ["reporting", "q01", "state"], "verified"),
+            (self.story, ["reporting", "q01", "finding"], "Assumed."),
+            (self.story, ["decisions", 0, "question_ids"], ["unknown"]),
+            (self.story, ["reporting", "q01", "state"], "unavailable"),
+            (self.story, ["reporting", "q02", "finding"], []),
+            (self.story, ["reporting", "q02", "evidence"], []),
+            (self.story, ["reporting", "q02", "evidence"], ["missing note"]),
+            (self.story, ["reporting", "q02", "evidence"], [None]),
+            (self.story, ["characters", "jo", "question_ids"], ["unknown"]),
+            (self.story, ["checks", 0, "question_ids"], ["unknown"]),
+            (self.story, ["structure", "points", 3, "question_ids"], ["q01", "q01"]),
+            (self.story, ["structure", "telling", 3, "question_ids"], ["missing"]),
+            (self.scene, ["question_ids"], ["missing"]),
+            (self.scene, ["details", 2, "question_ids"], "q01"),
+            (self.scene, ["details", 2, "question_ids"], ["missing"]),
             (self.story, ["revision"], True),
             (self.story, ["story", "theme"], "A topic"),
             (self.story, ["story", "theme", "statement"], " "),
@@ -184,8 +251,10 @@ class StoryMapTests(unittest.TestCase):
                     target = target[key]
                 target[keys[-1]] = value
                 path.write_text(json.dumps(data))
-                self.run_check(valid=False)
-                path.write_text(original)
+                try:
+                    self.run_check(valid=False)
+                finally:
+                    path.write_text(original)
 
     def test_replacements_can_chain_but_cannot_cycle(self):
         book = json.loads(self.story.read_text())

@@ -6,9 +6,10 @@
   "scene_id": "s03",
   "status": "active",
   "setting": "Library fair, before opening.",
-  "entry": "The clock shows one minute to opening.",
+  "entry": "The clock reads 9:59 a.m.",
   "exit": "All six titles are visible from the aisle.",
   "overrides": {
+    "viewpoint": "Writer observing from the aisle",
     "vantage": "From the aisle"
   },
   "characters": {
@@ -17,7 +18,9 @@
   "details": [
     {
       "id": "d01",
-      "observation": "The clock shows one minute to opening.",
+      "observation": "The clock reads 9:59 a.m.",
+      "access": "Clock visible to the writer during the trial.",
+      "question_ids": ["q02"],
       "source": "notes D"
     },
     {

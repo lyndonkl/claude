@@ -18,6 +18,8 @@ Choose only what helps now. Skip this method if the piece portrays no people. Tr
 - **Desire.** Whose idea of success is this? Compare the person’s stated aim with what others want for them and what the writer infers. Look at what they tried, the obstacle, the cost and what they passed up. Never invent a motive or hidden need.
 - **Change.** Distinguish a new plan, changed circumstances, personal change and a shift in the reader’s understanding. The person may have held steady. Preserve what they knew at the time and attribute later recollections.
 
+When the writer is interviewing for character, try tracing one choice back to an earlier experience the person brings up. Ask what alternatives they could see then. Compare a specific anecdote with a second occasion or a different witness. Keep a theory about personality open to revision.
+
 ## What lets the reader see it?
 
 - **Author judgment and reader inference.** Naming a trait can orient readers. An incident lets them test that judgment. Mentally remove each in turn to see what’s lost. Hart’s 1998 essay calls naming the trait *direct* and letting readers infer it *indirect*. Usage varies. Follow the terminology of any passage the writer supplies.

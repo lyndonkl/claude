@@ -11,6 +11,16 @@
       "locator": "From the need for a substitute for Monday through Calmer’s calls east."
     }
   },
+  "reporting": {
+    "q01": {
+      "source": "article calls east",
+      "kind": "record",
+      "note": "The report summarizes the search for someone to play on Monday.",
+      "question": "What exact words did the first person called use in reply?",
+      "state": "unavailable",
+      "finding": "The supplied passage gives no record of the first reply. Keep the request in summary."
+    }
+  },
   "story": {
     "protagonist": "calmer",
     "question": "Can the orchestra find a soloist on short notice?"

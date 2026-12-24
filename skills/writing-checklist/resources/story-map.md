@@ -34,6 +34,31 @@ In the [fair map](examples/struct/fair/story.json), *Design shapes access* expla
 
 On a change, [revisit dependent choices](continuity.md#follow-changes) and verify links against the current version. Preserve contested readings in decisions. If retiring a statement, move affected interpretations to prior findings marked `revisit` and clear obsolete links. The validator checks shape and references. Only the writer can choose a theme, and evidence still governs what happened.
 
+## Reporting questions
+
+Use the [chapter checks](reporting-checks.md) to decide what needs reporting and when. Save a question only when its answer could change a choice or the reliability of an account. Keep raw notes with the writer. These additions to v1 are optional. Existing maps need no conversion.
+
+In `story.json`, `sources` may include an `access` string on each source for who could perceive what, when the record was made and known limits on use. Keep distinct occasions separate. A stored permission never grants present access. When a gap has no source yet, use the existing `reporting_gap` on the relevant record or a `needs_evidence` check.
+
+Use the top-level `reporting` object for questions arising from actual material. Give each one a stable ID like `q01`, even before there are plot points or scenes. Distinguish it from `story.question`, which carries the reader through the piece.
+
+- `source` points to the original note or record by source ID and optional locator. `note` briefly describes the item. Use `kind` to label what the note contains, choosing `observation`, `interview`, `record`, `recollection`, `inference` or `reaction`. An impression in the writer’s notebook remains theirs. Separate it from any witnessed action.
+- `question` states the uncertainty. Use the `state` table below. Each `evidence` entry has the same format as `source`. Use distinct, nonempty locators. Check whether they provide independent accounts. Avoid copying quotations, contact details or full interviews.
+- Link the ID with `question_ids` on the affected `checks` or `decisions`, characters, points and passages. In `scene.json` link a specific detail, or the scene itself when the fact is missing. Each list contains distinct IDs. A link explains what needs checking. A detail or point still needs its own evidence.
+
+| State | What to record |
+|---|---|
+| `open` | Give the `next` observation, neutral question or record to seek. Leave `finding` out. |
+| `answered` | Give the limited `finding` and at least one `evidence` locator supporting it. |
+| `disputed` | Describe the disagreement in `finding`, cite at least two distinct `evidence` locators and give a `next` step. Preserve each account. |
+| `unavailable` | Explain the limit and its consequence in `finding`. Attribute, summarize or leave the gap. Respect a refusal. |
+
+Keep the ID when an answer arrives. If reopened, preserve earlier findings and their basis in the affected `checks` marked `revisit`. Keep the original note intact. An answer settles only its question. Recheck the decision and the draft separately. The validator checks fields and links. It cannot determine independence, accuracy, consent or permission to publish.
+
+In the [fair map](examples/struct/fair/story.json), `q01` links the [strip in the aisle](examples/struct/fair/scenes/s02/scene.json) to `p04` and a viewpoint check. `q02` connects [the clock](examples/struct/fair/scenes/s03/scene.json) to `p05` and `b04`. A program can establish the scheduled start. In the [concert](examples/struct/concert/story.json), a [reported call](examples/struct/concert/scenes/s01/scene.json) leaves the first reply unavailable.
+
+In the [library map](examples/struct/library/story.json), `q01` identifies when a [recorded reply](examples/struct/library/scenes/s01/scene.json) was spoken. The answer affects how `b01` presents the dialogue and what the theme check can claim. The interview captures a challenge to an expectation. It leaves open whether the listener changed his mind.
+
 ## What happened and when readers learn it
 
 The `structure` object lives in `story.json`. Start with empty arrays for `points` and `telling` and an empty object for `scenes` if needed.

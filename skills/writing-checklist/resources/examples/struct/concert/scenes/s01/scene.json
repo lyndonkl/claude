@@ -21,6 +21,7 @@
       "id": "d02",
       "observation": "He asks whether anyone can play in Portland on Monday.",
       "source": "article calls east",
+      "question_ids": ["q01"],
       "access": "Stabler gives the sense of the request. No call transcript supplied.",
       "limit": "Do not infer the exact words or the first reply."
     }

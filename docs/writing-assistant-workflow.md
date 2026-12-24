@@ -2,7 +2,7 @@
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
 a passage or the current draft. The assistant applies whichever of the
-[17 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+[18 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
 Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
 the basis for each finding.
 
@@ -117,6 +117,30 @@ aisle. You choose the interpretation and write the piece.
 
 The statement is a planning note. It can change as you learn more. The
 same coaching works in chat with “no map” and leaves the writing to you.
+
+## Reporting in either app
+
+Try “Coaching only. I watched the fair from the aisle. My note says
+‘Jo finally noticed the strip.’ I saw Jo turn the stand. What can I say
+with confidence?”
+
+The assistant can distinguish the turn you saw from a guess about when
+Jo noticed something. It can help you plan an interview, find another
+source or keep the observer in the aisle. You do the reporting and writing.
+See the [notebook examples](../skills/story-discovery/resources/reporting-examples.md).
+
+With maps enabled, a useful question can follow you between sessions.
+The [fair example](../skills/writing-checklist/resources/examples/struct/fair/story.json)
+links a question about Jo’s view to a [scene detail](../skills/writing-checklist/resources/examples/struct/fair/scenes/s02/scene.json)
+and a viewpoint check. The question stays open even if you have settled
+on a theme.
+
+Try a correction next. The program says the doors open at ten, but
+a sign says 10:15. The assistant should keep the original clock reading,
+flag the disagreement and recheck the deadline before relying on it.
+The [chapter guide](../skills/writing-checklist/resources/reporting-checks.md)
+shows what the assistant revisits across chapters 1–10. Say “no map” for
+the same conversation without reading or writing a map.
 
 ## Action and exposition in either app
 

@@ -15,7 +15,7 @@ description: Builds or audits a source ledger for nonfiction before outlining or
 - [Guardrails](#guardrails)
 - [Quick Reference](#quick-reference)
 
-Use this when the writer requests a formal evidence review and can provide the sources. For a conversation about a possible protagonist, use `story-discovery` separately. Treat the writer's interpretation as a hypothesis to check against the records.
+Use this when the writer requests a formal evidence review and can provide the sources. For a conversation about a possible protagonist, an interview or a field note, use `story-discovery` separately. Treat story-map questions as leads. Return to the underlying authorized records for formal evidence, even when the map marks a question answered. Treat the writer's interpretation as a hypothesis to check against the records.
 
 Use `claim-extractor` to collect assertions, `research-claim-map` to connect them to sources and `causal-inference-root-cause` if the causes need further study. Once the ledger exists, `narrative-opposition-web` checks proposed opponents. The `narrative-fidelity-audit` uses the completed ledger, `narrative-fallacy-guard` uses its causal grades and `numbers-in-narrative` uses its measurement definitions.
 
