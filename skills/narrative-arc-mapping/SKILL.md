@@ -166,7 +166,7 @@ Prefer linear or spiral structures unless another arrangement serves the designi
 - **Precondition (hard):** a frozen spine contract from `narrative-form-triage` declaring the form STORY NARRATIVE. Any other declaration — EXPLANATORY NARRATIVE, MULTI-NODE GATHERING, DO NOT NARRATE — means this skill does not run. No contract means run the triage first, not this.
 - A research corpus with dated, attributable sources
 - The known outcome or finding (the endpoint already exists in researched material)
-- Target length (sets the reveal count and step-count target)
+- Target length for this formal method’s step and revelation targets. Keep those counts separate from scenes. One scene can carry several steps, and a summary can convey a turn. Use `story-arc-review` separately for conversational advice on length.
 
 **Outputs produced:**
 - Subject-level declaration and source ledger (primary/secondary, interest tag, selection rule)

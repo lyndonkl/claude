@@ -7,7 +7,7 @@ description: Compares ways to organize a piece using John McPhee’s approach to
 
 Start with the writer’s material, intended reader, purpose, length and medium. Ask only about missing constraints that affect the choice. For unsorted research, use `mcphee-structure-derivation` first. For a single question about what to reveal or how to pace a narrative, use `story-arc-review` in chat and stop. The writer can ask about one decision without commissioning a full plan.
 
-For a story, carry the working theme from `story-discovery` into the comparison. Check what each arrangement emphasizes, what it obscures and how the ending bears on that reading. A topic used to sort notes can group material without explaining its meaning.
+For a story, carry the working theme from `story-discovery` into the comparison. Check what each arrangement emphasizes, what it obscures and how the ending bears on that reading. A topic used to sort notes can group material without explaining its meaning. For a story with a length limit, compare what each arrangement can show in scene, what it must summarize and what would be lost. Include room for attribution, transitions and any necessary counterexample. For a short or long narrative choice alone, use `story-arc-review` in conversation.
 
 ## Full planning workflow
 

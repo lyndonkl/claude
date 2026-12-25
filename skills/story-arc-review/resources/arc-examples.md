@@ -8,7 +8,7 @@ This invented exercise uses the [fair map](../../writing-checklist/resources/exa
 | Jo tries two rows | All six fit. Three titles disappear. | A resolution for a story about space or a new problem for a story about visibility. |
 | Lee supplies a folding stand | A second level becomes possible. | Rising action. |
 | A strip on the stand still covers the titles | Raising the row has not solved the problem. | The last complication before opening. |
-| One minute remains | Jo can remove three booklets or try one more layout. | Crisis. |
+| One minute to the advertised start | Jo can remove three booklets or try one more layout. | Crisis. |
 | Jo turns the stand | All six titles are visible. | The decisive act and resolution. |
 | A visitor selects a booklet from the back | We see the display in use. | Falling action. |
 
