@@ -9,6 +9,8 @@ Start with the writer’s material, intended reader, purpose, length and medium.
 
 For a story, carry the working theme from `story-discovery` into the comparison. Check what each arrangement emphasizes, what it obscures and how the ending bears on that reading. A topic used to sort notes can group material without explaining its meaning. For a story with a length limit, compare what each arrangement can show in scene, what it must summarize and what would be lost. Include room for attribution, transitions and any necessary counterexample. For a short or long narrative choice alone, use `story-arc-review` in conversation.
 
+For an explanatory narrative, sketch the sequence of actions on one line and the questions each scene raises on another. Attach each explanation to the moment that needs it and the act that tests or uses it. Read each line separately for gaps. For a conversational choice of form, use `story-discovery` and its explanatory narrative guide.
+
 ## Full planning workflow
 
 Read the [diagramming guide](resources/structure-types.md) before planning. Stay within the output scope authorized by the caller. Keep the analysis in the conversation unless the writer requests planning files. For requested files use the two filenames below in the agreed directory. When working for the narrative architect, put it in the permitted architecture materials. Do not write a draft.

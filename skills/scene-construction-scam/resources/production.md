@@ -44,6 +44,8 @@ Exclude details lacking a source or date regardless of other scores. Keep one re
 
 For a passage that slows down or changes observers, use the [action guide](action.md). Trace the verbs to their sources, check time cues and find where the action resumes after any explanation. Flag missing steps for reporting.
 
+For an explanatory sequence, verify the point of each scene against its claim IDs. Locate the question, the source for the explanation and the act that follows it. Preserve the explanation readers need to understand a rule. Check changes of observer and any physical transfer independently. The proportions below are local production guidance and do not govern conversational coaching.
+
 Apply RUE (Resist the Urge to Explain) before measuring the scene share. Temporarily remove sentences interpreting the scene. Preserve facts, qualifiers, sourcing and essential context. If the inference remains available, keep the explanation out. If it disappears, choose a better-supported scene or use summary. Do not restore an unsupported interpretation.
 
 Classify every paragraph as summary (S), scenic (C) or unresolved (X). Resolve each X by removing unsupported scenic detail or locating and sourcing the actual event. Recompute the share of scenic paragraphs and the longest runs. See [examples and the alternation rule](distance-and-rue.md).

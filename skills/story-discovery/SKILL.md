@@ -1,6 +1,6 @@
 ---
 name: story-discovery
-description: Helps nonfiction writers find a theme, choose a protagonist and trace conflict and resolution. Use for Storycraft coaching, spotting a story, planning observational or reconstructive reporting, preparing interviews and questioning field notes.
+description: Helps nonfiction writers choose a story or explanatory narrative, find a theme and trace a protagonist’s conflict and resolution. Use for Storycraft coaching on form, digressions, reporting tactics, interviews and field notes.
 ---
 
 # Story discovery
@@ -23,6 +23,12 @@ For a new story or an existing draft, recover the writer’s theme or infer one 
 Try **noun + transitive verb + noun**, for example *Design shapes access*. Move from what happened to what it might mean beyond this occasion. Name the detail that suggests it. If you only have a subject, leave the theme open and ask about one moment the writer keeps coming back to. Do not fill silence with a lesson.
 
 Use the [theme guide](resources/theme.md) to find or challenge a reading, explore what the writer brings to it or trace its consequences. The [theme examples](resources/theme-examples.md) compare two protagonists in one recorded conversation and two possible endings at a library fair. Use examples only when helpful. Keep them separate from the writer’s evidence.
+
+## What should the reader understand?
+
+For a choice between a story and an explanatory narrative, compare the question about a person’s outcome with the question about how something works. Use the [explanatory narrative guide](resources/explanatory-narratives.md) for a sequence of actions interrupted by explanations, reporting across locations or choosing where to return. The [worked examples](resources/explanatory-examples.md) show how the same material can serve different purposes.
+
+A resolved struggle can carry an explanation. Preserve any genuine goal and conflict. An object can connect people’s actions without becoming a character. If the evidence establishes only a rule, consider explaining it directly.
 
 ## Report the story
 
