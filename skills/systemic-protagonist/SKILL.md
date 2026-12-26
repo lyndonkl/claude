@@ -70,7 +70,7 @@ Step 3.2: For the DELETION TEST, ask whether the system claim still has evidence
 
 Step 3.3: Explain in the text how the participants were selected, who declined or could not be reached, and whether those omissions favor any participant.
 
-Step 3.4: Choose the smallest concrete unit you can follow from start to finish, such as one order. Verify the four constraints in the reference. For the GIMMICK TEST, check what the reader would lose without that unit. Remove the device if it explains nothing.
+Step 3.4: If the plan follows a traveling object, choose the smallest concrete unit you can trace from start to finish. Verify the four constraints in the reference. Check the transfer at each stop. For the GIMMICK TEST, ask what the reader would lose without that unit. Remove the device if it explains nothing. A person’s documented actions or a continuous operation may carry the explanation instead.
 
 See [resources/entry-points-and-peaks.md](resources/entry-points-and-peaks.md) for both tests and the station-list procedure.
 
@@ -82,7 +82,7 @@ For example, a timestamped order log can establish when a specific queue filled.
 
 Step 4.2: State whether the threshold is a property of the SYSTEM or of the MEASUREMENT.
 
-Step 4.3: Choose among the five climax types below. Apply the TRANSFER-FUNCTION TEST. Did the same inputs produce different results afterward? If the record shows no such change, treat the moment as a scene and favor explanation.
+Step 4.3: Test whether the same inputs produced different results afterward. For a story requiring a climax, compare the five types below with the evidence. In an explanatory narrative, a routine observation can show how a process works. Preserve the chosen form and skip a climax the material does not support.
 
 Step 4.4: Record every attempted reform. Include at least one partial success or state the documented conditions under which this system has changed. If evidence of both is missing, flag the gap before handoff.
 
@@ -214,7 +214,7 @@ The four stops for a traveling object, one personification per major section, th
 - POSIWID character sheet with citations, two-regime evidence, and the residual field
 - Gap sentence (the dramatic engine) or `NO DRAMATIC ENGINE`
 - Gateway roster with admission scores, deletion/ratio results, and the cast-selection disclosure
-- Traveling object with station list and representativeness statement
-- Threshold scenes and the selected climax type with transfer-function evidence
+- For a traveling object, a station list and representativeness statement
+- Supported threshold scenes and, where applicable, a climax type with transfer-function evidence
 - Agency ledger as a binding verb-constraint sheet for the drafting stage
 - Five-sentence billboard plus the drift-check diff

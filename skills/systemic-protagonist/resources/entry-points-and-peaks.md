@@ -55,13 +55,13 @@ Good: "Ruiz, who has logged the district's wells since 1994, put it at thirty ye
 
 ## The traveling object
 
-Instead of organising by chronology or by actor, follow a single unit as it traverses the system. The system is revealed by the sequence of places the unit passes through. Movement between stations supplies the transitions for free, which is the whole reason the technique works.
+Follow a specific unit through a system. At each stop, identify who handled it, what changed and which record connects the next action. Give the reader a time, place or visible cue at the new scene. A route on a schedule establishes a plan. Check where the item actually went.
 
-The canonical newspaper instance is Rich Read's "The French Fry Connection", edited by Jack Hart, which explained the Asian financial crisis by following one load of Northwest potatoes from a Columbia Basin farm to Indonesia.
+In Richard Read’s *The French Fry Connection*, edited by Jack Hart, a shipment originally bound for Indonesia went to Singapore. Read and photographer Kathryn Scott-Osler checked the code there. Read describes the check in “Narrative Writing Looked Easy” in *Nieman Reports*. A change of route can be the very thing readers need to understand.
 
 ### Choosing the unit
 
-Candidates: one container, one packet, one dollar of a fee, one blood sample, one wafer, one purchase order, one training batch, one building permit, one insurance claim, one bug report, one kilowatt-hour.
+Candidates: one container, one packet, one dollar of a fee, one library book, one wafer, one purchase order, one training batch, one building permit, one insurance claim, one bug report, one kilowatt-hour.
 
 Prefer units that are (a) countable, (b) traceable in the records, (c) transformed rather than merely relocated. Choose the one whose path crosses the most boundaries between subsystems. Boundaries are where the interesting behaviour is.
 
@@ -72,24 +72,22 @@ Prefer units that are (a) countable, (b) traceable in the records, (c) transform
 3. Its journey spans the time period the piece needs.
 4. Its representativeness is stateable with a distributional fact.
 
-Constraint 4 is the guard against path cherry-picking. Following one atypical unit and presenting its path as the system's typical behaviour is a quiet lie of enormous leverage. Required sentence form: "Roughly 70% of orders take this path; the exceptions are covered in section 4." If you cannot state the distribution, say that you cannot.
+State how common the route is and what comparison supports that judgment. For example, an order log might show that 70 of 100 print jobs took this route during April. If the distribution is unknown, say so and restrict the account to the observed case.
 
 ### Station list
 
 Map the full path as a station list. Per station record: the transformation, the price or state change, the named humans, and the LOCAL objective function of that station (which is usually not the system's).
 
-Worked fragment, one blood sample through a diagnostic pipeline:
+Here is an invented example of one print order. Check the same job number at each stop.
 
-| Station | Transformation | Local objective function |
-|---------|---------------|--------------------------|
-| Draw station | Whole blood into two labelled tubes | Patients per hour |
-| Courier | Tubes into a cooled tote, 40 min transit | On-time pickup rate |
-| Accessioning | Tube into a record with an ID | Accessioning error rate |
-| Analyser | Sample into a number | Instrument uptime |
-| Result release | Number into a flagged/unflagged result | Turnaround time |
-| Clinician inbox | Result into an action or no action | Inbox volume |
+| Station | Action | Local priority |
+|---|---|---|
+| Booking | Kim enters the delivery date. | Confirm the order promptly. |
+| Proofing | Ari checks a page against the approved file. | Avoid reprints. |
+| Binding | Jo groups the order with matching formats. | Reduce setup time. |
+| Dispatch | Lee matches the carton to the courier list. | Meet the pickup time. |
 
-The system's behaviour is legible in the mismatch between the six local objective functions and the sheet's global one.
+A deadline at booking and an efficient batch at binding can pull in different directions. Check the records for each. Compare the job with other orders before treating its route as typical.
 
 Completeness rule: follow the unit through to the point where it really matters. Do not stop at the boundary of your comfort or your sourcing. Name the last station you could verify and say why you stopped.
 
@@ -131,19 +129,14 @@ Emit `INSUFFICIENT GROUND-LEVEL MATERIAL` and downgrade to explanatory expositio
 
 ### The form gate comes first
 
-Before choosing a climax, ask: does the material contain a continuous sequence of actions by a consistent set of actors with a resolution?
-
-- **Yes** → story narrative is available.
-- **No** — which is the usual case for systemic subjects → choose EXPLANATORY NARRATIVE: a narrative line with frequent digressions into abstract context. Do not force an arc.
-
-Writers routinely have material that would be great for an explanatory narrative and try to turn it into a full-blown story narrative with an arc, a climax, and a denouement. They turn a potential silk purse into a sow's ear: great material, wrong structure. Returning "this material does not support an arc" is a successful outcome.
+Use the form chosen in `narrative-form-triage`. A resolution can serve a story or help explain a process. For an explanatory narrative, follow the documented actions, pauses and returns. A practical result can finish the sequence without a system climax. If a link is missing, record the gap and revisit the form. Use the following climax tests only when the selected structure requires one.
 
 ### The five legitimate types
 
 | Type | Signature | Domain examples |
 |------|-----------|-----------------|
 | **LOOP FLIP** | A balancing loop becomes reinforcing, or vice versa | Contributor onboarding that had replaced departures starts consuming the reviewer time that made onboarding possible |
-| **BUFFER EXHAUSTION** | A slack resource reaches zero | Ward beds, spare transformers, chassis pool, maintainer hours, deferred-maintenance budget |
+| **BUFFER EXHAUSTION** | A slack resource reaches zero | Available desks, spare transformers, chassis pool, maintainer hours, deferred-maintenance budget |
 | **CONSTRAINT BINDING** | A limit that never mattered starts setting the outcome | Interconnection queue length replaces land cost as the thing that decides where generation gets built |
 | **IRREVERSIBILITY** | An option is destroyed | A plant closes, a signing key is lost, a format locks in, a seed bank burns, the last person who understood the batch job retires |
 | **LEGIBILITY** | The stated/revealed gap becomes undeniable to insiders, evidenced by a document | The internal deck that states the real objective function in plain language |

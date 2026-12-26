@@ -30,7 +30,7 @@ Carry these into any output that names a source.
 Each question takes YES-with-citation or NO. An uncited YES is a NO. Apply the ordered scoring in SKILL.md: explanatory form requires Q1/Q3/Q4, not a documented want; a discontinuous sequence qualifies as a gathering only with independently evidenced nodes and their shared mechanism. Otherwise refuse narration.
 
 **Q1. A single continuous entity whose state is tracked start to finish?**
-Person or system both qualify. The system version is a traveling unit: one container of potatoes, one packet, one dollar of a fee, one patient sample, one training batch, one purchase order, one wafer. Test: does it appear in the record at both ends of the period the piece covers?
+A person or system can qualify. Check whether the same subject appears at both ends and whether the intervening actions connect. A receipt, book or print order can help trace a process. Verify the record through each change of hands. Distinguish following one instance from claiming it represents the whole system.
 
 **Q2. Does the entity want something specific and reachable, documented?**
 The failure is reading the want backward from the outcome. Ask: what dated source, written before the outcome, states the goal? A strategy memo, a filing, a design doc, a commit message, an interview given at the time. For a system subject, "want" is remapped to a design objective or an equilibrium, and it still needs a source.
@@ -53,13 +53,15 @@ Describe the new stable state. If the situation is ongoing, make that clear. If 
 
 **A practical resolution without evidence of insight.** Suppose an exhibitor turns a stand around and all six titles become visible. This satisfies Q6 for a question about visibility. It supplies no evidence of a new belief. Keep Q5 at NO unless the sources establish one.
 
+**When all six pass.** Imagine a print shop’s dated records establish a deadline, a delayed proof, three connected actions, a planner’s revised understanding and changed schedule, and a completed order. For a question about meeting the deadline, consider the story. For a question about why binding runs in batches, verify the shop’s scheduling rule and use the actions to explain it. In the second case keep `failing_questions` empty. Explain the purpose in `downgrade_reason` and use an empty `research_requests` array if no gaps remain. The earlier contradiction test and all evidence checks still apply.
+
 ## Three worked triage runs
 
 These examples use hypothetical records to illustrate scoring. In a live assessment, cite the actual source for each YES.
 
 **Run A — a market history (semiconductor capacity, 2019-2024).**
 Q1 YES: a single fab's capacity, tracked quarterly, sourced to filings. Q2 NO: the fab operator's "want" appears only in retrospective analyst commentary; contemporaneous filings state capital plans, not goals. Q3 YES: an export-control rule with a date and a text. Q4 YES: eleven dated events, four with named participants and recorded actions. Q5 NO: no source shows any participant's model being falsified and their behavior changing. Q6 NO: ongoing.
-→ **EXPLANATORY NARRATIVE**, failing 2, 5, 6. The capacity timeline supports the explanatory form. Layer cake is a candidate, but a wafer traveling across four documented nodes is not established by these inputs: request that evidence before selecting that device, or select the analytical pyramid alternative. Do not freeze a layer-cake spine by inventing the traveling unit.
+→ **EXPLANATORY NARRATIVE**, failing 2, 5, 6. The capacity timeline supports the explanatory form. Following one wafer through the system would require additional evidence at four stops and a check of how typical the path is. Use the documented capacity changes or choose the analytical pyramid if they cannot carry the explanation.
 
 **Run B — an ML research writeup.**
 Q1 YES. One model family appears across six runs. Q2 YES. An earlier proposal records the objective. Q3 YES. A log records divergence on run 4. Q4 NO. Only two moments have named participants and recorded actions. Q5 NO. No record shows what participants learned or changed. Q6 NO. The notes end before the problem is settled.

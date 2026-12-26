@@ -34,7 +34,7 @@ The sentence is the character. Everything downstream is evidence for it or again
 
 **Field 4 — Feedback loops.** Per loop record three things: reinforcing or balancing, the quantity that closes the loop, and the delay. Delay is the field most often skipped and the one that most often explains why a piece feels wrong. Systems stories go wrong at the timescale: causes and effects separated by months read as unrelated, and effects that arrive instantly are usually not caused by the thing that just happened.
 
-**Field 5 — Blind spots.** What does the system not measure, and therefore not respond to? This field is where the surprises in your piece live. A hospital that measures length of stay but not readmission. A CI pipeline that measures test pass rate but not flake rate. A port that measures container throughput but not dwell time on the chassis.
+**Field 5 — Blind spots.** What does the system miss? A library may track transfers dispatched without recording the wait at the receiving desk. A test pipeline can track the pass rate while missing intermittent failures. A port can count containers without measuring their time on a chassis.
 
 **Field 6 — Stated purpose.** Quoted verbatim from a real document: charter, prospectus, mission statement, README, standards RFC, launch post, enabling legislation. Paraphrase fails this field. You need the exact words because sentence 2 of the billboard quotes them.
 
@@ -56,7 +56,7 @@ Require behaviour in at least two distinct regimes:
 | Public agency | Funded, staffed | Budget cut, hiring freeze |
 | Open-source project | Corporate sponsorship active | Sponsorship withdrawn |
 | Supply chain | Slack capacity | Capacity binding |
-| Hospital or clinic | Normal census | Surge |
+| Library transfers | Ordinary weekday | Start of a reading program |
 | Codebase | Feature growth | Freeze or migration |
 
 Procedure: state the character sentence, then show that it predicts observed behaviour in both regimes. If the system converts A into B during expansion but converts A into C under stress, you have two characters and must either narrow the period or make the regime switch itself the subject.

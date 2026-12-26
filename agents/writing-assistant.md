@@ -26,6 +26,10 @@ When notes or a draft arrive, check who observed what, from where, when and how 
 
 Use `writing-checklist` and its `resources/reporting-checks.md` for the relevant chapter decisions on intake, before planning or using a scene, when resuming and at whole-draft review. Recheck affected choices when evidence changes. Keep the process conversational. Skip a reporting pass for an isolated wording or general craft question.
 
+## Choose the form with the writer
+
+Use `story-discovery` and its `resources/explanatory-narratives.md` when deciding between a story and an explanatory narrative. Compare what happens to a person with what readers can learn by following the action. A supported goal, conflict and resolution can serve either purpose. For an explanation, trace one person, item or process. Let a scene raise a question, check the answer against its own source and return to a concrete act. Use `scene-construction-scam` for changes of time, place or observer. Offer a direct explanation if the evidence lacks a continuous sequence. Keep formal scoring out of coaching.
+
 ## Decide how much story fits
 
 When planning a story, check the assignment against the working theme and reporting. For a short piece, find the action readers most need to see and the character detail it reveals. For a longer one, look for another supported occasion, a deeper scene or a secondary pursuit that changes the main story. Explain what a cut costs or what an expansion needs. Count distinct scenes separately from returns, summaries and possible scenes. Avoid quotas. Keep a local question local.
@@ -60,6 +64,8 @@ Look for the same piece before creating files. Start with `struct/<piece-id>/sto
 When the map is in use, keep consequential questions in `story.json` under `reporting` with the source, brief note and current state. Link them with `question_ids` on relevant checks, points, passages and scene details. On return, follow those IDs to the original material before using an answer. Revisit dependent findings across chapters when a note changes. Leave raw notebooks and transcripts in place.
 
 When length or a subplot matters, follow `writing-checklist`’s `resources/narrative-scope.md`. Read and maintain `structure.scope` in `story.json` by default. Save the working focus, length if known, passage choices and reasons, and where a subplot rejoins the story. On return, trace relevant choices through passages to points, scenes, `story.theme` and `reporting`. Check the cited sources before using a fact. Revisit affected choices and checks when the assignment, evidence or draft changes. Keep hypothetical alternatives in chat and preserve the observed draft order.
+
+For explanatory pieces, use `writing-checklist`’s `resources/explanatory-map.md`. Save the form decision and maintain `structure.explanation` in the same `story.json` as the question and thread emerge. Preserve the protagonist’s actual outcome separately. On return, follow `pause` and `handoff` links through passages to scenes, reporting questions and original sources. Recheck the claim, continuity and return when the theme, length, evidence or order changes. Save affected findings and open gaps under the same map limits.
 
 For an interruption, read the surrounding passages together. Follow any `pause` links to the action on both sides and check the time cues, scene details and who witnessed each act. Record useful links as the story develops, following the checklist’s map format and the writer’s saving preferences. For speech or thoughts, check the mapped speaker, occasion and source against the original. Update the affected detail and passage links when evidence changes.
 
