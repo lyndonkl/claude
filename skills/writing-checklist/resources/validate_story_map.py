@@ -191,6 +191,47 @@ def check_scene(scene, sid, book, scenes):
     return set(details)
 
 
+def check_scope(scope, book, passages, order):
+    fields(scope, "scale", "focus", "basis")
+    require(scope["scale"] in ("short", "long"), "invalid narrative scale")
+    check_questions(scope, book)
+    if "target_words" in scope:
+        target = scope["target_words"]
+        require(type(target) is int and target > 0, "invalid word target")
+
+    treatments = {bid: block["form"] for bid, block in passages.items()}
+    if "choices" in scope:
+        for bid, choice in table(scope, "choices").items():
+            require(bid in passages, f"unknown scope passage {bid}")
+            fields(choice, "treatment", "reason")
+            check_questions(choice, book)
+            how = choice["treatment"]
+            require(how in ("scene", "summary", "explanation", "candidate", "hold"),
+                    f"invalid treatment for {bid}")
+            require(how != "scene" or passages[bid]["form"] == "scene",
+                    f"propose an unconfirmed scene as a candidate in {bid}")
+            require(passages[bid]["form"] != "candidate" or how in ("candidate", "hold"),
+                    f"unconfirmed candidate in {bid}")
+            if "words" in choice:
+                words = choice["words"]
+                require(how != "hold" and type(words) is int and words > 0,
+                        f"invalid word estimate for {bid}")
+            treatments[bid] = how
+
+    if "subplots" in scope:
+        positions = {bid: i for i, bid in enumerate(order)}
+        for key, subplot in indexed(scope, "subplots").items():
+            fields(subplot, "question", "return_at", "effect")
+            check_questions(subplot, book)
+            visits = rows(subplot, "passage_ids")
+            require(visits, f"missing passages for subplot {key}")
+            previous = -1
+            for bid in [*visits, subplot["return_at"]]:
+                require(valid_id(bid) in passages and treatments[bid] not in ("hold", "candidate"),
+                        f"missing or unconfirmed passage {bid} in subplot {key}")
+                require(previous < positions[bid], f"check order and return for subplot {key}")
+                previous = positions[bid]
+
 def check_pause(bid, block, passages, positions):
     require(block["form"] == "explanation", f"pause outside explanation in {bid}")
     pause = block["pause"]
@@ -305,6 +346,8 @@ def validate(root):
             check_pause(bid, block, passages, positions)
         for ref in rows(block, "point_ids"):
             require(valid_id(ref) in points, f"unknown point {ref} in {bid}")
+    if "scope" in arc:
+        check_scope(arc["scope"], book, passages, arc.get("planned_order", list(passages)))
     for sid, status in statuses.items():
         require(status != "active" or sid in linked, f"active scene {sid} has no passage")
     return stale

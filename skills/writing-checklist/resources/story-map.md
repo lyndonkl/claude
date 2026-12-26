@@ -69,6 +69,10 @@ The `structure` object lives in `story.json`. Start with empty arrays for `point
 - For an existing draft, keep `telling` in the observed order. Give each passage a `source` with its draft locator. For an outline, label it as such in `basis`. A proposed rearrangement stays an open decision. If the writer chooses a new order before revising the draft, store `planned_order` as the passage IDs in that order. For example, `["b04", "b01", "b02", "b03", "b05"]` would open at the last minute before the fair. Only update the observed order after checking the revised text.
 - Several passages can build toward or disclose one point. A scene can simply orient. On a return to a scene, follow that passage’s points, `entry`, `exit` and `withhold`. An early glimpse of the stand can show `p03` and save `p04` for later. Keep later knowledge out of earlier minds.
 
+## Short and long narratives
+
+For an assignment, cut, expansion or subplot, keep the working plan in optional `structure.scope`. Use the [scope guide](narrative-scope.md) to recover the theme and reporting behind each choice, compare scene counts and check the effect of a revision. The [fair map](examples/struct/fair/story.json) shows how one selected scene can coexist with a three-scene outline. Existing v1 maps remain valid.
+
 ## When action pauses
 
 The `exposition` phase locates a turn in the arc. A passage of background can occur in any phase. Use these optional notes only when they help follow the action.

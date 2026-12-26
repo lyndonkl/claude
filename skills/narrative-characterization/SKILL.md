@@ -20,6 +20,8 @@ Choose only what helps now. Skip this method if the piece portrays no people. Tr
 
 When the writer is interviewing for character, try tracing one choice back to an earlier experience the person brings up. Ask what alternatives they could see then. Compare a specific anecdote with a second occasion or a different witness. Keep a theory about personality open to revision.
 
+For a short narrative, let one well-sourced act suggest a quality in that moment. For a longer account, compare a second occasion that tests the impression. If background cannot change how readers understand a choice, try leaving it out. Preserve any exception needed for fairness.
+
 ## What lets the reader see it?
 
 - **Author judgment and reader inference.** Naming a trait can orient readers. An incident lets them test that judgment. Mentally remove each in turn to see what’s lost. Hart’s 1998 essay calls naming the trait *direct* and letting readers infer it *indirect*. Usage varies. Follow the terminology of any passage the writer supplies.

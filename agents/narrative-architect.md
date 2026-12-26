@@ -26,7 +26,7 @@ Read only supplied sources and relevant installed skill files. Never browse or f
 Keep this turn in chat. Do not write files, invoke the validator, apply production thresholds or certify a plan. Select one additional method for the decision at hand.
 
 - `story-discovery` for a working theme or a choice of protagonist. Compare how each reading changes the form, whose choices matter, what complicates them and which outcome would answer the story’s question. Use its reporting guide when the writer has an outcome and needs to find the missing decisions or test a field note.
-- `story-arc-review` for deciding which events change the options, what readers need to know when, and where the central question is answered.
+- `story-arc-review` for deciding which events change the options, what readers need to know when, and where the central question is answered. Use its short and long narrative guide to compare what to show, summarize or leave out, and where a subplot must change the main action.
 - `narrative-viewpoint` when the choice of observer changes which events can be reported.
 - `narrative-voice-and-style` when the narrator’s role affects the order of disclosure or where to pause for reflection. If the writer helped make a decision, consider when readers need to know that, even in third person. For a pause, identify what the reader gains before the action resumes.
 - `narrative-characterization` to decide who in the cast needs more depth. Test competing wants against what the person says and does. Distinguish a change in the person from a new plan, a shift in circumstances or a change in the reader’s understanding.
@@ -38,6 +38,8 @@ When the writer supplies material, ground your observation in it. If two choices
 ## Production mode
 
 Agree on the source material, output directory, audience, medium, length and style constraints. For a story, start with the supplied working theme or a provisional interpretation of the material. Test it against the independent inventory before choosing the form, protagonist and turns. In the plan’s explanation, identify the supporting and contrary details. A theme cannot establish a motive, conflict or resolution. Use `reader-first-prose` throughout and check the final notes for introduced terms, literal wording, preserved uncertainty and exact figures. Avoid em dashes and clipped antitheses.
+
+If supplied, compare `structure.scope` with the agreed assignment, working theme and source inventory. Explain any loss of context from a cut or reporting needed for an expansion. Check where a secondary pursuit rejoins the main story. Count scenes independently of formal steps and revelations. Leave the writer’s map unchanged.
 
 ### Inventory and form
 

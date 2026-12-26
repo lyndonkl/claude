@@ -6,6 +6,8 @@ Choose the distinction that helps with the writer’s decision. A single observa
 
 **Choosing scenes.** Weigh a candidate against the question that carries the piece. Compare alternatives when useful. In a struggle, find the attempt, what interferes and how the options change. In an explanation, a quiet demonstration can make a process visible. Find the shortest stretch that lets readers experience what matters. If a summary, an explanation, further reporting or a cut would serve them better, say why.
 
+**Space.** When shortening, compare the scene with the smallest honest summary. Which choice, exchange or shift in understanding would disappear? When expanding, identify a newly supported detail or action that warrants more time. Count a return to the same moment separately from a new scene.
+
 **Reporting for scene.** Start with the uncertainty that could change the choice. Separate the person we follow from the witness or record supplying each fact. Establish when and where it happened, who was present, what each could perceive and in what order. Suggest an open question before naming a possible detail. “What could you see from there?” leaves room for a surprise.
 
 Keep the source’s precision and preserve disagreements. Attribute recollections and paraphrase remembered speech. Quote only verbatim records. Require direct support for thoughts and feelings. If only the outcome is known, summarize it and leave the interval open. Never combine occasions or invent a transition.

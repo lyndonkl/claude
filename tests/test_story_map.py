@@ -34,6 +34,7 @@ class StoryMapTests(unittest.TestCase):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        book["structure"].pop("scope")
         book["story"] = {}
         book["decisions"] = []
         book["checks"] = []
@@ -44,6 +45,7 @@ class StoryMapTests(unittest.TestCase):
     def test_theme_can_precede_form_protagonist_and_points(self):
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        book["structure"].pop("scope")
         book.update(story={}, characters={}, defaults={}, checks=[], decisions=[])
         shutil.rmtree(self.root / "scenes")
         for theme in (None, {"statement": "Design shapes access.", "basis": "Three titles are hidden."}):
@@ -66,6 +68,7 @@ class StoryMapTests(unittest.TestCase):
         book = json.loads(self.story.read_text())
         book.update(story={}, characters={}, defaults={}, checks=[], decisions=[])
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
+        book["structure"].pop("scope")
         shutil.rmtree(self.root / "scenes")
         question = book["reporting"]["q02"]
         question.update(state="open", next="Check the advertised opening time.")
@@ -195,6 +198,88 @@ class StoryMapTests(unittest.TestCase):
         self.assertIn("s02", self.run_check())
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*.json")})
 
+    def test_scope_can_start_with_just_an_assignment(self):
+        book = json.loads(self.story.read_text())
+        book["structure"].update(points=[], telling=[], scenes={}, climax_point=None,
+                                 scope={"scale": "short", "focus": "How did the titles fit?",
+                                        "basis": "A one-minute slot on local radio."})
+        book.update(story={}, characters={}, defaults={}, checks=[], decisions=[])
+        shutil.rmtree(self.root / "scenes")
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+
+    def test_unreported_moment_stays_tentative_when_the_budget_grows(self):
+        root = self.root.parent / "rollback"
+        shutil.copytree(EXAMPLES / "rollback", root)
+        path = root / "story.json"
+        book = json.loads(path.read_text())
+        choice = {"reason": "Check what prompted the decision."}
+        book["structure"]["scope"] = {
+            "scale": "long", "focus": "How did the team decide?", "basis": "Feature assignment.",
+            "choices": {"b01": choice},
+        }
+        for treatment in ("candidate", "hold", "scene", "summary", "explanation"):
+            with self.subTest(treatment=treatment):
+                choice["treatment"] = treatment
+                path.write_text(json.dumps(book))
+                self.run_check(root, valid=treatment in ("candidate", "hold"))
+
+    def test_short_plan_preserves_the_outline_and_follow_up_questions(self):
+        before = {p: p.read_bytes() for p in self.root.rglob("*.json")}
+        self.run_check()
+        book = json.loads(self.story.read_text())
+        arc = book["structure"]
+        choices = arc["scope"]["choices"]
+        self.assertEqual(sum(c["words"] for c in choices.values()), 750)
+        scenes = {p["id"]: p["scene_id"] for p in arc["telling"] if p["form"] == "scene"}
+        self.assertEqual(len(scenes), 3)
+        self.assertEqual([sid for bid, sid in scenes.items()
+                          if choices[bid]["treatment"] == "scene"], ["s03"])
+        for bid, state in [("b03", "open"), ("b04", "answered")]:
+            qid, = choices[bid]["question_ids"]
+            self.assertEqual(book["reporting"][qid]["state"], state)
+            self.assertTrue(any(row["subject"] == "scope" and qid in row["question_ids"]
+                                for row in book["checks"]))
+            scene = json.loads((self.root / "scenes" / scenes[bid] / "scene.json").read_text())
+            self.assertTrue(any(qid in d.get("question_ids", []) for d in scene["details"]))
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*.json")})
+
+    def test_subplot_follows_the_planned_reading_order_and_rejoins_the_story(self):
+        book = json.loads(self.story.read_text())
+        arc = book["structure"]
+        arc["telling"].extend([
+            {"id": "b06", "form": "summary", "point_ids": [], "job": "Lee looks for a stand."},
+            {"id": "b07", "form": "summary", "point_ids": [], "job": "Only one fits."},
+        ])
+        arc["planned_order"] = ["b01", "b02", "b06", "b07", "b03", "b04", "b05"]
+        line = {"id": "stand", "question": "Can Lee find a usable stand?",
+                "passage_ids": ["b06", "b07"], "return_at": "b03",
+                "effect": "Jo has a new way to raise the back row."}
+        scope = arc["scope"] = {"scale": "long", "focus": "How did the display work?",
+                                "basis": "Additional reporting on Lee.", "subplots": [line]}
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+        order = arc.pop("planned_order")
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+        arc["planned_order"] = order
+        for patch in [{"return_at": "b07"}, {"return_at": "missing"}, {"effect": ""},
+                      {"question_ids": ["unknown"]}, {"passage_ids": []},
+                      {"passage_ids": ["b07", "b06"]}, {"passage_ids": ["b06", "b06"]},
+                      {"passage_ids": ["missing"]}, {"passage_ids": [[]]}]:
+            with self.subTest(patch=patch):
+                scope["subplots"] = [dict(line, **patch)]
+                self.story.write_text(json.dumps(book))
+                self.run_check(valid=False)
+        scope["subplots"] = [line, line]
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+        scope["subplots"] = [line]
+        for bid, how in [("b03", "hold"), ("b06", "candidate")]:
+            scope["choices"] = {bid: {"treatment": how, "reason": "Check again."}}
+            self.story.write_text(json.dumps(book))
+            self.run_check(valid=False)
+
     def test_bad_revisions_ids_sources_and_links(self):
         for path, keys, value in [
             (self.story, ["reporting"], []),
@@ -238,6 +323,17 @@ class StoryMapTests(unittest.TestCase):
             (self.story, ["structure", "telling", 0, "point_ids"], ["missing"]),
             (self.story, ["structure", "telling", 0, "scene_id"], "../other"),
             (self.story, ["structure", "planned_order"], ["b01", "b01"]),
+            (self.story, ["structure", "scope"], None),
+            (self.story, ["structure", "scope", "scale"], "unknown"),
+            (self.story, ["structure", "scope", "target_words"], True),
+            (self.story, ["structure", "scope", "target_words"], 0),
+            (self.story, ["structure", "scope", "focus"], " "),
+            (self.story, ["structure", "scope", "question_ids"], ["missing"]),
+            (self.story, ["structure", "scope", "choices"], {"missing": {"treatment": "hold", "reason": "Later"}}),
+            (self.story, ["structure", "scope", "choices", "b02", "treatment"], "scene"),
+            (self.story, ["structure", "scope", "choices", "b02", "treatment"], "hold"),
+            (self.story, ["structure", "scope", "choices", "b02", "words"], -2),
+            (self.story, ["structure", "scope", "choices", "b03", "question_ids"], ["missing"]),
             (self.scene, ["scene_id"], "s03"),
             (self.scene, ["piece_id"], "rollback"),
             (self.scene, ["details", 0, "source"], "missing ¶3"),

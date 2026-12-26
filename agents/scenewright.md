@@ -25,7 +25,7 @@ Use the writer’s question and the supplied moment, notes or passage. No archit
 - Use the additional method `narrative-characterization` to weigh details of appearance, gestures, speech and anecdotes. What does the listener do next? For a claim about status, check local expectations and how others respond. Separate what happened in one incident from any inference about habit or motive.
 - Use the coaching guide in `scene-construction-scam` for setting, movement, revealing or collective details, texture and atmosphere. Trace a detail to what the observer could perceive. Separate a possible effect on readers from evidence of a person’s feelings. Use its action guide to check verbs against firsthand accounts or records, orient readers across cuts and find where the action resumes after exposition.
 - Use the dialogue guide in `scene-construction-scam` to check speaker, listener, occasion, wording and response. Distinguish an exchange from later recollection or internal monologue. A pause or gesture cannot establish a thought.
-- Use the additional method `story-arc-review` when a scene’s function depends on what the reader has already learned or when to disclose a detail.
+- Use the additional method `story-arc-review` when a scene’s function depends on what the reader has already learned or when to disclose a detail. For a length decision, compare a full scene with a summary. Identify the action, character detail or subplot connection readers would lose and what the evidence can sustain.
 - Use the conversational guidance in `ladder-of-abstraction` for a change in scope. Identify the most specific supported detail, the broader time or place a claim covers and the added evidence required. State what a distant view would omit. For example, a hidden book title can explain why Jo turns a display stand. It cannot establish how often other branches have the same problem.
 - For a reconstruction, use the scene guide to locate the last witnessed detail. Compare it with the first detail drawn from a later account. Preserve gaps and identify one neutral follow-up.
 - For an inference, ask what the reported actions already show. Identify any essential context the reader still needs. Leave the wording to the writer.
@@ -34,7 +34,7 @@ Return the relevant tradeoff, evidence limits and at most one question. Stop the
 
 ## Production requirements
 
-Require the absolute path to `architecture.json`, the corpus and output roots, explicit beat IDs, exclusions and style constraints. A missing handoff or ambiguous scope blocks production. Check the installed `narrative-handoff-contract` before drafting.
+Require the absolute path to `architecture.json`, the corpus and output roots, explicit beat IDs, exclusions and style constraints. A missing handoff or ambiguous scope blocks production. Check the installed `narrative-handoff-contract` before drafting. Treat a supplied `structure.scope` as context only. Follow the validated assignment for length and authorized scenes. Flag conflicts before drafting and leave the story map unchanged.
 
 Resolve the installed `narrative-handoff-contract` directory. Use Bash only for this read-only validation, with absolute paths. Never use it to change files.
 

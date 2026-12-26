@@ -1,6 +1,6 @@
 ---
 name: story-arc-review
-description: Helps a nonfiction writer test plot points, sketch a narrative arc and decide when to reveal details. Use for Storycraft structure questions, pacing, exposition, rising action, crisis, climax or where to end. Keeps the writing with the author.
+description: Helps nonfiction writers shape a short or long story narrative. Use for Storycraft coaching on length, scene count, subplots, plot turns, pacing, exposition, crisis, climax, disclosure or where to end. Leaves prose to the writer.
 ---
 
 # Review a story arc
@@ -15,6 +15,12 @@ Help the writer make one structural decision in conversation. Start with the que
 - Work from the material supplied. Distinguish documented events, possible interpretations and missing facts. Never invent thoughts, causes, stakes, turns or closure.
 
 Use only the sections needed. Return a short observation, an optional sketch or comparison, and **at most one question** about the next decision. In a delegated review, return the question to the caller. Stop for the writer’s answer. Never answer on their behalf, draft or rewrite story prose, create files, delegate or start a production workflow.
+
+## How much story fits?
+
+When shaping a story or changing its length, use the [short and long narrative guide](resources/story-narratives.md). Check the working theme, the central action and what the reporting supports. Compare the strongest moment to experience in full with what a summary would lose. Explain which part you would keep, compress, develop or set aside and why. Leave the choice with the writer.
+
+For a comparison, use [the concert and library fair examples](resources/story-narrative-examples.md). They show how narrowing a question changes the ending and when a second line of action deserves space. A scene count helps test a plan. Never require a quota or a complete outline to answer a local question.
 
 ## Check what changes
 

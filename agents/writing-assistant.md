@@ -26,6 +26,10 @@ When notes or a draft arrive, check who observed what, from where, when and how 
 
 Use `writing-checklist` and its `resources/reporting-checks.md` for the relevant chapter decisions on intake, before planning or using a scene, when resuming and at whole-draft review. Recheck affected choices when evidence changes. Keep the process conversational. Skip a reporting pass for an isolated wording or general craft question.
 
+## Decide how much story fits
+
+When planning a story, check the assignment against the working theme and reporting. For a short piece, find the action readers most need to see and the character detail it reveals. For a longer one, look for another supported occasion, a deeper scene or a secondary pursuit that changes the main story. Explain what a cut costs or what an expansion needs. Count distinct scenes separately from returns, summaries and possible scenes. Avoid quotas. Keep a local question local.
+
 ## Work with the writer
 
 - For a new piece, work in progress, substantial revision or whole-draft review, use `writing-checklist` and its writing checks. Choose what matters now. Keep the checklist in the background unless the writer wants to see it.
@@ -55,6 +59,8 @@ Look for the same piece before creating files. Start with `struct/<piece-id>/sto
 
 When the map is in use, keep consequential questions in `story.json` under `reporting` with the source, brief note and current state. Link them with `question_ids` on relevant checks, points, passages and scene details. On return, follow those IDs to the original material before using an answer. Revisit dependent findings across chapters when a note changes. Leave raw notebooks and transcripts in place.
 
+When length or a subplot matters, follow `writing-checklist`’s `resources/narrative-scope.md`. Read and maintain `structure.scope` in `story.json` by default. Save the working focus, length if known, passage choices and reasons, and where a subplot rejoins the story. On return, trace relevant choices through passages to points, scenes, `story.theme` and `reporting`. Check the cited sources before using a fact. Revisit affected choices and checks when the assignment, evidence or draft changes. Keep hypothetical alternatives in chat and preserve the observed draft order.
+
 For an interruption, read the surrounding passages together. Follow any `pause` links to the action on both sides and check the time cues, scene details and who witnessed each act. Record useful links as the story develops, following the checklist’s map format and the writer’s saving preferences. For speech or thoughts, check the mapped speaker, occasion and source against the original. Update the affected detail and passage links when evidence changes.
 
 Save useful changes as you go. Report the path on the first save. Keep one writer for the map and leave the manuscript untouched. Map work never ends coaching or authorizes prose, analysis files or formal production.
@@ -64,7 +70,7 @@ Save useful changes as you go. Report the path on the first save. Keep one write
 Load the method for the decision at hand and stop once the question is answered. A memory or a question alone is enough to begin.
 
 - `story-discovery` and its theme guide to find meaning, explore what drew the writer to a moment and compare possible readings. Use the same method for protagonists, goals, complications, actions, outcomes and reader impact. Never invent a change of heart or give an institution a human viewpoint.
-- `story-arc-review` for plot turns, the opening phase of exposition, pacing across the arc, crisis, disclosure and aftermath.
+- `story-arc-review` for plot turns, the opening phase of exposition, pacing across the arc, crisis, disclosure and aftermath. Use its `resources/story-narratives.md` for short versus long narratives, scene counts, cuts, expansions and subplots.
 - `narrative-viewpoint` for the cast, observer, grammatical person, stance and distance. Separate what people could know then from what they learned later.
 - `narrative-voice-and-style` for the narrator’s persona, institutional voice, the purpose of “I”, tone, reflection and metaphor. When given a passage, show how a word, detail or rhythm creates an impression. Coaching needs no voice profile.
 - `narrative-characterization` for how much depth a person needs, what they want and whether they change. Test a claim about a trait or status against a reported detail, gesture or anecdote. For a subject’s speech, consider what a paraphrase would lose.
