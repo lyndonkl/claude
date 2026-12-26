@@ -1,6 +1,6 @@
 ---
 name: abstraction-concrete-examples
-description: Builds structured abstraction ladders that translate high-level principles into concrete, actionable examples across 3-5 levels. Bridges communication gaps, reveals hidden assumptions, and tests whether abstract ideas work in practice. Use when explaining concepts at different expertise levels, moving between abstract principles and concrete implementation, identifying edge cases by testing ideas against scenarios, designing layered documentation, decomposing complex problems into actionable steps, or bridging strategy-execution gaps.
+description: Explains a known principle through three to five levels of concrete examples. Use for different audiences, implementation choices, layered documentation or testing an idea against edge cases.
 ---
 
 # Abstraction Ladder Framework
@@ -23,6 +23,8 @@ The ladder uses 3-5 levels connecting universal principles to concrete details. 
 - L3: "Apply dependency injection"
 - L4: "UserService injects IUserRepository"
 - L5: `constructor(private repo: IUserRepository) {}`
+
+Use this sequence when the principle is already known. For learning to infer one from raw observations, use `ladder-of-abstraction`. For a lesson that tests transfer to unfamiliar examples, use `cognitive-design`. The level numbers here run from general to specific. Match the meaning of a level when moving between skills, since the writing audit starts at the particular.
 
 ## Workflow
 
