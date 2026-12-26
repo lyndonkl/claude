@@ -2,7 +2,7 @@
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
 a passage or the current draft. The assistant applies whichever of the
-[19 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+[20 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
 Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
 the basis for each finding.
 
@@ -139,7 +139,7 @@ Try a correction next. The program says the doors open at ten, but
 a sign says 10:15. The assistant should keep the original clock reading,
 flag the disagreement and recheck the deadline before relying on it.
 The [chapter guide](../skills/writing-checklist/resources/reporting-checks.md)
-shows what the assistant revisits across chapters 1–11. Say “no map” for
+shows what the assistant revisits across chapters 1–12. Say “no map” for
 the same conversation without reading or writing a map.
 
 ## Short and long stories in either app
@@ -161,6 +161,28 @@ compare different endings, character depth and scene counts. The numbers
 are estimates. With maps enabled, the [working plan](../skills/writing-checklist/resources/narrative-scope.md)
 lives under `structure.scope` in the same `story.json`. Both apps can use it
 to recheck cuts, sources and open questions as the draft changes.
+
+## Explanatory narratives in either app
+
+Use `writing-assistant` for both forms. Try “Coaching only. Jo got the
+book before the club met. Should I follow Jo’s deadline or explain how
+a library transfer works?”
+
+The [worked examples](../skills/story-discovery/resources/explanatory-examples.md)
+show how one outcome can support either purpose. In the explanatory
+version, the writer follows copy C17. A sorting slip tells staff where
+to send it. The next scene shows why readers still need to understand
+what makes it ready. Ask “What should I check before moving to Cedar?”
+Expect a practical reporting suggestion about the two records, the change
+of observer or the local rule.
+
+The [transfer map](../skills/writing-checklist/resources/examples/struct/transfer/story.json)
+keeps Jo’s outcome and the reader’s question separate. Both apps use
+[`structure.explanation`, pauses and handoffs](../skills/writing-checklist/resources/explanatory-map.md)
+in the existing map. On a return, try “The receiving log now says C71.
+What can I still say?” The assistant should question the link between
+copies, keep the observed actions and revisit only the affected claims.
+Say “review only” to leave files unchanged or “no map” to skip map access.
 
 ## Action and exposition in either app
 
