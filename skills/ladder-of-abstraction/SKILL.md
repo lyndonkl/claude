@@ -1,17 +1,48 @@
 ---
 name: ladder-of-abstraction
-description: Audits a draft or outline for movement between specific events, explanations, patterns and meaning. Use when a passage feels abstract or dense, an ending overstates the evidence, or the writer wants to connect one experience to a broader claim across space and time.
+description: Helps people infer a pattern from cases, challenge an analogy and test what a generalization leaves out. Use for abstraction practice, trade-offs, surprising observations or a draft that needs to move between concrete experience and wider claims.
 ---
 
 # Ladder of abstraction
+
+Help someone find a useful relationship in particular cases and check it against another observation. Keep the cases, the explanation and the test distinguishable. The user may be learning to do this, asking for analysis or working on prose.
+
+## Choose the task
+
+- **Practice.** Start with the supplied material or offer one [unlabeled exercise](resources/practice/cases.md). Ask one question about a concrete difference and wait. Withhold the pattern, the method name and the answer until the learner tries or asks for help. Use [practice and feedback](resources/practice/coaching.md) for hints, a challenge or a longer plan. Open the [worked cases](resources/practice/debriefs.md) after an attempt or on request.
+- **Analyze or explain.** Answer directly. If the user already has a hypothesis, test it first. Choose one method below. Use another only when it resolves a remaining uncertainty. For examples, distinguish invented teaching cases from the user’s evidence.
+- **Write or review.** Use the writing guidance below. Keep practice optional. A question about a paragraph needs no exercise.
+
+## Find the next useful comparison
+
+Read only the linked guide that fits the question. Each gives an example and a check. Keep technical names out of an unassisted first attempt.
+
+| What the user brings | Method |
+|---|---|
+| Two close cases with different results | [Contrastive pairing](resources/methods/contrast.md) |
+| Different settings that seem to repeat a relationship | [Invariance hunting](resources/methods/invariant.md) |
+| A choice that improves one outcome and costs another | [Trade-off analysis](resources/methods/tradeoff.md) |
+| A break that exposes a hidden assumption | [Inversion](resources/methods/inversion.md) |
+| A result that surprises them | [Abduction and rival explanations](resources/methods/abduction.md) |
+| More effort with little change in output | [Constraint and bottleneck tracing](resources/methods/constraint.md) |
+| A response that changes the next round | [Causal loops and delays](resources/methods/feedback.md) |
+| A summary, parameter or model that leaves something out | [Four ways to examine an abstraction](resources/checks/omissions.md) |
+| A general rule, metric or group claim that may fail | [Check the limits](resources/checks/limits.md) |
+| A possible analogy or decision in another domain | [Map the roles and test the transfer](resources/checks/transfer.md) |
+
+## Return to the record
+
+Keep a pointer to each fact, including its time, unit, scope and source when known. Identify what was held constant, what changed and what the proposed rule leaves out. Restore the original names. Does the rule predict a specific observation in the next case? Look for an exception that would change the answer. An analogy suggests a question to test in the target setting.
+
+For a completed analysis, give the strongest supported relationship in plain language, one concrete example, its limit and the next discriminating observation. If the evidence permits two explanations, identify the disagreement. For practice, give only the next prompt until the learner is ready to compare answers. Work in chat. Use supplied or authorized material. The linked readings explain the methods and require no live lookup.
+
+## Writing and scope
 
 Jack Hart [describes how a writer can move between experience and explanation](https://niemanstoryboard.org/2011/10/20/jack-hart-storycraft-narrative-nonfiction-interview/). At the bottom, readers can follow what happened to someone at a particular place and time. As the account includes more people, places or years, it leaves out individual differences. Readers gain context and, with enough evidence, can see a pattern they could never observe in one scene.
 
 Choose the scope deliberately. A wide photograph can show one very particular valley on one day. A close observation of one resident cannot establish what usually happens there. Evidence determines how far the claim can extend.
 
-**For a craft question or coaching request**, explain the relevant move in chat. If useful, compare one possible change of scope with staying close to the event. Identify what the reader gains, what disappears and what evidence is missing. Ask at most one question and wait. Use the [library example](resources/space-and-time.md) if helpful. Leave the writing to the author. Do not start the audit or create files for this conversation.
-
-**For a full audit**, use the draft or beat outline, its source material, and the intended audience. Obtain missing inputs or identify the parts you cannot assess. An audit alone does not authorize editing the writer's files.
+**For a writing question or story coaching**, explain the relevant move in chat. If useful, compare one possible change of scope with staying close to the event. Identify what the reader gains, what disappears and what evidence is missing. Ask at most one question and wait. Use the [library example](resources/space-and-time.md) if helpful. Leave the writing to the author. Do not start the audit or create files for this conversation.
 
 ## The four rungs
 
@@ -30,53 +61,6 @@ To **descend**, choose a detail readers have already encountered. What could the
 
 ## Full audit
 
-### 1. Establish the highest supported rung
-
-Before reviewing the draft, state the strongest claim the sources support in a sentence and list the evidence. Record the ceiling for each section. A traced mechanism in one case can support R2. R3 requires comparison and a search for exceptions. R4 also needs documented consequences. If all you have is an observation, keep it at R1 and record the missing evidence. Give independent findings separate sections unless the record establishes a shared mechanism. See the [decision table and counterexamples](resources/top-rung-discipline.md).
-
-### 2. Map the passage
-
-Assign each paragraph or planned beat one dominant rung. Explain difficult classifications. Record the paragraph number, rung, brief subject and source pointer. For every R3 or R4 claim, identify the R1 evidence behind it, including evidence that limits the claim. Use the [tagging examples](resources/rung-tagging.md) for edge cases.
-
-For a system, start with a dated measurement, artifact or action. Attribute intent only to documented decision makers. At R2, describe the mechanism, selection pressure or observed response. Check that edits preserve the responsible actor. Use `systemic-protagonist` for detailed agency checks.
-
-### 3. Report all violations before revising
-
-| Rule | Violation | Repair |
-|---|---|---|
-| 1 | STALLED RUN · More than two consecutive R2 or R3 paragraphs in any combination | Use a sourced instance or merge explanations. |
-| 2 | UNGROUNDED ASCENT · An R3/R4 sequence starts without an R1 in the preceding two beats | Move a supporting particular earlier. |
-| 3 | MIDDLE-RUNG TRAP · No R1 within two paragraphs on either side of an R2 | Find an example of that mechanism in the sources. |
-| 4 | ALTITUDE JUMP · Direct move from R1 to R4 | Explain the mechanism or comparison that connects them. |
-| 5 | FLOATING OPENER · The piece opens above R1, or a section exceeds its declared ceiling | Open with an observation and restrict each section to what its evidence supports. |
-| 6 | MISSING A-FRAME · The close fails to return to a known R1 | Return to a particular the reader can now interpret differently. |
-
-List rule numbers and paragraph ranges. Separately count R2 sentences and divide by all sentences in the passage. Flag a share above roughly 40%. If more than half of the paragraphs change rung from their predecessor, check whether repeated changes interrupt an idea. Group related material, then repeat the checks. State any project adjustments to these defaults.
-
-### 4. Repair missing connections
-
-For each rule 3 violation, find a particular in the record and place it beside the explanation. If the most vivid example is atypical, say how unusual it is in the text or choose another. A new synonym cannot supply missing evidence.
-
-When the record lacks an example, log the mechanism, the artifact needed and where you looked. Retain only supported summary. Never invent or combine cases. Report gaps to the caller. At three gaps in one section, stop repairing that section and identify the missing material. Escalate structural problems separately.
-
-### 5. Test meaning and check the close
-
-For every R4, record a credible opposing sentence and assess both against the same evidence. Remove the claim if the opposite is equally or better supported. Remove generic claims that would fit any piece on this subject or narrow them to a supported R3. Return to a previously established R1 detail in the close. See [worked endings](resources/top-rung-discipline.md#the-a-frame-close).
-
-### 6. Check clarity and meaning
-
-First diagnose each unclear passage for the audience. Record the class and check each change against the original meaning.
-
-- **(a) Long sentence with concrete content.** Split it without breaking a causal or qualifying connection.
-- **(b) Dense abstract nouns.** Find a particular in the material. If this class predominates, check for gaps before further line editing.
-- **(c) Necessary technical term.** Keep the precise term and define it with a concrete clause on first use.
-
-Report the count per class. Undo any clarity edit that alters the claim, scope, precision, uncertainty or attribution. Remove audit labels and explanations of the structure from reader-facing prose.
-
-## Return the audit
-
-Return the supported ceiling and evidence, the rung map, violations with ranges, both measures from step 3, counter-sentences, clarity checks, gaps and escalations. Label repairs by type. When revision is requested, include the revised passages. For review only, describe the proposed moves and leave wording to the author.
-
-Apply the [audit rubric](resources/evaluators/rubric_ladder_of_abstraction.json) to a full audit. The minimum average is 3.5. Record any unassessed criteria.
+For a requested audit, use the draft or beat outline, its sources and intended audience. Identify any missing inputs. Follow the [six audit steps and return format](resources/audit.md). Use the [ceiling and closing examples](resources/top-rung-discipline.md), [rung tags](resources/rung-tagging.md) and [audit rubric](resources/evaluators/rubric_ladder_of_abstraction.json) as directed. An audit alone does not authorize file edits.
 
 Related methods include `writing-structure-planner` for arrangement, `hedge-detector` for uncertainty and `abstraction-concrete-examples` for designing a new explanation.
