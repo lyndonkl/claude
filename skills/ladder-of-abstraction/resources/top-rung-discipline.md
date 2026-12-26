@@ -20,7 +20,7 @@ For each R4, record the strongest credible contrary statement in comparable lang
 
 | Proposed meaning | Alternative to test | Decision |
 |---|---|---|
-| Freight operators could rely on the detour to move their usual volumes. | The detour had capacity for only a fraction of normal freight. | In the [Chehalis example](space-and-time.md), the transport agency's estimate supports the second interpretation. |
+| Turning the display let visitors borrow more books. | Staff could read more titles, but borrowing could have stayed the same. | The [library records](space-and-time.md) establish visibility and staff time. They include no borrowing counts. Leave the effect on borrowing open. |
 | A manager's control of approvals cost the company a year. | Another delay would have prevented expansion anyway. | Check delegation records, project schedules and financing dates. Signatures alone cannot resolve this. |
 | Faster access became necessary to trade profitably. | Slower firms continued to earn profits. | Examine returns net of costs across firms, including those that left the venue. Narrow the claim to the groups and period studied. |
 
