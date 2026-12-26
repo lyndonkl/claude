@@ -1,6 +1,6 @@
 # Using the agents in Codex
 
-The 85 roles in `agents/` have native counterparts in `.codex/agents/`, with the
+The 86 roles in `agents/` have native counterparts in `.codex/agents/`, with the
 same names and skill dependencies. Claude keeps its Markdown definitions; Codex
 uses standalone TOML files with `name`, `description`, and
 `developer_instructions`. These are custom subagents, separate from repository
@@ -9,9 +9,9 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 ## Installation
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
-agents. In an isolated project, CLI `0.177.4` listed all 85 roles in its agent
-selector and all 276 enabled library skills through `skills/list`. This checks
-discovery only. Earlier clients may work.
+agents. An isolated discovery check with CLI `0.179.0` and an expanded
+temporary skill catalog budget found 86 roles and 276 skills in the prompt.
+This check covers discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
 `.codex/agents/`. To use them across projects, run these commands **from this
@@ -28,6 +28,12 @@ their TOML files instead of the wildcard. For another project, copy them into
 that project's `.codex/agents/` instead. Keep worker roles needed by any selected
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
+
+For abstraction practice, copy [`abstraction-coach.toml`](../.codex/agents/abstraction-coach.toml)
+and enable `ladder-of-abstraction` and `cognitive-design` with their resources.
+Try “Use `abstraction-coach` to help me compare two records. Give me a hint
+and wait for my guess.” If a delegated exchange pauses, pass the same case
+and your answer back through the main chat. No personal settings change is needed.
 
 For writing, copy or refresh `writing-assistant.toml` and enable the matching
 shared skills, including `writing-checklist`, `narrative-characterization` and

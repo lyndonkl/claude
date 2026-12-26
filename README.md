@@ -1,10 +1,10 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-276-blue) ![Agents](https://img.shields.io/badge/agents-85-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-276-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **276 skills** and **85 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **276 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
 
-The same 85 roles also have native **Codex** definitions in `.codex/agents/`.
+The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
 for project/personal setup, conversational use, delegation, and runtime differences.
 
@@ -40,7 +40,8 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Develop an idea, explore a true story or check a draft | [`writing-assistant`](agents/writing-assistant.md) with the [writing checklist](skills/writing-checklist/resources/checklist.md) |
 | Produce a validated nonfiction plan or draft scenes from that plan | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md) |
 | Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
-| Design a dashboard, viz, or UI grounded in cognition | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
+| Practice finding a pattern or testing an analogy from unfamiliar material | [`abstraction-coach`](agents/abstraction-coach.md) |
+| Design a dashboard, visualization or interface | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
 | Design equivariant / symmetry-aware neural networks | [`geometric-deep-learning-architect`](agents/geometric-deep-learning-architect.md) |
 | Build geometric intuition for ML math (attention, PCA, eigenvectors, high-dim spaces) | [`math-intuition-coach`](agents/math-intuition-coach.md) |
@@ -59,6 +60,7 @@ flowchart LR
     D -->|Value / analyze a company| CA[valuation-orchestrator<br/>+ 14 finance specialists]
     D -->|Analyze a product| PS[product-strategist]
     D -->|Explore a story or review a draft| WA[writing-assistant]
+    D -->|Discover a pattern| AC[abstraction-coach]
     D -->|Scientific writing| SW[scientific-writing-editor]
     D -->|Formal nonfiction plan and scenes| NA[narrative-architect<br/>scenewright]
     D -->|Forecast / decide| SF[superforecaster]
@@ -74,7 +76,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(276 skills)]
+    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(276 skills)]
     SK --> S
 ```
 
@@ -89,6 +91,7 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | Agent | Domain |
 |---|---|
 | [**writing-assistant**](agents/writing-assistant.md) | Bring an idea, notes or a draft. Ask for “coaching only” to keep the writing yours. The assistant tracks decisions and flags gaps. |
+| [**abstraction-coach**](agents/abstraction-coach.md) | Compare observations, propose your own explanation and find a case that might change your mind. |
 | [**scientific-writing-editor**](agents/scientific-writing-editor.md) | Manuscripts, grants, letters, reviewer responses, career docs |
 | [**narrative-architect**](agents/narrative-architect.md) | Validates a formal nonfiction plan against the reporting. Also available for a second opinion. |
 | [**scenewright**](agents/scenewright.md) | Checks the plan and sources before drafting authorized scenes. Also available for a second opinion. |
@@ -337,7 +340,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 *Scenes and sentences*
 
 - **[scene-construction-scam](skills/scene-construction-scam/SKILL.md)** helps you choose and report a scene. Compare [worked examples](skills/scene-construction-scam/resources/scene-examples.md) of setting, texture and atmosphere. See [how to pause for background and return to the action](skills/scene-construction-scam/resources/action-examples.md). Compare [dialogue with remembered speech and internal monologue](skills/scene-construction-scam/resources/dialogue-examples.md). The production workflow checks what you can reconstruct from sources.
-- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** connects a particular experience to patterns across time, place and groups. [Follow a library display across branches and weeks](skills/ladder-of-abstraction/resources/space-and-time.md) and see where wider claims need new evidence.
+- **[ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md)** helps you infer patterns from observations, check a transfer to another field and move between a concrete scene and a wider claim. Includes practice cases and a separate draft audit.
 - **[prose-force-and-rhythm](skills/prose-force-and-rhythm/SKILL.md)** checks sentence choices while preserving uncertainty and attribution.
 - **[reader-first-prose](skills/reader-first-prose/SKILL.md)** identifies what needs explaining and where an image helps the reader understand a fact.
 - **[term-interrogation](skills/term-interrogation/SKILL.md)** asks what key terms mean in the document and where their meaning changes.
@@ -373,7 +376,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 ### Design & information architecture
 
 - **[information-architecture](skills/information-architecture/SKILL.md)** — Organize content via card sort, taxonomy, and tree testing.
-- **[cognitive-design](skills/cognitive-design/SKILL.md)** — Ground design decisions in perception, memory, and Gestalt.
+- **[cognitive-design](skills/cognitive-design/SKILL.md)** applies perception, attention and memory to interfaces and lessons, including how to [teach a pattern through contrasting cases](skills/cognitive-design/resources/teaching-abstraction.md).
 - **[design-evaluation-audit](skills/design-evaluation-audit/SKILL.md)** — Audit existing designs against cognitive-alignment checklists.
 - **[cognitive-fallacies-guard](skills/cognitive-fallacies-guard/SKILL.md)** — Detect chartjunk, misleading axes, and bias in visualizations.
 - **[visual-storytelling-design](skills/visual-storytelling-design/SKILL.md)** — Turn data into narrative via annotation and scrollytelling.
@@ -686,7 +689,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 276 skills and 85 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 276 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
@@ -727,6 +730,10 @@ These commands copy supporting resources with each skill and replace files with 
 The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
+
+For practice in either app, try “Use `abstraction-coach`. Give me a puzzle from the [print room](skills/ladder-of-abstraction/resources/practice/cases.md). Ask one question and let me figure out the pattern.” Bring your own records if you prefer. After a first guess, try “What else could explain those same facts?” or “Give me a case from another field.” Ask for a worked answer whenever you want one. Leave the exchange in the main chat when a delegated agent needs your reply.
+
+Use [the ladder skill](skills/ladder-of-abstraction/SKILL.md) directly for analysis. For a lesson or visual comparison, use [cognitive design](skills/cognitive-design/SKILL.md).
 
 For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [21 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–13 of *Storycraft*. Only the relevant checks apply.
 
