@@ -10,6 +10,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `reporting` | Which detail would change the story if the writer misunderstood it? What could check it? | `story-discovery`, `scene-construction-scam` |
 | `purpose` | Imagine a newcomer reading the first paragraph. Which term or assumption would they need help with first? | `reader-first-prose` |
 | `form` | Compare what the notes can show with what the proposed form promises. A technical explainer can follow a question through a worked example without a protagonist. | `narrative-form-triage` |
+| `presentation` | Would the moment work as a vignette? What does the return add in a bookend? In a personal essay, column or first-person issue essay, what can this narrator support? What could film or audio actually convey? | `story-discovery`, `narrative-viewpoint`, `narrative-voice-and-style`, `scene-construction-scam` |
 | `explanation` | What would you still want to understand if you already knew the ending? Find the action that raises that question and the next action that makes the answer visible. | `story-discovery`, `scene-construction-scam` |
 | `story` | Find the choice that changed someone’s options. What got in the way? Did anyone want a different outcome? If an institution acted, identify the decision maker and who felt the effects. | `story-discovery`, `narrative-opposition-web`, `systemic-protagonist` |
 | `structure` | Try moving one section. What would readers understand sooner, and what would they lose? | `writing-structure-planner`, `mcphee-structure-derivation` |
@@ -34,6 +35,8 @@ The last column points to more detailed guidance. Consult only the relevant meth
 **When to disclose involvement.** A writer approved a decision they are reporting on and wonders whether to use “I.” Readers need to know the writer’s role even in a third-person account. Ask “Where might a reader first mistake you for an outside observer?”
 
 ## Structure and scene questions
+
+Use the [chapter configuration](story-model.json) to locate the applicable check for one entity. Follow the [story model](story-model.md) for inheritance and local changes. In `story-discovery`, use the other narratives guide to compare two plausible choices. The formal assessment applies only to requested production work.
 
 **Theme.** Use the theme guide in `story-discovery` when planning a story or when new reporting changes its meaning. Ask what the writer sees in the material before suggesting a shift in focus. If the writer supplies a statement, test its consequences directly. A private theme can guide a story in any grammatical person. For a factual argument, identify the thesis the reader can assess.
 

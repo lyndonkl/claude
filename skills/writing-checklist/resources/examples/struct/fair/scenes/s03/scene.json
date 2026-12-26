@@ -7,6 +7,7 @@
   "status": "active",
   "setting": "Library fair, before opening.",
   "entry": "The clock reads 9:59 a.m.",
+  "plot": {"focus": "Can the last adjustment uncover the titles?", "turn_detail_id": "d02"},
   "exit": "All six titles are visible from the aisle.",
   "overrides": {
     "viewpoint": "Writer observing from the aisle",
@@ -26,6 +27,7 @@
     {
       "id": "d02",
       "observation": "Jo turns the stand.",
+      "action": {"character_ids": ["jo"], "point_ids": ["p06"]},
       "source": "notes D"
     },
     {

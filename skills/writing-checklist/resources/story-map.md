@@ -60,6 +60,10 @@ In the [fair map](examples/struct/fair/story.json), `q01` links the [strip in th
 
 In the [library map](examples/struct/library/story.json), `q01` identifies when a [recorded reply](examples/struct/library/scenes/s01/scene.json) was spoken. The answer affects how `b01` presents the dialogue and what the theme check can claim. The interview captures a challenge to an expectation. It leaves open whether the listener changed his mind.
 
+## Levels and local choices
+
+Use the [story model](story-model.md) for `structure.narrative`, `structure.bookends`, optional passage placement, the local `plot` and `narrative`, and links from actions to characters and plot points. The [repair map](examples/struct/repair/story.json) shows how one scene can be visited twice without an arc turn. These additions are optional. Existing v1 files need no conversion.
+
 ## What happened and when readers learn it
 
 The `structure` object lives in `story.json`. Start with empty arrays for `points` and `telling` and an empty object for `scenes` if needed.

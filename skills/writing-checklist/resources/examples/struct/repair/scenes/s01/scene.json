@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "piece_id": "repair",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s01",
+  "status": "active",
+  "narrative": {"form": "vignette", "basis": "One quiet encounter can carry both ends of the column."},
+  "setting": "Community room, afternoon repair table.",
+  "entry": "A button hangs by one thread.",
+  "plot": {"focus": "Will the fastening hold?", "turn_detail_id": "d03"},
+  "exit": "The button stays in the loop.",
+  "overrides": {},
+  "characters": {"ren": "Secures the button.", "visitor": "Tests the loop."},
+  "details": [
+    {"id": "d01", "observation": "Ren turns over the loose button.", "source": "notes A", "action": {"character_ids": ["ren"]}},
+    {"id": "d02", "observation": "Ren threads a needle and secures the button.", "source": "notes B", "action": {"character_ids": ["ren"]}},
+    {"id": "d03", "observation": "The visitor fastens the loop. The button holds.", "source": "notes B", "action": {"character_ids": ["visitor"]}, "question_ids": ["q01"]}
+  ],
+  "sequence": ["d01", "d02", "d03"]
+}

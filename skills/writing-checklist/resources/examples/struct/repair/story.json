@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "piece_id": "repair",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "title": "One button at the repair table",
+  "basis": "An invented outline for a local column. The writer watched the repair. The frame is a proposed reading of that one occasion.",
+  "sources": {
+    "notes": {"title": "Practice notes", "locator": "Entries A and B at the repair table", "access": "Writer beside the table"},
+    "sign": {"title": "Practice sign", "locator": "The posted list of repairs that afternoon"},
+    "still": {"title": "Practice photograph", "locator": "The table that afternoon", "access": "One frame, no audio or sequence"},
+    "talk": {"title": "Practice interview", "locator": "Ren’s interview the next day", "access": "Retrospective account"}
+  },
+  "story": {
+    "theme": {"statement": "Small repairs extend use.", "basis": "The button holds through the test.", "limit": "Use beyond that afternoon is unknown."},
+    "question": "What fits the promise of a small repair?"
+  },
+  "defaults": {"viewpoint": "Observer beside the table", "voice": "Curious neighbor"},
+  "characters": {
+    "ren": {"name": "Ren", "role": "Volunteer", "source": "notes A"},
+    "visitor": {"name": "Visitor", "role": "Person who brought the bag", "source": "notes B"}
+  },
+  "reporting": {
+    "q01": {"kind": "record", "source": "still", "note": "One still shows the table.", "question": "Is there sound from the actual repair?", "state": "unavailable", "finding": "No audio from that occasion. The later interview is separate."}
+  },
+  "structure": {
+    "narrative": {"series": "column", "frame": "bookend", "medium": "text", "basis": "A recurring look at shared tools. Return to the same repair after the posted rule."},
+    "bookends": {"opening": "b01", "return_at": "b03", "change": "The visitor tests exactly the fastening the table offers to mend."},
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [],
+    "climax_point": null,
+    "scenes": {"s01": "One loose button"},
+    "telling": [
+      {"id": "b01", "form": "scene", "scene_id": "s01", "point_ids": [], "detail_ids": ["d01"], "job": "Show the loose fastening.", "source": "notes A"},
+      {"id": "b02", "form": "explanation", "point_ids": [], "job": "The sign includes reattaching buttons and excludes replacing whole bags.", "source": "sign"},
+      {"id": "b03", "form": "scene", "scene_id": "s01", "point_ids": [], "detail_ids": ["d02", "d03"], "job": "Return to Ren and the visitor’s test.", "source": "notes B"}
+    ]
+  },
+  "decisions": [{"subject": "form", "state": "open", "basis": "Compare a framed column with a standalone vignette."}],
+  "checks": [{"subject": "presentation", "state": "checked", "basis": "Notes A and B and the sign", "finding": "The middle defines what the final test demonstrates. There is no evidence about long-term use."}]
+}
