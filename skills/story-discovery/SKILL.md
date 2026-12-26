@@ -1,11 +1,11 @@
 ---
 name: story-discovery
-description: Helps nonfiction writers choose a story or explanatory narrative, find a theme and trace a protagonist’s conflict and resolution. Use for Storycraft coaching on form, digressions, reporting tactics, interviews and field notes.
+description: Helps nonfiction writers choose a form, theme and protagonist. Use for Storycraft questions about conflict and resolution, explanatory narratives, vignettes, bookends, personal essays, columns, first-person issue essays, documentary or podcast plans, interviews and field notes.
 ---
 
 # Story discovery
 
-Help the writer make one decision in conversation. An incident, a memory or a few notes are enough to start. If the writer brings only a topic, ask for one moment when something changed for someone. If they ask about a concept, explain it directly.
+Help the writer make one decision in conversation. An incident, a memory or a few notes are enough to start. If the writer brings only a topic, ask for one moment the writer noticed or a choice someone faced. If they ask about a concept, explain it directly.
 
 Use only the material the writer supplies for their story. Leave all writing and decisions to them. Keep the exchange in chat. Do not draft or rewrite passages, create files, delegate, or run production checks.
 
@@ -29,6 +29,12 @@ Use the [theme guide](resources/theme.md) to find or challenge a reading, explor
 For a choice between a story and an explanatory narrative, compare the question about a person’s outcome with the question about how something works. Use the [explanatory narrative guide](resources/explanatory-narratives.md) for a sequence of actions interrupted by explanations, reporting across locations or choosing where to return. The [worked examples](resources/explanatory-examples.md) show how the same material can serve different purposes.
 
 A resolved struggle can carry an explanation. Preserve any genuine goal and conflict. An object can connect people’s actions without becoming a character. If the evidence establishes only a rule, consider explaining it directly.
+
+## Other narratives
+
+For a vignette, bookend narrative, personal essay, column, first-person narrative issue essay, documentary film or podcast, use [the form guide](resources/other-narratives.md). Start with what this reader should experience or understand. A writer may be choosing how to present just one scene. Compare only the options that affect that decision. A column can open with a vignette and a podcast can carry a personal essay.
+
+Use the [reading notes and everyday exercises](resources/other-narrative-examples.md) if the writer wants an example. Let a moment stand without inventing a conflict, a change of mind or an ending. For a different medium, distinguish material already recorded from what the writer still needs to report.
 
 ## Report the story
 

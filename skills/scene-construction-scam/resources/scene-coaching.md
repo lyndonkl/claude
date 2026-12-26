@@ -43,3 +43,9 @@ For a mixed scene, mark the last thing the observer witnessed and where reconstr
 **Scenic construction.** Try moving a scene before working on sentences. At entry, identify what readers already know. At exit, name what changed and which question takes them onward. Use summary to cross time or explanation to answer a question the action raises. Acknowledge gaps where they matter.
 
 Keep event order distinct from the order of disclosure. Revealing an old fact can change the reader’s understanding while the person’s options stay the same. Check what each person knew then and what links the events. Sequence alone cannot establish cause. Use `story-arc-review` if the choice changes the larger arc.
+
+## What did the recording capture?
+
+For a documentary, list what is visible, what is heard and the source for each. For a podcast, listen for who is speaking, the identifying cue and what the next sound establishes. If only a transcript is available, keep judgments about sound or timing open.
+
+Test one cut at a time. What connection would a viewer or listener infer between the two moments? Verify that relationship against the original occasions. A still of a repair table cannot show someone threading a needle. An interview recorded later can describe it. A demonstration needs its own date and clear identification. Leave missing material as a reporting question. Keep source and use restrictions attached to the relevant detail.

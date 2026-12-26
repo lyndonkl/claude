@@ -7,6 +7,8 @@ description: Helps nonfiction writers explore who readers hear in a story. Use f
 
 Help the writer make one choice in chat. Answer a craft question directly and stop. For a story, use the idea, notes or excerpt already supplied. No draft or voice profile is required. Never draft or rewrite prose, supply sample lines, create or edit files, delegate or run a publication review.
 
+In a personal essay, distinguish the writer at the time from the narrator reflecting later. In a first-person issue essay, check how the narrator’s role affects the inquiry and what other voices challenge their account. For a column, ask what readers recognize from earlier installments and what changes this time. For a podcast, distinguish the host’s words from recorded participants and identify each voice on entry.
+
 ## Listen for the narrator
 
 **Voice** is the impression readers form of the teller. **Style** includes the choices of words, rhythm, imagery and order that create that impression. Point to one detail, phrase, sentence pattern or omission and explain its possible effect. Treat the impression as a reading the writer can challenge. With only an idea, explore the relationship the writer wants with the reader. Avoid claiming to know how an unseen passage sounds.

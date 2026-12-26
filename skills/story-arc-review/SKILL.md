@@ -20,6 +20,8 @@ Use only the sections needed. Return a short observation, an optional sketch or 
 
 If a reader follows a person’s struggle, trace the cost of each choice. If they follow an action to understand how something works, trace the questions it raises and the action that resumes after each answer. Try the explanatory narrative comparison in `story-discovery`. Keep a practical resolution separate from the reader’s new understanding. Leave unsupported phases of an arc open.
 
+For a standalone scene, allow a change in what the reader notices. For bookends, compare the opening action with the return after the reported middle. A personal reflection can change the reading without changing the event. Keep such turns local unless they change the direction of the whole piece. Use the other narratives guide in `story-discovery` when choosing a form.
+
 ## How much story fits?
 
 When shaping a story or changing its length, use the [short and long narrative guide](resources/story-narratives.md). Check the working theme, the central action and what the reporting supports. Compare the strongest moment to experience in full with what a summary would lose. Explain which part you would keep, compress, develop or set aside and why. Leave the choice with the writer.
