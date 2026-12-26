@@ -2,7 +2,7 @@
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
 a passage or the current draft. The assistant applies whichever of the
-[18 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+[19 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
 Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
 the basis for each finding.
 
@@ -139,8 +139,28 @@ Try a correction next. The program says the doors open at ten, but
 a sign says 10:15. The assistant should keep the original clock reading,
 flag the disagreement and recheck the deadline before relying on it.
 The [chapter guide](../skills/writing-checklist/resources/reporting-checks.md)
-shows what the assistant revisits across chapters 1–10. Say “no map” for
+shows what the assistant revisits across chapters 1–11. Say “no map” for
 the same conversation without reading or writing a map.
+
+## Short and long stories in either app
+
+Try “Coaching only. I have 750 words for the fair. What should I keep in scene?”
+The [fair map](../skills/writing-checklist/resources/examples/struct/fair/story.json)
+keeps a three-scene outline. The proposed short version spends most of its
+space on the last trial. It keeps Lee’s contribution and the writer’s view
+from the aisle in summary. You can still see why the first two layouts failed.
+
+Later, ask “Could this carry a 3,000-word feature?” The assistant should
+recover the theme and reporting questions, explain what an earlier or later
+occasion could reveal about Jo and identify what still needs reporting.
+Lee’s search could become a subplot if it changed Jo’s options. Asking about
+a possibility leaves the current plan intact.
+
+The [worked examples](../skills/story-arc-review/resources/story-narrative-examples.md)
+compare different endings, character depth and scene counts. The numbers
+are estimates. With maps enabled, the [working plan](../skills/writing-checklist/resources/narrative-scope.md)
+lives under `structure.scope` in the same `story.json`. Both apps can use it
+to recheck cuts, sources and open questions as the draft changes.
 
 ## Action and exposition in either app
 
