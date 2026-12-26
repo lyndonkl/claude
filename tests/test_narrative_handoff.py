@@ -47,6 +47,20 @@ class NarrativeHandoffCliTests(unittest.TestCase):
                                    "--corpus-root", str(corpus), "--output-root", str(root / "output")],
                                   capture_output=True, text=True, timeout=10)
 
+    def test_explanatory_plan_by_choice_needs_no_invented_gaps(self):
+        doc = architecture()
+        doc["form"] = {"verdict": "explanatory-narrative", "rung": 2, "failing_questions": [],
+                       "downgrade_reason": "Readers want to understand binding schedules.",
+                       "research_requests": []}
+        doc["spine"].update(structure="explanatory narrative", runner_up="story narrative",
+                            boredom_permitted="After each action raises a question.")
+        doc["slots"] = doc["slots"][:5]
+        for slot, label in zip(doc["slots"], ["Proof", "Approval rule", "Batch assigned",
+                                             "Binding schedule", "Dispatch"]):
+            slot["name"] = label
+        result = self.run_validator(doc)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_fully_evidenced_22_slots_pass_strict_without_invented_absence(self):
         result = self.run_validator(architecture())
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

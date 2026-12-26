@@ -30,7 +30,7 @@ class StoryMapTests(unittest.TestCase):
         return result.stdout
 
     def test_all_examples_and_a_piece_without_scenes(self):
-        for example in ("rollback", "fair", "concert", "library"):
+        for example in ("rollback", "fair", "concert", "library", "transfer"):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
@@ -140,6 +140,91 @@ class StoryMapTests(unittest.TestCase):
         del scene["details"][1]["access"]
         path.write_text(json.dumps(scene))
         self.run_check(root, valid=False)
+
+    def test_explanatory_question_can_precede_the_action(self):
+        book = json.loads(self.story.read_text())
+        book.update(story={}, characters={}, checks=[], decisions=[])
+        arc = book["structure"]
+        del arc["scope"]
+        arc.update(points=[], telling=[], scenes={}, climax_point=None,
+                   explanation={"question": "How are titles made visible?", "thread": "One display.",
+                                "basis": "The display changes twice."})
+        shutil.rmtree(self.root / "scenes")
+        self.story.write_text(json.dumps(book))
+        self.run_check()
+
+    def test_a_return_can_reuse_one_scene_without_a_handoff(self):
+        root = self.root.parent / "transfer"
+        shutil.copytree(EXAMPLES / "transfer", root)
+        path = root / "story.json"
+        book = json.loads(path.read_text())
+        blocks = book["structure"]["telling"]
+        blocks[4].update(detail_ids=["d01"], point_ids=[], job="Show the receiving scan.")
+        blocks[3], blocks[4] = blocks[4], blocks[3]
+        blocks[4]["pause"].update(after="b05", resume_at="b06")
+        blocks.append({"id": "b06", "form": "scene", "job": "Return to the display.",
+                       "scene_id": "s03", "detail_ids": ["d02", "d03"], "point_ids": ["p03"]})
+        path.write_text(json.dumps(book))
+        self.run_check(root)
+
+    def test_disputed_transfer_preserves_the_two_kinds_of_evidence(self):
+        root = self.root.parent / "transfer"
+        shutil.copytree(EXAMPLES / "transfer", root)
+        path = root / "story.json"
+        book = json.loads(path.read_text())
+        arc = book["structure"]
+        blocks = arc["telling"]
+        self.assertEqual([b["form"] for b in blocks],
+                         ["scene", "explanation", "scene", "explanation", "scene"])
+        self.assertEqual(blocks[3]["question_ids"], ["q02"])
+        link = blocks[4]["handoff"]
+        self.assertEqual(link["question_ids"], ["q01"])
+        del link["source"]
+        link["reporting_gap"] = "The arriving code may be C71."
+        book["reporting"]["q01"].update(state="disputed", finding="The log and the note differ.",
+                                        next="Check the receiving slip.")
+        book["checks"][0]["state"] = "revisit"
+        # A proposed change of order must leave the observed passage links intact.
+        arc["planned_order"] = [b["id"] for b in reversed(blocks)]
+        path.write_text(json.dumps(book))
+        before = {p: p.read_bytes() for p in root.rglob("*.json")}
+        self.run_check(root)
+        self.assertEqual(before, {p: p.read_bytes() for p in root.rglob("*.json")})
+
+    def test_explanations_and_transfers_reject_broken_links(self):
+        root = self.root.parent / "transfer"
+        shutil.copytree(EXAMPLES / "transfer", root)
+        path = root / "story.json"
+        original = path.read_text()
+        for keys, value in [
+            (["explanation", "thread"], " "),
+            (["explanation", "basis"], []),
+            (["explanation", "question"], None),
+            (["explanation", "question_ids"], ["missing"]),
+            (["telling", 1, "pause", "claim"], ""),
+            (["telling", 1, "source"], None),
+            (["telling", 2, "handoff", "from"], "b05"),
+            (["telling", 2, "handoff", "from"], "b02"),
+            (["telling", 2, "handoff", "from"], "b03"),
+            (["telling", 2, "handoff", "from"], "missing"),
+            (["telling", 2, "handoff", "cue"], " "),
+            (["telling", 2, "handoff", "source"], "missing record"),
+            (["telling", 2, "handoff", "source"], None),
+            (["telling", 2, "handoff", "reporting_gap"], "An alternate source."),
+            (["telling", 2, "handoff", "question_ids"], ["missing"]),
+            (["telling", 3, "handoff"], {"from": "b01", "cue": "A slip.", "source": "log"}),
+        ]:
+            with self.subTest(keys=keys, value=value):
+                book = json.loads(original)
+                target = book["structure"]
+                for key in keys[:-1]:
+                    target = target[key]
+                if value is None:
+                    del target[keys[-1]]
+                else:
+                    target[keys[-1]] = value
+                path.write_text(json.dumps(book))
+                self.run_check(root, valid=False)
 
     def test_pause_follows_observed_order_even_with_a_different_plan(self):
         root = self.root.parent / "concert"

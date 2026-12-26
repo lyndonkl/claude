@@ -48,17 +48,19 @@ Each entry carries six fields.
 
 ## 2. Explanatory narrative (layer cake)
 
-**Slots.** An action line of concrete events; digressions attached to specific moments in it; a return to a moving moment after each digression; a circle kicker returning to the opening element.
+**Select when.** A documented sequence lets readers see how or why something works. A person can have a full struggle and resolution within the sequence. The writer’s main promise determines which scenes earn space. Apply the [formal assessment](../SKILL.md#the-six-question-form-triage) first.
 
-**Select when.** One contradiction, a system subject, a voluntary audience, dense material, and a followable sequence exists.
+**Slots.** Identify who acts, what changes and what readers now need to understand. Supply the smallest sourced explanation that will help. Orient readers as the action resumes. A return to the opening image can work if readers now understand it differently.
 
-**Boredom rule.** Inside a digression that a preceding scene has paid for, and only for a length not exceeding that scene. Early in the piece hold that cap strictly. Extend once the reader is invested.
+**Boredom rule.** In a formal plan, specify where readers need detail and how to return. As a first estimate, try keeping an early digression shorter than the scene that prompted it. Check the result against the audience and the need for evidence. No fixed proportion applies in coaching.
 
-**System variant.** This *is* the system variant, and the mechanism is the traveling unit. Choose the smallest concrete thing that physically moves through the whole system end to end. Verify three constraints: it touches at least four distinct nodes; at each node a named human's actions on it are documented; its journey covers the time span the piece needs. Movement between nodes supplies the transitions for free, which is the entire reason the technique works. At each node render the mechanism, not the label.
+**System variant.** Follow one person across decisions, a documented process or a single item. A change in time, place or observer needs a cue. Check what each person could see. Keep individual motives separate from institutional rules.
 
-**Failure signature.** Two. *The decorative scene*: a vivid passage that instantiates no adjacent claim. Detector: delete it; if no claim changes, it was decoration. *Gimmick drift*: the traveling unit becomes a frame the piece returns to for atmosphere while the real explanation happens elsewhere. Detector: cut every traveling-unit passage; if the explanation still stands complete, integrate the device or remove it.
+For a traveling object, use the [four local checks](../../systemic-protagonist/resources/entry-points-and-peaks.md#the-four-constraints). Trace four distinct stops by default, a named person acting at each, the relevant span of time and evidence of how typical this route is. If the evidence falls short, narrow the claim or choose another supported structure. These criteria do not set a scene count for explanatory writing.
 
-**Example (supply chain).** One purchase order followed from a component broker through a customs bond, a contract assembler and a distribution centre. Each node is a scene site with a named person. The digressions carry tariff mechanics, lead-time math and the inventory accounting. Each digression gets its own miniature ABT so it has shape rather than being a dump.
+**Failure signature.** Temporarily remove the action. If the explanation loses nothing, find a scene that helps readers understand or test a claim. Then remove each digression. Keep what the reader needs to follow the next action and judge it fairly.
+
+**Example.** Follow a printing order through booking, proofing, binding and dispatch. A customer approves a proof at noon. Why does the printer still schedule dispatch for Friday? Check the binding schedule. Rejoin the order when a worker assigns its batch. Confirm the order number before connecting the two desks. A rush order might take another route.
 
 ## 3. Pyramid / SCQA
 

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "piece_id": "transfer",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s01",
+  "status": "active",
+  "overrides": {},
+  "setting": "Tuesday morning at Birch",
+  "characters": {"lee": "Scans the requested book."},
+  "details": [
+    {"id": "d01", "observation": "Lee scans C17.", "source": "notes A barcode"},
+    {"id": "d02", "observation": "A slip prints with Cedar as the destination.", "source": "notes A slip"}
+  ],
+  "sequence": ["d01", "d02"]
+}

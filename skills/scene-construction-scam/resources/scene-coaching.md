@@ -36,6 +36,10 @@ For a mixed scene, mark the last thing the observer witnessed and where reconstr
 
 ## How do the scenes fit together?
 
+**Across a digression.** Name the last action, the question it raises and the fact readers need. Resume with an action that uses that fact. A return to the same table can pick up the interrupted gesture. After a jump, reestablish when, where, whose view and what has changed. Give the next person something specific to do.
+
+**Across a handoff.** A slip can tell us where a library book should go. Check the copy number at both desks to learn whether it arrived. Preserve a gap in transit. When the book, observer or occasion changes, make the switch clear. See the [library and workbench exercises](../../story-discovery/resources/explanatory-examples.md).
+
 **Scenic construction.** Try moving a scene before working on sentences. At entry, identify what readers already know. At exit, name what changed and which question takes them onward. Use summary to cross time or explanation to answer a question the action raises. Acknowledge gaps where they matter.
 
 Keep event order distinct from the order of disclosure. Revealing an old fact can change the reader’s understanding while the person’s options stay the same. Check what each person knew then and what links the events. Sequence alone cannot establish cause. Use `story-arc-review` if the choice changes the larger arc.

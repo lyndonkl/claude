@@ -50,6 +50,8 @@ Denominator drift is the failure where every exhibit is defensible and the seque
 | `downgrade_reason` | string | Required when `rung > 1`. |
 | `research_requests` | array | `{gap, artifact_that_would_fill_it, slot_unblocked}`. Required when `rung > 1`. |
 
+For an `explanatory-narrative` at rung 2 chosen for its purpose, keep the actual `failing_questions`, even when empty. Use `downgrade_reason` to explain what readers need to understand. List only real gaps in `research_requests`. An empty list is valid when the plan is fully supported. Keep the explanatory question and returns in the existing plan and scene descriptions. A planning map cannot replace the handoff.
+
 ## `protagonist`
 
 `type` is `person`, `composite`, or `system`.

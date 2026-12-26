@@ -107,12 +107,12 @@ Cite each YES. Record NO when evidence is missing. These six questions and their
 
 **Apply the first matching rule.**
 1. For AAA, return **DO NOT NARRATE** with an analytical structure. For DHY, document a split or set-aside before testing a single contradiction. Otherwise use a taxonomy.
-2. YES to 1–6 → **STORY NARRATIVE**. The proposed structure still requires evidence for each element, including any opponent.
-3. YES to 1, 3 and 4, with at least one NO to 2, 5 or 6 → **EXPLANATORY NARRATIVE**. Record the missing elements. The documented sequence can support an explanation even if the goal, transformation or outcome is unknown.
+2. YES to 1–6 supports **STORY NARRATIVE**. Choose it for a question about the outcome of a struggle. When the writer’s purpose is to explain how or why something works and the action and explanation both have source support, choose **EXPLANATORY NARRATIVE** instead. Record the purpose and the alternative. In either case check the selected structure’s own requirements, including any opponent.
+3. YES to 1, 3 and 4, with at least one NO to 2, 5 or 6 → **EXPLANATORY NARRATIVE**. Record the missing elements. The documented sequence can support an explanation even if the goal, transformation or outcome is unknown. Verify the explanation separately. If the sources establish only a sequence, report the gap and limit the account to what is known.
 4. If one continuous subject or action sequence is missing, use **MULTI-NODE GATHERING** only with 3–5 documented subjects, each with a local sequence and a sourced mechanism connecting them. Cite both the local events and the connection. A shared verb alone cannot establish causation.
 5. Otherwise → **DO NOT NARRATE**. Choose an analytical structure. If Q4 fails and the evidence cannot support a gathering, limit the plan to analysis and sourced examples.
 
-For Q5, cite the changed behavior that followed the insight. A physical rescue can resolve the immediate danger without showing that anyone learned something. In that case record NO POINT OF INSIGHT, answer Q6 separately and apply the scoring above. [Worked examples](resources/form-triage-gate.md) distinguish what happened from what the participant understood.
+For Q5, cite the changed behavior that followed the insight. Turning a stand can make every title visible without establishing a change of belief. Record NO POINT OF INSIGHT in that case and assess Q6 separately. The reader’s discovery cannot answer Q5 for a participant.
 
 ## Structure Selection Table
 
@@ -121,7 +121,7 @@ Key on: contradiction count (AAA/ABT/DHY), subject (person or system), audience 
 | Structure | Select when | Boredom permitted | Refuse when |
 |-----------|-------------|-------------------|-------------|
 | **Truby / full story arc** | ABT + person subject + documented desire + warranted opponent + documented change of state + outcome unknown to audience | Nowhere; exposition must be blended | Any of the four evidence conditions is missing |
-| **Explanatory narrative (layer cake)** | ABT + system subject + a continuous action sequence + voluntary audience + dense material | After a scene raises the question the explanation answers, up to the scene's length | No documented unit can be followed across at least four sites or stages |
+| **Explanatory narrative (layer cake)** | ABT + continuous action by a person or through a system + readers who want to understand a process | After an action raises the question, return when readers know enough for the next act | Missing action, unsupported explanation or unverified connection. Apply the four-stop test only to the formal traveling-object variant. |
 | **Pyramid / SCQA** | Obligated audience must decide; or AAA material; or outcome already known | Below the key line only | The governing thought is not falsifiable in one sentence |
 | **OCAR / LDR** | Peer or technical audience, empirical claim, authority comes from method | In Action (methods, results); O, C and R must survive alone | Deleting the Action leaves O + C + R unable to communicate the question and finding |
 | **PR/FAQ (working backwards)** | An obligated audience must decide whether to proceed with a proposal | Keep dense detail in appendices | No internal FAQ answer materially weakens the proposal |
@@ -162,7 +162,7 @@ Suppose the monthly dashboard shows the service met its latency target, the depl
 
 **Nesting rules.** An explanatory account may include scenes at any depth. A story may contain one level of explanation in a single paragraph stating the stakes and claim (the nut graf). Include it only if declared in the contract.
 - Each nested scene must illustrate a specific claim made within two paragraphs. Cut interchangeable scenes that contribute nothing to the claim.
-- Introduce a digression when the action raises a question the reader needs it to answer. Establish the tension first.
+- Introduce a digression when the action raises a question the reader needs it to answer. Establish the tension first. Name the last action, the question it opens, the evidence for the answer and the next act that matters. Keep any offstage interval honest.
 - Give the stakes early enough for the reader to decide whether to continue.
 - Label every opening anecdote's position in the corpus distribution: median, tail or unique. Do not open with a tail case unless the piece is about the tail.
 

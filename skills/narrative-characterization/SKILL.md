@@ -20,7 +20,7 @@ Choose only what helps now. Skip this method if the piece portrays no people. Tr
 
 When the writer is interviewing for character, try tracing one choice back to an earlier experience the person brings up. Ask what alternatives they could see then. Compare a specific anecdote with a second occasion or a different witness. Keep a theory about personality open to revision.
 
-For a short narrative, let one well-sourced act suggest a quality in that moment. For a longer account, compare a second occasion that tests the impression. If background cannot change how readers understand a choice, try leaving it out. Preserve any exception needed for fairness.
+For a short narrative, let one well-sourced act suggest a quality in that moment. For a longer account, compare a second occasion that tests the impression. If background cannot change how readers understand a choice, try leaving it out. Preserve any exception needed for fairness. In an explanatory narrative, choose a person whose action reveals a decision or constraint. Distinguish a recurring protagonist from someone seen at one stop. A change of worker can illuminate the process without implying a change of heart.
 
 ## What lets the reader see it?
 

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "piece_id": "transfer",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s02",
+  "status": "active",
+  "overrides": {},
+  "setting": "Tuesday noon at the sorting desk",
+  "characters": {"pat": "Sorts the copy."},
+  "details": [
+    {"id": "d01", "observation": "Pat checks the Cedar slip and puts C17 in the Cedar tote.", "source": "notes B tote", "question_ids": ["q01"]},
+    {"id": "d02", "observation": "The status still reads in transit.", "source": "notes B display", "question_ids": ["q02"]}
+  ],
+  "sequence": ["d01", "d02"],
+  "theme_link": {"reading": "This desk decides where the book goes. It remains unavailable for pickup.", "support": ["d01", "d02", "guide section 2"]}
+}

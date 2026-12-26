@@ -16,6 +16,10 @@ Help the writer make one structural decision in conversation. Start with the que
 
 Use only the sections needed. Return a short observation, an optional sketch or comparison, and **at most one question** about the next decision. In a delegated review, return the question to the caller. Stop for the writer’s answer. Never answer on their behalf, draft or rewrite story prose, create files, delegate or start a production workflow.
 
+## What carries the reader forward?
+
+If a reader follows a person’s struggle, trace the cost of each choice. If they follow an action to understand how something works, trace the questions it raises and the action that resumes after each answer. Try the explanatory narrative comparison in `story-discovery`. Keep a practical resolution separate from the reader’s new understanding. Leave unsupported phases of an arc open.
+
 ## How much story fits?
 
 When shaping a story or changing its length, use the [short and long narrative guide](resources/story-narratives.md). Check the working theme, the central action and what the reporting supports. Compare the strongest moment to experience in full with what a summary would lose. Explain which part you would keep, compress, develop or set aside and why. Leave the choice with the writer.
