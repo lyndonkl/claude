@@ -11,6 +11,8 @@ For a story, check **theme** first. Use `story-discovery` to find or revisit the
 
 When working with reporting, follow the [chapter checks](resources/reporting-checks.md) after considering theme, before relying on a scene or claim and when returning to changed material. Use `story-discovery` to question a note or prepare an interview. Keep a reporting question separate from a decision the writer owns.
 
+When length affects the story, use the [scope guide](resources/narrative-scope.md) to compare what fits and what needs more reporting. Recover the writer’s decisions before recommending a different treatment. Use `story-arc-review` for short and long examples.
+
 ## Match the scope
 
 - **A craft question or a passage.** Answer directly. Keep feedback to the requested passage. A question about one word can end with an explanation of its effect.

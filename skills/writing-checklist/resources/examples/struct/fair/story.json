@@ -71,6 +71,19 @@
     }
   },
   "structure": {
+    "scope": {
+      "scale": "short",
+      "target_words": 750,
+      "focus": "Can Jo make all six titles visible by the advertised start?",
+      "basis": "A short fair report can show the last choice in full. It gives up a longer view of Jo’s habits.",
+      "choices": {
+        "b01": {"treatment": "summary", "words": 55, "reason": "Four across establishes the limit."},
+        "b02": {"treatment": "summary", "words": 65, "reason": "Keep the difference between fitting and seeing."},
+        "b03": {"treatment": "summary", "words": 110, "reason": "Credit Lee and keep the view from the aisle.", "question_ids": ["q01"]},
+        "b04": {"treatment": "scene", "words": 480, "reason": "Show the clock, the turn and what changes from the aisle.", "question_ids": ["q02"]},
+        "b05": {"treatment": "summary", "words": 40, "reason": "Show the choice without guessing a motive."}
+      }
+    },
     "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
     "points": [
       {
@@ -185,6 +198,11 @@
   },
   "decisions": [
     {
+      "subject": "scope",
+      "state": "open",
+      "basis": "The writer is considering a 750-word assignment. The three-scene outline remains intact."
+    },
+    {
       "subject": "theme",
       "state": "open",
       "basis": "An interpretation of the layout trials. The writer has yet to choose it."
@@ -196,6 +214,13 @@
     }
   ],
   "checks": [
+    {
+      "subject": "scope",
+      "state": "needs_evidence",
+      "basis": "Notes C and D establish the aisle view and the turn. The program supplies the scheduled time.",
+      "finding": "One scene can show the change. Check the available observations before committing to 480 words or claiming what Jo saw.",
+      "question_ids": ["q01", "q02"]
+    },
     {
       "subject": "viewpoint",
       "scope": "s02",

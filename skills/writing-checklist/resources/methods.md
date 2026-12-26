@@ -12,6 +12,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `form` | Compare what the notes can show with what the proposed form promises. A technical explainer can follow a question through a worked example without a protagonist. | `narrative-form-triage` |
 | `story` | Find the choice that changed someone’s options. What got in the way? Did anyone want a different outcome? If an institution acted, identify the decision maker and who felt the effects. | `story-discovery`, `narrative-opposition-web`, `systemic-protagonist` |
 | `structure` | Try moving one section. What would readers understand sooner, and what would they lose? | `writing-structure-planner`, `mcphee-structure-derivation` |
+| `scope` | If only one moment could stay in scene, which would you choose? What would a second occasion reveal about the person or change about the ending? | `story-arc-review`, `narrative-characterization` |
 | `opening` | Compare the current lead with the first consequential act. What would readers need to know to enter there? | `story-arc-review`, `scene-construction-scam` |
 | `pacing` | Compare the space given to the turning point with the space given to its setup. Which action changed the outcome? For a pause, try reading straight across it. | `story-arc-review`, `narrative-arc-mapping`, `scene-construction-scam` |
 | `viewpoint` | At a shift in perspective, who could see or know the new detail at that moment? | `narrative-viewpoint` |

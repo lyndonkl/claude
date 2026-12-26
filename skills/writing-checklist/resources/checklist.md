@@ -12,6 +12,7 @@ Start at the stage the writer brings you. The chapter references follow Jack Har
 | `form` | **Form and evidence.** Which form would let readers test the proposed meaning? Does the material support a story, explanation, set of related cases, argument or brief? Separate firsthand knowledge, reporting and interpretation. Identify contradictions and the missing fact most likely to change the form. |
 | `story` | **Story, chapter 1.** Whose actions can readers follow? Identify a goal, a complication and the stakes. Distinguish an obstacle from conflicting aims. Trace attempts and consequences. What resolved the problem, if anything? Account for help and chance. For a system, identify who acted and who was affected. |
 | `structure` | **Structure, chapter 2.** What question will carry the reader through the piece? Compare what happened in sequence with the order of disclosure. Which turns change a person’s options and which change the reader’s understanding? For an argument, check the order of claims and supporting evidence. |
+| `scope` | **Story narratives, chapter 11.** What story fits the assignment? Which actions need full scenes, which can readers follow in summary, and what would be lost? Check character depth, any subplot’s return and what more the reporting can support. Compare with the [saved plan](narrative-scope.md) when available. |
 
 ## During drafting
 
