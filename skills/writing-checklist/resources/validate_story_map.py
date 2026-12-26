@@ -232,16 +232,34 @@ def check_scope(scope, book, passages, order):
                 require(previous < positions[bid], f"check order and return for subplot {key}")
                 previous = positions[bid]
 
+
 def check_pause(bid, block, passages, positions):
     require(block["form"] == "explanation", f"pause outside explanation in {bid}")
     pause = block["pause"]
     fields(pause, "after", "question", "resume_at")
+    if "claim" in pause:
+        fields(pause, "claim")
+        require("source" in block, f"missing source for explanation in {bid}")
     start, end = pause["after"], pause["resume_at"]
     for ref in (start, end):
         require(ref in passages and passages[ref].get("form") in ("scene", "summary"),
                 f"invalid action passage {ref} for pause in {bid}")
     require(positions[start] < positions[bid] < positions[end],
             f"pause in {bid} must fall between its actions in telling")
+
+
+def check_handoff(bid, block, passages, positions, book):
+    link = block["handoff"]
+    fields(link, "from", "cue")
+    start = link["from"]
+    for ref in (start, bid):
+        require(ref in passages and passages[ref]["form"] in ("scene", "summary"),
+                f"invalid action passage {ref} for handoff in {bid}")
+    require(positions[start] < positions[bid], f"handoff out of order in {bid}")
+    require(("source" in link) != ("reporting_gap" in link),
+            f"give one source or reporting gap for handoff in {bid}")
+    source(link, book["sources"])
+    check_questions(link, book)
 
 
 def validate(root):
@@ -271,6 +289,9 @@ def validate(root):
             require(item.get("state") in states, f"invalid state in {name}")
 
     arc = book["structure"]
+    if "explanation" in arc:
+        fields(arc["explanation"], "question", "thread", "basis")
+        check_questions(arc["explanation"], book)
     require(arc.get("phases") == PHASES, "expected the five ordered phases")
     points = indexed(arc, "points")
     theme = book["story"].get("theme")
@@ -344,6 +365,8 @@ def validate(root):
                         f"unknown scene detail {ref} in {bid}")
         if "pause" in block:
             check_pause(bid, block, passages, positions)
+        if "handoff" in block:
+            check_handoff(bid, block, passages, positions, book)
         for ref in rows(block, "point_ids"):
             require(valid_id(ref) in points, f"unknown point {ref} in {bid}")
     if "scope" in arc:

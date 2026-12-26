@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "piece_id": "transfer",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "scene_id": "s03",
+  "status": "active",
+  "overrides": {},
+  "setting": "Tuesday at 1:42 p.m. at Cedar",
+  "characters": {"jo": "Receives the copy for the club."},
+  "details": [
+    {"id": "d01", "observation": "Jo scans C17.", "source": "notes C barcode", "question_ids": ["q01"]},
+    {"id": "d02", "observation": "The status changes to ready.", "source": "notes C display", "question_ids": ["q02"]},
+    {"id": "d03", "observation": "Jo places the book on the table before two.", "source": "notes C table"}
+  ],
+  "sequence": ["d01", "d02", "d03"]
+}

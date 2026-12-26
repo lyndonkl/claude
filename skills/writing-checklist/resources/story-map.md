@@ -7,6 +7,7 @@ One piece lives in `struct/<piece_id>/` under the writer’s chosen project. A s
 - **New idea.** “I rolled back the release. Later the error count fell.” The [invented note’s map](examples/struct/rollback/story.json) leaves cause and resolution open. The [candidate scene](examples/struct/rollback/scenes/s01/scene.json) has a reporting question and no invented details.
 - **Existing outline.** The invented [library fair](examples/struct/fair/story.json) follows [the table](examples/struct/fair/scenes/s01/scene.json), [the stand](examples/struct/fair/scenes/s02/scene.json) and [the last minute](examples/struct/fair/scenes/s03/scene.json). Passage `b02` carries a turn in summary. In `b03` one scene carries two turns.
 - **Action interrupted.** In the [concert example](examples/struct/concert/story.json), `b01` identifies a need, `b02` explains the booking calendar and `b03` returns to the [calls](examples/struct/concert/scenes/s01/scene.json). Try skipping `b02`.
+- **Explanatory narrative.** The [library transfer](examples/struct/transfer/story.json) follows one copy through three desks with two pauses. Compare the rule for routing it with the evidence that the same book arrived.
 - **Words and thoughts.** In the [library interview](examples/struct/library/story.json), the [recorded reply and a recalled thought](examples/struct/library/scenes/s01/scene.json) have different limits even though both come from one transcript.
 
 ## Identity and evidence
@@ -81,6 +82,10 @@ The `exposition` phase locates a turn in the arc. A passage of background can oc
 - If the return is missing, leave `pause` out and record the gap under `pacing`. Keep an inline fact with its passage. Background alone needs no new plot point or scene.
 - For a passage linked to a scene, `detail_ids` can list the local details readers see on that visit. Compare them with the scene’s `sequence`. A replay can show the same action twice.
 - Use `time_cue` for the signal readers actually get, such as a change of light or a date. Check it against the passage source. Preserve uncertainty. The length of an explanation tells us nothing about elapsed time.
+
+## An explanatory narrative
+
+Keep the reader’s how or why question and the action to follow in optional `structure.explanation`. Use the [explanation guide](explanatory-map.md) for a new note, an existing piece, a change of form or a return across scenes. A `pause` can include a sourced `claim`. A `handoff` on the next action can record how two moments connect or what remains uncertain. These additions preserve existing v1 maps. A brief explanation inside a story can use `pause` alone.
 
 ## Inside a scene
 

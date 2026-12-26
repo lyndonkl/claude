@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "piece_id": "transfer",
+  "revision": 1,
+  "draft_version": "exercise-1",
+  "title": "When is a library book ready?",
+  "basis": "Invented outline and records for a coaching exercise at two branches and a sorting desk.",
+  "sources": {
+    "notes": {"title": "Practice notebook", "locator": "A at Birch, B at the sorting desk, C at Cedar", "access": "The writer observed each desk. Travel between stops was out of sight."},
+    "log": {"title": "Practice scan log", "locator": "Copy C17, entries 1 to 3 on Tuesday"},
+    "guide": {"title": "Local transfer instructions", "locator": "Version in force on Tuesday, sections 1 and 2"},
+    "request": {"title": "Club request", "locator": "Jo’s Monday request for a paper-folding book at Cedar by 2 p.m. Tuesday"}
+  },
+  "story": {
+    "theme": {"statement": "Handoffs shape availability.", "basis": "At the sorting desk the copy has a destination but remains in transit.", "point_ids": ["p02", "p03"], "limit": "One library’s procedure."},
+    "question": "Will Jo get the book before the club meets?",
+    "protagonist": "jo",
+    "desire": "Have the book on the table by two.",
+    "conflict": "The copy is at Birch and the club meets at Cedar.",
+    "resolution": "Jo sets the book on the table before two."
+  },
+  "characters": {
+    "lee": {"name": "Lee", "role": "Birch clerk", "source": "notes A"},
+    "pat": {"name": "Pat", "role": "Sorter", "source": "notes B"},
+    "jo": {"name": "Jo", "role": "Cedar librarian and club organizer", "source": "request Monday"}
+  },
+  "defaults": {"viewpoint": "Writer observing each desk"},
+  "reporting": {
+    "q01": {
+      "kind": "record", "source": "log entries 1 to 3",
+      "note": "The copy code appears at three desks.",
+      "question": "Did the same copy reach Cedar?",
+      "state": "answered", "finding": "All three entries identify C17.",
+      "evidence": ["log entries 1 to 3", "notes C barcode"]
+    },
+    "q02": {
+      "kind": "observation", "source": "notes B",
+      "note": "The display still reads in transit after sorting.",
+      "question": "Which scan changes the status to ready?",
+      "state": "answered", "finding": "This library requires the receiving scan at Cedar for this transfer.",
+      "evidence": ["guide section 2", "log entry 3"]
+    }
+  },
+  "structure": {
+    "explanation": {
+      "question": "Why is a book with a destination still unavailable for pickup?",
+      "thread": "Copy C17 from Birch through sorting to Cedar.",
+      "basis": "The destination slip and the ready status appear at different desks. Follow the people who scan this copy.",
+      "question_ids": ["q01", "q02"]
+    },
+    "phases": ["exposition", "rising_action", "crisis", "resolution", "falling_action"],
+    "points": [
+      {"id": "p01", "phase": "exposition", "label": "A request across town", "before": "C17 is at Birch.", "after": "The slip directs it to Cedar.", "source": "notes A"},
+      {"id": "p02", "phase": null, "label": "Sorted", "before": "The destination is known.", "after": "C17 is in the Cedar tote, still in transit.", "source": "notes B", "question_ids": ["q02"]},
+      {"id": "p03", "phase": "resolution", "label": "Received", "before": "C17 is in transit.", "after": "The status changes to ready and Jo takes the book to the club table.", "source": "notes C", "question_ids": ["q01", "q02"]}
+    ],
+    "climax_point": null,
+    "scenes": {"s01": "Birch desk", "s02": "Sorting desk", "s03": "Cedar desk"},
+    "telling": [
+      {
+        "id": "b01", "form": "scene", "scene_id": "s01", "point_ids": ["p01"],
+        "job": "Introduce the request and Lee’s scan.", "source": "notes A"
+      },
+      {
+        "id": "b02", "form": "explanation", "point_ids": [], "source": "guide section 1",
+        "job": "Explain the slip.",
+        "pause": {"after": "b01", "question": "Why Cedar?", "claim": "The request’s collection branch determines the destination on the slip.", "resume_at": "b03"}
+      },
+      {
+        "id": "b03", "form": "scene", "scene_id": "s02", "point_ids": ["p02"],
+        "time_cue": "Tuesday noon at the sorting desk.", "source": "notes B",
+        "job": "Pat sorts the book. The display still reads in transit.",
+        "handoff": {"from": "b01", "cue": "Pat checks the Cedar slip on C17.", "source": "log entries 1 and 2", "question_ids": ["q01"]}
+      },
+      {
+        "id": "b04", "form": "explanation", "point_ids": [], "source": "guide section 2",
+        "job": "Distinguish sorting from receipt.", "question_ids": ["q02"],
+        "pause": {"after": "b03", "question": "When can someone collect it?", "claim": "For this transfer the receiving desk’s scan marks the copy ready.", "resume_at": "b05"}
+      },
+      {
+        "id": "b05", "form": "scene", "scene_id": "s03", "point_ids": ["p03"],
+        "time_cue": "Tuesday at 1:42 p.m. at Cedar.", "source": "notes C",
+        "job": "Show the status change and what Jo does next.",
+        "handoff": {"from": "b03", "cue": "Jo scans C17 at the receiving desk.", "source": "log entries 2 and 3", "question_ids": ["q01"]}
+      }
+    ]
+  },
+  "decisions": [
+    {"subject": "theme", "state": "open", "basis": "The connection between handoffs and availability is a working interpretation."},
+    {"subject": "form", "state": "settled", "basis": "The writer wants to explain the status change. Jo’s deadline gives it a consequence."}
+  ],
+  "checks": [
+    {"subject": "explanation", "state": "checked", "basis": "Practice log and local instructions.", "finding": "The two pauses explain routing and readiness. The copy number connects the desks.", "question_ids": ["q01", "q02"]},
+    {"subject": "reporting", "state": "needs_evidence", "basis": "One Tuesday cannot establish the usual delivery time."}
+  ]
+}

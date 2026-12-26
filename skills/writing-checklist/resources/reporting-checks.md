@@ -23,6 +23,7 @@ Follow the [saving limits](continuity.md#permission-and-location) for every [sto
 | 9. Theme, at the first interpretation and any contrary detail | Test `story.theme`, its limits, form and linked points against what the writer values and what the record shows. | Check `theme_link.support`. Keep troublesome details and reconsider the reading before proposing a cut. |
 | 10. Reporting, on intake and whenever a source changes | Trace `reporting` questions to `sources` and affected checks. Identify exactly what an answer could change. | Link a question to the relevant detail or candidate scene. Keep limits on use and the boundary of observation visible. |
 | 11. Story narratives, when choosing length or revising | Compare [`structure.scope`](narrative-scope.md) with `story.theme`, the writer’s decisions, linked questions and source limits. Recheck the reason for each cut or expansion. | Can the scene support a fuller portrait? Does a summary preserve attribution and uncertainty? Check each subplot against its sources and where it rejoins the action. |
+| 12. Explanatory narratives, on entry, return or revision | Check [`structure.explanation`](explanatory-map.md) against theme, form, scope and original reporting. Distinguish the evidence for a rule from the evidence for this trip. | Follow `pause` to both actions. Check each `handoff` against outgoing and incoming records, the new observer, time and place. Reopen unsupported connections. |
 
 ## When the record changes
 

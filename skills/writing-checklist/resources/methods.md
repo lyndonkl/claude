@@ -10,6 +10,7 @@ The last column points to more detailed guidance. Consult only the relevant meth
 | `reporting` | Which detail would change the story if the writer misunderstood it? What could check it? | `story-discovery`, `scene-construction-scam` |
 | `purpose` | Imagine a newcomer reading the first paragraph. Which term or assumption would they need help with first? | `reader-first-prose` |
 | `form` | Compare what the notes can show with what the proposed form promises. A technical explainer can follow a question through a worked example without a protagonist. | `narrative-form-triage` |
+| `explanation` | What would you still want to understand if you already knew the ending? Find the action that raises that question and the next action that makes the answer visible. | `story-discovery`, `scene-construction-scam` |
 | `story` | Find the choice that changed someone’s options. What got in the way? Did anyone want a different outcome? If an institution acted, identify the decision maker and who felt the effects. | `story-discovery`, `narrative-opposition-web`, `systemic-protagonist` |
 | `structure` | Try moving one section. What would readers understand sooner, and what would they lose? | `writing-structure-planner`, `mcphee-structure-derivation` |
 | `scope` | If only one moment could stay in scene, which would you choose? What would a second occasion reveal about the person or change about the ending? | `story-arc-review`, `narrative-characterization` |
