@@ -11,6 +11,8 @@ What would a reader miss in a one-line account of this moment? A scene lets read
 
 Answer a craft question directly. For scene selection, reporting, detail or setting, use the [scene guide](resources/scene-coaching.md). Explore one choice in the supplied material. Say what readers can observe, what they might infer and what remains unknown. Use a [worked example](resources/scene-examples.md) only when a comparison helps. Keep it separate from the writer’s own material.
 
+For a vignette or a return to a bookend, locate the exact detail the audience gains on this visit. For a documentary or podcast scene, check the [recorded material](resources/scene-coaching.md#what-did-the-recording-capture) before planning a cut.
+
 For an explanatory narrative, use the [scene guide](resources/scene-coaching.md#how-do-the-scenes-fit-together) to test a digression and the return to action. Check which person acts, what the reader learns and what establishes continuity across the cut.
 
 When a working theme is available, identify the detail that supports or complicates it. Keep orientation and contrary evidence. If the scene works only with a stated lesson, check what the reader can infer from the action alone.

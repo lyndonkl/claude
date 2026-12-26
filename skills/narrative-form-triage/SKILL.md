@@ -19,6 +19,8 @@ Use this assessment when the writer requests a formal plan and has sources. For 
 
 Start with the chronology from `narrative-evidence-ledger` or assemble the source table below. After selecting a form, use `mcphee-structure-derivation` to arrange its parts. For a STORY NARRATIVE, check proposed opponents with `narrative-opposition-web` and map the arc with `narrative-arc-mapping`. Use `writing-structure-planner` to diagram the result and `communication-storytelling` to adapt it for the audience.
 
+A vignette, bookend frame, essay, column or medium describes how the writer presents the material. Preserve that choice separately from this formal assessment. A vivid moment may work on its own even when a full arc lacks support. Use the [other narratives guide](../story-discovery/resources/other-narratives.md) for that coaching question. Keep the existing verdicts for formal handoffs.
+
 ## Core Principles
 
 1. Select a form before outlining, drafting or editing prose. DO NOT NARRATE is a complete result when the evidence supports an analytical account.

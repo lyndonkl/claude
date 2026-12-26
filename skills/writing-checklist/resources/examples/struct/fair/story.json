@@ -132,6 +132,7 @@
         "id": "p06",
         "phase": "resolution",
         "label": "Six titles visible",
+        "arc_effect": "The question changes from how to show all six titles to what visitors can do with the display.",
         "before": "The strip faces the aisle.",
         "after": "The strip faces the wall. All six titles are visible.",
         "source": "notes D"

@@ -1,0 +1,35 @@
+{
+  "levels": {
+    "piece": "story.json · story, defaults, characters, sources, reporting, decisions, checks",
+    "arc": "story.json · structure",
+    "phase": "structure.phases · group points by phase",
+    "point": "structure.points[] · before, after, arc_effect, phase",
+    "passage": "structure.telling[] · job, point_ids, scene_id, detail_ids",
+    "scene": "scene.json · setting, plot, entry, exit, overrides, sequence",
+    "character": "story.json · characters by ID, scene.json · local characters by the same ID",
+    "action": "scene.json · details[] with action, ordered by sequence when known"
+  },
+  "narrative": {
+    "mode": ["story", "explanatory"],
+    "form": ["vignette", "personal_essay", "first_person_issue_essay"],
+    "frame": ["bookend"],
+    "series": ["column"],
+    "medium": ["text", "documentary_film", "podcast"]
+  },
+  "inherit": ["mode", "medium"],
+  "chapters": [
+    {"chapter": 1, "name": "Story", "levels": ["piece", "arc", "point", "scene", "character", "action"], "checks": ["story", "ending"], "skills": ["story-discovery"]},
+    {"chapter": 2, "name": "Structure", "levels": ["arc", "phase", "point", "passage", "scene"], "checks": ["structure", "pacing", "ending"], "skills": ["story-arc-review", "writing-structure-planner"]},
+    {"chapter": 3, "name": "Point of view", "levels": ["piece", "passage", "scene", "character", "action"], "checks": ["viewpoint", "abstraction"], "skills": ["narrative-viewpoint", "ladder-of-abstraction"]},
+    {"chapter": 4, "name": "Voice and style", "levels": ["piece", "passage", "scene", "character"], "checks": ["voice", "voice-review"], "skills": ["narrative-voice-and-style"]},
+    {"chapter": 5, "name": "Character", "levels": ["piece", "scene", "character", "action"], "checks": ["character"], "skills": ["narrative-characterization"]},
+    {"chapter": 6, "name": "Scene", "levels": ["phase", "passage", "scene", "character", "action"], "checks": ["scene"], "skills": ["scene-construction-scam"]},
+    {"chapter": 7, "name": "Action", "levels": ["arc", "point", "passage", "scene", "character", "action"], "checks": ["opening", "pacing", "scene"], "skills": ["scene-construction-scam"]},
+    {"chapter": 8, "name": "Dialogue", "levels": ["point", "passage", "scene", "character", "action"], "checks": ["scene", "evidence"], "skills": ["scene-construction-scam"]},
+    {"chapter": 9, "name": "Theme", "levels": ["piece", "arc", "point", "scene", "character", "action"], "checks": ["theme"], "skills": ["story-discovery"]},
+    {"chapter": 10, "name": "Reporting", "levels": ["piece", "arc", "phase", "point", "passage", "scene", "character", "action"], "checks": ["reporting", "evidence"], "skills": ["story-discovery", "scene-construction-scam"]},
+    {"chapter": 11, "name": "Story narratives", "levels": ["arc", "phase", "point", "passage", "scene", "character", "action"], "checks": ["scope", "pacing"], "skills": ["story-arc-review", "narrative-characterization"]},
+    {"chapter": 12, "name": "Explanatory narratives", "levels": ["arc", "point", "passage", "scene", "character", "action"], "checks": ["explanation"], "skills": ["story-discovery", "scene-construction-scam"]},
+    {"chapter": 13, "name": "Other narratives", "levels": ["piece", "arc", "passage", "scene", "character", "action"], "checks": ["form", "presentation", "voice", "evidence"], "skills": ["story-discovery", "narrative-viewpoint", "narrative-voice-and-style", "scene-construction-scam"]}
+  ]
+}

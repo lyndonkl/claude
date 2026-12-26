@@ -1,6 +1,7 @@
 """Read-only structural checks for one local story map. No draft or source reads."""
 
 import argparse
+from functools import lru_cache
 from graphlib import CycleError, TopologicalSorter
 import json
 from pathlib import Path
@@ -151,7 +152,42 @@ def check_account(detail, characters):
         require(treatment == "hold", f"hold disputed wording in {key}")
 
 
-def check_scene(scene, sid, book, scenes):
+@lru_cache(maxsize=1)
+def story_model():
+    path = Path(__file__).with_name("story-model.json")
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def check_narrative(owner, book, local=False):
+    if "narrative" not in owner:
+        return
+    config = owner["narrative"]
+    fields(config, "basis")
+    check_questions(config, book)
+    options = story_model()["narrative"]
+    require(any(key in config for key in options), "missing narrative choice")
+    for key, values in options.items():
+        if key in config and not (local and config[key] is None):
+            require(config[key] in values, f"invalid narrative {key}")
+
+
+def check_action(action, characters, points, location):
+    fields(action)
+    for field, allowed in (("character_ids", characters), ("point_ids", points)):
+        if field == "point_ids" and field not in action:
+            continue
+        refs = rows(action, field)
+        if field == "character_ids":
+            require(refs, f"missing actor in {location}")
+        seen = set()
+        for ref in refs:
+            require(valid_id(ref) in allowed and ref not in seen,
+                    f"unknown or repeated {field} reference {ref} in {location}")
+            seen.add(ref)
+
+
+def check_scene(scene, sid, book, scenes, points):
+    check_narrative(scene, book, local=True)
     check_questions(scene, book)
     require(scene.get("scene_id") == sid, f"scene ID mismatch in {sid}")
     require(scene.get("status") in ("candidate", "active", "parked", "superseded"),
@@ -165,12 +201,20 @@ def check_scene(scene, sid, book, scenes):
         for ref in scene["superseded_by"]:
             require(valid_id(ref) in scenes and ref != sid, f"invalid replacement for {sid}")
     details = indexed(scene, "details")
+    if "plot" in scene:
+        plot = scene["plot"]
+        fields(plot, "focus")
+        check_questions(plot, book)
+        if "turn_detail_id" in plot:
+            require(valid_id(plot["turn_detail_id"]) in details, f"unknown local turn in {sid}")
     for detail in details.values():
         fields(detail, "observation")
         check_questions(detail, book)
         if "access" in detail:
             fields(detail, "access")
         source(detail, book["sources"], allow_gap=False)
+        if "action" in detail:
+            check_action(detail["action"], scene["characters"], points, f"{sid}/{detail['id']}")
         if "account" in detail:
             check_account(detail, scene["characters"])
     if "sequence" in scene:
@@ -262,7 +306,55 @@ def check_handoff(bid, block, passages, positions, book):
     check_questions(link, book)
 
 
-def validate(root):
+def check_bookends(arc, passages, positions, book):
+    pair = arc["bookends"]
+    fields(pair, "opening", "return_at", "change")
+    check_questions(pair, book)
+    require(arc.get("narrative", {}).get("frame") == "bookend", "missing bookend frame")
+    start, end = pair["opening"], pair["return_at"]
+    for ref in (start, end):
+        require(ref in passages and passages[ref]["form"] in ("scene", "summary"),
+                f"invalid bookend passage {ref}")
+    require(positions[start] + 1 < positions[end], "bookends need a middle in telling")
+
+
+def outline_view(arc, points, passages, scenes):
+    """Compute a read-only index. Keep notes, prose and source material out of it."""
+    model = story_model()
+    choices = {k: v for k, v in arc.get("narrative", {}).items() if k in model["narrative"]}
+    groups = {phase: [] for phase in PHASES}
+    groups["unassigned"] = []
+    for bid, block in passages.items():
+        phases = [points[pid]["phase"] for pid in block["point_ids"]] or [block.get("phase")]
+        for phase in dict.fromkeys(phases):
+            groups[phase or "unassigned"].append(bid)
+
+    local = {}
+    for sid, scene in scenes.items():
+        config = {k: v for k, v in choices.items() if k in model["inherit"]}
+        config.update({k: v for k, v in scene.get("narrative", {}).items() if k in model["narrative"]})
+        local[sid] = {
+            "status": scene["status"], "narrative": config,
+            "characters": list(scene["characters"]),
+            "turn_detail_id": scene.get("plot", {}).get("turn_detail_id"),
+            "sequence": scene.get("sequence", []),
+            "actions": {d["id"]: {"character_ids": d["action"]["character_ids"],
+                                  "point_ids": d["action"].get("point_ids", [])}
+                        for d in scene["details"] if "action" in d},
+        }
+    view = {
+        "narrative": choices, "visits_by_phase": groups,
+        "points": {pid: point["phase"] for pid, point in points.items()},
+        "passages": {bid: {k: block[k] for k in ("form", "point_ids", "scene_id", "detail_ids")
+                           if k in block} for bid, block in passages.items()},
+        "scenes": local,
+    }
+    if "bookends" in arc:
+        view["bookends"] = {k: arc["bookends"][k] for k in ("opening", "return_at")}
+    return view
+
+
+def validate(root, outline=None):
     require(not root.is_symlink() and not root.parent.is_symlink(), "linked map directory")
     piece = valid_id(root.name)
     book = read(root / "story.json", piece)
@@ -289,6 +381,7 @@ def validate(root):
             require(item.get("state") in states, f"invalid state in {name}")
 
     arc = book["structure"]
+    check_narrative(arc, book)
     if "explanation" in arc:
         fields(arc["explanation"], "question", "thread", "basis")
         check_questions(arc["explanation"], book)
@@ -299,6 +392,10 @@ def validate(root):
         check_theme(theme, points)
     for pid, point in points.items():
         fields(point, "label", "before", "after")
+        if "arc_effect" in point:
+            fields(point, "arc_effect")
+            require(point["before"].strip() != point["after"].strip(),
+                    f"unchanged before and after in {pid}")
         check_questions(point, book)
         require("phase" in point and point["phase"] in [None, *PHASES], f"invalid phase in {pid}")
         if "order" in point:
@@ -317,12 +414,15 @@ def validate(root):
     stale = []
     statuses, linked = {}, set()
     scene_details = {}
+    scene_maps = {}
     replacements = TopologicalSorter()
     for sid, title in scenes.items():
         require(isinstance(title, str) and title.strip(), f"missing scene title for {sid}")
         require(not (folder / sid).is_symlink(), f"linked scene folder {sid}")
         scene = read(folder / sid / "scene.json", piece)
-        scene_details[sid] = check_scene(scene, sid, book, scenes)
+        scene_details[sid] = check_scene(scene, sid, book, scenes, points)
+        if outline is not None:
+            scene_maps[sid] = scene
         statuses[sid] = scene["status"]
         replacements.add(sid, *scene.get("superseded_by", []))
         if scene["draft_version"] != book["draft_version"]:
@@ -367,22 +467,37 @@ def validate(root):
             check_pause(bid, block, passages, positions)
         if "handoff" in block:
             check_handoff(bid, block, passages, positions, book)
-        for ref in rows(block, "point_ids"):
+        point_ids = rows(block, "point_ids")
+        if "phase" in block:
+            require(not point_ids and block["phase"] in PHASES,
+                    f"use the point phase when a passage has points in {bid}")
+        for ref in point_ids:
             require(valid_id(ref) in points, f"unknown point {ref} in {bid}")
+    if "bookends" in arc:
+        check_bookends(arc, passages, positions, book)
     if "scope" in arc:
         check_scope(arc["scope"], book, passages, arc.get("planned_order", list(passages)))
     for sid, status in statuses.items():
         require(status != "active" or sid in linked, f"active scene {sid} has no passage")
+    if outline is not None:
+        outline.update(outline_view(arc, points, passages, scene_maps))
+        outline["revisit"] = stale
     return stale
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("piece", type=Path, help="piece folder containing story.json")
+    parser.add_argument("--outline", action="store_true", help="show linked IDs and narrative choices as JSON")
+    args = parser.parse_args()
+    outline = {} if args.outline else None
     try:
-        revisit = validate(parser.parse_args().piece.absolute())
+        revisit = validate(args.piece.absolute(), outline)
     except (ValueError, OSError, RecursionError) as error:
         sys.exit(f"Story map error: {error}")
+    if outline is not None:
+        print(json.dumps(outline, indent=2))
+        sys.exit(0)
     print("Story map structure checked. Content and sources still need review.")
     if revisit:
         print("Recheck draft versions for " + ", ".join(revisit))

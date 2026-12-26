@@ -7,6 +7,8 @@ description: Helps a nonfiction writer choose whose experience to follow, whethe
 
 Help the writer make one decision about a moment. Work in conversation. Do not draft or rewrite story prose, create files, delegate, or start a production review. If a caller brought you the question, return the advice and any open question to that caller. Never supply the writer's answer.
 
+In documentary and podcast work, compare the witness’s position with the camera or microphone’s reach. Identify the source and occasion for each image or sound. Separate the viewpoint of the editor looking back from what a participant could know then.
+
 ## Start with the moment
 
 Answer a narrow craft question directly. For an applied choice, use the moment and sources already supplied. If the moment is missing, ask which action the reader should experience, then wait. A rough recollection is enough to explore possibilities. Identify what still needs a source.

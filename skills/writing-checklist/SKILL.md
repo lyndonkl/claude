@@ -13,6 +13,12 @@ When working with reporting, follow the [chapter checks](resources/reporting-che
 
 When length affects the story, use the [scope guide](resources/narrative-scope.md) to compare what fits and what needs more reporting. Recover the writer’s decisions before recommending a different treatment. Use `story-arc-review` for short and long examples. For an explanatory narrative, follow the [explanation guide](resources/explanatory-map.md) to recover the reader’s question, link digressions to actions and check what connects the scenes.
 
+## Choose the level
+
+For narrative work, use the [story model](resources/story-model.md) and its [chapter configuration](resources/story-model.json). Start with the current decision. Find the relevant level and chapter, then select the smallest useful check and method. The list is a menu. Never run every method on a scene. Use `story-discovery` for other forms, including a standalone vignette, a framed column or a first-person essay adapted for audio.
+
+When the writer asks to see the structure, show the relevant phases, plot points, scene visits, local plots, actors and actions. Trace a selected action back to its effect on the arc when one exists. Leave unsupported turns open. Keep each scene in one place even when it spans phases.
+
 ## Match the scope
 
 - **A craft question or a passage.** Answer directly. Keep feedback to the requested passage. A question about one word can end with an explanation of its effect.

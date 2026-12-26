@@ -11,6 +11,8 @@ For a story, carry the working theme from `story-discovery` into the comparison.
 
 For an explanatory narrative, sketch the sequence of actions on one line and the questions each scene raises on another. Attach each explanation to the moment that needs it and the act that tests or uses it. Read each line separately for gaps. For a conversational choice of form, use `story-discovery` and its explanatory narrative guide.
 
+For a bookend, compare the opening, the middle that changes its meaning and the return. Try a repeated scene before adding a second one. For an essay, mark where experience gives way to reflection or inquiry. A recurring column can use either arrangement. For a film or podcast, trace what the audience can see or hear at each cut and flag missing material.
+
 ## Full planning workflow
 
 Read the [diagramming guide](resources/structure-types.md) before planning. Stay within the output scope authorized by the caller. Keep the analysis in the conversation unless the writer requests planning files. For requested files use the two filenames below in the agreed directory. When working for the narrative architect, put it in the permitted architecture materials. Do not write a draft.

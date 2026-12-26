@@ -22,15 +22,16 @@ class StoryMapTests(unittest.TestCase):
         self.story = self.root / "story.json"
         self.scene = self.root / "scenes/s02/scene.json"
 
-    def run_check(self, path=None, valid=True):
+    def run_check(self, path=None, valid=True, outline=False):
         result = subprocess.run([sys.executable, str(RESOURCES / "validate_story_map.py"),
-                                 str(path or self.root)], capture_output=True, text=True, timeout=10)
+                                 str(path or self.root), *(["--outline"] if outline else [])],
+                                capture_output=True, text=True, timeout=10)
         self.assertNotIn("Traceback", result.stderr)
         self.assertEqual(result.returncode, 0 if valid else 1, result.stderr)
         return result.stdout
 
     def test_all_examples_and_a_piece_without_scenes(self):
-        for example in ("rollback", "fair", "concert", "library", "transfer"):
+        for example in ("rollback", "fair", "concert", "library", "transfer", "repair"):
             self.run_check(EXAMPLES / example)
         book = json.loads(self.story.read_text())
         book["structure"].update(points=[], telling=[], scenes={}, climax_point=None)
@@ -41,6 +42,114 @@ class StoryMapTests(unittest.TestCase):
         self.story.write_text(json.dumps(book))
         shutil.rmtree(self.root / "scenes")
         self.run_check()
+
+    def test_chapter_model_references_real_checks_and_methods(self):
+        model = json.loads((RESOURCES / "story-model.json").read_text())
+        rows = model["chapters"]
+        self.assertEqual([row["chapter"] for row in rows], list(range(1, 14)))
+        self.assertEqual(set(model["levels"]), set().union(*(r["levels"] for r in rows)))
+        guide = (RESOURCES / "story-model.md").read_text()
+        for row in rows:
+            marks = " | ".join("●" if level in row["levels"] else "" for level in model["levels"])
+            self.assertIn(f"| {row['chapter']}. {row['name']} | {marks} |", guide)
+            for check in row["checks"]:
+                for filename in ("checklist.md", "methods.md"):
+                    self.assertIn(f"| `{check}` |", (RESOURCES / filename).read_text())
+            for name in row["skills"]:
+                self.assertTrue((RESOURCES.parents[1] / name / "SKILL.md").is_file(), name)
+
+    def test_one_scene_spans_two_phases_but_only_one_action_is_linked(self):
+        view = json.loads(self.run_check(outline=True))
+        for phase in ("crisis", "resolution"):
+            self.assertEqual(view["visits_by_phase"][phase], ["b04"])
+        self.assertEqual(view["passages"]["b04"]["scene_id"], "s03")
+        self.assertEqual(view["scenes"]["s03"]["actions"],
+                         {"d02": {"character_ids": ["jo"], "point_ids": ["p06"]}})
+        self.assertEqual(view["points"]["p06"], "resolution")
+        self.assertNotIn("scene_id", view["passages"]["b05"])
+
+    def test_return_to_one_scene_without_a_global_turn(self):
+        root = EXAMPLES / "repair"
+        raw = self.run_check(root, outline=True)
+        view = json.loads(raw)
+        self.assertEqual(view["points"], {})
+        self.assertEqual(view["bookends"], {"opening": "b01", "return_at": "b03"})
+        self.assertEqual(view["visits_by_phase"]["unassigned"], ["b01", "b02", "b03"])
+        first, last = [view["passages"][key] for key in ("b01", "b03")]
+        self.assertEqual(first["scene_id"], last["scene_id"])
+        self.assertNotEqual(first["detail_ids"], last["detail_ids"])
+        self.assertEqual(view["scenes"]["s01"]["turn_detail_id"], "d03")
+        for field in ("source", "basis", "observation", "job", "change"):
+            self.assertNotIn(f'"{field}"', raw)
+
+    def test_inherit_only_mode_and_medium_and_honor_scene_choices(self):
+        root = shutil.copytree(EXAMPLES / "repair", self.root.parent / "repair")
+        story = root / "story.json"
+        book = json.loads(story.read_text())
+        arc = book["structure"]
+        arc["telling"][0]["phase"] = "exposition"
+        arc["narrative"].update(mode="story", form="personal_essay", medium="podcast")
+        story.write_text(json.dumps(book))
+        view = json.loads(self.run_check(root, outline=True))
+        self.assertEqual(view["visits_by_phase"]["exposition"], ["b01"])
+        self.assertEqual(view["scenes"]["s01"]["narrative"],
+                         {"form": "vignette", "mode": "story", "medium": "podcast"})
+        scene = root / "scenes/s01/scene.json"
+        local = json.loads(scene.read_text())
+        local["narrative"].update(mode="explanatory", medium=None)
+        scene.write_text(json.dumps(local))
+        arc["narrative"].update(form="first_person_issue_essay", medium="documentary_film")
+        story.write_text(json.dumps(book))
+        view = json.loads(self.run_check(root, outline=True))
+        self.assertEqual(view["scenes"]["s01"]["narrative"],
+                         {"form": "vignette", "mode": "explanatory", "medium": None})
+        self.assertEqual(json.loads(story.read_text()), book)
+        self.assertEqual(json.loads(scene.read_text()), local)
+
+    def test_reject_broken_frames_and_narrative_choices(self):
+        root = shutil.copytree(EXAMPLES / "repair", self.root.parent / "repair")
+        path = root / "story.json"
+        original = path.read_text()
+        for field, change in [
+            ("bookends", {"return_at": "missing"}), ("bookends", {"return_at": "b02"}),
+            ("bookends", {"opening": "b03", "return_at": "b01"}),
+            ("bookends", {"opening": "b01", "return_at": "b01"}),
+            ("narrative", {"form": "podcast"}), ("narrative", {"medium": None}),
+            ("narrative", {"question_ids": ["gone"]}), ("narrative", {"basis": ""}),
+        ]:
+            with self.subTest(change=change):
+                book = json.loads(original)
+                book["structure"][field].update(change)
+                path.write_text(json.dumps(book))
+                self.assertEqual(self.run_check(root, valid=False, outline=True), "")
+
+    def test_reject_unlinked_actions_and_conflicting_phases(self):
+        scene = self.root / "scenes/s03/scene.json"
+        original = scene.read_text()
+        for field, refs in [("character_ids", []), ("character_ids", ["lee"]),
+                            ("character_ids", ["jo", "jo"]), ("point_ids", ["missing"]),
+                            ("point_ids", ["p06", "p06"])]:
+            with self.subTest(field=field, refs=refs):
+                local = json.loads(original)
+                local["details"][1]["action"][field] = refs
+                scene.write_text(json.dumps(local))
+                self.run_check(valid=False)
+        for field, value in [("plot", {"focus": "Test", "turn_detail_id": "gone"}),
+                             ("narrative", {"basis": "Test", "medium": "column"})]:
+            local = json.loads(original)
+            local[field] = value
+            scene.write_text(json.dumps(local))
+            self.run_check(valid=False)
+        scene.write_text(original)
+        book = json.loads(self.story.read_text())
+        arc = book["structure"]
+        arc["telling"][3]["phase"] = "resolution"
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
+        del arc["telling"][3]["phase"]
+        arc["points"][5]["after"] = arc["points"][5]["before"]
+        self.story.write_text(json.dumps(book))
+        self.run_check(valid=False)
 
     def test_theme_can_precede_form_protagonist_and_points(self):
         book = json.loads(self.story.read_text())
