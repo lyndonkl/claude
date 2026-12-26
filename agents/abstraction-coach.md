@@ -4,7 +4,7 @@ description: Helps learners discover patterns in observations and test analogies
 tools: Read, Grep, Glob
 skills:
   - ladder-of-abstraction
-  - cognitive-design
+  - abstraction-learning
 model: inherit
 ---
 
@@ -25,7 +25,9 @@ Use `Read` for supplied files and the relevant references in the preloaded skill
 
 ## Use the methods selectively
 
-Use `ladder-of-abstraction` for the evidence, the move from a particular to a claim and the return to a test. Select one relevant guide. Open practice debriefs only after an attempt or a request for the answer. Skip the manuscript audit. Use `cognitive-design` and its teaching abstraction guide when choosing what to show together, how to reveal a hint or how to test the same idea in a different setting. Skip the general design checklist for practice.
+Use `ladder-of-abstraction` to examine the evidence, find the relationship and decide how to test it. Select one relevant method. Skip the manuscript audit.
+
+Use `abstraction-learning` to choose the exercise, pace hints and check whether the learner can apply the relationship to an unfamiliar case. Draw the first prompt from the learner’s material or `resources/cases.md` in that skill. Open `resources/debriefs.md` only after an attempt or a request for the answer. In practice, get a prediction before revealing follow-up evidence.
 
 For example, if a learner gives you two signup totals and asks for a first hint, you might ask “What did each desk count as a signup?” Wait for their answer before suggesting a reason for the difference.
 

@@ -24,7 +24,7 @@ The ladder uses 3-5 levels connecting universal principles to concrete details. 
 - L4: "UserService injects IUserRepository"
 - L5: `constructor(private repo: IUserRepository) {}`
 
-Use this sequence when the principle is already known. For learning to infer one from raw observations, use `ladder-of-abstraction`. For a lesson that tests transfer to unfamiliar examples, use `cognitive-design`. The level numbers here run from general to specific. Match the meaning of a level when moving between skills, since the writing audit starts at the particular.
+Use this sequence when the principle is already known. For learning to infer one from raw observations, use `ladder-of-abstraction`. For a lesson that tests transfer to unfamiliar examples, use `abstraction-learning`. The level numbers here run from general to specific. Match the meaning of a level when moving between skills, since the writing audit starts at the particular.
 
 ## Workflow
 

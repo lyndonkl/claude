@@ -25,8 +25,8 @@ On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 86 agents and
-  276 skills.
-- Repository checks of all 86 agent and 276 skill definitions: YAML metadata,
+  277 skills.
+- Repository checks of all 86 agent and 277 skill definitions: YAML metadata,
   declared preload targets, and relative links. Valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -130,9 +130,10 @@ the validation instructions above. It adds no agents or skills.
 The new [abstraction coach](../agents/abstraction-coach.md) helps a learner
 discover and test a relationship before seeing a worked answer. The
 [ladder](../skills/ladder-of-abstraction/SKILL.md) keeps its writing audit
-and adds seven methods, transfer checks and practice material.
-[Cognitive design](../skills/cognitive-design/SKILL.md) covers teaching
-the same idea across examples. Existing story maps and writing agents are unchanged.
+and adds seven methods and transfer checks. The new
+[abstraction-learning](../skills/abstraction-learning/SKILL.md) skill supplies
+practice cases, hints, worked answers and lessons for applying the same idea
+in a new setting. Cognitive design, story maps and writing agents are unchanged.
 
 Refresh the Claude plugin or copy the new agent and updated skills, including
 their resources. For Codex, refresh the skills plugin and add the

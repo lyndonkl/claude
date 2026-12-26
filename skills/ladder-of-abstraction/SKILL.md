@@ -1,6 +1,6 @@
 ---
 name: ladder-of-abstraction
-description: Helps people infer a pattern from cases, challenge an analogy and test what a generalization leaves out. Use for abstraction practice, trade-offs, surprising observations or a draft that needs to move between concrete experience and wider claims.
+description: Identifies patterns in observations, tests analogies and checks what a generalization leaves out. Use to analyze trade-offs, surprising results or a draft that moves between concrete experience and wider claims.
 ---
 
 # Ladder of abstraction
@@ -9,7 +9,7 @@ Help someone find a useful relationship in particular cases and check it against
 
 ## Choose the task
 
-- **Practice.** Start with the supplied material or offer one [unlabeled exercise](resources/practice/cases.md). Ask one question about a concrete difference and wait. Withhold the pattern, the method name and the answer until the learner tries or asks for help. Use [practice and feedback](resources/practice/coaching.md) for hints, a challenge or a longer plan. Open the [worked cases](resources/practice/debriefs.md) after an attempt or on request.
+- **Practice.** Use `abstraction-learning` for exercises, hints and transfer practice. If working from supplied observations alone, ask one question about a concrete difference and wait for the learner’s attempt. Leave the method name and answer for later unless requested.
 - **Analyze or explain.** Answer directly. If the user already has a hypothesis, test it first. Choose one method below. Use another only when it resolves a remaining uncertainty. For examples, distinguish invented teaching cases from the user’s evidence.
 - **Write or review.** Use the writing guidance below. Keep practice optional. A question about a paragraph needs no exercise.
 

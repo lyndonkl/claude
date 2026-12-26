@@ -10,7 +10,7 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
 agents. An isolated discovery check with CLI `0.179.0` and an expanded
-temporary skill catalog budget found 86 roles and 276 skills in the prompt.
+temporary skill catalog budget found 86 roles and 277 skills in the prompt.
 This check covers discovery only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
@@ -30,7 +30,7 @@ coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
 
 For abstraction practice, copy [`abstraction-coach.toml`](../.codex/agents/abstraction-coach.toml)
-and enable `ladder-of-abstraction` and `cognitive-design` with their resources.
+and enable `ladder-of-abstraction` and `abstraction-learning` with their resources.
 Try “Use `abstraction-coach` to help me compare two records. Give me a hint
 and wait for my guess.” If a delegated exchange pauses, pass the same case
 and your answer back through the main chat. No personal settings change is needed.
