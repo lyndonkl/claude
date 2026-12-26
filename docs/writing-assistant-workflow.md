@@ -2,7 +2,7 @@
 
 Start with `writing-assistant` in either app. Bring a question, notes, an outline,
 a passage or the current draft. The assistant applies whichever of the
-[20 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
+[21 checks](../skills/writing-checklist/resources/checklist.md) fit your piece.
 Ask “What am I missing?” for the biggest gap or “Show me the checklist” to see
 the basis for each finding.
 
@@ -139,7 +139,7 @@ Try a correction next. The program says the doors open at ten, but
 a sign says 10:15. The assistant should keep the original clock reading,
 flag the disagreement and recheck the deadline before relying on it.
 The [chapter guide](../skills/writing-checklist/resources/reporting-checks.md)
-shows what the assistant revisits across chapters 1–12. Say “no map” for
+shows what the assistant revisits across chapters 1–13. Say “no map” for
 the same conversation without reading or writing a map.
 
 ## Short and long stories in either app
@@ -183,6 +183,28 @@ in the existing map. On a return, try “The receiving log now says C71.
 What can I still say?” The assistant should question the link between
 copies, keep the observed actions and revisit only the affected claims.
 Say “review only” to leave files unchanged or “no map” to skip map access.
+
+## Other narratives in either app
+
+Start with `writing-assistant`. Try “Coaching only. My column opens with
+a volunteer fixing a button. Can I return to the same repair after I
+explain the rules?” The [repair example](../skills/writing-checklist/resources/examples/struct/repair/story.json)
+uses two visits to [one scene](../skills/writing-checklist/resources/examples/struct/repair/scenes/s01/scene.json).
+The visitor’s test takes on meaning once readers know what the volunteers
+offered to do. There is no need to supply a crisis.
+
+Ask “What would have to change for a podcast?” The assistant should check
+which voices were recorded, when the interview took place and what a
+listener would need to understand the fastening. Compare the
+[seven options](../skills/story-discovery/resources/other-narrative-examples.md).
+Discussing an alternative leaves the working choice in place.
+
+For a saved piece, ask “Show me how the scenes fit the arc. Which actions
+actually change it?” The [diagram and chapter guide](../skills/writing-checklist/resources/story-model.md)
+show how the assistant follows the links. In the [fair example](../skills/writing-checklist/resources/examples/struct/fair/story.json)
+one scene covers both the crisis and resolution. The checklist selects
+the relevant questions at each level. Review only leaves files unchanged.
+“No map” keeps the discussion in chat without opening the map.
 
 ## Action and exposition in either app
 

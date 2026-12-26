@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `6.6.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.7.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `6.6.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.7.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,19 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 6.7.0 — Other narratives
+
+The [writing assistant](writing-assistant-workflow.md#other-narratives-in-either-app)
+can compare forms, frames and media, save whole-piece and local choices
+and trace an action back to the arc. The [chapter guide](../skills/writing-checklist/resources/story-model.md)
+maps checks to each level. All new fields are optional in v1 maps. Keep
+`story-model.json` beside the validator when copying it separately.
+
+Refresh the Claude plugin or the affected manual copies and their resources.
+For Codex refresh the skills plugin and the [agent TOMLs](codex-agents.md#installation)
+for `writing-assistant`, `narrative-architect` and `scenewright` separately.
+Keep local edits. Start a fresh session. Tool permissions are unchanged.
 
 ### Version 6.6.0 — Explanatory narratives
 

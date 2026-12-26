@@ -317,7 +317,7 @@ Domain-neutral primitives for a paper-digest workflow. A main Claude session or 
 
 *Storycraft coaching*
 
-- **[story-discovery](skills/story-discovery/SKILL.md)** helps you find a working theme, decide between a story and an explanatory narrative, plan reporting and trace a protagonist’s choices through conflict and resolution.
+- **[story-discovery](skills/story-discovery/SKILL.md)** helps you find a working theme, choose a narrative form and medium, plan reporting and trace a protagonist’s choices through conflict and resolution.
 - **[story-arc-review](skills/story-arc-review/SKILL.md)** helps you choose the turns, scenes and subplots that fit a short or long narrative. Explore pacing, crisis, resolution and aftermath.
 - **[narrative-viewpoint](skills/narrative-viewpoint/SKILL.md)** compares observers, grammatical person, stance, distance and the limits of the evidence.
 - **[narrative-voice-and-style](skills/narrative-voice-and-style/SKILL.md)** explores what readers hear in the telling. Compare first person, distance, tone and metaphor in [published examples](skills/narrative-voice-and-style/resources/voice-examples.md).
@@ -728,7 +728,7 @@ The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
 
-For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [20 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–12 of *Storycraft*. Only the relevant checks apply.
+For writing in either app, start with **`writing-assistant`**. Try “Coaching only. Help me decide whose experience to follow. Ask one question at a time.” Later, ask “What am I missing?” or “Show me the checklist.” The [21 checks](skills/writing-checklist/resources/checklist.md) cover ideas through revision, including chapters 1–13 of *Storycraft*. Only the relevant checks apply.
 
 For stories, the first planning step is a [working theme statement](docs/writing-assistant-workflow.md#theme-in-either-app). You can start with one observation. The assistant uses the theme to weigh choices about people, conflict, plot turns and the ending. You decide what fits.
 
@@ -737,6 +737,8 @@ Bring [field notes or an interview](docs/writing-assistant-workflow.md#reporting
 For [short and long stories](docs/writing-assistant-workflow.md#short-and-long-stories-in-either-app), try “I have 750 words. Which moment deserves a full scene, and what would I lose by summarizing the rest?” The assistant can keep a plan alongside the original outline and revisit it as your reporting grows.
 
 For [explanatory narratives](docs/writing-assistant-workflow.md#explanatory-narratives-in-either-app), try “My reader already knows the book arrived. How do I show why it was still unavailable after sorting?” The assistant can follow one copy across desks, find where a reader needs an explanation and check the return to action.
+
+For [other narratives](docs/writing-assistant-workflow.md#other-narratives-in-either-app), try “Can a column open and close at the same repair table?” Explore [seven treatments of one moment](skills/story-discovery/resources/other-narrative-examples.md) or [see how the thirteen chapters fit the story map](skills/writing-checklist/resources/story-model.md).
 
 To switch to editing, be explicit. Try “End coaching only. Edit just the second paragraph here in chat.” For a final review, end coaching only and supply the current complete draft. The [writing guide](docs/writing-assistant-workflow.md) explains how to resume and when a separate reviewer helps.
 
