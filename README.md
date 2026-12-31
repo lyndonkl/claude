@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-277-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-278-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **277 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **278 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
 
 The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
@@ -41,7 +41,7 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Produce a validated nonfiction plan or draft scenes from that plan | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md) |
 | Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
 | Practice finding a pattern or testing an analogy from unfamiliar material | [`abstraction-coach`](agents/abstraction-coach.md) |
-| Design a dashboard, visualization or interface | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
+| Reason through a chart, design a dashboard or review an interface | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
 | Design equivariant / symmetry-aware neural networks | [`geometric-deep-learning-architect`](agents/geometric-deep-learning-architect.md) |
 | Build geometric intuition for ML math (attention, PCA, eigenvectors, high-dim spaces) | [`math-intuition-coach`](agents/math-intuition-coach.md) |
@@ -76,7 +76,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(277 skills)]
+    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(278 skills)]
     SK --> S
 ```
 
@@ -96,7 +96,7 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | [**narrative-architect**](agents/narrative-architect.md) | Validates a formal nonfiction plan against the reporting. Also available for a second opinion. |
 | [**scenewright**](agents/scenewright.md) | Checks the plan and sources before drafting authorized scenes. Also available for a second opinion. |
 | [**superforecaster**](agents/superforecaster.md) | Forecasting and probability via 5-phase calibrated pipeline |
-| [**cognitive-design-architect**](agents/cognitive-design-architect.md) | Cognitive design, information architecture, D3 viz, fallacy check |
+| [**cognitive-design-architect**](agents/cognitive-design-architect.md) | Visualization design and coaching, perception, information architecture, D3 and design review |
 | [**geometric-deep-learning-architect**](agents/geometric-deep-learning-architect.md) | Symmetry discovery → group ID → equivariant architecture |
 | [**math-intuition-coach**](agents/math-intuition-coach.md) | 3Blue1Brown-style geometric intuition for any ML/data math (attention, PCA, gradients, high-dim spaces) |
 | [**literature-scan-coach**](agents/literature-scan-coach.md) | Search worker: one query/window across four sources; returns deduped records and source diagnostics in a JSON envelope; writes no files |
@@ -205,7 +205,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**277 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**278 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -365,7 +365,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 </details>
 
 <details>
-<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (15 skills)</summary>
+<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (16 skills)</summary>
 
 ### Architecture & product
 
@@ -378,6 +378,7 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 
 - **[information-architecture](skills/information-architecture/SKILL.md)** — Organize content via card sort, taxonomy, and tree testing.
 - **[cognitive-design](skills/cognitive-design/SKILL.md)** — Ground design decisions in perception, memory, and Gestalt.
+- **[visualization-design-grammar](skills/visualization-design-grammar/SKILL.md)** — Derive a display from the reader’s task and data. Compare design options before writing code.
 - **[design-evaluation-audit](skills/design-evaluation-audit/SKILL.md)** — Audit existing designs against cognitive-alignment checklists.
 - **[cognitive-fallacies-guard](skills/cognitive-fallacies-guard/SKILL.md)** — Detect chartjunk, misleading axes, and bias in visualizations.
 - **[visual-storytelling-design](skills/visual-storytelling-design/SKILL.md)** — Turn data into narrative via annotation and scrollytelling.
@@ -690,7 +691,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 277 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 278 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
