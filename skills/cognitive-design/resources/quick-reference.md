@@ -257,7 +257,7 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 The reader needs to compare 26% with 24%. With zero-based bars on the same scale, the endpoints line up for comparison. Label the two-percentage-point gap if the exact lead matters.
 
 **"Why simplify the interface?"**
-→ "Working memory holds only 4±1 chunks. Current design exceeds this, causing cognitive overload. Chunking into groups fits human capacity and improves task completion."
+The reader must remember several values across screens. Put related values side by side and test whether comparison errors decrease.
 
 **"Why inline validation?"**
 → "Immediate feedback enables learning through the perception-action loop. Delayed feedback breaks the cognitive connection between action and outcome."

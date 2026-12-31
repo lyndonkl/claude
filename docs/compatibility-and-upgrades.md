@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `6.8.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.9.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -25,8 +25,8 @@ On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 86 agents and
-  277 skills.
-- Repository checks of all 86 agent and 277 skill definitions: YAML metadata,
+  278 skills.
+- Repository checks of all 86 agent and 278 skill definitions: YAML metadata,
   declared preload targets, and relative links. Valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `6.8.1`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.9.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,20 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 6.9.0 — Visualization design
+
+The [cognitive design architect](../agents/cognitive-design-architect.md) now
+uses [visualization-design-grammar](../skills/visualization-design-grammar/SKILL.md)
+for design coaching and comparisons. Its existing name and tool scope stay the same.
+Detailed cases and examples load by topic.
+
+Refresh the Claude plugin or copy the updated agent and its skills together.
+In Codex, refresh the skills plugin and the
+[architect TOML](../.codex/agents/cognitive-design-architect.toml) separately
+using the [installation guide](codex-agents.md#installation). Keep any personal
+customizations when updating the definition. Use a fresh session and check that
+the shared skill is enabled. This update requires no settings changes.
 
 ### Version 6.8.1 — Paper workers
 
