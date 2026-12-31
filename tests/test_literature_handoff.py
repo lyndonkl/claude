@@ -4,6 +4,8 @@ from copy import deepcopy
 import itertools
 import json
 from pathlib import Path
+import re
+import tomllib
 import unittest
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
@@ -31,6 +33,38 @@ class LiteratureHandoffTests(unittest.TestCase):
         result.update(status="complete", records=[], warnings=[], errors=[],
                       sources=dict.fromkeys(SOURCES, "complete"))
         return result
+
+    def worker_prompts(self, role):
+        yield (ROOT / "agents" / f"{role}.md").read_text()
+        port = ROOT / ".codex" / "agents" / f"{role}.toml"
+        yield tomllib.loads(port.read_text())["developer_instructions"]
+
+    def test_search_worker_examples_are_valid_v1_responses(self):
+        for prompt in self.worker_prompts("literature-scan-coach"):
+            examples = re.findall(r"```json\n(.*?)\n```", prompt, re.DOTALL)
+            self.assertTrue(examples)
+            for example in examples:
+                self.validator.validate(json.loads(example))
+
+    def test_both_runtimes_document_the_same_worker_inputs(self):
+        # Inspect the parameter labels, allowing the surrounding tool instructions to differ.
+        contracts = {
+            ("literature-scan-coach", "inputs"): "window_from window_to query arxiv_categories",
+            ("paper-extractor", "inputs"): "paper_record pass output_root week_tag",
+            ("paper-synthesizer", "inputs_mode_a"): "mode extraction_path output_path topic_path style_path",
+            ("paper-synthesizer", "inputs_mode_b"): (
+                "mode per_paper_summary_dir digest_path papers_list_path prior_digests_dir "
+                "dropped_records_path topic_path style_path readme_path append_to_recent_digests"
+            ),
+        }
+        for (role, tag), names in contracts.items():
+            for runtime, prompt in zip(("Claude", "Codex"), self.worker_prompts(role)):
+                with self.subTest(role=role, runtime=runtime, tag=tag):
+                    blocks = re.findall(rf"<{tag}>(.*?)</{tag}>", prompt, re.DOTALL)
+                    self.assertEqual(len(blocks), 1)
+                    labels = re.findall(r"^- (`[a-z_]+`(?: and `[a-z_]+`)*)", blocks[0], re.M)
+                    fields = re.findall(r"`([a-z_]+)`", " ".join(labels))
+                    self.assertCountEqual(fields, names.split())
 
     def test_partial_fixture_retains_nullable_abstract_and_source_diagnostics(self):
         result = self.response()

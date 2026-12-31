@@ -70,7 +70,7 @@ Runs when the caller escalates (typical trigger: paper passed a relevance filter
 
 ### Pass 2 acquisition recipe
 
-The agent has to actually fetch the full text — not just say it tried. WebFetch is HTML→markdown only; it does not handle PDFs. The reliable recipe uses the calling agent's Bash and Read tools together: `curl` the PDF to a local cache path, then read it with the Read tool's `pages` parameter (max 20 pages per call).
+Use the caller's authorized capabilities. In Claude Code, Bash can download an article, Read can inspect PDF pages, and WebFetch retrieves HTML. In Codex use equivalent available tools within the same scope. Report unavailable steps. A download alone does not establish access to the text.
 
 ```
 1. Construct a local cache path:
@@ -88,8 +88,14 @@ The agent has to actually fetch the full text — not just say it tried. WebFetc
 
    Source 1 (preferred) — direct PDF download via Bash + curl:
      Skip with a recorded reason when no verified PDF URL exists.
-     Download to a temporary file beside the cache, quoting both the path and URL:
-     `curl -L --max-time 60 --fail -sS -o "{pdf_cache}.part.pdf" "{pdf_url}"`
+     Verify that the URL belongs to this paper on its public source. Reject
+     credentials, non-HTTPS schemes and local or unrelated destinations.
+     Use a client that lets you check each redirect before following it.
+     With curl, request one hop at a time, recording the status and redirect:
+     `curl -q --globoff --proto '=https' --max-time 60 --fail -sS -w '%{http_code} %{redirect_url}' -o "{pdf_cache}.part.pdf" -- "{pdf_url}"`
+     For a redirect, validate the next destination as above before requesting
+     it. Stop after five redirects, on an unverifiable target or if control of
+     redirects is unavailable. Apply these checks to each fallback as well.
      A nonzero exit, empty/non-PDF response, HTML login page, or unreadable PDF
      is a failed attempt: record it and continue to Source 2. Check the PDF
      signature and use Read to confirm identity and substantive paper content.
@@ -119,17 +125,16 @@ The agent has to actually fetch the full text — not just say it tried. WebFetc
 
 5. Failure mode — if every applicable source fails content verification:
    Mark full_text_available=false and proceed in reduced-confidence mode.
-   Pass 2 still runs on abstract + (when accessible) intro paragraphs, but
-   each affected answer is tagged "(abstract-only; full text unavailable)"
-   and the figure-by-figure question is skipped entirely. Degraded Pass 2
-   still beats no Pass 2 for downstream synthesis.
+   Record the attempted sources and any missing tools or permissions.
+   Use the abstract only if present. Label abstract-only claims and any
+   partial introduction evidence separately. Without usable article text
+   or abstract, mark metadata-only and leave scientific conclusions unknown.
+   Skip figure analysis when figures cannot be inspected.
 ```
 
-The calling agent's required tools for this recipe: `Bash` (for `mkdir -p` and `curl`), `Read` (for PDF ingestion with the `pages` parameter), and `WebFetch` (for the HTML fallback). Skill callers without one of these cannot execute the recipe and should fall back to abstract-only mode explicitly.
-
-### When `full_text_available=false` is the honest answer
-
-Most PubMed records are paywalled outside PMC OA. arXiv, bioRxiv, and medRxiv all serve open PDFs. If a calling workflow is reporting `full_text_available=false` for arXiv or preprint records, something is wrong — verify the recipe was actually run (curl exit code observed; Read attempted on the cached file) before accepting the false flag.
+Read a verified cached copy before downloading again. Record a failed or unavailable
+method accurately. If another authorized method can still supply full text, try it.
+A missing tool alone does not establish that a paper lacks full text.
 
 ## Pass 3 — Deep Understanding
 
