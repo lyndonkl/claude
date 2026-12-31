@@ -33,14 +33,14 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 
 #### Memory & Cognition
 
-5. **Working Memory Respect:** Limit concurrent elements to 4±1 chunks; group related items; show context rather than requiring memorization
+5. **Working memory.** Group related items and keep context visible so readers can compare without recalling earlier states.
 6. **Recognition Over Recall:** Make options visible rather than requiring memory; show current state, breadcrumbs, available actions
 7. **Chunking Strategy:** Group related information into meaningful units (phone: 555-123-4567; navigation: categories not flat list)
 8. **Progressive Disclosure:** Reveal complexity gradually; show only what's immediately needed, provide details on demand
 
 #### Encoding & Communication
 
-9. **Encoding Hierarchy:** Use position/length for precise comparisons (bar charts), reserve angle/area/color for less critical distinctions
+9. **Visual encoding.** Use labels, regions or hue for identity, sorted positions for rank and a shared quantitative scale for comparing amounts.
 10. **Data-Ink Maximization:** Remove decorative elements that don't convey information; maximize proportion showing actual data
 11. **Dual Coding:** Combine relevant visuals with text (two memory traces); use audio narration with complex visuals
 12. **Spatial Contiguity:** Place labels/annotations adjacent to content they describe; prevent split-attention
@@ -82,7 +82,7 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 **"Are the state and options needed for the task shown, rather than requiring recall?"**
 - [ ] Current state is visible (filters, progress, location)
 - [ ] Options are presented, not requiring recall
-- [ ] Concurrent elements fit in 4±1 chunks
+- [ ] Values needed for the comparison remain visible together
 
 **If NO:** Externalize state to interface, show don't tell, chunk information into groups
 
@@ -104,53 +104,22 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 
 #### Chart Selection
 
-**Task: Compare values**
-→ **Use:** Bar chart (position/length encoding)
-→ **Avoid:** Pie chart (angle/area less accurate)
-→ **Why:** Cleveland & McGill hierarchy - position > angle
-
-**Task: Show trend over time**
-→ **Use:** Line chart with time on x-axis
-→ **Avoid:** Stacked area (hard to compare non-bottom series)
-→ **Why:** Continuous lines show temporal progression naturally
-
-**Task: Show distribution**
-→ **Use:** Histogram or box plot
-→ **Avoid:** Multiple pie charts
-→ **Why:** Enables shape perception (normal, skewed, bimodal)
-
-**Task: Show part-to-whole**
-→ **Use:** Stacked bar chart or treemap
-→ **Avoid:** Pie chart with >5 slices
-→ **Why:** Easier to compare bar lengths than angles
-
-**Task: Find outliers**
-→ **Use:** Scatterplot
-→ **Avoid:** Table of numbers
-→ **Why:** Visual pattern makes outliers pop out preattentively
-
----
+| Reader’s question | Try | Check |
+|---|---|---|
+| Which branch is first? | Sort labeled rows by rank. | Rank alone leaves the size of the lead unknown. |
+| By how much? | Use dots on a common scale or bars from zero. | Label close values. For exact lookup, consider a table. |
+| How did it change? | Trace a line over time or show discrete totals with bars. | Identify missing observations. |
+| How are values distributed? | Show points, a histogram or a box plot. | Check whether grouping hides a peak. |
+| How much of the whole? | Use a labeled pie for a clear share or a stack to show a total. | For close shares, align the parts on a common scale. |
+| Which observations stand out? | Inspect a scatterplot for two measured variables. | Check overlap and outliers against the source records. |
 
 #### Color Usage
 
-**Categorical data (types, categories)**
-→ **Use:** Distinct hues (red, blue, green - perceptually different)
-→ **Avoid:** Shades of same hue
-→ **Why:** Hue lacks inherent ordering; best for nominal categories
-
-**Quantitative data (amounts, rankings)**
-→ **Use:** Lightness/saturation gradient (light to dark)
-→ **Avoid:** Rainbow spectrum or varied hues
-→ **Why:** Lightness has natural perceptual ordering (more = darker)
-
-**Alerts/errors**
-→ **Use:** Red sparingly for threshold violations only
-→ **Avoid:** Red for all negative values
-→ **Why:** Overuse causes alert fatigue; preattentive salience needs restraint
-
-**Accessible color**
-→ **Use:** Redundant coding (color + icon/shape/text)
-→ **Why:** 8% of males are colorblind; don't rely on color alone
+- **Identity.** Use distinguishable hues with direct labels or shapes.
+- **Order.** For ordered levels, try a lightness progression with labeled steps.
+- **Amount.** For a broad gradient, use a sequential scale. Use aligned position for fine differences.
+- **Deviation.** Center a diverging scale on a meaningful reference. Distinguish missing values from that reference.
+- **Alerts.** Reserve emphasis for actionable changes. Include text or a symbol so color can be omitted.
 
 ---
 
@@ -283,8 +252,9 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 
 ### Common Rationales for Advocacy
 
-**"Why bar chart instead of pie chart?"**
-→ "Cleveland & McGill's research shows position/length encoding is 5-10x more accurate than angle/area for human perception. Bar charts enable precise comparisons; pie charts make them difficult."
+**“Why use bars for these shares?”**
+
+The reader needs to compare 26% with 24%. With zero-based bars on the same scale, the endpoints line up for comparison. Label the two-percentage-point gap if the exact lead matters.
 
 **"Why simplify the interface?"**
 → "Working memory holds only 4±1 chunks. Current design exceeds this, causing cognitive overload. Chunking into groups fits human capacity and improves task completion."
@@ -296,5 +266,4 @@ Without quick reference: slowed workflow, inconsistent application, forgetting k
 → "Preattentive salience depends on contrast. If everything is red, nothing stands out (alert fatigue). Reserve red for true threshold violations requiring immediate action."
 
 **"Why accessible color schemes?"**
-→ "8% of males have color vision deficiency. Redundant coding (color + icon + text) ensures all users can perceive information, not just those with typical vision."
-
+A direct label or distinct shape keeps each series identifiable when the colors look similar. Test the task without color.

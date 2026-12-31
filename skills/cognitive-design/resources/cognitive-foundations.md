@@ -32,7 +32,7 @@ This section covers 5 foundational areas:
 1. **Perception & Attention** - What users notice first, visual search, preattentive processing
 2. **Memory & Cognition** - Working memory limits, chunking, cognitive load
 3. **Gestalt & Grouping** - Automatic perceptual organization patterns
-4. **Visual Encoding** - Hierarchy of perceptual accuracy for different chart types
+4. [Visual encoding](#visual-encoding) — how readers distinguish identities, ranks and amounts
 5. **Mental Models & Mapping** - How prior experience shapes expectations
 
 ---
@@ -144,9 +144,10 @@ Position most important elements along scanning path:
 Design within 4±1 constraint:
 - Navigation: ≤7 top-level categories
 - Forms: 4-6 fields per screen without wizard
-- Dashboards: Group metrics into 3-5 categories
 - Choices: Limit concurrent options to ≤7
 ```
+
+For dashboard comparisons, keep both values visible. The number of items on a screen differs from the number someone must hold in memory across views.
 
 **Example:** Registration wizard with 4 steps (personal info, account, preferences, review) vs single 30-field page
 
@@ -320,65 +321,44 @@ Ensure clear figure-ground distinction:
 
 ---
 
-## Why Visual Encoding Hierarchy
+## Visual encoding
 
-### WHY This Matters
+A mark is a point, line or area that stands for something. A channel is a property of the mark that varies, such as its position, shape, length or color. First check **expressiveness**. What relationships will the reader infer, and does the data support them? Then check **effectiveness**. Can the reader recover the relationship accurately enough for the decision?
 
-**Core insight:** Not all visual encodings are equally effective for human perception - some enable precise comparisons, others make them nearly impossible.
+### Which visual cues fit the question?
 
-**Cleveland & McGill's Hierarchy (most to least accurate):**
-1. Position along common scale (bar chart)
-2. Position along non-aligned scales
-3. Length
-4. Angle/slope
-5. Area
-6. Volume
-7. Color hue (categorical only)
-8. Color saturation
+| Question | Starting point | What to check |
+|---|---|---|
+| Which one? Identity, such as branch name | Separate labeled regions or distinguish categories by hue or shape. Distinct motion can aid tracking in an interactive view. | Can readers identify the same branch across views and in a static copy? Larger symbols can imply more of something. |
+| Which comes first? Ordinal rank | Sort labeled rows or use ordered positions for rank. Label ties. | Equal steps in rank give no evidence about the gaps in the underlying quantities. |
+| How much? Quantitative magnitude | Use positions along a shared scale, as with dots or the ends of bars with a common baseline. Label precise values when needed. | Can readers distinguish nearby values, estimate differences and recover the units? |
 
-**Implications:**
-- Chart type choice directly determines user accuracy
-- Bar charts enable 5-10x more precise comparison than pie charts
-- Color hue has no inherent ordering (don't use for quantities)
+[Munzner’s channel rankings](https://www.cs.ubc.ca/~tmm/courses/547-22/slides/week3-4x4.pdf#page=4) distinguish identity from magnitude. Within magnitude judgments, start with aligned position. Positions on separate scales and lengths are also useful. Angles, area and depth can make small differences harder to judge. Lightness can reveal a broad trend across a dense grid. Saturation, curvature and volume deserve particular care if precision matters. The choice depends on the task, the mark size and the available space.
 
-**Mental model:** Human visual system is like a measurement tool - some encodings are precision instruments (position), others are crude estimates (area).
+[Cleveland and McGill](https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf#page=10) studied specific estimation tasks. Give the comparison and the conditions behind a recommendation. A fixed accuracy multiplier across charts would exceed that evidence.
 
----
+### Worked example · branch returns
 
-### WHAT to Know
+North, West and East recorded 101, 100 and 40 returns over the same period. To show their order, sort the labeled rows. To show how close North and West are, position a dot for each count along one horizontal axis. Label the counts if a one-return gap matters. If only places 1, 2 and 3 are available, use those places and leave the gaps in returns unknown. Replacing the counts with ranks would conceal the difference between gaps of one and sixty.
 
-#### Task-Encoding Matching
+### How to check a candidate
 
-**Match encoding to user task:**
-- **Compare values:** Bar chart (position/length 5-10x more accurate than pie angle/area)
-- **See trend:** Line chart (continuous line shows temporal progression, slope changes visible)
-- **Understand distribution:** Histogram/box plot (shape visible, outliers apparent)
-- **Part-to-whole:** Stacked bar/treemap (avoid pie >5 slices - angles hard to judge)
-- **Find outliers/clusters:** Scatterplot (2D position enables pattern detection)
+- **Accuracy.** Ask readers to estimate a gap before revealing the labels. Compare their estimates with the known difference for both close and distant pairs.
+- **Discriminability.** At the intended size, check the closest pair of colors or symbols. Small points can be harder to distinguish than legend swatches.
+- **Separability.** Vary a secondary cue while holding the primary value fixed. If changing a rectangle’s width changes perceived height, put height on a separate aligned axis or use a constant width.
+- **Attention and grouping.** Check what stands out first and which items appear connected. A common enclosure can imply a group even when the records are unrelated.
+- **Relative and absolute judgments.** Ask which of two cells is darker, then ask for a single cell’s value. A readable ordering can still require a label or lookup for an exact number.
 
----
+### Color and context
 
-#### Color Encoding Rules
+Hue distinguishes color families. Saturation describes colorfulness relative to brightness. Luminance is a physical measure of light related to perceived lightness. Equal steps in RGB may produce uneven visible changes. Inspect the actual output against its background, especially when transparency mixes overlapping marks.
 
-- **Categorical:** Distinct hues (red, blue, green). Limit 5-7 categories. Hue lacks ordering.
-- **Quantitative:** Lightness gradient (light→dark). Avoid rainbow (misleading peaks). Darkness = more.
-- **Diverging:** Two-hue gradient through neutral (blue←gray→orange). Shows direction/magnitude.
-- **Accessible:** Redundant coding (color + icon + label). 8% males colorblind.
+Use [ColorBrewer’s scheme guidance](https://colorbrewer2.org/learnmore/schemes.html) to match a palette to the meaning of the field.
 
----
-
-#### Perceptually Uniform Colormaps
-
-**Problem:** Rainbow spectrum has non-uniform perceptual steps - equal data differences don't produce equal perceived color differences. Can hide or exaggerate patterns.
-
-**Solution:** Use perceptually uniform colormaps:
-- **Viridis** (yellow→green→blue)
-- **Magma** (purple→red→yellow)
-- **Plasma** (purple→orange→yellow)
-
-**Why:** Equal data steps = equal perceived color steps = honest representation
-
-**Application:** Any heatmap, choropleth map, or continuous quantitative color scale
+- For **categories**, choose distinguishable hues of similar prominence and supply labels or shapes for identification.
+- For **increasing amounts**, use a sequential palette with a consistent lightness direction. Label its endpoints. Try viridis, magma or plasma and inspect intermediate steps at display size.
+- For **departures from a reference**, use a diverging scale around a meaningful center. A branch that recorded 40 returns against a target of 50 is ten below target. On a difference scale the center is zero, even if the observed range is asymmetric.
+- Give missing readings their own symbol. Check color vision simulations, a grayscale copy and the task itself using a non-color cue.
 
 ---
 
@@ -466,13 +446,13 @@ Design controls to signal their function:
 **Problem:** 20 equal-weight metrics → cognitive overload
 
 **Applied Principles:**
-- **Attention:** 3-4 primary KPIs top-left (large), smaller secondary below, red for violations only
-- **Memory:** Group into 3-4 panels (Traffic, Conversions, Errors) = fits 4±1 chunks
+- **Attention.** Highlight a threshold violation with a label and an icon.
+- **Memory.** Group traffic, conversions and errors into panels and keep the reference period visible.
 - **Gestalt:** Proximity (related metrics within panel), similarity (consistent colors), whitespace (panel separation)
-- **Encoding:** Bar charts (comparisons), line charts (trends), avoid pies (poor angle perception)
+- **Encoding.** Compare totals with aligned bars and patterns over time with lines.
 - **Mental Models:** Standard chart types, conventional axes (time left-to-right), familiar icons + labels
 
-**Result:** 5-second comprehension vs 60-second confusion
+**Check.** Ask a reader to find the exception and compare it with the reference period. Record errors and time if you run the test.
 
 ---
 

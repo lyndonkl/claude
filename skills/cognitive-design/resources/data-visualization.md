@@ -3,7 +3,7 @@
 This resource provides cognitive design principles specifically for charts, dashboards, and data-driven presentations.
 
 **Covered topics:**
-1. Chart selection via task-encoding alignment
+1. [Choosing a chart for the task](#why-chart-selection-matters)
 2. Dashboard hierarchy and grouping
 3. Progressive disclosure for interactive exploration
 4. Narrative data visualization
@@ -23,7 +23,7 @@ This resource provides cognitive design principles specifically for charts, dash
 - Data stories lacking clear narrative guidance
 
 **How cognitive principles help:**
-- Choose encodings that exploit perceptual accuracy (Cleveland & McGill hierarchy)
+- Match each visual cue to the relationship readers need to see
 - Design dashboards within working memory limits (chunking, hierarchy)
 - Structure exploration to reduce cognitive load (progressive disclosure, visible state)
 - Guide interpretation through annotations and narrative flow
@@ -45,137 +45,39 @@ This resource provides cognitive design principles specifically for charts, dash
 
 ## Why Chart Selection Matters
 
-### WHY This Matters
+Decide what the reader should be able to conclude. A familiar chart may let someone identify the largest group but make the difference between two groups difficult to recover. Compare alternatives using the same data, reading task and display size.
 
-**Core insight:** Not all visual encodings serve all tasks equally well - position/length enable 5-10x more accurate comparison than angle/area.
+### Compare amounts or ranks
 
-**Cleveland & McGill's Perceptual Hierarchy (most to least accurate):**
-1. Position along common scale
-2. Position along non-aligned scales
-3. Length
-4. Angle/Slope
-5. Area
-6. Volume
-7. Color hue
-8. Color saturation
+Use labeled rows for identity. Order them by a value when rank matters, retaining a meaningful sequence such as weekday order when that matters more. Use a shared quantitative axis for amount. Bars measured by length require a zero baseline. A labeled dot plot can use an explicit narrower range for small differences. For exact lookup, a table may be enough.
 
-**Implication:** Chart type choice directly determines user accuracy in extracting insights.
+**Example.** Three returns desks handled 98, 100 and 102 books in an hour. Bars starting at 96 would give them visible lengths of 2, 4 and 6 units and greatly overstate the relative difference. Use zero-based bars for the totals or a dot plot labeled in books per hour for the small gaps.
 
-**Mental model:** Different charts are tools for different jobs - bar chart is like precision calipers (accurate comparison), pie chart is like eyeballing (rough proportion sense).
+### Show change
 
----
+Join observations only when their order and the connection between them make sense. For monthly sales, use lines to trace a trend or bars to emphasize discrete totals. Preserve missing intervals. When readers lose a particular line at crossings, try direct labels, selective emphasis or aligned panels.
 
-### WHAT to Apply
+### Understand a distribution
 
-#### Task-to-Chart Mapping
+Compare a histogram under different bin widths and offsets before interpreting peaks. A box plot makes medians and spread easy to compare but can hide multiple peaks. With few observations, show individual points. Include sample size and explain any whisker rule.
 
-**User Task: Compare Values**
+### Compare shares of a whole
 
-**Best choice:** Bar chart (horizontal or vertical)
-- **Why:** Position/length encoding (top of hierarchy)
-- **Enables:** Precise magnitude comparison, easy ranking
-- **Example:** Comparing sales across 6 regions
+Check that the parts form a meaningful whole. A labeled pie can convey a dominant share. For close values, compare aligned dots or bars. A stack makes the total visible, but interior segments move with the segments below them. A treemap adds containment when nested membership matters.
 
-**Avoid:** Pie chart
-- **Why:** Angle/area encoding (lower accuracy)
-- **Problem:** Difficult to judge which slice is larger when differences are subtle
+**Example.** Three book formats account for 50%, 26% and 24% of returns. A pie can show that one format accounts for half. To see which of the other two leads by two percentage points, line up their endpoints and label the shares. [Research on pie reading](https://www.tableau.com/research/publications/evidence-area-primary-visual-cue-pie-charts) cautions against attributing every judgment to angle alone.
 
-**Application rule:**
-```
-For precise comparison → bar chart with common baseline
-Sort descending for easy ranking
-Add data labels for exact values (dual coding)
-```
+### Inspect associations and exceptions
 
----
+Plot two measured variables by position. Check whether observations overlap before interpreting an empty or crowded area. Use shape or hue for a third, categorical field only if readers can tell groups apart at actual size. Explain transformations such as a log scale and check how they affect the apparent relationship.
 
-**User Task: Show Trend Over Time**
+### Compare across groups
 
-**Best choice:** Line chart
-- **Why:** Position along time axis shows progression naturally
-- **Enables:** Pattern detection (rising, falling, cyclical), slope perception
-- **Example:** Monthly revenue over 2 years
+Repeat the same chart by group. Keep scales aligned for absolute comparisons. If individual trends need separate ranges, mark those ranges clearly and explain that equal heights across panels may mean different values. Put the panels people compare most often next to each other.
 
-**Avoid:** Bar chart for trends (acceptable but line is clearer), stacked area (hard to compare non-bottom series)
+### Decide whether depth helps
 
-**Application rule:**
-```
-Time always on x-axis (left to right)
-Use line for continuous data, bar for discrete periods
-Limit to 5-7 lines max (more becomes tangled mess)
-Annotate significant events ("Product launch Q2")
-```
-
----
-
-**User Task: Understand Distribution**
-
-**Best choice:** Histogram or box plot
-- **Why:** Shows shape (normal, skewed, bimodal), spread, outliers
-- **Enables:** Pattern recognition (is data normally distributed?), outlier identification
-- **Example:** Distribution of customer order values
-
-**Avoid:** Pie charts (can't show distribution), bar charts of individual values (too granular)
-
-**Application rule:**
-```
-Histogram: Choose appropriate bin width (too narrow = noise, too wide = hide patterns)
-Box plot: Shows median, quartiles, outliers clearly
-Include sample size in label for context
-```
-
----
-
-**User Task: Show Part-to-Whole Relationship**
-
-**Acceptable choice:** Pie chart (BUT only if ≤5 slices and differences clear)
-- **Why:** Circular metaphor intuitive for "whole"
-- **Limitations:** Hard to judge angles, tiny slices unreadable
-
-**Better choice:** Stacked bar chart or treemap
-- **Why:** Position/length still more accurate than angle
-- **Enables:** Easier comparison of parts
-
-**Application rule:**
-```
-If using pie: ≤5 slices, sort descending, label percentages directly
-Better: Stacked bar (compare lengths) or treemap (hierarchical parts)
-Always ask: "Do users need precise comparison?" → If yes, avoid pie
-```
-
----
-
-**User Task: Find Outliers or Clusters**
-
-**Best choice:** Scatterplot
-- **Why:** 2D position enables pattern detection, outliers pop out preattentively
-- **Enables:** Correlation visualization, cluster identification
-- **Example:** Relationship between marketing spend and revenue by product
-
-**Application rule:**
-```
-Add trend line if correlation expected
-Use color/shape for categorical third variable (max 5-7 categories)
-Label outliers with annotations
-Consider log scale if data spans orders of magnitude
-```
-
----
-
-**User Task: Compare Multiple Variables**
-
-**Best choice:** Small multiples (repeated chart structure)
-- **Why:** Consistent structure enables pattern comparison across conditions
-- **Enables:** Seeing how patterns change by category
-- **Example:** Monthly sales trends for each product category (separate line chart per category)
-
-**Application rule:**
-```
-Keep axes consistent across multiples for fair comparison
-Arrange in logical order (by average, alphabetically, geographically)
-Limit to 6-12 multiples (more requires pagination)
-Highlight one for focus if needed
-```
+A stack of 3D daily profiles can hide a peak behind another day. Perspective can also change apparent length and tilt labels. Try a day-by-hour grid and aligned profiles for selected days. If the task concerns the actual shape of a three-dimensional object, rotation can reveal its structure. Provide a stable slice or scale for measurement.
 
 ---
 
@@ -206,33 +108,9 @@ Highlight one for focus if needed
 
 **Principle:** Establish clear focal point with size, position, and contrast
 
-**Application pattern:**
+Choose the organization around a decision. Put the current status and its reference in the reader’s line of sight. Group supporting measures by the questions they answer and let readers inspect details where needed.
 
-**Primary KPIs (3-4 max):**
-```
-- Position: Top-left (F-pattern start)
-- Size: Large numbers (36-48px)
-- Style: Bold, high contrast
-- Purpose: "What's the current status?" answered in 5 seconds
-```
-
-**Secondary Metrics (5-10):**
-```
-- Position: Below or right of primary KPIs
-- Size: Medium (18-24px)
-- Grouping: Clustered by relationship (all conversion metrics together)
-- Purpose: Supporting detail for primary KPIs
-```
-
-**Tertiary/Details:**
-```
-- Position: Lower sections or drill-down
-- Size: Smaller (12-16px)
-- Access: Details on demand (click to expand)
-- Purpose: Deep investigation, not monitoring
-```
-
-**Example:** E-commerce dashboard - Primary KPIs top-left (revenue, conversion, users), secondary metrics mid (channels, products), tertiary bottom (details, history).
+**Example.** A store dashboard can show revenue, conversion and visits together, with traffic sources alongside the trend and individual orders available on demand. For a support team investigating failed orders, put those exceptions first.
 
 ---
 
@@ -248,26 +126,19 @@ Highlight one for focus if needed
 
 #### Chunking for Working Memory
 
-**Principle:** Limit concurrent visualizations to 4±1 major groups
-
-**Application rule:** Group >15 metrics into 3-5 categories, each with 3-5 metrics max = 9-25 metrics organized into 4±1 chunks (fits working memory).
+Group related measures by task. Keep the reference values visible so a comparison does not require remembering a previous screen. Test the grouping by asking which figures belong together and why.
 
 ---
 
 #### Preattentive Salience for Alerts
 
-**Principle:** Use red color ONLY for threshold violations requiring immediate action
-
-**Application rule:** Normal = gray, alert = red (critical only). Avoid red for all negatives (causes alert fatigue). Example: Revenue down 2% = gray, down 15% = red threshold violation.
+Reserve strong emphasis for the change that needs attention. A small decline may be routine. If a decline crosses a stated threshold, mark it with a label or symbol as well as color.
 
 ---
 
 #### Data-Ink Ratio Maximization
 
-**Principle:** Remove decorative elements; maximize ink showing actual data
-
-**Remove:** Heavy gridlines, 3D effects, gradients, excessive decimals, decorative icons, chart borders
-**Keep:** Data (points/lines/bars), minimal axes, direct labels, meaningful annotations
+Remove decoration that interferes with reading. Retain useful gridlines, labels, references and annotations. Check whether readers can still locate a value after simplifying the display.
 
 ---
 
@@ -275,7 +146,7 @@ Highlight one for focus if needed
 
 ### WHY This Matters
 
-**Core insight:** Users fear getting lost in complex data exploration - progressive disclosure (overview first, zoom/filter, then details) provides safety net and reduces cognitive load.
+Start with an overview when readers need to find patterns. Provide a direct route to a known item when lookup is the goal. Preserve enough context for readers to return to the comparison.
 
 **Shneiderman's Mantra:** "Overview first, zoom and filter, then details on demand"
 
@@ -297,9 +168,8 @@ Highlight one for focus if needed
 
 **Design principles:**
 ```
-Show: Overall pattern, main trends, big picture
-Hide: Granular details, outliers (show in drill-down)
-Enable: Quick understanding of "what's the story here?"
+Show the overall pattern, main trends and any exceptions that need attention.
+Make individual records available for inspection.
 ```
 
 **Example:**
@@ -494,4 +364,3 @@ Test: Can user grasp message without annotations? If not, add guidance
 **Application pattern:**
 
 **Example progression:** Start with full context (0%) → Highlight specific periods as user scrolls (33%, 66%) → End with full picture + projection (100%). Chart stays visible, smooth transitions, user can scroll back, provide skip option.
-

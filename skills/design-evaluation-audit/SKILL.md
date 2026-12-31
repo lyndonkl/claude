@@ -22,7 +22,7 @@ description: Systematically evaluates existing designs against cognitive science
 
 **Use instead of this skill for:**
 - Creating new designs from scratch: use `cognitive-design`
-- Learning cognitive theory: use `cognitive-design` Path 1
+- Learning cognitive theory: use the cognitive foundations reference in `cognitive-design`
 - Detecting misleading visualizations: use `cognitive-fallacies-guard`
 
 ---
