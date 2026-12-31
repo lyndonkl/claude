@@ -183,65 +183,38 @@ Dynamically update visualization when data changes.
 
 ### Steps
 
-1. **Initial render**
+Use one nonnegative count per category, stable unique IDs and a dedicated plotting group. Here `svg` is the translated group from the bar example, with `width` and `height` measured inside the margins. Initialize the axes once in an empty group.
+
 ```javascript
-const svg = d3.select('#chart').append('svg')...
+const x = d3.scaleBand().range([0, width]).padding(0.1);
+const y = d3.scaleLinear().range([height, 0]);
+const xAxis = svg.append('g').attr('transform', 'translate(0,' + height + ')');
+const yAxis = svg.append('g');
 
 function render(data) {
-  // Update scale domains
-  yScale.domain([0, d3.max(data, d => d.value)]);
+  if (data.some(d => !Number.isFinite(d.value) || d.value < 0)) {
+    throw new Error('Supply observed nonnegative counts or handle missing values separately.');
+  }
+  x.domain(data.map(d => d.category));
+  y.domain([0, d3.max(data, d => d.value) || 1]);
+  xAxis.call(d3.axisBottom(x));
+  yAxis.call(d3.axisLeft(y));
 
-  // Update axis
-  svg.select('.y-axis')
-    .transition()
-    .duration(750)
-    .call(d3.axisLeft(yScale));
-
-  // Update bars
-  svg.selectAll('rect')
-    .data(data, d => d.id)  // Key function!
-    .join(
-      enter => enter.append('rect')
-        .attr('x', d => xScale(d.category))
-        .attr('y', height)
-        .attr('width', xScale.bandwidth())
-        .attr('height', 0)
-        .attr('fill', 'steelblue')
-        .call(enter => enter.transition()
-          .duration(750)
-          .attr('y', d => yScale(d.value))
-          .attr('height', d => height - yScale(d.value))),
-
-      update => update
-        .call(update => update.transition()
-          .duration(750)
-          .attr('y', d => yScale(d.value))
-          .attr('height', d => height - yScale(d.value))),
-
-      exit => exit
-        .call(exit => exit.transition()
-          .duration(750)
-          .attr('y', height)
-          .attr('height', 0)
-          .remove())
-    );
+  svg.selectAll('rect.bar')
+    .data(data, d => d.id)
+    .join('rect')
+    .attr('class', 'bar')
+    .attr('x', d => x(d.category))
+    .attr('width', x.bandwidth())
+    .attr('y', d => y(d.value))
+    .attr('height', d => height - y(d.value))
+    .attr('fill', 'steelblue');
 }
 
-// Initial render
 render(initialData);
 ```
 
-2. **Update on new data**
-```javascript
-// Later, when data changes
-render(newData);
-```
-
-### Key Concepts
-- **Encapsulate in function**: Reusable render logic
-- **Key function**: Tracks element identity across updates
-- **Enter/Update/Exit**: Custom animations for each lifecycle
-- **Update domain first**: Recalculate scales before rendering
+Call `render(newData)` to add, reorder or remove observations. The join matches IDs and removes exited bars. This example rescales each snapshot. Keep a common domain when readers compare snapshots. For animated enter, update and exit, see [transitions and interactions](transitions-interactions.md).
 
 ---
 
@@ -388,37 +361,40 @@ svg.selectAll('rect')
 ## Geographic Map (Choropleth) Workflow
 
 ### Problem
-Visualize regional data on a map.
+Shade regions by a comparable nonnegative rate. Assume a dedicated group `svg`, inner dimensions `width` and `height`, one row per ID and matching ID conventions. Fix any lost leading zeros upstream. Explain the denominator, color domain and missing-data swatch in the legend.
 
 ### Steps
 
 ```javascript
-// 1. Load data
-Promise.all([d3.json('countries.geojson'), d3.csv('data.csv')])
-  .then(([geojson, csvData]) => {
-    // 2. Setup projection and path
-    const projection = d3.geoMercator().fitExtent([[0, 0], [width, height]], geojson);
-    const path = d3.geoPath().projection(projection);
+const [geojson, csvData] = await Promise.all([
+  d3.json('countries.geojson'), d3.csv('data.csv')
+]);
+const projection = d3.geoMercator().fitSize([width, height], geojson);
+const path = d3.geoPath(projection);
+const byId = new Map();
+for (const row of csvData) {
+  const id = row.id?.trim();
+  const raw = row.value?.trim();
+  if (!id || !raw) continue;
+  const value = Number(raw);
+  if (Number.isFinite(value) && value >= 0) byId.set(id, value);
+}
 
-    // 3. Create color scale and data lookup
-    const colorScale = d3.scaleSequential(d3.interpolateBlues)
-      .domain([0, d3.max(csvData, d => +d.value)]);
-    const dataById = new Map(csvData.map(d => [d.id, +d.value]));
-
-    // 4. Draw map
-    svg.selectAll('path')
-      .data(geojson.features)
-      .join('path')
-        .attr('d', path)
-        .attr('fill', d => dataById.get(d.id) ? colorScale(dataById.get(d.id)) : '#ccc')
-        .attr('stroke', '#fff');
-  });
+const color = d3.scaleSequential(d3.interpolateBlues)
+  .domain([0, d3.max(byId.values()) || 1]);
+svg.selectAll('path.region')
+  .data(geojson.features)
+  .join('path')
+    .attr('class', 'region')
+    .attr('d', path)
+    .attr('fill', d => {
+      const id = String(d.id ?? '').trim();
+      return byId.has(id) ? color(byId.get(id)) : '#ccc';
+    })
+    .attr('stroke', '#fff');
 ```
 
-### Key Concepts
-- **fitExtent**: Auto-scales projection to fit bounds
-- **geoPath**: Converts GeoJSON to SVG paths
-- **Map for lookup**: Fast data join by ID
+A CSV value of `"0"` is observed. A blank, invalid or unmatched value is unavailable. Check a numeric feature ID against its CSV string equivalent. If no values are usable, label the empty state and omit the quantitative legend. The fallback upper bound keeps an all-zero scale well-defined.
 
 ---
 

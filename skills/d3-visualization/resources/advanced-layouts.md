@@ -328,17 +328,23 @@ const projection = d3.geoMercator()
 
 ### Choropleth
 
-```javascript
-const colorScale = d3.scaleSequential(d3.interpolateBlues)
-  .domain([0, d3.max(data, d => d.value)]);
+Use comparable rates and match the region IDs before drawing. The [worked map](workflows.md#geographic-map-choropleth-workflow) shows how to parse CSV strings. Here `data` already contains nonnegative numeric rates. Keep gray for unobserved regions and label that swatch separately.
 
-svg.selectAll('path')
+```javascript
+const rates = new Map(data
+  .filter(d => String(d.id ?? '').trim() && Number.isFinite(d.value) && d.value >= 0)
+  .map(d => [String(d.id).trim(), d.value]));
+const colorScale = d3.scaleSequential(d3.interpolateBlues)
+  .domain([0, d3.max(rates.values()) || 1]);
+
+svg.selectAll('path.region')
   .data(geojson.features)
   .join('path')
+    .attr('class', 'region')
     .attr('d', path)
     .attr('fill', d => {
-      const value = data.find(v => v.id === d.id)?.value;
-      return value ? colorScale(value) : '#ccc';
+      const id = String(d.id ?? '').trim();
+      return rates.has(id) ? colorScale(rates.get(id)) : '#ccc';
     });
 ```
 
