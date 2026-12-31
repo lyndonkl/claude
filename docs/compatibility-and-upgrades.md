@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `6.8.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.8.1` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `6.8.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.8.1`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,20 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 6.8.1 — Paper workers
+
+The [search worker](../agents/literature-scan-coach.md) accepts one query
+and up to 31 inclusive days. The [extractor](../agents/paper-extractor.md)
+checks identity before resuming. The [synthesizer](../agents/paper-synthesizer.md)
+checks the selected summaries and digest updates. Use a fresh run directory
+and supply the README path when logging a digest. Existing notes stay readable.
+
+Refresh the Claude plugin or the three installed Markdown definitions. For
+Codex, [refresh the corresponding TOML files](codex-agents.md#installation)
+separately and keep the existing skills enabled. Agent names and required
+skill names are unchanged. Refresh the skills plugin for the updated full-text
+acquisition guidance. You need no changes to personal settings.
 
 ### Version 6.8.0 — Abstraction practice
 
