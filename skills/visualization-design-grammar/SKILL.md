@@ -21,6 +21,10 @@ Open the relevant reference relative to this skill. Skip unrelated topics. Examp
 | A vague goal, a search or the choice between lookup and comparison | [Reader tasks](references/tasks.md) |
 | Choosing marks, matching channels to fields or comparing alternatives | [Encoding decisions](references/encoding.md) |
 | Whether the proposed design can answer the question | [Claims and tests](references/validation.md) |
+| Key counts, alignment, repeated profiles, cycles or density | [Table layouts](references/tables.md) |
+| Maps, geometry, samples, contours, airflow or deciding whether depth helps | [Spatial data](references/spatial.md) |
+| Paths, common neighbors, clusters or nested groups | [Networks and trees](references/networks.md) |
+| Palette semantics, proportional size, texture, motion or accessible alternatives | [Color and other cues](references/color.md) |
 
 ## Return the decision the user needs
 
