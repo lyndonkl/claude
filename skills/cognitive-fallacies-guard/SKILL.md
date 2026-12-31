@@ -1,6 +1,6 @@
 ---
 name: cognitive-fallacies-guard
-description: Detects and prevents visual misleads, cognitive biases, and data integrity violations in visualizations, dashboards, reports, and presentations. Audits charts for honesty, diagnoses misinterpretation causes, and provides specific fixes. Invoke when user mentions chartjunk, misleading chart, truncated axis, data integrity, visual deception, 3D chart problems, cherry-picking data, or needs to audit visualizations for accuracy. For general design evaluation, use `design-evaluation-audit`. For cognitive foundations, use `cognitive-design`.
+description: Detects misleading visual encodings, framing and data integrity problems. Use to check axes, denominators, selection bias, implied causality and unsupported claims in charts or reports.
 ---
 
 # Cognitive Fallacies Guard
@@ -89,7 +89,7 @@ Confirm honest axes, complete data, fair comparisons, proper context, and no spu
 
 ### 5 Integrity Principles
 
-1. **Honest Axes** — Bar charts start at zero; uniform scale intervals; clear labels
+1. **Honest Axes** — Start magnitude bars at zero and label scales clearly
 2. **Fair Comparisons** — Same scale for compared items; no dual-axis manipulation
 3. **Complete Context** — Full time period shown; baselines provided; denominators clarified
 4. **Accurate Encoding** — Visual proportional to numerical; no volume illusions; 2D design
@@ -97,7 +97,7 @@ Confirm honest axes, complete data, fair comparisons, proper context, and no spu
 
 ### Quick Severity Guide
 
-- **Severity: High** — Integrity violations (truncated bars without disclosure, cherry-picked data, implied causation)
+- **CRITICAL** — Integrity violations (truncated magnitude bars, cherry-picked data, implied causation)
 - **HIGH:** Perceptual distortions (3D effects, volume illusions, missing denominators)
 - **MEDIUM:** Bias reinforcement (one-sided framing, anchoring order, confirmation bias layout)
 - **LOW:** Visual noise (excessive gridlines, decorative elements, ornamental borders)

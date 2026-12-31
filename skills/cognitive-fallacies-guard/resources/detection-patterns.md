@@ -10,8 +10,8 @@ Use this 10-item checklist for a rapid first pass over any visualization.
 
 ```
 Quick Scan Checklist:
-- [ ] 1. Axis Origin: Do bar charts start at zero?
-        FAIL: Y-axis truncated without break symbol or annotation
+- [ ] 1. Axis Origin: Do lengths encoding amounts start at zero?
+        FAIL: A nonzero baseline distorts bar lengths even when marked
 - [ ] 2. Scale Uniformity: Are axis intervals consistent?
         FAIL: Non-uniform spacing without log-scale label
 - [ ] 3. Dimensionality: Are charts free of cosmetic 3D effects?
@@ -85,7 +85,7 @@ Compact reference for quick lookups during audit.
 ```
 Anti-Pattern              | Detection Signal                  | Severity | Fix
 --------------------------|-----------------------------------|----------|---------------------------
-Truncated bar axis        | Y-axis doesn't start at zero      | Critical | Start at zero or use line
+Truncated bar axis        | Magnitude bars omit zero         | Critical | Restore zero or use labeled dots
 Non-uniform scale         | Unequal axis intervals            | Critical | Uniform intervals or log
 Cherry-picked period      | Favorable subset without context  | Critical | Show full period
 Dual-axis false corr.     | Unrelated metrics, tuned scales   | Critical | Separate charts
@@ -110,8 +110,8 @@ Ornamental borders        | Non-functional decoration         | Low      | Remov
 
 ### 1. Honest Axes
 
-- [ ] Bar charts start y-axis at zero
-- [ ] If truncated, axis break symbol visible and annotated
+- [ ] Bars encoding magnitude start at zero on the value axis
+- [ ] Dots and lines with a narrow range have explicit bounds. Interval bars identify both endpoints.
 - [ ] Scale intervals are uniform (or log scale labeled)
 - [ ] Both axes have clear unit labels
 

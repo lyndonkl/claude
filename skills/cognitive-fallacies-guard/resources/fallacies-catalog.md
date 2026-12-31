@@ -44,24 +44,15 @@ If YES → keep it minimal
 
 ### Truncated Axes
 
-**WHY:** Viewers assume bar length is proportional to value. Truncation breaks this assumption, making small differences appear dramatically large.
+When bar length represents a quantity, the length must start at zero. A break symbol or an annotation can disclose distortion without correcting it.
 
-**Problem:** Bar chart with y-axis starting at $70M instead of $0M — Company B's bar looks 5x larger than Company A, but actual difference is only 6.25%.
+**Example.** Branch counts of 80 and 85 differ by 6.25% relative to 80. Starting both bars at 75 produces visible lengths of 5 and 10. The second appears twice as long. Restore zero or use labeled dots on an explicit scale for the five-return gap.
 
-**Solutions:**
-1. Start y-axis at zero (honest proportional representation)
-2. Use line chart instead (focuses on change, zero baseline less critical)
-3. If truncating necessary, add clear axis break symbol and annotation
-4. Show absolute numbers directly on bars
-
-**When truncation is acceptable:**
-- Line charts showing trends (stock prices, temperatures)
-- Small multiples with consistent truncation for pattern comparison
-- Always require clear scale labeling and context
+A line can use a narrower labeled range to show change over a meaningful sequence. Avoid connecting unrelated categories. Interval bars encode two endpoints, and bars showing deviation from a target start at zero deviation. Label what the reader should measure.
 
 ### 3D Effects
 
-**WHY:** Human visual system estimates 3D volumes and angles imprecisely. Perspective foreshortening makes front elements appear larger. Volume scaling is non-linear (doubling height and width octuples volume).
+**WHY:** Human visual system estimates 3D volumes and angles imprecisely. Perspective foreshortening makes front elements appear larger. Volume scaling is non-linear (doubling all three dimensions multiplies volume by eight).
 
 **3D Bar Charts:**
 - Harder to judge bar height (top surface misaligned with axis)
@@ -185,7 +176,7 @@ Tufte's Graphical Integrity: Visual representation should be proportional to num
 
 ## Integrity Principles Summary
 
-1. **Honest Axes:** Start bars at zero or mark truncation; uniform intervals; clear labels
+1. **Honest Axes:** Use a zero baseline for length-encoded quantities and label scales clearly
 2. **Fair Comparisons:** Same scale for compared items; no manipulated dual-axis; same time periods
 3. **Complete Context:** Full time period; baselines provided; denominators shown; projected vs actual distinguished
 4. **Accurate Encoding:** Visual proportional to data; no volume illusions; 2D for accuracy

@@ -733,6 +733,8 @@ The commands in this section are for Claude Code. For Codex, use the
 [native agent guide](docs/codex-agents.md); installing the skills plugin alone
 does not install the TOML agent definitions.
 
+For visualization coaching in either app, try “Use the `cognitive-design-architect` subagent. My table has branch names and their ranks. Help me decide how to show the size of the lead. Give me one hint before suggesting a chart.” The architect uses [visualization-design-grammar](skills/visualization-design-grammar/SKILL.md) to reason about what the data supports. Ask for a [worked comparison](skills/visualization-design-grammar/references/encoding.md) or bring a chart for critique. If the design is settled, ask directly for the D3 code.
+
 For practice in either app, try “Use `abstraction-coach`. Give me a puzzle from the [print room](skills/abstraction-learning/resources/cases.md). Ask one question and let me figure out the pattern.” Bring your own records if you prefer. After a first guess, try “What else could explain those same facts?” or “Give me a case from another field.” Ask for a worked answer whenever you want one. Leave the exchange in the main chat when a delegated agent needs your reply.
 
 The coach uses [ladder-of-abstraction](skills/ladder-of-abstraction/SKILL.md) to test the relationship and [abstraction-learning](skills/abstraction-learning/SKILL.md) to guide practice. Use either skill directly for its part of the task.
@@ -860,6 +862,7 @@ Original code, agent and skill definitions, and documentation are licensed under
 
 Skills draw on established frameworks and practitioners:
 
+- **Visualization:** Tamara Munzner, [*Visualization Analysis and Design*](https://www.cs.ubc.ca/~tmm/vadbook/). The [case studies](skills/visualization-design-grammar/references/cases.md) pair published systems with original practice exercises.
 - **Thinking:** Bayesian reasoning, causal inference, dialectics, first principles
 - **Research:** Jobs-to-be-done (Christensen), design of experiments (Box, Taguchi), user research (Torres, Ulwick)
 - **Decision-making:** Multi-criteria analysis, expected value, risk analysis

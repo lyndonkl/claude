@@ -1,18 +1,19 @@
 # Visualization Audit Framework
 
-Comprehensive 4-criteria quality assessment for data visualizations. Each criterion is independent — high scores on one don't compensate for failure on another.
+## Identify which claim is under review
 
----
+[Munzner](https://www.cs.ubc.ca/labs/imager/tr/2009/NestedModel/) distinguishes four levels. Assess the relevant ones separately. Record the claim, observed evidence, uncertainty and next test. The display score below covers only the visible design.
 
-## Why This Framework
+| Claim | Evidence to seek | Example of a mismatch |
+|---|---|---|
+| The proposed decision meets a real need | Observe work or review a practitioner’s account. | A popular chart may be irrelevant to the person assigning carts. |
+| The data and operation represent the decision | Compare with a known case. Inspect IDs, grain, units, denominators and missingness. | A ranking by daily returns can miss a busy hour. |
+| The encoding and controls support the task | Compare alternatives with a known answer. Test at final size and with accessible input methods. | A beautiful view can hide the selected record on a sort. |
+| The computation works within constraints | Check results against a hand calculation and time representative inputs. | A quick render can show stale data. |
 
-### WHY This Matters
+**Worked review.** A manager reports a fast dashboard. The screenshot shows daily totals of 100 for both desks. The task is to locate overload at a capacity of 30 books per hour. Four observed counts of 25, 25, 25, 25 and 10, 10, 10, 70 give equal totals. Only the second desk exceeds capacity. Review the hourly series with a common reference line. The arithmetic exposes a data and task mismatch. The screenshot leaves the performance claim unverified.
 
-Visualization quality requires success on ALL four criteria. Like evaluating a car — needs to be safe (integrity), functional (efficiency), easy to use (clarity), and pleasant (aesthetics). Missing any dimension makes it poor overall.
-
-**Use when:** Evaluating charts, dashboards, infographics, or any visual data representation.
-
----
+For interactions, try a missing value, a filter reset and a sort after selection. Check that the same ID stays selected, the denominator reflects the visible population and magnified areas are distinguishable from measured amounts. Inspect the text alternative and availability of essential details without color or a mouse. Mark any unrun checks explicitly.
 
 ## Criterion 1: Clarity
 
@@ -29,13 +30,13 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 ### Test Method
 
-**5-Second Test:** Show for 5 seconds, ask "What's the main point?"
+**First impression.** For a glanceable summary, try showing it for five seconds and asking for the main point. For exploration, give the reader a representative question and time appropriate to the task.
 - **Pass:** Correctly identify main insight
 - **Fail:** Confused or remember decorative elements
 
 ### Scoring
 
-- **5:** Main message graspable in <5 seconds, perfectly labeled
+- **5:** Clear interpretation and labels within the intended reading time
 - **4:** Clear with minor improvements needed (e.g., better title)
 - **3:** Understandable but requires effort
 - **2:** Ambiguous or missing critical labels
@@ -49,7 +50,7 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 ### Checklist
 
-- [ ] Are encodings appropriate for task? (position/length for comparison, not angle/area)
+- [ ] Can readers distinguish identity, order and quantity without inferring unsupported differences?
 - [ ] Is chart type matched to user task? (compare → bar, trend → line, distribution → histogram)
 - [ ] Is comparison easy? (common baseline, aligned scales)
 - [ ] Is cross-referencing minimized? (direct labels instead of legend lookups)
@@ -57,9 +58,7 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 ### Test Method
 
-**Encoding check:** Identify user task, check encoding against Cleveland & McGill hierarchy.
-- **Pass:** Position/length used for precise comparisons
-- **Fail:** Angle/area/color used when position would work better
+**Encoding check.** Name the comparison. For close quantities, compare with positions on a shared scale. For category identification, check labels and distinguishability. A grid may reveal a broad pattern efficiently while obscuring precise values. Judge it against the intended task.
 
 ### Scoring
 
@@ -77,7 +76,7 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 ### Checklist
 
-- [ ] Do axes start at zero (or clearly note truncation)?
+- [ ] Do bars representing magnitude extend from zero? Are endpoints explicit for intervals?
 - [ ] Are scale intervals uniform?
 - [ ] Is data complete? (not cherry-picked dates hiding context)
 - [ ] Are comparisons fair? (same scale for compared items)
@@ -86,7 +85,7 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 ### Integrity Tests
 
-1. **Axis test:** Does y-axis start at zero for bar charts? If not, is truncation noted?
+1. **Axis test:** Check the length baseline for horizontal or vertical bars. Labeling a truncated baseline does not repair the length distortion. For close values use explicitly scaled dots.
 2. **Completeness test:** Is full relevant time period shown?
 3. **Fairness test:** Are compared items on same scale?
 
@@ -136,7 +135,8 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 - Score Integrity (1-5)
 - Score Aesthetics (1-5)
 
-**Step 2: Calculate average**
+**Step 2: Calculate average when all four scores have evidence**
+- Mark missing evidence unassessed. Withhold the aggregate and pass until the missing score can be justified.
 - Average = (Clarity + Efficiency + Integrity + Aesthetics) / 4
 - **Pass threshold:** ≥3.5 average AND every criterion ≥3
 - **Blocking failures:** Any individual score <3 prevents an overall pass; fix by the severity order below and re-score the affected criteria. A high average cannot compensate for a failed dimension.
@@ -182,4 +182,4 @@ Visualization quality requires success on ALL four criteria. Like evaluating a c
 
 **Fixes:** Start y-axis at zero, add Q3 baseline, annotate top performer.
 
-**After fixes:** 4.75/5 — Excellent.
+**Recheck.** Verify the revised chart and rescore it before reporting a new verdict.

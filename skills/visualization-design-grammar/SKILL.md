@@ -1,6 +1,6 @@
 ---
 name: visualization-design-grammar
-description: Helps choose or explain a visual design from the reader’s question and the meaning of the data. Use for chart reasoning, alternatives and design coaching. Skip for code-only requests with a settled design.
+description: Derives chart and dashboard designs from the reader’s task and the meaning of the data. Use for visualization coaching, alternatives or critique. Skip for general interface work or a settled code-only request.
 ---
 
 # Reason from the question to the display
@@ -25,6 +25,11 @@ Open the relevant reference relative to this skill. Skip unrelated topics. Examp
 | Maps, geometry, samples, contours, airflow or deciding whether depth helps | [Spatial data](references/spatial.md) |
 | Paths, common neighbors, clusters or nested groups | [Networks and trees](references/networks.md) |
 | Palette semantics, proportional size, texture, motion or accessible alternatives | [Color and other cues](references/color.md) |
+| Selection, feedback, zoom, slicing or changes over time | [Interaction and navigation](references/interaction.md) |
+| Shared selections, panel scales, linked views or overlays | [Multiple views](references/views.md) |
+| Filtering, aggregation, binning, clustering or projection pitfalls | [What reduction can hide](references/reduction.md) |
+| Magnification, lenses, collapsed context or distorted scales | [Detail and context](references/focus-context.md) |
+| Reverse-engineering a system or practicing with a new example | [Worked design cases](references/cases.md) |
 
 ## Return the decision the user needs
 
