@@ -12,7 +12,7 @@ Start from the requested behavior, existing runtime and code, one representative
 | Need | Reference |
 |---|---|
 | Setup, loading D3 or a first chart | [Getting started](resources/getting-started.md) |
-| A complete bar, line, scatter, network, hierarchy, map or update example | [Worked implementations](resources/workflows.md) |
+| Patterns for bar, line, scatter, network, hierarchy, map or update code | [Worked implementations](resources/workflows.md) |
 | DOM selections, stable keys, enter, update and exit | [Selections and data joins](resources/selections-datajoins.md) |
 | Domains, ranges, color, dates, ticks and formatting | [Scales and axes](resources/scales-axes.md) |
 | Paths, lines, areas, arcs and stacking | [Shapes and layouts](resources/shapes-layouts.md) |
