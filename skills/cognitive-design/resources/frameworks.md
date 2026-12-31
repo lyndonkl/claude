@@ -398,10 +398,10 @@ Three complementary frameworks, each suited for different contexts:
 **Question:** Are visualization choices appropriate for the data type, user task, and perceptual capabilities?
 
 **Checkpoints:**
-- [ ] Chart type matches task (compare → bar, trend → line, distribution → histogram)
-- [ ] Encoding matches perceptual hierarchy (position > angle > area)
-- [ ] Axes scaled appropriately (start at zero for bars, or clearly note truncation)
-- [ ] Color usage correct (hue for categories, lightness for quantities)
+- [ ] Each mark has a clear meaning and represents the right unit of observation.
+- [ ] Identity, rank and measured amount remain distinct.
+- [ ] Lengths representing amounts share a zero baseline. Close differences have a readable reference.
+- [ ] Readers can identify categories without relying on color alone.
 - [ ] Labels clear and sufficient (title, axes, units, legend if needed)
 
 **Common failures:**
@@ -410,9 +410,7 @@ Three complementary frameworks, each suited for different contexts:
 - Rainbow color scale for quantitative data
 - Missing units or context
 
-**Fix:** Match encoding to task using Cleveland & McGill hierarchy
-
-**Example:** Compare 6 regional sales. ❌ Pie chart (poor angle/area) → ✓ Bar chart (precise position/length)
+**Example.** To compare six regional totals, sort rows by sales and place dots along the same sales axis. Ask a reader which two regions are closest. If only regional ranks are available, limit the display to order.
 
 ---
 
@@ -443,13 +441,13 @@ Three complementary frameworks, each suited for different contexts:
 
 **Process:**
 1. **Validate data:** Check quality, completeness, relevance, outliers, time period, aggregation
-2. **Choose encoding:** Identify task → select chart type matching task + perceptual hierarchy → design axes, colors, labels → maximize data-ink
+2. **Choose encoding.** Identify the comparison, assign visual cues that preserve it and check that readers can use the axes, colors and labels.
 3. **Support interpretation:** Add title conveying message → annotate insights → provide context → test with users → clarify misinterpretations
 4. **Iterate:** Fix weak layers, re-validate
 
 **Example: Sales dashboard**
 - **Data:** Complete 2-year sales, verified quality, identified 2 outlier months (note in viz)
-- **Encoding:** Task = trend + regional comparison. Line chart, distinct hue per region (limit 5), y-axis at zero "Sales (thousands USD)", time on x-axis
+- **Encoding.** To compare regional trends, use directly labeled lines with time on the horizontal axis and sales in thousands of USD on the vertical axis. Try aligned panels if lines overlap.
 - **Interpretation:** Title "Regional Sales Trends 2023-2024: Overall Growth with West Leading", annotate outliers ("Holiday promo Nov 2023", "Launch June 2024"), show previous year dotted baseline, tested with sales team
 - **Result:** Accurate data + appropriate encoding + correct interpretation = insight
 
@@ -476,4 +474,3 @@ Three complementary frameworks, each suited for different contexts:
 - Diagnosing visualization failures
 
 **Use multiple frameworks together for complete coverage**
-

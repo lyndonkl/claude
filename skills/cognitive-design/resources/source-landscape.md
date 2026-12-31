@@ -67,15 +67,11 @@ This resource maps the key researchers, publications, and theoretical traditions
 
 ---
 
-#### Cleveland & McGill — Graphical Perception
-**Key work:** Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods (1984)
+#### Graphical perception and visual channels
 
-**Core contributions:**
-- **Visual encoding accuracy hierarchy:** Position (common scale) > Position (non-aligned) > Length > Angle > Area > Volume > Color saturation > Color hue
-- **Empirical ranking:** Based on experiments measuring accuracy of human judgment
-- **Task-encoding alignment:** Match data comparison task to most accurate encoding
-
-**When to cite:** Choosing chart types, justifying bar charts over pie charts, defending position-based encodings
+- [Cleveland and McGill (1984)](https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf#page=10) compare how people estimate relative values from different encodings. Cite the task and scale alignment when explaining why a particular comparison may be easier.
+- [Heer and Bostock (2010)](https://idl.uw.edu/papers/crowdsourcing-graphical-perception) investigate spatial and luminance judgments and the effect of chart design on accuracy. Use their experiments to frame a test with the target display.
+- [Munzner’s teaching material](https://www.cs.ubc.ca/~tmm/courses/547-22/slides/week3-4x4.pdf#page=4) separates cues that identify categories from those that convey order or amount. Use this distinction before considering accuracy.
 
 ---
 
@@ -171,7 +167,8 @@ This resource maps the key researchers, publications, and theoretical traditions
 | Principle | Cite |
 |---|---|
 | Remove decoration | Tufte — data-ink ratio |
-| Use position encoding | Cleveland & McGill — encoding hierarchy |
+| Compare amounts on aligned scales | Cleveland & McGill — graphical perception |
+| Distinguish identity and magnitude | Munzner — marks and channels |
 | Group related items | Gestalt — proximity/similarity |
 | Limit to 4-7 items | Miller/Cowan — working memory |
 | Show don't require recall | Nielsen — recognition over recall |
