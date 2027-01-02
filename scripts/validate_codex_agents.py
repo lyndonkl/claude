@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check this repository's native Codex ports; never execute an agent or skill.
 
-The three runtime keys follow Codex's standalone-agent format. Source/skill
+The required fields and optional feature reductions follow Codex's agent format. Source/skill
 comments are repository maintenance metadata, not Codex configuration. These
 checks detect structural drift; they do not establish semantic or live parity.
 """
@@ -19,6 +19,9 @@ from validate_repository import metadata
 
 
 FIELDS = {"name", "description", "developer_instructions"}
+# Accept only reductions documented for custom agents. Never treat a
+# sandbox override or a Claude tool list as a native permission control.
+REDUCIBLE_FEATURES = {"shell_tool", "apps", "plugins", "memories", "request_permissions_tool"}
 COMMENT_FIELDS = {"source", "source_sha256", "required_skills"}
 OBSOLETE_LAUNCH = re.compile(r"\b(?:claude|codex)\s+--agent\b|@agent-")
 
@@ -63,8 +66,13 @@ def validate(root, *, allow_partial=False):
         try:
             text = path.read_text(encoding="utf-8")
             data = tomllib.loads(text)
-            if data.keys() != FIELDS:
-                raise ValueError("runtime fields must be exactly name, description, developer_instructions")
+            if data.keys() - {"features"} != FIELDS:
+                raise ValueError("expected name, description, developer_instructions and optional features")
+            if "features" in data:
+                flags = data["features"]
+                if (not isinstance(flags, dict) or not flags or flags.keys() - REDUCIBLE_FEATURES
+                        or any(value is not False for value in flags.values())):
+                    raise ValueError("features may only disable supported custom-agent capabilities")
             if any(not isinstance(data[key], str) or not data[key].strip() for key in FIELDS):
                 raise ValueError("all runtime fields must be nonempty strings")
             if data["name"] != path.stem or path.stem not in sources:

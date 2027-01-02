@@ -4,7 +4,7 @@
 
 | Version | Meaning |
 |---|---|
-| Plugin `6.9.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
+| Plugin `6.10.0` | This repository's agents, skills, and handoff contracts; declared in [plugin.json](../.claude-plugin/plugin.json) |
 | Claude Code `2.1.270` | The CLI version used for the offline checks described below |
 
 The CLI number is a validation baseline, not a proven minimum runtime version or
@@ -24,10 +24,10 @@ than silently changing the workflow.
 On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
-- Local plugin loading with `--plugin-dir` and inventory discovery: 86 agents and
-  278 skills.
-- Repository checks of all 86 agent and 278 skill definitions: YAML metadata,
-  declared preload targets, and relative links. Valuation and World Cup worker
+- Local plugin loading with `--plugin-dir` and inventory discovery: 89 agents and
+  283 skills.
+- Repository checks of all 89 agent and 283 skill definitions: YAML metadata,
+  declared preload targets, and relative links. Architecture, valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
 On this CLI version, `claude plugin validate agents --strict --json` and the
@@ -81,7 +81,7 @@ claude plugin list --json
 
 The update command defaults to user scope. For a project/local installation, run
 it in that project with the matching `--scope project` or `--scope local` option.
-Check the reported version is `6.9.0`, then start a fresh Claude session. Refreshing
+Check the reported version is `6.10.0`, then start a fresh Claude session. Refreshing
 the catalog alone does not update installed plugin files. See Claude's
 [update instructions](https://code.claude.com/docs/en/plugins/install#update-plugins-now).
 
@@ -124,6 +124,14 @@ version. The 2.0.4 version bump landed before its content PRs, so an installatio
 updated during that interval could have cached an incomplete 2.0.4 copy. This
 patch makes the completed content available to those installations and corrects
 the validation instructions above. It adds no agents or skills.
+
+### Version 6.10.0 — Learning a codebase from Git history
+
+Refresh the three architecture roles and their five skills together. The
+[study guide](architecture-workflow.md) covers the Python dependency, private
+database and manual or plugin launches. Codex users should also copy the new
+TOML definitions. Existing projects need no migration. The study starts with a
+new database outside the checkout only when requested.
 
 ### Version 6.9.0 — Visualization design
 

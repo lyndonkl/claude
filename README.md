@@ -1,10 +1,10 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-280-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-283-blue) ![Agents](https://img.shields.io/badge/agents-89-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **280 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **283 skills** and **89 agents** for Claude Code, including orchestrators and specialist workers.
 
-The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
+The same 89 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
 for project/personal setup, conversational use, delegation, and runtime differences.
 
@@ -40,6 +40,7 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Develop an idea, explore a true story or check a draft | [`writing-assistant`](agents/writing-assistant.md) with the [writing checklist](skills/writing-checklist/resources/checklist.md) |
 | Produce a validated nonfiction plan or draft scenes from that plan | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md) |
 | Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
+| Learn an unfamiliar codebase from its first working version and keep a private record of its design | Claude Code [`architecture-guide`](agents/architecture-guide.md) or Codex [`$architecture-study`](skills/architecture-study/SKILL.md) — [start or resume](docs/architecture-workflow.md) |
 | Practice finding a pattern or testing an analogy from unfamiliar material | [`abstraction-coach`](agents/abstraction-coach.md) |
 | Reason through a chart, design a dashboard or review an interface | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
@@ -60,6 +61,7 @@ flowchart LR
     D -->|Value / analyze a company| CA[valuation-orchestrator<br/>+ 14 finance specialists]
     D -->|Analyze a product| PS[product-strategist]
     D -->|Explore a story or review a draft| WA[writing-assistant]
+    D -->|Learn a codebase| AH[architecture-guide<br/>+ 2 specialists]
     D -->|Discover a pattern| AC[abstraction-coach]
     D -->|Scientific writing| SW[scientific-writing-editor]
     D -->|Formal nonfiction plan and scenes| NA[narrative-architect<br/>scenewright]
@@ -76,7 +78,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(280 skills)]
+    CA & PS & WA & AH & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(283 skills)]
     SK --> S
 ```
 
@@ -91,6 +93,9 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | Agent | Domain |
 |---|---|
 | [**writing-assistant**](agents/writing-assistant.md) | Bring an idea, notes or a draft. Ask for “coaching only” to keep the writing yours. The assistant tracks decisions and flags gaps. |
+| [**architecture-guide**](agents/architecture-guide.md) | Coordinate a study in Claude Code or advise the coordinating Codex parent on the next milestone. |
+| [**architecture-cartographer**](agents/architecture-cartographer.md) | Map one historical workflow to its components, decisions, code and tests. |
+| [**architecture-reviewer**](agents/architecture-reviewer.md) | Challenge a contract or proposed redesign with a counterexample. |
 | [**abstraction-coach**](agents/abstraction-coach.md) | Compare observations, propose your own explanation and find a case that might change your mind. |
 | [**scientific-writing-editor**](agents/scientific-writing-editor.md) | Manuscripts, grants, letters, reviewer responses, career docs |
 | [**narrative-architect**](agents/narrative-architect.md) | Validates a formal nonfiction plan against the reporting. Also available for a second opinion. |
@@ -183,18 +188,20 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 
 Some workflows run Python scripts or external command-line tools. Installing the plugin supplies the skill files, but each workflow may also need packages, tools, input data, or configuration. Check the skill's instructions before running it; missing-dependency behavior varies by workflow.
 
-The table covers the PDF renderer and bundled conference runners. Install Python packages into the environment used to run the scripts. Other skills may require external services or project-specific inputs; this is not a complete setup checklist for every agent.
+The table covers the architecture study, PDF renderer and bundled conference runners. Install Python packages into the environment used to run the scripts. Other skills may require external services or project-specific inputs; this is not a complete setup checklist for every agent.
 
 ### Workflow dependencies
 
 | Skill / runner | Requirements | When needed / fallback | Setup |
 |---|---|---|---|
+| [`architecture-history`](skills/architecture-history/SKILL.md) and [`architecture-views`](skills/architecture-views/SKILL.md) | Git, Python 3.12 with SQLite, `jsonschema>=4.18,<5` | Required for validated storage and generated views. An unsaved walkthrough is still possible. | [Study setup](docs/architecture-workflow.md) |
 | [`markdown-to-pdf`](skills/markdown-to-pdf/SKILL.md) | `pandoc` and a LaTeX engine (`xelatex`) | Required for PDF rendering. Missing tools stop the render with installation instructions; the markdown report remains available. | Follow the skill's macOS or Linux installation instructions. |
 | [`conf-schedule-optimization`](skills/conf-schedule-optimization/SKILL.md), bundled [`schedule.py`](skills/conf-schedule-optimization/resources/schedule.py) | Python 3 standard library | The bundled greedy/local-search runner requires no external packages or solver. The calling agent also describes a reasoned greedy/repair fallback. | No package installation needed |
 | [`conf-theme-clustering`](skills/conf-theme-clustering/SKILL.md), bundled [`cluster.py`](skills/conf-theme-clustering/resources/cluster.py) | Python 3, `numpy`, `sentence-transformers`, `umap-learn`, `hdbscan`, `scikit-learn` | Required for the embedding pipeline. If libraries are missing, the script reports them and the agent can use the documented reasoning-based fallback. | In the runner's Python environment: `python3 -m pip install numpy sentence-transformers umap-learn hdbscan scikit-learn` |
 
 ### Agents that invoke these skills
 
+- [`architecture-guide`](agents/architecture-guide.md) uses `architecture-history` and `architecture-views` for its local study.
 - [`product-strategist`](agents/product-strategist.md) uses `markdown-to-pdf` for its optional PDF deliverable; its primary report is markdown.
 - [`conf-theme-cartographer`](agents/conf-theme-cartographer.md) uses `conf-theme-clustering` and records whether the embedding or reasoning-based method ran.
 - [`conf-schedule-optimizer`](agents/conf-schedule-optimizer.md) uses `conf-schedule-optimization` for the conference schedule.
@@ -205,7 +212,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**280 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**283 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -365,10 +372,13 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 </details>
 
 <details>
-<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (18 skills)</summary>
+<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (21 skills)</summary>
 
 ### Architecture & product
 
+- **[architecture-study](skills/architecture-study/SKILL.md)** — Coordinate one learning step, select methods and verify specialist findings.
+- **[architecture-contracts](skills/architecture-contracts/SKILL.md)** — Recover the caller's obligations and draft an evidence-backed interface comment.
+- **[architecture-redesign](skills/architecture-redesign/SKILL.md)** — Replay a requirement against alternative boundaries and look for a lost guarantee.
 - **[architecture-views](skills/architecture-views/SKILL.md)** — Generate C4 views, illustrated routes, responsibility matrices and AI context from recorded milestones.
 - **[architecture-history](skills/architecture-history/SKILL.md)** — Reconstruct a Git project from its earliest working version and resume from a local, revision-pinned store.
 - **[adr-architecture](skills/adr-architecture/SKILL.md)** — Document architecture decisions with context, options, consequences.
@@ -693,7 +703,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 280 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 283 skills and 89 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
@@ -771,6 +781,8 @@ Describe your task and Claude can select a skill or delegate to an agent. To sel
 
 Replace `decision-matrix` or `writing-assistant` with another name from the catalog. Type `/` to find skills, or `@` and select an agent from the picker. In a plugin install, look for the `thinking-frameworks-skills:` prefix. Claude documents [plugin component names](https://code.claude.com/docs/en/plugins/components) and [explicit agent invocation](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly).
 
+To study Git history in Claude Code, launch `claude --agent thinking-frameworks-skills:architecture-guide` with the plugin. In Codex, install the [separate native agents](.codex/agents/) and start with `$architecture-study` in the main chat. Try “Start at the first working feature. Use the cartographer and reviewer. Save a private study and show me what one caller needs to know.” The [walkthrough](docs/architecture-workflow.md) covers both installations, permissions and resuming a study.
+
 For valuation and World Cup orchestration, launch the coordinator as the main session before providing the task. See the [launch guide](docs/orchestrator-launches.md) for plugin/manual commands, worker names, and workspace prerequisites. An @-mention delegates a task; it does not transfer the main-session role.
 
 The writing assistant starts with the checklist, reader guidance and revision in Claude Code. It loads additional methods when needed. Codex reads the selected methods from its enabled skills. See the [writing workflow and execution checks](docs/writing-assistant-workflow.md) for examples of each path and the analysis files produced during revision.
@@ -822,7 +834,7 @@ Keep essential instructions in `SKILL.md` and link to supporting material with g
 |---|---|
 | Codex agents | [Installation, usage, and runtime differences](docs/codex-agents.md) |
 | Workspace setup | [Biostat](docs/biostat-workspace.md), [Substack](docs/substack-workspace.md), [MLB](docs/mlb-workspace.md), [World Cup](docs/world-cup-workspace.md) |
-| Workflow examples | [Coordinator launches](docs/orchestrator-launches.md), [literature research](docs/literature-workflow.md), [writing](docs/writing-assistant-workflow.md), [scientific editing](docs/scientific-writing-workflow.md) |
+| Workflow examples | [Architecture studies](docs/architecture-workflow.md), [Coordinator launches](docs/orchestrator-launches.md), [literature research](docs/literature-workflow.md), [writing](docs/writing-assistant-workflow.md), [scientific editing](docs/scientific-writing-workflow.md) |
 | Script setup | [Dependencies](docs/runtime-dependencies.md), [portable script calls](docs/portable-skill-scripts.md), [finance agent paths](docs/finance-script-paths.md) |
 | Maintenance | [Finance selftests](docs/finance-selftests.md), [finance data vintages](docs/finance-data-maintenance.md), [knowledge tools](knowledge/tools/README.md), [context measurements](docs/context-footprint.md) |
 
