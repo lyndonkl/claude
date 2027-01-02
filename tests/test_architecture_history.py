@@ -52,6 +52,19 @@ class HistoryTests(unittest.TestCase):
         draft.write_text(json.dumps(model))
         return self.cli(mode, draft, error=error)
 
+    def test_separate_assignment_rejects_wrong_id_or_valid_but_later_commit(self):
+        draft = self.work / "worker.json"
+        draft.write_text(json.dumps(self.model))
+        for mode in ("check", "record"):
+            self.cli(mode, draft, "--expect", "other", self.model["commit"], error="assigned milestone")
+            self.cli(mode, draft, "--expect", "M0", self.second["commit"], error="assigned milestone")
+        self.assertFalse(self.db.exists())
+        args = (draft, "--expect", "M0", self.model["commit"])
+        self.assertEqual(self.cli("check", *args)["status"], "checked")
+        self.assertEqual(self.cli("record", *args)["status"], "recorded")
+        self.assertEqual(self.cli("recall", "M0"), self.model)
+        self.cli("recall", "missing", error="unknown milestone")
+
     def test_resume_cutoff_and_late_correction(self):
         page = self.cli("timeline", "--limit", "1")
         self.assertEqual(page["commits"], [self.model["commit"]])
