@@ -11,7 +11,10 @@ guidance in `AGENTS.md`. See OpenAI's [custom agent format](https://learn.chatgp
 Use a current local Codex app, CLI, or IDE client that supports standalone custom
 agents. An isolated discovery check with CLI `0.179.0` and an expanded
 temporary skill catalog budget found 86 roles and 277 skills in the prompt.
-This check covers discovery only. Earlier clients may work.
+A separate focused check on the same CLI used `codex debug prompt-input`
+in a temporary study workspace. It listed all three architecture roles
+and five skills with the default catalog budget. These checks cover discovery
+only. Earlier clients may work.
 
 When working in this repository, Codex can discover the project definitions in
 `.codex/agents/`. To use them across projects, run these commands **from this
@@ -31,10 +34,11 @@ available before depending on it.
 
 For [architecture studies](architecture-workflow.md), copy
 `architecture-guide.toml`, `architecture-cartographer.toml` and
-`architecture-reviewer.toml`. Enable `architecture-history`, `architecture-views`
-and `architecture-contracts` including their resources. Have the main
-conversation coordinate authorized workers and own database writes. Ask it
-to use the guide for a plan or to review the next step. Add `abstraction-coach`
+`architecture-reviewer.toml`. Enable `architecture-study`, `architecture-history`,
+`architecture-contracts`, `architecture-views` and `architecture-redesign` with
+their resources. Start with `$architecture-study` in the main chat. The parent
+loads the methods, provides their relevant text to these roles, dispatches
+workers and owns the database. The guide advises on scope and planning. Add `abstraction-coach`
 for guided predictions and `cognitive-design-architect` for diagram critique
 with their respective skills if needed.
 
@@ -67,8 +71,9 @@ For the learning workflow, refresh `biostat-editor` and `biostat-scribe` too.
 
 The existing skills plugin does **not** automatically install these native
 agent files. Keep this library's skills enabled in the parent session. Codex
-subagents inherit that skill catalog; each role explicitly reads its required
-methods before applying them. There is no Claude-style preload array in the
+subagents inherit that skill catalog; the parent or worker reads the enabled methods
+before applying them. For workers with the shell disabled the parent sends
+the needed method text directly. There is no Claude-style preload array in the
 TOML. If skills are not installed, follow OpenAI's [skill discovery and
 installation guidance](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills),
 using this repository's `skills/` collection. Avoid installing duplicate copies
@@ -139,10 +144,12 @@ whole pipeline merely because its instructions describe one.
 
 - Model and reasoning settings are inherited; the files do not map Claude model
   aliases to a guessed OpenAI model.
-- Permissions, sandbox, and available tools come from the parent. Advisory and
-  read-only boundaries remain explicit instructions, but the files do not
-  claim to enforce Claude's tool allowlists. Use parent permissions when hard
-  filesystem restrictions are required.
+- The parent controls the sandbox and approvals. The three architecture
+  TOMLs also turn off shell, apps, memories and the permission-request tool
+  using [supported feature reductions](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema).
+  This leaves the parent responsible for file access and command execution.
+  The instruction to use only supplied evidence is behavioral. Inherited
+  MCP access and filesystem restrictions still require parent controls.
 - Shared skills retain their domain methods, scripts, and output contracts.
   Claude-specific tool examples are performed through actual Codex capabilities;
   they do not create a `Skill` tool or justify starting Claude.
@@ -161,6 +168,10 @@ With Python 3.11+ and `scripts/requirements-validation.txt` installed, run:
 ```bash
 python3 scripts/validate_codex_agents.py
 ```
+
+The validator accepts three required strings and an optional `[features]`
+table limited to documented false-valued switches. It rejects Claude tool
+lists, preload arrays and per-role sandbox settings.
 
 This checks the complete one-to-one inventory, native fields, source drift,
 declared skill bindings, and obsolete launch syntax. `--allow-partial` checks

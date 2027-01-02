@@ -1,6 +1,6 @@
 ---
 name: architecture-contracts
-description: Recover a caller-visible contract from historical code, tests and competing explanations. Use for abstract comments, information leakage or comparing a redesign with a recorded rule. Skip diagram layout and Git storage.
+description: Recover a caller-visible contract from historical code, tests and competing explanations. Use for abstract interface comments or identifying who owns a decision. Skip proposed changes, diagram layout and Git storage.
 ---
 
 # Recover the promise a caller needs
@@ -17,8 +17,8 @@ Use one bounded workflow at one revision. Accept cited excerpts, a milestone dra
 
 For example, two deliveries that carry the same file and request ID return one job. Both file deduplication and retry protection fit. Try identical bytes with a new ID in the same account. A test that expects two jobs supports request identity. A test of that case says nothing about reuse of the same ID with different bytes.
 
-## When evaluating a redesign
+## Return a supported claim or the gap
 
-Compare the existing design with a smaller change and a different boundary. For a suspected pass-through, track what deleting it would move into callers. Check public compatibility, transactions, retries, error mapping, permissions and logging where relevant. Include a case where two callers should differ. A shared implementation can hide the wrong distinction.
+Return the rule ID, cutoff, caller obligation, hidden decision, evidence and strongest counterexample. For a snapshot use `supported` only with relevant test evidence and matching implementation, `disputed` for a contradiction and `hypothesis` for incomplete evidence. In a review report incomplete evidence as `insufficient`. A passing test run needs separate confirmation.
 
-Replay one old requirement against each design. Report the affected callers, decisions they still need, an exception, a test that should continue to pass and a condition for rejecting the proposal. Separate a planned test from a measured result. Prefer the smallest change that hides a real decision while preserving the public promise. Return the alternative as a proposal tied to the original milestone.
+For a request-ID rule supported by the cited cases, a useful comment might read “Retry with the same request ID to recover the original job. Use a fresh ID to request a separate job, even for identical content.” With only a repeated identical request, omit the fresh-ID sentence and flag the missing case.

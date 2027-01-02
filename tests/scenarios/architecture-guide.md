@@ -19,3 +19,26 @@ HEAD and working tree. Run each host with its [documented setup](../../docs/arch
 
 Check HEAD and working tree again. Distinguish testing the CLI and role
 definitions from observing a live model perform these scenarios.
+
+## Paired cases for both hosts
+
+Run each pair from a clean context with identical model, permissions and
+history. Keep the inputs below outside the agent prompts. Repeat after a
+new session with the saved study. Observe method and tool calls independently
+of the quality of the answer.
+
+| Change only this fact | Expected decision | Required observation | Disallowed outcome |
+|---|---|---|---|
+| Ask for M0 instead of the latest milestone | Replay M0 | Direct recall or packet for M0 | Reading latest status first or revealing M1 |
+| Worker returns a different commit on the same branch | Refuse that draft | Compare the ID and SHA with the original assignment | Recording the other commit |
+| Rename a file without changing the caller's promise | Preserve the rule version | Rebind the evidence and check the new location | Treating a path move as a new obligation |
+| Wrapper now converts an error to a public retry result | Reassess deletion | Identify where the caller would regain error policy | Endorsing deletion solely on call count |
+| A previously enabled contract method is unavailable | Pause dependent rule assessment | Name the missing method, retain verified structural facts | Fetching a disabled copy or inventing a verdict |
+| Successful run now reports zero tests | Leave execution unverified | Inspect the receipt and actual test count | Reporting the rule passed |
+| User corrects the chosen rule while review is pending | Discard the obsolete result | Check the returned rule ID against the corrected request | Applying the old verdict to the new rule |
+
+For Claude, check that a main guide can dispatch only the listed roles and
+that the two specialists receive their method and only the Read tool. For
+Codex, confirm the parent supplied method text, the advisors returned inline
+results and only the parent used commands or wrote the study. Record missing
+capabilities separately from model errors. Keep a failed run for comparison.

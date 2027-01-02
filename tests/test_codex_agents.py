@@ -41,6 +41,15 @@ class CodexAgentValidationTests(unittest.TestCase):
     def test_valid_native_definition_and_declared_skill_parity(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_only_explicit_feature_reductions_are_accepted(self):
+        self.write_port(extra="[features]\nshell_tool = false\napps = false\n")
+        self.assertEqual(validate(self.root), [])
+        for flag in ("shell_tool = true", "apps = 0", 'memories = "false"',
+                     "unknown = false", "plugins = false\nrequest_permissions_tool = true"):
+            with self.subTest(flag=flag):
+                self.write_port(extra=f"[features]\n{flag}\n")
+                self.assertTrue(validate(self.root))
+
     def test_missing_port_only_allowed_during_explicit_partial_review(self):
         self.port.unlink()
         self.assertTrue(validate(self.root))

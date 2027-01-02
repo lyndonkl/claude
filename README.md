@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-281-blue) ![Agents](https://img.shields.io/badge/agents-89-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-283-blue) ![Agents](https://img.shields.io/badge/agents-89-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **281 skills** and **89 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **283 skills** and **89 agents** for Claude Code, including orchestrators and specialist workers.
 
 The same 89 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
@@ -40,7 +40,7 @@ Pick the fastest entry point for what you're trying to do. Start with an **agent
 | Develop an idea, explore a true story or check a draft | [`writing-assistant`](agents/writing-assistant.md) with the [writing checklist](skills/writing-checklist/resources/checklist.md) |
 | Produce a validated nonfiction plan or draft scenes from that plan | [`narrative-architect`](agents/narrative-architect.md) → [`scenewright`](agents/scenewright.md) |
 | Forecast an outcome; assess calibration when resolved forecasts are available | [`superforecaster`](agents/superforecaster.md) |
-| Learn an unfamiliar codebase from its first working version and keep a private record of its design | [`architecture-guide`](agents/architecture-guide.md) — [start, resume or compare designs](docs/architecture-workflow.md) |
+| Learn an unfamiliar codebase from its first working version and keep a private record of its design | Claude Code [`architecture-guide`](agents/architecture-guide.md) or Codex [`$architecture-study`](skills/architecture-study/SKILL.md) — [start or resume](docs/architecture-workflow.md) |
 | Practice finding a pattern or testing an analogy from unfamiliar material | [`abstraction-coach`](agents/abstraction-coach.md) |
 | Reason through a chart, design a dashboard or review an interface | [`cognitive-design-architect`](agents/cognitive-design-architect.md) |
 | Build a GraphRAG / knowledge-graph retrieval system | [`graphrag-specialist`](agents/graphrag-specialist.md) |
@@ -78,7 +78,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & AH & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(281 skills)]
+    CA & PS & WA & AH & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(283 skills)]
     SK --> S
 ```
 
@@ -93,7 +93,7 @@ Agents include main-session orchestrators and specialist workers. Each agent's p
 | Agent | Domain |
 |---|---|
 | [**writing-assistant**](agents/writing-assistant.md) | Bring an idea, notes or a draft. Ask for “coaching only” to keep the writing yours. The assistant tracks decisions and flags gaps. |
-| [**architecture-guide**](agents/architecture-guide.md) | Choose a Git milestone, coordinate the study and keep the private SQLite record. |
+| [**architecture-guide**](agents/architecture-guide.md) | Coordinate a study in Claude Code or advise the coordinating Codex parent on the next milestone. |
 | [**architecture-cartographer**](agents/architecture-cartographer.md) | Map one historical workflow to its components, decisions, code and tests. |
 | [**architecture-reviewer**](agents/architecture-reviewer.md) | Challenge a contract or proposed redesign with a counterexample. |
 | [**abstraction-coach**](agents/abstraction-coach.md) | Compare observations, propose your own explanation and find a case that might change your mind. |
@@ -212,7 +212,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**281 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**283 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -372,11 +372,13 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 </details>
 
 <details>
-<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (19 skills)</summary>
+<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (21 skills)</summary>
 
 ### Architecture & product
 
-- **[architecture-contracts](skills/architecture-contracts/SKILL.md)** — Explain a caller's obligations, challenge a proposed abstraction and compare redesigns.
+- **[architecture-study](skills/architecture-study/SKILL.md)** — Coordinate one learning step, select methods and verify specialist findings.
+- **[architecture-contracts](skills/architecture-contracts/SKILL.md)** — Recover the caller's obligations and draft an evidence-backed interface comment.
+- **[architecture-redesign](skills/architecture-redesign/SKILL.md)** — Replay a requirement against alternative boundaries and look for a lost guarantee.
 - **[architecture-views](skills/architecture-views/SKILL.md)** — Generate C4 views, illustrated routes, responsibility matrices and AI context from recorded milestones.
 - **[architecture-history](skills/architecture-history/SKILL.md)** — Reconstruct a Git project from its earliest working version and resume from a local, revision-pinned store.
 - **[adr-architecture](skills/adr-architecture/SKILL.md)** — Document architecture decisions with context, options, consequences.
@@ -701,7 +703,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 281 skills and 89 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 283 skills and 89 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
@@ -779,7 +781,7 @@ Describe your task and Claude can select a skill or delegate to an agent. To sel
 
 Replace `decision-matrix` or `writing-assistant` with another name from the catalog. Type `/` to find skills, or `@` and select an agent from the picker. In a plugin install, look for the `thinking-frameworks-skills:` prefix. Claude documents [plugin component names](https://code.claude.com/docs/en/plugins/components) and [explicit agent invocation](https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly).
 
-To learn a codebase from Git history, launch `claude --agent thinking-frameworks-skills:architecture-guide` with the plugin. Try “Start at the first working feature. Save a private study and show me what one caller needs to know.” See the [walkthrough](docs/architecture-workflow.md) for manual installs, Codex and resuming a study.
+To study Git history in Claude Code, launch `claude --agent thinking-frameworks-skills:architecture-guide` with the plugin. In Codex, install the [separate native agents](.codex/agents/) and start with `$architecture-study` in the main chat. Try “Start at the first working feature. Use the cartographer and reviewer. Save a private study and show me what one caller needs to know.” The [walkthrough](docs/architecture-workflow.md) covers both installations, permissions and resuming a study.
 
 For valuation and World Cup orchestration, launch the coordinator as the main session before providing the task. See the [launch guide](docs/orchestrator-launches.md) for plugin/manual commands, worker names, and workspace prerequisites. An @-mention delegates a task; it does not transfer the main-session role.
 

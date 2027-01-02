@@ -25,8 +25,8 @@ On Claude Code 2.1.270:
 
 - Strict validation of the plugin and marketplace manifests.
 - Local plugin loading with `--plugin-dir` and inventory discovery: 89 agents and
-  281 skills.
-- Repository checks of all 89 agent and 281 skill definitions: YAML metadata,
+  283 skills.
+- Repository checks of all 89 agent and 283 skill definitions: YAML metadata,
   declared preload targets, and relative links. Architecture, valuation and World Cup worker
   allowlists contain matching manual and plugin-qualified names for the same workers.
 
@@ -127,7 +127,7 @@ the validation instructions above. It adds no agents or skills.
 
 ### Version 6.10.0 — Learning a codebase from Git history
 
-Refresh the three architecture roles and their three skills together. The
+Refresh the three architecture roles and their five skills together. The
 [study guide](architecture-workflow.md) covers the Python dependency, private
 database and manual or plugin launches. Codex users should also copy the new
 TOML definitions. Existing projects need no migration. The study starts with a
