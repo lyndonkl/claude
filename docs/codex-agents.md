@@ -1,6 +1,6 @@
 # Using the agents in Codex
 
-The 86 roles in `agents/` have native counterparts in `.codex/agents/`, with the
+The 89 roles in `agents/` have native counterparts in `.codex/agents/`, with the
 same names and skill dependencies. Claude keeps its Markdown definitions; Codex
 uses standalone TOML files with `name`, `description`, and
 `developer_instructions`. These are custom subagents, separate from repository
@@ -28,6 +28,15 @@ their TOML files instead of the wildcard. For another project, copy them into
 that project's `.codex/agents/` instead. Keep worker roles needed by any selected
 coordinator. Open a fresh Codex session and confirm the requested role is
 available before depending on it.
+
+For [architecture studies](architecture-workflow.md), copy
+`architecture-guide.toml`, `architecture-cartographer.toml` and
+`architecture-reviewer.toml`. Enable `architecture-history`, `architecture-views`
+and `architecture-contracts` including their resources. Have the main
+conversation coordinate authorized workers and own database writes. Ask it
+to use the guide for a plan or to review the next step. Add `abstraction-coach`
+for guided predictions and `cognitive-design-architect` for diagram critique
+with their respective skills if needed.
 
 For abstraction practice, copy [`abstraction-coach.toml`](../.codex/agents/abstraction-coach.toml)
 and enable `ladder-of-abstraction` and `abstraction-learning` with their resources.
