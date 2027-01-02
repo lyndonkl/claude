@@ -255,7 +255,8 @@ def run(args):
         require(args.scope, "supply a scope ID")
         return views.diagram(snapshot, args.kind, args.scope)
     if command == "packet":
-        selected = views.packet(snapshot, args.rule)
+        selected = (views.review_packet(snapshot, args.rule) if args.review
+                    else views.packet(snapshot, args.rule))
         selected["excerpts"] = excerpts(repo, selected)
         return selected
     if args.excerpts:
@@ -285,6 +286,8 @@ def parser():
     packet = commands.add_parser("packet")
     packet.add_argument("id")
     packet.add_argument("rule")
+    packet.add_argument("--review", action="store_true",
+                        help="return only the claim, caller obligation and direct evidence for independent review")
     view = commands.add_parser("view")
     view.add_argument("id")
     view.add_argument("kind", choices=["context", "containers", "components", "scenario", "matrix", "changes"])

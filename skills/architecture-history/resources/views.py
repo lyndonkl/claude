@@ -24,6 +24,17 @@ def packet(snapshot, key):
             "evidence": {k: snapshot["evidence"][k] for k in sorted(refs)}}
 
 
+def review_packet(snapshot, key):
+    """Keep the rule author's interpretation out of the reviewer's evidence."""
+    rule = snapshot["rules"][key]
+    refs = set(rule["refs"]) | set(rule.get("rationale", {}).get("refs", []))
+    for role in rule["roles"]:
+        refs.update(role["refs"])
+    return {"id": snapshot["id"], "commit": snapshot["commit"], "rule": key,
+            "claim": rule["contract"], "obligation": rule["obligation"],
+            "evidence": {k: snapshot["evidence"][k] for k in sorted(refs)}}
+
+
 def changes(before, after):
     def compare(a, b):
         return {key: {"before": a.get(key), "after": b.get(key)}

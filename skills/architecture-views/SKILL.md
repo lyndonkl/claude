@@ -1,11 +1,11 @@
 ---
 name: architecture-views
-description: Explain a recorded Git milestone with C4 diagrams, a responsibility matrix, a change comparison or one rule's AI context. Use after architecture-history records the snapshot.
+description: Generate a C4 view, responsibility matrix, change comparison or scoped JSON evidence for a saved milestone. Skip unsaved drafts, contract inference and redesign.
 ---
 
 # Choose a view for one question
 
-Use the installed `architecture-history` helper and its existing private database. Resolve `H` to the absolute path of that skill's `resources/history.py`. It requires Git, Python 3.12, SQLite and jsonschema 4.18 through 4.x. Use `recall ID` to locate the scope IDs. Keep the milestone and selected rule visible across views. If the data is missing, name the missing record and return to reconstruction. Do not fill gaps with current code.
+Use the installed `architecture-history` helper and its existing private database. Resolve `H` to the absolute path of that skill's `resources/history.py`. It requires Git, Python 3.12, SQLite and jsonschema 4.18 through 4.x. Use the requested milestone and scope IDs directly when known. Use `recall ID` only to find a missing scope ID. Keep the milestone and selected rule visible across views. If the data is missing, name the missing record and return to reconstruction. Do not fill gaps with current code.
 
 Append one of these argument lists to `python3 -B "$H" --repo "$REPO" --db "$DB"`. Replace the example IDs with the actual ones.
 
@@ -18,6 +18,9 @@ Append one of these argument lists to `python3 -B "$H" --repo "$REPO" --db "$DB"
 | Where is the same decision made twice? | `view M1 matrix` | Read down one rule column. Inspect each deciding module's evidence. |
 | What changed since the parent? | `view M1 changes` | Inspect structural, contract, role, scenario and source-binding changes separately. |
 | What should an agent inspect? | `packet M1 import.identity` | Read the scoped JSON with exact evidence excerpts. Never pass the full database to a blind exercise. |
+| What should an independent reviewer see? | `packet M1 import.identity --review` | Give the neutral claim, obligation, original references and excerpts to the reviewer. |
+
+Check the returned ID, full commit and rule against the assignment before sharing JSON. The review export omits author status, rationale text, role judgments, surrounding graph and notes. It includes references from the rule, its roles and rationale. Inspect the excerpts for missing setup and sensitive material. If a new candidate is still in chat, select the same fields by hand. Do not record a draft merely to produce a packet.
 
 The diagrams use Mermaid flowcharts with C4 levels and labeled arrows. Higher levels collapse endpoints. A relationship between two groups cannot establish a complete execution path. Pair a comparison with the same node names and order where possible. The JSON comparison covers selected fields. Check the source diff for edits within unchanged line ranges and the snapshots for changes in rationale or uncertainty.
 
