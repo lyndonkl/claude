@@ -52,6 +52,19 @@ class HistoryTests(unittest.TestCase):
         draft.write_text(json.dumps(model))
         return self.cli(mode, draft, error=error)
 
+    def test_separate_assignment_rejects_wrong_id_or_valid_but_later_commit(self):
+        draft = self.work / "worker.json"
+        draft.write_text(json.dumps(self.model))
+        for mode in ("check", "record"):
+            self.cli(mode, draft, "--expect", "other", self.model["commit"], error="assigned milestone")
+            self.cli(mode, draft, "--expect", "M0", self.second["commit"], error="assigned milestone")
+        self.assertFalse(self.db.exists())
+        args = (draft, "--expect", "M0", self.model["commit"])
+        self.assertEqual(self.cli("check", *args)["status"], "checked")
+        self.assertEqual(self.cli("record", *args)["status"], "recorded")
+        self.assertEqual(self.cli("recall", "M0"), self.model)
+        self.cli("recall", "missing", error="unknown milestone")
+
     def test_resume_cutoff_and_late_correction(self):
         page = self.cli("timeline", "--limit", "1")
         self.assertEqual(page["commits"], [self.model["commit"]])
@@ -151,6 +164,26 @@ class HistoryTests(unittest.TestCase):
         self.cli("view", "M0", "changes", error="no predecessor")
         self.cli("view", "M0", "components", "user", error="requires a container")
         self.cli("packet", "M0", "unknown", error="unknown scope or rule")
+
+    def test_review_packet_keeps_primary_evidence_and_omits_the_verdict(self):
+        rule = self.model["rules"]["import.identity"]
+        rule.update(refs=["repeat"], detail="AUTHOR_GUESS", question="AUTHOR_HINT")
+        self.model["evidence"]["unused"] = dict(path="app.py", kind="source", start=1, end=1)
+        self.save(self.model)
+        self.save(self.second)
+        review = self.cli("packet", "M0", "import.identity", "--review")
+        self.assertEqual(set(review), {"id", "commit", "rule", "claim", "obligation",
+                                       "evidence", "excerpts"})
+        self.assertEqual(review["id"], "M0")
+        self.assertEqual(review["commit"], self.model["commit"])
+        self.assertEqual(review["rule"], "import.identity")
+        self.assertEqual(review["claim"], rule["contract"])
+        self.assertEqual(set(review["evidence"]), {"make", "repeat"})
+        self.assertEqual(set(review["excerpts"]), {"make", "repeat"})
+        self.assertIn("setdefault", review["excerpts"]["make"])
+        for marker in ["AUTHOR_", "supported", "SECOND_VERSION", "decides"]:
+            self.assertNotIn(marker, str(review))
+        self.assertIn("AUTHOR_GUESS", str(self.cli("packet", "M0", "import.identity")))
 
     def test_semantic_comparison(self):
         self.save(self.model)

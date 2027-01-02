@@ -222,6 +222,10 @@ def run(args):
     require(args.db, "--db is required for memory operations")
     if command in ("record", "check"):
         snapshot = load(args.file)
+        if args.expect:
+            require(isinstance(snapshot, dict) and
+                    [snapshot.get("id"), snapshot.get("commit")] == args.expect,
+                    "draft does not match the assigned milestone and commit")
         check_only = command == "check"
         return save(args.db, repo, snapshot, args.tip, check_only)
     con = memory(args.db, repo, write=command == "note")
@@ -251,7 +255,8 @@ def run(args):
         require(args.scope, "supply a scope ID")
         return views.diagram(snapshot, args.kind, args.scope)
     if command == "packet":
-        selected = views.packet(snapshot, args.rule)
+        selected = (views.review_packet(snapshot, args.rule) if args.review
+                    else views.packet(snapshot, args.rule))
         selected["excerpts"] = excerpts(repo, selected)
         return selected
     if args.excerpts:
@@ -272,6 +277,8 @@ def parser():
         cmd = commands.add_parser(key)
         cmd.add_argument("file", type=Path)
         cmd.add_argument("--tip", default="HEAD")
+        cmd.add_argument("--expect", nargs=2, metavar=("ID", "FULL_COMMIT"),
+                         help="match a draft against a separately chosen milestone and commit")
     commands.add_parser("status")
     recall = commands.add_parser("recall")
     recall.add_argument("id")
@@ -279,6 +286,8 @@ def parser():
     packet = commands.add_parser("packet")
     packet.add_argument("id")
     packet.add_argument("rule")
+    packet.add_argument("--review", action="store_true",
+                        help="return only the claim, caller obligation and direct evidence for independent review")
     view = commands.add_parser("view")
     view.add_argument("id")
     view.add_argument("kind", choices=["context", "containers", "components", "scenario", "matrix", "changes"])
