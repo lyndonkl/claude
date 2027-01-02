@@ -38,14 +38,14 @@ class HistoryTests(unittest.TestCase):
         return subprocess.check_output(["git", *args], cwd=self.repo, text=True).strip()
 
     def cli(self, *args, error=None):
-        cmd = [sys.executable, str(RESOURCES / "history.py"), "--repo", self.repo, "--db", self.db, *args]
+        cmd = [sys.executable, "-B", str(RESOURCES / "history.py"), "--repo", self.repo, "--db", self.db, *args]
         out = subprocess.run(cmd, cwd=self.work, capture_output=True, text=True)
         if error:
             self.assertNotEqual(out.returncode, 0)
             self.assertIn(error, out.stderr)
         else:
             self.assertEqual(out.returncode, 0, out.stderr)
-            return json.loads(out.stdout)
+            return out.stdout if out.stdout.startswith("###") else json.loads(out.stdout)
 
     def save(self, model, error=None, mode="record"):
         draft = self.work / "draft.json"
@@ -114,3 +114,60 @@ class HistoryTests(unittest.TestCase):
         self.git("commit", "--allow-empty", "-qm", "alternate")
         self.save(dict(self.second, previous="M0a"), "outside first-parent")
         self.assertEqual(self.cli("status")["head"], "M0a")
+
+    def test_views_collapse_scopes_and_isolate_rule_evidence(self):
+        self.model["elements"]["handler"] = dict(
+            kind="component", parent="app", name='Entry"]\nclick x <a>', description="Submit", refs=["make"])
+        self.model["links"]["submit"]["target"] = "handler"
+        self.model["elements"]["queue"] = dict(
+            kind="container", parent="imports", name="Queue", description="Queues", refs=["make"])
+        self.model["links"]["send"] = dict(
+            source="handler", target="queue", label="Send file", refs=["make"])
+        self.model["scenarios"]["upload"]["steps"].append("send")
+        self.model["evidence"]["other"] = dict(
+            path="test_app.py", kind="test", start=1, end=1, symbol="UNRELATED")
+        self.model["rules"]["another"] = dict(
+            self.model["rules"]["import.identity"], refs=["other"], contract="UNRELATED")
+        self.save(self.model)
+        overview = self.cli("view", "M0", "context", "imports")
+        self.assertIn("Uploader", overview)
+        self.assertIn("Imports", overview)
+        self.assertNotIn("Entry", overview)
+        self.assertNotIn("Queue", overview)
+        containers = self.cli("view", "M0", "containers", "imports")
+        self.assertIn("Import app", containers)
+        self.assertIn("Queue", containers)
+        components = self.cli("view", "M0", "components", "app")
+        self.assertIn("Entry", components)
+        self.assertNotIn("\nclick", components)
+        self.assertNotIn("<a>", components)
+        self.assertIn("Queue", components)
+        self.assertIn("2. Send file", self.cli("view", "M0", "scenario", "upload"))
+        self.assertIn("decides", self.cli("view", "M0", "matrix"))
+        packet = self.cli("packet", "M0", "import.identity")
+        self.assertEqual(set(packet["elements"]), set(self.model["elements"]))
+        self.assertEqual(set(packet["excerpts"]), {"make", "repeat"})
+        self.assertNotIn("UNRELATED", str(packet))
+        self.cli("view", "M0", "changes", error="no predecessor")
+        self.cli("view", "M0", "components", "user", error="requires a container")
+        self.cli("packet", "M0", "unknown", error="unknown scope or rule")
+
+    def test_semantic_comparison(self):
+        self.save(self.model)
+        self.second["rules"]["import.identity"].update(
+            version=2, contract="Allow the same file again with a new request ID.")
+        self.save(self.second)
+        delta = self.cli("view", "M1", "changes")
+        self.assertEqual(delta["links"], {})
+        self.assertEqual(delta["elements"], {})
+        self.assertEqual(delta["roles"], {})
+        self.assertIn("import.identity", delta["rules"])
+        third = copy.deepcopy(self.second)
+        third.update(id="M2", previous="M1")
+        third["rules"]["import.identity"]["roles"][0]["role"] = "supplies"
+        third["evidence"]["make"]["symbol"] = "other"
+        self.save(third)
+        delta = self.cli("view", "M2", "changes")
+        self.assertEqual(delta["rules"], {})
+        self.assertEqual(delta["roles"]["import.identity"]["after"]["app"], "supplies")
+        self.assertIn("make", delta["evidence"])
