@@ -1,8 +1,8 @@
 # Claude Code Skills Collection
 
-![Skills](https://img.shields.io/badge/skills-279-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
+![Skills](https://img.shields.io/badge/skills-280-blue) ![Agents](https://img.shields.io/badge/agents-86-blue) ![Status](https://img.shields.io/badge/status-active-brightgreen) [![Run in Smithery](https://smithery.ai/badge/skills/lyndonkl)](https://smithery.ai/skills?ns=lyndonkl&utm_source=github&utm_medium=badge)
 
-A library of **279 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
+A library of **280 skills** and **86 agents** for Claude Code, including orchestrators and specialist workers.
 
 The same 86 roles also have native **Codex** definitions in `.codex/agents/`.
 They reuse this library's skills. See [Codex installation and usage](docs/codex-agents.md)
@@ -76,7 +76,7 @@ flowchart LR
     D -->|Plan a conference| CONF[conf-director main session<br/>+ stage workers]
     D -->|Gated research pipeline| RP[market-era-historian<br/>series-archaeologist<br/>mechanism-analyst<br/>claim-verifier<br/>stage-auditor]
     D -->|One-off tool| SK[Skills Index ▾]
-    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(279 skills)]
+    CA & PS & WA & AC & SW & NA & SF & CD & MLB & WC & HF & GR & GDL & MI & LSC & BIO & CONF & RP --> S[(280 skills)]
     SK --> S
 ```
 
@@ -205,7 +205,7 @@ The scripts in [`knowledge/tools/`](knowledge/tools/) and [`knowledge/spreadshee
 
 ## Skills Index
 
-**279 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
+**280 skills** across 8 super-categories. Each entry opens its `SKILL.md`, which contains the instructions and links to any supporting resources.
 
 <details>
 <summary><b>🧠 Thinking & Decisions</b> — decision-making, problem-solving, estimation, dialogue, ideation, learning (37 skills)</summary>
@@ -365,10 +365,11 @@ Start with the [writing assistant](agents/writing-assistant.md). It brings in th
 </details>
 
 <details>
-<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (17 skills)</summary>
+<summary><b>🏗️ Building & Shipping</b> — architecture, design, security, org, product delivery (18 skills)</summary>
 
 ### Architecture & product
 
+- **[architecture-views](skills/architecture-views/SKILL.md)** — Generate C4 views, illustrated routes, responsibility matrices and AI context from recorded milestones.
 - **[architecture-history](skills/architecture-history/SKILL.md)** — Reconstruct a Git project from its earliest working version and resume from a local, revision-pinned store.
 - **[adr-architecture](skills/adr-architecture/SKILL.md)** — Document architecture decisions with context, options, consequences.
 - **[chain-spec-risk-metrics](skills/chain-spec-risk-metrics/SKILL.md)** — Chain spec → risk → success metrics for launches.
@@ -692,7 +693,7 @@ Run these commands inside Claude Code:
 /plugin install thinking-frameworks-skills@thinking-frameworks-marketplace
 ```
 
-The plugin contains all 279 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
+The plugin contains all 280 skills and 86 agents. Select the installation scope when prompted: user for all your projects, project to share the enablement setting with collaborators, or local for just you in this project. Each collaborator still installs the plugin on their own machine. Start a fresh Claude Code session after installation and use the examples below.
 
 `thinking-frameworks-marketplace` identifies the catalog used for installation. `thinking-frameworks-skills` is the plugin name used in skill commands and agent names. See Claude's [plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 

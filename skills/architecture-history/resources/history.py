@@ -10,6 +10,8 @@ import sys
 
 from jsonschema import Draft202012Validator, ValidationError
 
+import views
+
 
 def require(condition, message):
     if not condition:
@@ -242,6 +244,21 @@ def run(args):
                 "milestones": [row[0] for row in con.execute("SELECT id FROM milestones ORDER BY rowid")]}
     snapshot = fetch(con, args.id)
     validate_graph(snapshot)
+    if command == "view":
+        if args.kind == "changes":
+            require(snapshot["previous"], "first milestone has no predecessor")
+            before = fetch(con, snapshot["previous"])
+            validate_graph(before)
+            return views.changes(before, snapshot)
+        if args.kind == "matrix":
+            return views.matrix(snapshot)
+        require(args.scope, "supply a scope ID")
+        return views.diagram(snapshot, args.kind, args.scope)
+    if command == "packet":
+        selected = (views.review_packet(snapshot, args.rule) if args.review
+                    else views.packet(snapshot, args.rule))
+        selected["excerpts"] = excerpts(repo, selected)
+        return selected
     if args.excerpts:
         return {"snapshot": snapshot, "excerpts": excerpts(repo, snapshot)}
     return snapshot
@@ -266,6 +283,15 @@ def parser():
     recall = commands.add_parser("recall")
     recall.add_argument("id")
     recall.add_argument("--excerpts", action="store_true")
+    packet = commands.add_parser("packet")
+    packet.add_argument("id")
+    packet.add_argument("rule")
+    packet.add_argument("--review", action="store_true",
+                        help="return only the claim, caller obligation and direct evidence for independent review")
+    view = commands.add_parser("view")
+    view.add_argument("id")
+    view.add_argument("kind", choices=["context", "containers", "components", "scenario", "matrix", "changes"])
+    view.add_argument("scope", nargs="?")
     note = commands.add_parser("note")
     note.add_argument("id")
     note.add_argument("--about", required=True)
@@ -278,6 +304,9 @@ def parser():
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(parser().parse_args()), ensure_ascii=False, indent=2))
+        result = run(parser().parse_args())
+        print(result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, indent=2))
+    except KeyError as error:
+        sys.exit(f"history: unknown scope or rule {error}")
     except (OSError, ValueError, sqlite3.Error, ValidationError) as error:
         sys.exit(f"history: {error}")
