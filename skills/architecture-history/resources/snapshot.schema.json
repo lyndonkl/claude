@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture milestone",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "commit",
+    "previous",
+    "summary",
+    "next",
+    "evidence",
+    "elements",
+    "links",
+    "rules",
+    "scenarios"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "next": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minProperties": 1
+    },
+    "elements": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/element"
+      },
+      "minProperties": 1
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "rules": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "scenarios": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/scenario"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,79}$"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "path",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "source",
+            "test",
+            "document"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name",
+        "description",
+        "refs"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "person",
+            "system",
+            "container",
+            "component"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "technology": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "label",
+        "refs"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element",
+        "role",
+        "refs"
+      ],
+      "properties": {
+        "element": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "decides",
+            "supplies",
+            "forwards",
+            "enforces",
+            "depends",
+            "unknown"
+          ]
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "contract",
+        "obligation",
+        "detail",
+        "status",
+        "refs",
+        "roles"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contract": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "obligation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "detail": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "hypothesis",
+            "disputed"
+          ]
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "rationale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "refs"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "refs": {
+              "$ref": "#/$defs/refs"
+            }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/role"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "question": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "steps",
+        "rule",
+        "refs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "rule": {
+          "$ref": "#/$defs/id"
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ dependencies for the workflow you intend to run, in a project-owned environment.
 
 | Workflow | Required for the bundled script | Optional path / limitation |
 |---|---|---|
+| [Architecture history](../skills/architecture-history/SKILL.md) | Git, Python 3.12 with SQLite and `jsonschema>=4.18,<5` | Use a private database outside the checkout. No server required. |
 | Finance calculators and their selftests | Python standard library | Historical examples do not fetch current data |
 | Narrative architecture validator | Python standard library | Reads the supplied architecture and corpus paths |
 | Conference schedule optimizer | Python standard library | No external packages or solver required |
