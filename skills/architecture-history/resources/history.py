@@ -222,6 +222,10 @@ def run(args):
     require(args.db, "--db is required for memory operations")
     if command in ("record", "check"):
         snapshot = load(args.file)
+        if args.expect:
+            require(isinstance(snapshot, dict) and
+                    [snapshot.get("id"), snapshot.get("commit")] == args.expect,
+                    "draft does not match the assigned milestone and commit")
         check_only = command == "check"
         return save(args.db, repo, snapshot, args.tip, check_only)
     con = memory(args.db, repo, write=command == "note")
@@ -272,6 +276,8 @@ def parser():
         cmd = commands.add_parser(key)
         cmd.add_argument("file", type=Path)
         cmd.add_argument("--tip", default="HEAD")
+        cmd.add_argument("--expect", nargs=2, metavar=("ID", "FULL_COMMIT"),
+                         help="match a draft against a separately chosen milestone and commit")
     commands.add_parser("status")
     recall = commands.add_parser("recall")
     recall.add_argument("id")
